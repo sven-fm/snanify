@@ -37,6 +37,15 @@ export const useSettings = create<SettingsStore>()(
       setLang: (lang) => set({ lang }),
       setReminders: (patch) => set({ reminders: { ...get().reminders, ...patch } }),
     }),
-    { name: "snanify.settings", storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "snanify.settings",
+      version: 1,
+      storage: createJSONStorage(() => AsyncStorage),
+      // A key added to the defaults later still reaches a phone that saved an older shape.
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<SettingsStore>;
+        return { ...current, ...p, reminders: { ...DEFAULT_REMINDERS, ...p.reminders } };
+      },
+    },
   ),
 );

@@ -4,6 +4,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { useColorScheme } from "react-native";
+import { useHydrated } from "~/store/hydrated";
 import { FONT_FILES } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
@@ -13,7 +14,10 @@ export { ErrorBoundary } from "expo-router";
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts(FONT_FILES);
+  const [fontsLoaded, error] = useFonts(FONT_FILES);
+  const hydrated = useHydrated();
+  // The stores read AsyncStorage asynchronously; the first screen waits for them.
+  const loaded = fontsLoaded && hydrated;
 
   useEffect(() => {
     if (error) throw error;

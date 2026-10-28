@@ -22,8 +22,9 @@ type DeviceStore = {
 export const useDevice = create<DeviceStore>()(
   persist(
     (set, get) => ({
-      id: Crypto.randomUUID(),
-      firstOpenAt: new Date().toISOString(),
+      // Minted once, after hydration, only when nothing was saved (see onRehydrateStorage).
+      id: "",
+      firstOpenAt: "",
       sessions: [],
       consent: false,
       noteOpen: (at, timeZone) => {
@@ -32,6 +33,15 @@ export const useDevice = create<DeviceStore>()(
       },
       setConsent: (consent) => set({ consent }),
     }),
-    { name: "snanify.device", storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "snanify.device",
+      version: 1,
+      storage: createJSONStorage(() => AsyncStorage),
+      onRehydrateStorage: () => (state) => {
+        if (state && !state.id) {
+          useDevice.setState({ id: Crypto.randomUUID(), firstOpenAt: new Date().toISOString() });
+        }
+      },
+    },
   ),
 );

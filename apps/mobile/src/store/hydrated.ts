@@ -1,0 +1,26 @@
+import { useEffect, useState } from "react";
+import { useDevice } from "~/store/device";
+import { usePatras } from "~/store/patras";
+import { useProfile } from "~/store/profile";
+import { useSettings } from "~/store/settings";
+
+const STORES = [useDevice, useProfile, usePatras, useSettings];
+
+function allHydrated(): boolean {
+  return STORES.every((s) => s.persist.hasHydrated());
+}
+
+/** True once every persisted store has read AsyncStorage. */
+export function useHydrated(): boolean {
+  const [ready, setReady] = useState(allHydrated);
+  useEffect(() => {
+    if (allHydrated()) {
+      setReady(true);
+      return;
+    }
+    const off = STORES.map((s) => s.persist.onFinishHydration(() => setReady(allHydrated())));
+    setReady(allHydrated());
+    return () => off.forEach((f) => f());
+  }, []);
+  return ready;
+}

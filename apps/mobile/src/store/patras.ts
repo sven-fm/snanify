@@ -74,6 +74,6 @@ export const usePatras = create<PatraStore>()(
       markShared: (day) =>
         set({ entries: get().entries.map((e) => (e.day === day ? { ...e, shared: true } : e)) }),
     }),
-    { name: "snanify.patras", storage: createJSONStorage(() => AsyncStorage) },
+    { name: "snanify.patras", version: 1, storage: createJSONStorage(() => AsyncStorage) },
   ),
 );

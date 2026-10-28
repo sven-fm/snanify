@@ -67,6 +67,6 @@ export const useProfile = create<ProfileStore>()(
         }),
       reset: () => set({ ...EMPTY_PROFILE }),
     }),
-    { name: "snanify.profile", storage: createJSONStorage(() => AsyncStorage) },
+    { name: "snanify.profile", version: 1, storage: createJSONStorage(() => AsyncStorage) },
   ),
 );
