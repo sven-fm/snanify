@@ -43,7 +43,8 @@ function isWater(value: unknown): value is AppWater {
     typeof w.slug === "string" &&
     typeof w.reading === "object" &&
     w.reading !== null &&
-    (kind === "modelled" || kind === "normal")
+    (kind === "modelled" || kind === "normal") &&
+    (w.windows === undefined || Array.isArray(w.windows))
   );
 }
 

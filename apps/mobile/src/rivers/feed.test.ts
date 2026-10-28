@@ -102,7 +102,7 @@ describe("fetchFeed validation", () => {
     const good = feedAt("2026-10-29T01:00:00.000Z", 812).waters[0];
     const body = {
       generatedAt: "2026-10-29T01:00:00.000Z",
-      waters: [good, null, { slug: 5, reading: { kind: "normal" } }, { slug: "x", reading: { kind: "odd" } }, { slug: "y" }],
+      waters: [good, null, { slug: 5, reading: { kind: "normal" } }, { slug: "x", reading: { kind: "odd" } }, { slug: "y" }, { ...good, slug: "z", windows: "no" }],
     };
     globalThis.fetch = jest
       .fn()

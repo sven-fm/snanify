@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { AppState } from "react-native";
 import type { AppRivers } from "@/lib/app-rivers";
 import { fetchFeed } from "~/rivers/feed";
@@ -30,28 +30,33 @@ export function useRivers(): { feed: AppRivers | null; cached: AppRivers | null 
   const feed = useRiversCache((s) => s.live);
   const cached = useRiversCache((s) => s.feed);
 
-  const run = useCallback((): (() => void) | null => {
-    const store = useRiversCache;
-    if (store.persist.hasHydrated()) {
-      void refresh();
-      return null;
-    }
-    return store.persist.onFinishHydration(() => void refresh());
-  }, []);
-
   useEffect(() => {
-    let off = run();
-    const sub = AppState.addEventListener("change", (s) => {
-      if (s !== "active") return;
+    const store = useRiversCache;
+    // The unsubscribe of a pending hydration listener, or null when none waits.
+    let off: (() => void) | null = null;
+    const run = () => {
+      if (store.persist.hasHydrated()) {
+        void refresh();
+        return;
+      }
       // A listener still waiting for hydration already covers this foreground.
       if (off) return;
-      off = run();
+      const unsubscribe = store.persist.onFinishHydration(() => {
+        unsubscribe();
+        off = null;
+        void refresh();
+      });
+      off = unsubscribe;
+    };
+    run();
+    const sub = AppState.addEventListener("change", (s) => {
+      if (s === "active") run();
     });
     return () => {
       off?.();
       sub.remove();
     };
-  }, [run]);
+  }, []);
 
   return { feed, cached };
 }

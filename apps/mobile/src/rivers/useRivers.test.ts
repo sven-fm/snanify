@@ -1,3 +1,4 @@
+import { AppState } from "react-native";
 import { act, renderHook } from "@testing-library/react-native";
 import type { AppRivers } from "@/lib/app-rivers";
 import { REFRESH_MS, useRivers } from "~/rivers/useRivers";
@@ -85,5 +86,33 @@ describe("useRivers", () => {
     const h = await renderHook(() => useRivers());
     await h.unmount();
     expect(off).toHaveBeenCalledTimes(1);
+  });
+
+  it("refreshes on a later foreground after a mount before hydration", async () => {
+    const persist = useRiversCache.persist;
+    let hydrated = false;
+    jest.spyOn(persist, "hasHydrated").mockImplementation(() => hydrated);
+    let finish: () => void = () => {};
+    const off = jest.fn();
+    jest.spyOn(persist, "onFinishHydration").mockImplementation((fn) => {
+      finish = () => fn(useRiversCache.getState());
+      return off;
+    });
+    let onChange: (s: string) => void = () => {};
+    jest.spyOn(AppState, "addEventListener").mockImplementation(((_: string, fn: (s: string) => void) => {
+      onChange = fn;
+      return { remove: () => {} };
+    }) as never);
+    await renderHook(() => useRivers());
+    hydrated = true;
+    finish();
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(off).toHaveBeenCalledTimes(1);
+
+    jest.setSystemTime(Date.now() + REFRESH_MS + 1000);
+    onChange("active");
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
