@@ -212,6 +212,9 @@ export const config = {
    * `brand-1024.png` the Facebook avatar: files in public/ that a locale
    * rewrite would answer with the site's 404.
    *
+   * `.well-known/` holds the app association files (src/app/.well-known), which
+   * Apple and Google fetch without following a redirect or a rewrite.
+   *
    * The 32-hex `.txt` is the IndexNow key file (public/<key>.txt). Search
    * engines fetch it to verify a submission and want the bare key back, so it
    * is served as the static file it is, like robots.txt.
@@ -224,6 +227,6 @@ export const config = {
    * package, so an upgrade that moves it fails there first.
    */
   matcher: [
-    "/((?!_next/|api/|waters/|email/|149e9513-01fa-4fb0-aad4-566afd725d1b/|favicon\\.ico|icon\\.svg|icon-\\d+\\.png|brand-\\d+\\.png|apple-touch-icon\\.png|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|[0-9a-f]{32}\\.txt|.*opengraph-image|.*twitter-image).*)",
+    "/((?!_next/|api/|waters/|email/|149e9513-01fa-4fb0-aad4-566afd725d1b/|favicon\\.ico|icon\\.svg|icon-\\d+\\.png|brand-\\d+\\.png|apple-touch-icon\\.png|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|\\.well-known/|[0-9a-f]{32}\\.txt|.*opengraph-image|.*twitter-image).*)",
   ],
 };

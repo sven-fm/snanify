@@ -51,6 +51,13 @@ describe("the proxy matcher", () => {
     }
   });
 
+  it("skips the app association files and still runs for the smart link", () => {
+    expect(matches("/.well-known/apple-app-site-association")).toBe(false);
+    expect(matches("/.well-known/assetlinks.json")).toBe(false);
+    expect(matches("/a")).toBe(true);
+    expect(matches("/hi/a")).toBe(true);
+  });
+
   it("still runs for pages, product paths and stray dotted paths", () => {
     for (const path of ["/", "/rivers", "/hi/live", "/begin", "/setup", "/wp-login.php"]) {
       expect(matches(path), path).toBe(true);
