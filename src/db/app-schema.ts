@@ -36,7 +36,8 @@ export const devices = app.table("devices", {
   id: uuid("id").primaryKey(),
   /** "ios" or "android". */
   platform: text("platform").notNull(),
-  model: text("model").notNull(),
+  /** Null when the person has denied consent. */
+  model: text("model"),
   osVersion: text("os_version").notNull(),
   appVersion: text("app_version").notNull(),
   locale: text("locale").notNull(),
@@ -77,6 +78,8 @@ export const events = app.table(
   "events",
   {
     id: bigserial("id", { mode: "number" }).primaryKey(),
+    /** Minted on the phone, so a retried batch lands once. */
+    clientId: uuid("client_id").notNull().unique(),
     deviceId: uuid("device_id")
       .notNull()
       .references(() => devices.id),

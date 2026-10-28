@@ -22,8 +22,8 @@ describe("the app schema", () => {
     const db = await freshDb();
     await db.insert(devices).values(device);
     await db.insert(events).values([
-      { deviceId: DEVICE, name: EVENT_NAMES[0], at: new Date("2026-10-28T10:00:00Z") },
-      { deviceId: DEVICE, name: EVENT_NAMES[3], at: new Date("2026-10-28T10:05:00Z"), props: { river: "ganga" } },
+      { clientId: "c0000000-0000-4000-8000-000000000001", deviceId: DEVICE, name: EVENT_NAMES[0], at: new Date("2026-10-28T10:00:00Z") },
+      { clientId: "c0000000-0000-4000-8000-000000000002", deviceId: DEVICE, name: EVENT_NAMES[3], at: new Date("2026-10-28T10:05:00Z"), props: { river: "ganga" } },
     ]);
     const rows = await db.select().from(events);
     expect(rows).toHaveLength(2);
@@ -37,11 +37,26 @@ describe("the app schema", () => {
     const db = await freshDb();
     await expect(
       db.insert(events).values({
+        clientId: "c0000000-0000-4000-8000-000000000003",
         deviceId: "7d1f4f0a-1111-4222-8333-444455556666",
         name: "first_open",
         at: new Date(),
       }),
     ).rejects.toThrow();
+  });
+
+  it("stores a device without a model", async () => {
+    const db = await freshDb();
+    await db.insert(devices).values({ ...device, model: null });
+    expect((await db.select().from(devices))[0].model).toBeNull();
+  });
+
+  it("refuses a second event with the same client id", async () => {
+    const db = await freshDb();
+    await db.insert(devices).values(device);
+    const e = { clientId: "c0000000-0000-4000-8000-000000000009", deviceId: DEVICE, name: "first_open", at: new Date() };
+    await db.insert(events).values(e);
+    await expect(db.insert(events).values(e)).rejects.toThrow();
   });
 
   it("keeps the website's tables beside it", async () => {

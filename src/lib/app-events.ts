@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import type { PgColumn, PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { devices, events, EVENT_NAMES, type EventName } from "@/db/app-schema";
 import { adsAllowed } from "@/lib/meta";
 
@@ -33,7 +33,7 @@ export type IngestInput = {
     installRef?: string;
     consent: "granted" | "denied" | "not-required";
   };
-  events: { name: EventName; at: string; props?: Record<string, string | number | boolean> }[];
+  events: { id: string; name: EventName; at: string; props?: Record<string, string | number | boolean> }[];
 };
 
 export type RequestMeta = {
@@ -78,14 +78,14 @@ export async function ingest(
     if (!NAMES.includes(e.name)) throw new InvalidEvent(`unknown event ${String(e.name)}`);
     const at = new Date(e.at);
     if (Number.isNaN(at.getTime())) throw new InvalidEvent("bad event time");
-    return { deviceId: input.device.id, name: e.name, at, props: e.props ?? {} };
+    return { clientId: e.id, deviceId: input.device.id, name: e.name, at, props: e.props ?? {} };
   });
 
   const d = input.device;
   const denied = d.consent === "denied";
   const values = {
     platform: d.platform,
-    model: denied ? "" : d.model,
+    model: denied ? null : d.model,
     osVersion: d.osVersion,
     appVersion: d.appVersion,
     locale: d.locale,
@@ -99,11 +99,25 @@ export async function ingest(
     consent: d.consent,
   };
 
-  await db
-    .insert(devices)
-    .values({ id: d.id, ...values })
-    .onConflictDoUpdate({ target: devices.id, set: { ...values, lastSeen: sql`now()` } });
-  if (rows.length > 0) await db.insert(events).values(rows);
+  // A call without geo (a header the edge did not send) keeps what is known.
+  const keep = (col: PgColumn) => sql`coalesce(excluded.${sql.identifier(col.name)}, ${col})`;
+  await db.transaction(async (tx) => {
+    await tx
+      .insert(devices)
+      .values({ id: d.id, ...values })
+      .onConflictDoUpdate({
+        target: devices.id,
+        set: {
+          ...values,
+          country: keep(devices.country),
+          ip: denied ? null : keep(devices.ip),
+          region: denied ? null : keep(devices.region),
+          city: denied ? null : keep(devices.city),
+          lastSeen: sql`now()`,
+        },
+      });
+    if (rows.length > 0) await tx.insert(events).values(rows).onConflictDoNothing();
+  });
 
   return { consentRequired: !adsAllowed(req.country) };
 }

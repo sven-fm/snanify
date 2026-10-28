@@ -35,6 +35,7 @@ function parse(body: unknown): IngestInput | string {
   for (const e of body.events) {
     if (!isObject(e) || typeof e.name !== "string" || !(EVENT_NAMES as readonly string[]).includes(e.name))
       return "event name";
+    if (typeof e.id !== "string" || !UUID.test(e.id)) return "event id";
     if (typeof e.at !== "string" || Number.isNaN(Date.parse(e.at))) return "event time";
     if (e.props !== undefined) {
       if (!isObject(e.props)) return "event props";

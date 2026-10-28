@@ -28,14 +28,14 @@ function input(over: Partial<IngestInput["device"]> = {}, evs: IngestInput["even
 describe("ingest", () => {
   it("keeps one device row across calls, with the later lastSeen, and every event", async () => {
     const db = await freshDb();
-    await ingest(db, input({}, [{ name: "first_open", at: "2026-10-28T10:00:00Z" }]), meta);
+    await ingest(db, input({}, [{ id: "00000001-0000-4000-8000-000000000000", name: "first_open", at: "2026-10-28T10:00:00Z" }]), meta);
     const first = (await db.select().from(devices))[0];
     await new Promise((r) => setTimeout(r, 20));
     await ingest(
       db,
       input({}, [
-        { name: "snan_started", at: "2026-10-28T10:05:00Z", props: { river: "ganga-haridwar" } },
-        { name: "snan_done", at: "2026-10-28T10:08:00Z" },
+        { id: "00000002-0000-4000-8000-000000000000", name: "snan_started", at: "2026-10-28T10:05:00Z", props: { river: "ganga-haridwar" } },
+        { id: "00000003-0000-4000-8000-000000000000", name: "snan_done", at: "2026-10-28T10:08:00Z" },
       ]),
       meta,
     );
@@ -55,7 +55,7 @@ describe("ingest", () => {
     expect(row.ip).toBeNull();
     expect(row.city).toBeNull();
     expect(row.region).toBeNull();
-    expect(row.model).toBe("");
+    expect(row.model).toBeNull();
     expect(row.country).toBe("CA");
   });
 
@@ -75,10 +75,46 @@ describe("ingest", () => {
   it("throws InvalidEvent for an unknown name and writes nothing", async () => {
     const db = await freshDb();
     const bad = input({}, [
-      { name: "first_open", at: "2026-10-28T10:00:00Z" },
-      { name: "nope" as never, at: "2026-10-28T10:00:00Z" },
+      { id: "00000004-0000-4000-8000-000000000000", name: "first_open", at: "2026-10-28T10:00:00Z" },
+      { id: "00000099-0000-4000-8000-000000000000", name: "nope" as never, at: "2026-10-28T10:00:00Z" },
     ]);
     await expect(ingest(db, bad, meta)).rejects.toBeInstanceOf(InvalidEvent);
+    expect(await db.select().from(devices)).toHaveLength(0);
+  });
+
+  it("keeps a known country when a later call carries no geo", async () => {
+    const db = await freshDb();
+    await ingest(db, input(), meta);
+    await ingest(db, input(), { ip: null, country: null, region: null, city: null });
+    const row = (await db.select().from(devices))[0];
+    expect(row).toMatchObject({ country: "CA", region: "ON", city: "Toronto", ip: "203.0.113.9" });
+  });
+
+  it("clears ip, city and region when consent turns to denied", async () => {
+    const db = await freshDb();
+    await ingest(db, input(), meta);
+    await ingest(db, input({ consent: "denied" }), meta);
+    const row = (await db.select().from(devices))[0];
+    expect(row).toMatchObject({ ip: null, city: null, region: null, model: null, country: "CA" });
+  });
+
+  it("stores a retried batch once", async () => {
+    const db = await freshDb();
+    const batch = input({}, [
+      { id: "aaaaaaaa-0000-4000-8000-000000000001", name: "first_open", at: "2026-10-28T10:00:00Z" },
+      { id: "aaaaaaaa-0000-4000-8000-000000000002", name: "snan_done", at: "2026-10-28T10:08:00Z" },
+    ]);
+    await ingest(db, batch, meta);
+    await ingest(db, batch, meta);
+    expect(await db.select().from(events)).toHaveLength(2);
+  });
+
+  it("writes no device when an event insert fails", async () => {
+    const db = await freshDb();
+    const batch = input({}, [
+      { id: "not-a-uuid", name: "first_open", at: "2026-10-28T10:00:00Z" },
+    ]);
+    await expect(ingest(db, batch, meta)).rejects.toThrow();
     expect(await db.select().from(devices)).toHaveLength(0);
   });
 });
