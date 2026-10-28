@@ -1,0 +1,79 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import type { GhatId } from "@/shared/app";
+import type { AppWater } from "@/lib/app-rivers";
+import { localDay } from "~/store/day";
+
+export type PatraEntry = {
+  day: string;
+  water: GhatId;
+  madeAt: string;
+  timeZone: string;
+  morningNo: number;
+  tithi: string;
+  occasion: string | null;
+  reading: AppWater["reading"];
+  imageUri: string | null;
+  shared: boolean;
+};
+
+export type MarkInput = {
+  at: Date;
+  timeZone: string;
+  water: GhatId;
+  tithi: string;
+  occasion: string | null;
+  reading: AppWater["reading"];
+};
+
+/**
+ * One Patra per local calendar day, judged in the phone's zone when the mark begins.
+ * A second sitting that day returns the existing entry, even after travel.
+ */
+export function recordMark(
+  entries: PatraEntry[],
+  input: MarkInput,
+): { entries: PatraEntry[]; entry: PatraEntry; isNew: boolean } {
+  const day = localDay(input.at, input.timeZone);
+  const existing = entries.find((e) => e.day === day);
+  if (existing) return { entries, entry: existing, isNew: false };
+  const entry: PatraEntry = {
+    day,
+    water: input.water,
+    madeAt: input.at.toISOString(),
+    timeZone: input.timeZone,
+    morningNo: entries.length + 1,
+    tithi: input.tithi,
+    occasion: input.occasion,
+    reading: input.reading,
+    imageUri: null,
+    shared: false,
+  };
+  return { entries: [...entries, entry], entry, isNew: true };
+}
+
+type PatraStore = {
+  entries: PatraEntry[];
+  mark: (input: MarkInput) => { entry: PatraEntry; isNew: boolean };
+  setImage: (day: string, imageUri: string) => void;
+  markShared: (day: string) => void;
+};
+
+export const usePatras = create<PatraStore>()(
+  persist(
+    (set, get) => ({
+      entries: [],
+      mark: (input) => {
+        const r = recordMark(get().entries, input);
+        if (r.isNew) set({ entries: r.entries });
+        return { entry: r.entry, isNew: r.isNew };
+      },
+      setImage: (day, imageUri) =>
+        set({ entries: get().entries.map((e) => (e.day === day ? { ...e, imageUri } : e)) }),
+      markShared: (day) =>
+        set({ entries: get().entries.map((e) => (e.day === day ? { ...e, shared: true } : e)) }),
+    }),
+    { name: "snanify.patras", storage: createJSONStorage(() => AsyncStorage) },
+  ),
+);

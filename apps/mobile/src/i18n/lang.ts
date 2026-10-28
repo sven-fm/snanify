@@ -1,5 +1,6 @@
 import { getLocales } from "expo-localization";
 import type { Lang } from "@/shared/app";
+import { useSettings } from "~/store/settings";
 
 export type { Lang };
 
@@ -8,9 +9,10 @@ export function deviceLang(locales: { languageCode: string | null }[]): Lang {
   return locales[0]?.languageCode === "hi" ? "hi" : "en";
 }
 
-/** The edition the app speaks. The settings override joins here in Task 7. */
+/** The edition the app speaks: the settings override, else the phone. */
 export function useLang(): Lang {
-  return deviceLang(getLocales());
+  const override = useSettings((s) => s.lang);
+  return override ?? deviceLang(getLocales());
 }
 
 /** One entry from a copy table. */
