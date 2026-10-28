@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { GhatId } from "@/shared/app";
+import type { GhatId, Lang } from "@/shared/app";
 import type { AppWater } from "@/lib/app-rivers";
 import { localDay } from "~/store/day";
 
@@ -11,7 +11,8 @@ export type PatraEntry = {
   madeAt: string;
   timeZone: string;
   morningNo: number;
-  tithi: string;
+  /** The tithi's name in both editions, so either language prints its own. */
+  tithi: Record<Lang, string>;
   occasion: string | null;
   reading: AppWater["reading"];
   imageUri: string | null;
@@ -22,7 +23,8 @@ export type MarkInput = {
   at: Date;
   timeZone: string;
   water: GhatId;
-  tithi: string;
+  /** The tithi's name in both editions, so either language prints its own. */
+  tithi: Record<Lang, string>;
   occasion: string | null;
   reading: AppWater["reading"];
 };

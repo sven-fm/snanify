@@ -15,8 +15,6 @@ type SnanCopy = {
     /** Over the next-muhurat card. */
     comingUp: string;
   };
-  /** The exact figure and its rank, small under the gauge. */
-  figure: string;
   /** After the figure when the phone shows the last figure it kept. */
   asOf: string;
   share: string;
@@ -43,7 +41,6 @@ export const SNAN = {
       settings: "Settings",
       comingUp: "Coming up for your {river}",
     },
-    figure: "{flow} · {n} percentile since 1997",
     asOf: "figure for {date}",
     share: "Share now",
     settings: {
@@ -65,11 +62,10 @@ export const SNAN = {
       begin: "अपना स्नान शुरू कीजिए",
       edit: "अपना पत्र बदलिए",
       settings: "सेटिंग्स",
-      comingUp: "आपकी {river} के लिए आगे",
+      comingUp: "{river} के लिए अगला मुहूर्त",
     },
-    figure: "{flow} · 1997 से {n}वाँ प्रतिशतक",
     asOf: "{date} का आँकड़ा",
-    share: "अभी साझा करें",
+    share: "अभी साझा कीजिए",
     settings: {
       title: "सेटिंग्स",
       language: "भाषा",
@@ -118,7 +114,7 @@ export type ReadingWords = {
   state: string;
   /** One plain sentence about the river at its city. */
   sentence: string;
-  /** "797 m³/s · 86th percentile since 1997", or the usual-flow figure. */
+  /** "797 m³/s, 86th percentile since 1997", or the usual-flow figure. */
   figure: string;
   /** The band for the gauge and the river's swell; null on a seasonal median. */
   band: FlowBand | null;
@@ -150,8 +146,9 @@ export function readingWords(
   }
   const n = Math.round(reading.percentile);
   const rank = lang === "hi" ? String(n) : ordinal(n, "en");
-  const figure = SNAN[lang].figure.replace("{flow}", flowFigure(reading.cumecs)).replace("{n}", rank);
-  const kept = offline ? ` · ${SNAN[lang].asOf.replace("{date}", shortDate(reading.modelledFor, lang))}` : "";
+  // The website's own proof line: "{flow}, {n} percentile since 1997".
+  const figure = words.proof.replace("{flow}", flowFigure(reading.cumecs)).replace("{n}", rank);
+  const kept = offline ? `, ${SNAN[lang].asOf.replace("{date}", shortDate(reading.modelledFor, lang))}` : "";
   return {
     state: words.state[reading.band],
     sentence: fill(words.line[reading.band]),

@@ -37,6 +37,9 @@ function startPatraRender(_entry: PatraEntry): void {
   // The hook point for Task 11's renderPatra; nothing is drawn yet.
 }
 
+/** One test for "the app is in front", for the first value and every change. */
+const isActive = (s: string | null | undefined) => s === "active";
+
 const START: SittingState = step(INITIAL, { type: "start" });
 
 export function useSitting(today: SittingToday): {
@@ -51,7 +54,7 @@ export function useSitting(today: SittingToday): {
   const [state, dispatch] = useReducer(step, START);
   const [entry, setEntry] = useState<PatraEntry | null>(null);
   const [left, setLeft] = useState(false);
-  const [active, setActive] = useState(AppState.currentState !== "background");
+  const [active, setActive] = useState(isActive(AppState.currentState));
   /** Bumped by each press of the thumb, so the clock restarts with it. */
   const [beat, setBeat] = useReducer((n: number) => n + 1, 0);
   const holding = useRef(false);
@@ -62,7 +65,7 @@ export function useSitting(today: SittingToday): {
   const running = !left && active && state.phase !== "ready" && state.phase !== "done";
 
   useEffect(() => {
-    const sub = AppState.addEventListener("change", (s) => setActive(s === "active"));
+    const sub = AppState.addEventListener("change", (s) => setActive(isActive(s)));
     return () => sub.remove();
   }, []);
 
@@ -81,7 +84,7 @@ export function useSitting(today: SittingToday): {
       at,
       timeZone: phoneZone(),
       water,
-      tithi: readTithi(at).name.en,
+      tithi: { ...readTithi(at).name },
       // The day's occasion arrives with the reminders (Task 13).
       occasion: null,
       reading,

@@ -1,5 +1,6 @@
-import { router, useIsFocused } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { router, useFocusEffect, useIsFocused } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
+import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
 import { GAUGE_BY_SLUG, getGhat, greatCircleKm } from "@/shared/app";
@@ -48,13 +49,21 @@ export default function SnanScreen() {
   const water = useProfile((s) => s.water);
   const place = useProfile((s) => s.place);
   const { feed, cached } = useRivers();
+  // The morning this screen speaks of: taken again whenever the tab comes into view or the app returns.
+  const [now, setNow] = useState(() => new Date());
+  useFocusEffect(useCallback(() => setNow(new Date()), []));
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (s) => {
+      if (s === "active") setNow(new Date());
+    });
+    return () => sub.remove();
+  }, []);
 
   // setupComplete gates this screen, so the water and the place are always set here.
   if (!water || !place) return null;
   const ghat = getGhat(water);
   if (!ghat) return null;
 
-  const now = new Date();
   const river = ghat.river[lang];
   const { reading, offline } = readingFor(feed, cached, water, istToday(now));
   const words = readingWords(reading, { river, city: ghat.city[lang] }, lang, offline);
@@ -96,7 +105,7 @@ export default function SnanScreen() {
             <Text style={[styles.cardKey, { color: k.onMarigold }]}>{copy.comingUp.replace("{river}", river)}</Text>
             <Text style={[styles.cardName, { color: k.onMarigold }]}>{occasion.name}</Text>
             <Text style={[styles.cardWhen, { color: k.onMarigold }]}>
-              {occasion.day} · {occasion.window}
+              {occasion.day}, {occasion.window}
             </Text>
           </View>
         ) : null}

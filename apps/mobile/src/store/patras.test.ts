@@ -2,7 +2,7 @@ import { recordMark, type PatraEntry } from "~/store/patras";
 import { isSecondSession } from "~/store/device";
 
 const reading = { kind: "normal", cumecs: 1000, forDate: "2026-10-28" } as PatraEntry["reading"];
-const base = { water: "ganga-haridwar" as const, tithi: "Shukla Panchami", occasion: null, reading };
+const base = { water: "ganga-haridwar" as const, tithi: { en: "Panchami", hi: "पंचमी" }, occasion: null, reading };
 const TO = "America/Toronto";
 
 describe("recordMark", () => {

@@ -1,3 +1,4 @@
+import { AppState } from "react-native";
 import { act, renderHook } from "@testing-library/react-native";
 import { SITTING } from "@/shared/app";
 import { useSitting, type SittingToday } from "~/sitting/useSitting";
@@ -19,6 +20,8 @@ beforeEach(() => {
   jest.useFakeTimers();
   jest.setSystemTime(new Date("2026-10-29T01:00:00Z"));
   usePatras.setState({ entries: [] });
+  // The clock runs only while the app is in front.
+  Object.defineProperty(AppState, "currentState", { value: "active", configurable: true });
 });
 
 afterEach(() => {
@@ -79,9 +82,20 @@ describe("useSitting", () => {
     expect(result.current.state.phase).toBe("mark");
     expect(usePatras.getState().entries).toHaveLength(1);
     expect(result.current.entry?.water).toBe("ganga-haridwar");
+    // The tithi is kept in both languages, so a Hindi sheet prints a Hindi tithi.
+    expect(result.current.entry?.tithi.en).toMatch(/\S/);
+    expect(result.current.entry?.tithi.hi).toMatch(/[\u0900-\u097F]/);
     await ticks(SITTING.mark);
     expect(result.current.state.phase).toBe("done");
     expect(usePatras.getState().entries).toHaveLength(1);
+  });
+
+  it("holds the clock while the app is away", async () => {
+    Object.defineProperty(AppState, "currentState", { value: "background", configurable: true });
+    const { result } = await mount();
+    await ticks(SITTING.reading + 5);
+    expect(result.current.state.phase).toBe("reading");
+    expect(result.current.state.into).toBe(0);
   });
 
   it("records nothing when the person leaves during the breath", async () => {
