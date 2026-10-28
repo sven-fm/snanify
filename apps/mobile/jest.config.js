@@ -8,5 +8,6 @@ module.exports = {
   },
   // Shared files sit outside this app, so their transpiled helpers resolve from here too.
   moduleDirectories: ["node_modules", "<rootDir>/node_modules"],
+  resolver: "<rootDir>/jest.resolver.js",
   testMatch: ["<rootDir>/src/**/*.test.ts", "<rootDir>/src/**/*.test.tsx"],
 };
