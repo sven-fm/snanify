@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snanify app: nav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700;800&family=Martel+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f2ead9;--paper2:#eae0c9;--paper3:#ded1b4;--ink:#141210;--ink2:#57513f;
+    --sindoor:#c8251d;--marigold:#f2c230;--haldi:#e3962b;--teal:#1d5a6a;--rule:#c3b697;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e4dccb;color:var(--ink);font-family:"Martel Sans",system-ui,sans-serif;padding:32px 20px 80px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-family:Eczar,serif;font-weight:800;font-size:30px;line-height:1.05;margin-bottom:6px}
+  .sub{color:var(--ink2);font-size:15px;max-width:720px;margin-bottom:28px}
+  h2{font-family:Eczar,serif;font-weight:700;font-size:22px;margin:44px 0 6px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .option{cursor:pointer;padding:14px;border:2px solid transparent}
+  .option.selected{border-color:var(--sindoor);background:#efe6d3}
+  .cap{font-weight:700;font-size:15px;margin:12px 0 2px}
+  .cap span{color:var(--sindoor)}
+  .note{font-size:13px;color:var(--ink2);max-width:300px;line-height:1.45}
+
+  /* phone */
+  .phone{width:300px;height:640px;background:var(--ink);padding:9px;clip-path:inset(0 round 44px);position:relative}
+  .screen{width:100%;height:100%;background:var(--paper);clip-path:inset(0 round 36px);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .status{height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:12px;font-weight:700;flex:none}
+  .island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:24px;background:#000;clip-path:inset(0 round 12px)}
+  .body{flex:1;overflow:hidden;padding:6px 18px 0;position:relative}
+  .meta{font-size:11.5px;color:var(--ink2);display:flex;justify-content:space-between}
+  .caps{font-family:Eczar,serif;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;font-size:34px;margin:10px 0 8px;font-synthesis:none}
+  .caps em{font-style:normal;color:var(--sindoor)}
+  .small{font-size:12px;color:var(--ink2);line-height:1.4}
+  .gauge{margin:12px 0 4px}
+  .gauge .strip{display:flex;height:12px;border:1.5px solid var(--ink);position:relative}
+  .gauge .strip i{display:block;height:100%}
+  .gauge .dot{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;background:var(--sindoor);border:2px solid var(--ink);clip-path:circle(50%)}
+  .gauge .mid{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1.5px dashed var(--ink)}
+  .gauge .lab{display:flex;justify-content:space-between;font-size:10px;color:var(--ink2);margin-top:3px}
+  .state{font-family:Eczar,serif;font-weight:700;font-size:17px;margin-top:10px}
+  .card{border:2px solid var(--ink);background:var(--paper);padding:10px 12px;margin-top:12px}
+  .card .k{font-size:10.5px;font-weight:700;color:var(--ink2)}
+  .card .v{font-family:Eczar,serif;font-weight:700;font-size:17px;line-height:1.15}
+  .bell{float:right;font-size:11px;font-weight:700;color:var(--teal);margin-top:2px}
+  .press{display:flex;justify-content:space-between;align-items:center;background:var(--sindoor);color:#fff;font-weight:700;font-size:15px;height:52px;padding:0 16px;border:2px solid var(--ink);
+    box-shadow:1px 1px 0 var(--ink),2px 2px 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink);margin:16px 6px 0 0}
+  .river{position:absolute;left:0;right:0;bottom:0;height:74px}
+  /* nav A */
+  .navA{flex:none;height:76px;border-top:2px solid var(--ink);background:var(--paper);display:flex;padding:8px 6px 18px}
+  .navA a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--ink2);text-decoration:none}
+  .navA a.on{color:var(--sindoor)}
+  .navA a.on svg{stroke:var(--sindoor)}
+  .navA svg{width:24px;height:24px;stroke:var(--ink2);fill:none;stroke-width:2}
+  .navA .bindu{width:5px;height:5px;background:var(--sindoor);clip-path:circle(50%);margin-top:1px}
+  /* nav B */
+  .navB{flex:none;height:82px;border-top:2px solid var(--ink);background:var(--paper);display:flex;padding:10px 4px 18px;position:relative}
+  .navB a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;color:var(--ink2)}
+  .navB svg{width:22px;height:22px;stroke:var(--ink2);fill:none;stroke-width:2}
+  .navB .mid{flex:1.2;position:relative}
+  .navB .mid .p{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:66px;height:66px}
+  .navB a.on{color:var(--ink)}
+  .navB a.on svg{stroke:var(--ink)}
+  /* nav C: ink bar */
+  .navC{flex:none;height:76px;background:var(--ink);display:flex;padding:8px 6px 18px}
+  .navC a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#99917f}
+  .navC svg{width:24px;height:24px;stroke:#99917f;fill:none;stroke-width:2}
+  .navC a.on{color:var(--marigold)}
+  .navC a.on svg{stroke:var(--marigold)}
+
+  /* lists */
+  .list .it{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--rule);padding:10px 0}
+  .list .it b{font-family:Eczar,serif;font-size:16px;font-weight:700}
+  .list .it .t{font-size:11.5px;color:var(--ink2)}
+  .tog{width:38px;height:22px;border:2px solid var(--ink);background:var(--paper2);position:relative;flex:none}
+  .tog.on{background:var(--sindoor)}
+  .tog::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;background:var(--ink)}
+  .tog.on::after{left:18px;background:#fff}
+  .day{display:flex;gap:6px;margin:10px 0 4px}
+  .day div{flex:1;border:1.5px solid var(--ink);text-align:center;padding:4px 0 3px;font-size:10px;font-weight:700}
+  .day div b{display:block;font-family:Eczar,serif;font-size:16px}
+  .day .on{background:var(--ink);color:var(--paper)}
+  .mini{height:6px;display:flex;border:1px solid var(--ink);width:70px}
+  .mini i{display:block;height:100%}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .sheet{border:1.5px solid var(--ink);background:#faf6ea;height:150px;padding:7px;position:relative;overflow:hidden}
+  .sheet .h{font-family:Eczar,serif;color:var(--sindoor);font-weight:700;font-size:10px}
+  .sheet .img{height:46px;background:var(--paper3);margin:4px 0;border:1px solid var(--rule)}
+  .sheet .n{font-family:Eczar,serif;font-weight:800;font-size:10px;text-transform:uppercase;line-height:1.05}
+  .sheet .seal{position:absolute;right:4px;top:36px;width:30px;height:30px}
+  .sheet svg.r{position:absolute;bottom:0;left:0;width:100%;height:34px}
+  .count{display:flex;gap:16px;margin-top:8px}
+  .count div{font-size:11px;color:var(--ink2)}
+  .count b{display:block;font-family:Eczar,serif;font-size:26px;color:var(--ink);line-height:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Which bottom nav feels right?</h1>
+<p class="sub">Same home screen, three navs. All in today's language: paper, ink, sindoor, the press, square corners, the river at the foot. Tap one to pick it; say what you'd change in the chat. Figures are sample data.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-snan" viewBox="0 0 24 24"><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="12" cy="7" r="3.2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6"/></symbol>
+    <symbol id="i-river" viewBox="0 0 24 24"><path d="M6 3c3 4-3 7 0 11s-3 7 0 7M14 3c3 4-3 7 0 11s-3 7 0 7"/></symbol>
+    <symbol id="i-patra" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol>
+    <symbol id="waves" viewBox="0 0 300 74" preserveAspectRatio="none">
+      <rect width="300" height="74" fill="#eae0c9"/>
+      <circle cx="226" cy="30" r="20" fill="#c8251d"/>
+      <rect y="30" width="300" height="44" fill="#1d5a6a"/>
+      <path d="M216 34h20M212 40h28M218 46h16M222 52h8" stroke="#f2c230" stroke-width="2.5"/>
+      <path d="M0 42q12-5 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0M0 56q12-5 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke="#f2ead9" stroke-width="1.5" fill="none" opacity=".55"/>
+    </symbol>
+  </defs>
+</svg>
+
+<template id="home">
+  <div class="meta"><span>Toronto · 11,402 km</span><span>Shukla Saptami</span></div>
+  <div class="caps">Your <em>Ganga</em>, this morning.</div>
+  <div class="small">Har Ki Pauri, Haridwar</div>
+  <div class="state">Running full</div>
+  <div class="gauge"><div class="strip"><i style="flex:1;background:#f2ead9"></i><i style="flex:2;background:#e8dcc0"></i><i style="flex:4;background:#c9d7d2"></i><i style="flex:2;background:#7fa3a6"></i><i style="flex:1;background:#1d5a6a"></i><span class="mid"></span><span class="dot" style="left:78%"></span></div><div class="lab"><span>Thin</span><span>Usual</span><span>In spate</span></div></div>
+  <div class="card"><span class="bell">Reminder on</span><div class="k">Next muhurat</div><div class="v">Brahma muhurat · 5:12</div><div class="small">Tomorrow · Kartik Purnima in 7 days</div></div>
+  <div class="press">Begin your snan <span>→</span></div>
+  <svg class="river"><use href="#waves"/></svg>
+</template>
+
+<div class="row">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="phone"><div class="island"></div><div class="screen">
+      <div class="status"><span>5:41</span><span>●●● ▮</span></div>
+      <div class="body" data-home></div>
+      <nav class="navA">
+        <a class="on"><svg><use href="#i-snan"/></svg>Snan<span class="bindu"></span></a>
+        <a><svg><use href="#i-cal"/></svg>Muhurat</a>
+        <a><svg><use href="#i-river"/></svg>Rivers</a>
+        <a><svg><use href="#i-patra"/></svg>Patras</a>
+      </nav>
+    </div></div>
+    <p class="cap"><span>A</span> Paper bar, four tabs</p>
+    <p class="note">The quiet one. A 2px ink rule, sindoor for the tab you're on with a bindu under it. Snan, Muhurat, Rivers, Patras. The press on the screen does the selling.</p>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="phone"><div class="island"></div><div class="screen">
+      <div class="status"><span>5:41</span><span>●●● ▮</span></div>
+      <div class="body" data-home></div>
+      <nav class="navB">
+        <a class="on"><svg><use href="#i-snan"/></svg>Today</a>
+        <a><svg><use href="#i-cal"/></svg>Muhurat</a>
+        <span class="mid"><svg class="p" viewBox="0 0 66 66"><g transform="translate(0 0)"><circle cx="35" cy="35" r="29" fill="#141210"/><circle cx="31" cy="31" r="29" fill="#c8251d" stroke="#141210" stroke-width="2"/><circle cx="31" cy="31" r="23" fill="none" stroke="#f2c230" stroke-width="1.5" stroke-dasharray="3 3"/><text x="31" y="36" text-anchor="middle" font-family="Eczar" font-weight="800" font-size="14" fill="#f2c230">Snan</text></g></svg></span>
+        <a><svg><use href="#i-river"/></svg>Rivers</a>
+        <a><svg><use href="#i-me"/></svg>Mine</a>
+      </nav>
+    </div></div>
+    <p class="cap"><span>B</span> The seal in the middle</p>
+    <p class="note">A round sindoor seal sits proud of the bar and starts a snan from any tab, one thumb away. Today, Muhurat, Rivers, Mine (your Patras, names, account). Louder, more "app".</p>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="phone"><div class="island"></div><div class="screen">
+      <div class="status"><span>5:41</span><span>●●● ▮</span></div>
+      <div class="body" data-home></div>
+      <nav class="navC">
+        <a class="on"><svg><use href="#i-snan"/></svg>Snan</a>
+        <a><svg><use href="#i-cal"/></svg>Muhurat</a>
+        <a><svg><use href="#i-river"/></svg>Rivers</a>
+        <a><svg><use href="#i-patra"/></svg>Patras</a>
+      </nav>
+    </div></div>
+    <p class="cap"><span>C</span> Ink bar, marigold active</p>
+    <p class="note">The band's colours: day ink with marigold for the tab you're on. Heavy and graphic, frames every screen like a printed label. Reads the same in the night edition.</p>
+  </div>
+</div>
+
+<h2>The other three tabs (shown in A)</h2>
+<p class="sub">Muhurat sets reminders with one toggle per occasion. Rivers is today's <code>/live</code>. Patras is your shelf of sheets, the count of mornings kept, and the optional account after the second visit.</p>
+
+<div class="row">
+  <div style="padding:14px">
+    <div class="phone"><div class="island"></div><div class="screen">
+      <div class="status"><span>5:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="caps" style="font-size:30px">Muhurat</div>
+        <div class="small">Toronto times, IST beside them</div>
+        <div class="day"><div class="on">Wed<b>28</b></div><div>Thu<b>29</b></div><div>Fri<b>30</b></div><div>Sat<b>31</b></div><div>Sun<b>1</b></div></div>
+        <div class="list">
+          <div class="it"><div><b>Brahma muhurat</b><div class="t">5:12 to 6:00 · daily</div></div><span class="tog on"></span></div>
+          <div class="it"><div><b>Kartik Purnima</b><div class="t">Wed 4 Nov · 5:08 to 5:56</div></div><span class="tog on"></span></div>
+          <div class="it"><div><b>Ekadashi</b><div class="t">Sat 31 Oct · Prabodhini</div></div><span class="tog"></span></div>
+          <div class="it"><div><b>Amavasya</b><div class="t">Thu 19 Nov · shraddha</div></div><span class="tog"></span></div>
+          <div class="it"><div><b>Sankranti</b><div class="t">Sun 15 Nov · Vrishchika</div></div><span class="tog"></span></div>
+        </div>
+      </div>
+      <nav class="navA">
+        <a><svg><use href="#i-snan"/></svg>Snan</a>
+        <a class="on"><svg><use href="#i-cal"/></svg>Muhurat<span class="bindu"></span></a>
+        <a><svg><use href="#i-river"/></svg>Rivers</a>
+        <a><svg><use href="#i-patra"/></svg>Patras</a>
+      </nav>
+    </div></div>
+  </div>
+
+  <div style="padding:14px">
+    <div class="phone"><div class="island"></div><div class="screen">
+      <div class="status"><span>5:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="caps" style="font-size:30px">Six waters</div>
+        <div class="small">Today's flow against every day since 1997</div>
+        <div class="list" style="margin-top:6px">
+          <div class="it"><div><b style="color:var(--sindoor)">Ganga</b><div class="t">Haridwar · Running full</div></div><div class="mini"><i style="flex:1;background:#f2ead9"></i><i style="flex:2;background:#e8dcc0"></i><i style="flex:4;background:#c9d7d2"></i><i style="flex:2;background:#7fa3a6"></i><i style="flex:1;background:#1d5a6a"></i></div></div>
+          <div class="it"><div><b>Yamuna</b><div class="t">Vrindavan · Usual</div></div><div class="mini"><i style="flex:1;background:#f2ead9"></i><i style="flex:2;background:#e8dcc0"></i><i style="flex:4;background:#c9d7d2"></i><i style="flex:2;background:#7fa3a6"></i><i style="flex:1;background:#1d5a6a"></i></div></div>
+          <div class="it"><div><b>Narmada</b><div class="t">Omkareshwar · Usual</div></div><div class="mini"><i style="flex:1;background:#f2ead9"></i><i style="flex:2;background:#e8dcc0"></i><i style="flex:4;background:#c9d7d2"></i><i style="flex:2;background:#7fa3a6"></i><i style="flex:1;background:#1d5a6a"></i></div></div>
+          <div class="it"><div><b>Godavari</b><div class="t">Nashik · Thin</div></div><div class="mini"><i style="flex:1;background:#f2ead9"></i><i style="flex:2;background:#e8dcc0"></i><i style="flex:4;background:#c9d7d2"></i><i style="flex:2;background:#7fa3a6"></i><i style="flex:1;background:#1d5a6a"></i></div></div>
+          <div class="it"><div><b>Kaveri</b><div class="t">Srirangam · In spate</div></div><div class="mini"><i style="flex:1;background:#f2ead9"></i><i style="flex:2;background:#e8dcc0"></i><i style="flex:4;background:#c9d7d2"></i><i style="flex:2;background:#7fa3a6"></i><i style="flex:1;background:#1d5a6a"></i></div></div>
+          <div class="it"><div><b>Kshipra</b><div class="t">Ujjain · Usual</div></div><div class="mini"><i style="flex:1;background:#f2ead9"></i><i style="flex:2;background:#e8dcc0"></i><i style="flex:4;background:#c9d7d2"></i><i style="flex:2;background:#7fa3a6"></i><i style="flex:1;background:#1d5a6a"></i></div></div>
+        </div>
+      </div>
+      <nav class="navA">
+        <a><svg><use href="#i-snan"/></svg>Snan</a>
+        <a><svg><use href="#i-cal"/></svg>Muhurat</a>
+        <a class="on"><svg><use href="#i-river"/></svg>Rivers<span class="bindu"></span></a>
+        <a><svg><use href="#i-patra"/></svg>Patras</a>
+      </nav>
+    </div></div>
+  </div>
+
+  <div style="padding:14px">
+    <div class="phone"><div class="island"></div><div class="screen">
+      <div class="status"><span>5:41</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="caps" style="font-size:30px">Your Patras</div>
+        <div class="count"><div><b>4</b>mornings kept</div><div><b>3</b>sent home</div></div>
+        <div class="grid">
+          <div class="sheet"><div class="h">Sankalp Patra</div><div class="img"></div><svg class="seal" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#c8251d"/><text x="15" y="18" text-anchor="middle" font-size="8" font-weight="800" fill="#f2c230" font-family="Eczar">4th</text></svg><div class="n">Asha Sharma<br>Ravi Sharma</div><svg class="r"><use href="#waves"/></svg></div>
+          <div class="sheet"><div class="h">Sankalp Patra</div><div class="img"></div><svg class="seal" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#c8251d"/><text x="15" y="18" text-anchor="middle" font-size="8" font-weight="800" fill="#f2c230" font-family="Eczar">3rd</text></svg><div class="n">Asha Sharma<br>Ravi Sharma</div><svg class="r"><use href="#waves"/></svg></div>
+          <div class="sheet"><div class="h">Sankalp Patra</div><div class="img"></div><div class="n">Asha Sharma<br>Ravi Sharma</div><svg class="r"><use href="#waves"/></svg></div>
+          <div class="sheet" style="background:var(--paper2);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;padding:12px">Keep your mornings on a new phone<br><u style="color:var(--sindoor);margin-top:6px;display:block">Save them →</u></div>
+        </div>
+      </div>
+      <nav class="navA">
+        <a><svg><use href="#i-snan"/></svg>Snan</a>
+        <a><svg><use href="#i-cal"/></svg>Muhurat</a>
+        <a><svg><use href="#i-river"/></svg>Rivers</a>
+        <a class="on"><svg><use href="#i-patra"/></svg>Patras<span class="bindu"></span></a>
+      </nav>
+    </div></div>
+  </div>
+</div>
+</div>
+<script>
+  const t=document.getElementById('home');
+  document.querySelectorAll('[data-home]').forEach(el=>el.appendChild(t.content.cloneNode(true)));
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snanify app: tabs v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700;800&family=Martel+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f2ead9;--paper2:#eae0c9;--paper3:#ded1b4;--ink:#141210;--ink2:#57513f;--sindoor:#c8251d;--marigold:#f2c230;--teal:#1d5a6a;--rule:#c3b697}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e4dccb;color:var(--ink);font-family:"Martel Sans",system-ui,sans-serif;padding:28px 16px 80px}
+  .wrap{max-width:1300px;margin:0 auto}
+  h1{font-family:Eczar,serif;font-weight:800;font-size:28px;line-height:1.05;margin-bottom:6px}
+  .sub{color:var(--ink2);font-size:14px;max-width:760px;margin-bottom:22px}
+  .row{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+  .cell{padding:8px}
+  .cap{font-weight:700;font-size:14px;margin:10px 0 2px}
+  .note{font-size:12.5px;color:var(--ink2);max-width:290px;line-height:1.45}
+
+  .phone{width:300px;height:640px;background:var(--ink);padding:9px;clip-path:inset(0 round 44px);position:relative}
+  .screen{width:100%;height:100%;background:var(--paper);clip-path:inset(0 round 36px);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .sbar{height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:12px;font-weight:700;flex:none}
+  .island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:84px;height:24px;background:#000;clip-path:inset(0 round 12px);z-index:2}
+  .body{flex:1;overflow:hidden;padding:4px 16px 0;position:relative}
+  .caps{font-family:Eczar,serif;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.01em;font-size:30px;margin:6px 0 4px;font-synthesis:none}
+  .caps em{font-style:normal;color:var(--sindoor)}
+  .small{font-size:11.5px;color:var(--ink2);line-height:1.4}
+  .sec{font-family:Eczar,serif;font-weight:700;font-size:15px;margin:14px 0 2px}
+
+  .navC{flex:none;height:76px;background:var(--ink);display:flex;padding:8px 6px 18px}
+  .navC a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:#99917f}
+  .navC svg{width:24px;height:24px;stroke:#99917f;fill:none;stroke-width:2}
+  .navC a.on{color:var(--marigold)}
+  .navC a.on svg{stroke:var(--marigold)}
+
+  /* toggles */
+  .set{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1.5px solid var(--rule);padding:9px 0}
+  .set b{font-family:Eczar,serif;font-size:15.5px;font-weight:700;display:block;line-height:1.15}
+  .set .t{font-size:11px;color:var(--ink2);line-height:1.35}
+  .set .t u{color:var(--sindoor);text-decoration:none;font-weight:700}
+  .tog{width:40px;height:23px;border:2px solid var(--ink);background:var(--paper2);position:relative;flex:none}
+  .tog.on{background:var(--sindoor)}
+  .tog::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;background:var(--ink)}
+  .tog.on::after{left:19px;background:#fff}
+  .next{border:2px solid var(--ink);padding:9px 11px;margin-top:10px;background:var(--marigold)}
+  .next .k{font-size:10.5px;font-weight:700}
+  .next .v{font-family:Eczar,serif;font-weight:800;font-size:18px;line-height:1.1}
+  .next .t{font-size:11px}
+
+  /* gauge */
+  .g{display:flex;height:9px;border:1.5px solid var(--ink);position:relative}
+  .g i{display:block;height:100%}
+  .g .mid{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1.5px dashed var(--ink)}
+  .dotw{position:absolute;top:50%;width:0;height:0}
+  .dotw svg{position:absolute;left:-10px;top:-10px;width:20px;height:20px;overflow:visible}
+  .ring{transform-box:fill-box;transform-origin:50% 50%;animation:pulse 1.6s cubic-bezier(.2,.8,.3,1) infinite}
+  @keyframes pulse{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.1)}}
+
+  /* rivers */
+  .rv{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid var(--rule);padding:9px 0}
+  .rv .l{flex:1;min-width:0}
+  .rv .top{display:flex;justify-content:space-between;align-items:baseline}
+  .rv b{font-family:Eczar,serif;font-size:17px;font-weight:700}
+  .rv .w{font-size:11px;font-weight:700}
+  .rv .p{font-size:10.5px;color:var(--ink2);margin-bottom:5px}
+  .chev{width:30px;height:30px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none;font-weight:800;font-size:15px;background:var(--paper)}
+  .mine{border:2px solid var(--ink);background:var(--paper2);padding:10px 11px 12px;margin:8px 0 4px;box-shadow:1px 1px 0 var(--ink),2px 2px 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink)}
+  .mine .k{font-size:10.5px;font-weight:700;color:var(--ink2);display:flex;justify-content:space-between}
+  .mine b{font-family:Eczar,serif;font-size:22px;font-weight:800;color:var(--sindoor);text-transform:uppercase;line-height:1}
+  .mine .s{font-family:Eczar,serif;font-weight:700;font-size:14px;margin:4px 0 7px}
+  .mine .fig{font-size:10.5px;color:var(--ink2);display:flex;justify-content:space-between;margin-top:5px}
+  .live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--sindoor)}
+  .live i{width:6px;height:6px;background:var(--sindoor);clip-path:circle(50%);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .spark{display:block;width:100%;height:46px;margin-top:6px}
+
+  /* detail */
+  .back{font-size:12px;font-weight:700;margin:2px 0 4px}
+  .hero{height:120px;margin:0 -16px;position:relative}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid var(--rule);margin-top:10px}
+  .kv div{padding:7px 0;border-bottom:1.5px solid var(--rule);font-size:10.5px;color:var(--ink2)}
+  .kv div b{display:block;font-family:Eczar,serif;font-size:15px;color:var(--ink)}
+  .press{display:flex;justify-content:space-between;align-items:center;background:var(--sindoor);color:#fff;font-weight:700;font-size:14.5px;height:50px;padding:0 15px;border:2px solid var(--ink);box-shadow:1px 1px 0 var(--ink),2px 2px 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink);margin:14px 6px 0 0}
+
+  /* patras */
+  .acct{background:var(--ink);color:var(--paper);padding:12px 12px 13px;margin:8px 0 4px;position:relative}
+  .acct b{font-family:Eczar,serif;font-weight:800;font-size:18px;line-height:1.1;display:block;color:var(--marigold)}
+  .acct .t{font-size:11px;color:#cfc6b2;margin:3px 0 9px;line-height:1.35}
+  .acct .btns{display:flex;gap:6px}
+  .acct .btns span{flex:1;height:34px;border:2px solid var(--paper);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:var(--paper);color:var(--ink)}
+  .acct .btns span.a{background:var(--ink);color:var(--paper)}
+  .stats{display:flex;border:2px solid var(--ink);margin-top:10px}
+  .stats div{flex:1;padding:6px 8px;font-size:10px;color:var(--ink2);border-right:1.5px solid var(--ink)}
+  .stats div:last-child{border:0}
+  .stats b{display:block;font-family:Eczar,serif;font-size:22px;color:var(--ink);line-height:1}
+  .month{font-size:10.5px;font-weight:800;margin:12px 0 0;color:var(--ink2)}
+  .pt{display:flex;gap:10px;align-items:center;border-bottom:1.5px solid var(--rule);padding:8px 0}
+  .thumb{width:38px;height:56px;border:1.5px solid var(--ink);background:#faf6ea;flex:none;position:relative;overflow:hidden}
+  .thumb::before{content:"";position:absolute;left:4px;right:4px;top:5px;height:3px;background:var(--sindoor)}
+  .thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--teal)}
+  .pt .l{flex:1}
+  .pt b{font-family:Eczar,serif;font-size:14.5px;font-weight:700;display:block;line-height:1.15}
+  .pt .t{font-size:10.5px;color:var(--ink2)}
+  .tag{display:inline-block;font-size:9.5px;font-weight:800;background:var(--marigold);border:1.5px solid var(--ink);padding:0 5px;margin-top:3px}
+  .sent{font-size:10px;font-weight:700;color:var(--teal)}
+  .nth{width:30px;height:30px;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Nav C, and the three tabs redrawn</h1>
+<p class="sub">Muhurat is now your reminder settings, with what's coming up for your river. Rivers pulses like the site and every row taps through (the fourth phone is what you get). Patras is a dated list, with the account loop up top. Sample data.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-snan" viewBox="0 0 24 24"><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="12" cy="7" r="3.2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6"/></symbol>
+    <symbol id="i-river" viewBox="0 0 24 24"><path d="M6 3c3 4-3 7 0 11s-3 7 0 7M14 3c3 4-3 7 0 11s-3 7 0 7"/></symbol>
+    <symbol id="i-patra" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="dot" viewBox="-10 -10 20 20"><circle class="ring" r="5.5" fill="#c8251d"/><circle r="5.5" fill="#c8251d" stroke="#141210" stroke-width="2"/></symbol>
+    <symbol id="waves" viewBox="0 0 300 120" preserveAspectRatio="none">
+      <rect width="300" height="120" fill="#eae0c9"/>
+      <circle cx="210" cy="58" r="26" fill="#c8251d"/>
+      <rect y="58" width="300" height="62" fill="#1d5a6a"/>
+      <path d="M196 64h28M190 72h40M198 80h24M204 88h12" stroke="#f2c230" stroke-width="3"/>
+      <path d="M0 74q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0M0 94q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0M0 110q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" stroke="#f2ead9" stroke-width="1.5" fill="none" opacity=".5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<template id="g"><div class="g"><i style="flex:1;background:#f2ead9"></i><i style="flex:2;background:#e8dcc0"></i><i style="flex:4;background:#c9d7d2"></i><i style="flex:2;background:#7fa3a6"></i><i style="flex:1;background:#1d5a6a"></i><span class="mid"></span><span class="dotw"><svg><use href="#dot"/></svg></span></div></template>
+
+<div class="row">
+
+<!-- MUHURAT -->
+<div class="cell">
+  <div class="phone"><div class="island"></div><div class="screen">
+    <div class="sbar"><span>5:41</span><span>●●● ▮</span></div>
+    <div class="body">
+      <div class="caps">Muhurat</div>
+      <div class="small">We remind you. Toronto times, IST beside them.</div>
+      <div class="next"><div class="k">Coming up for your Ganga</div><div class="v">Kartik Purnima</div><div class="t">Wed 4 Nov · snan window 5:08 to 5:56</div></div>
+      <div class="sec">Remind me</div>
+      <div class="set"><div><b>Every morning</b><div class="t">At Brahma muhurat, 5:12 today · <u>or pick a time</u></div></div><span class="tog on"></span></div>
+      <div class="set"><div><b>My river's days</b><div class="t">Kartik Purnima, Ganga Dussehra, Somvati Amavasya</div></div><span class="tog on"></span></div>
+      <div class="set"><div><b>Purnima and Amavasya</b><div class="t">Full and new moon, twice a month</div></div><span class="tog on"></span></div>
+      <div class="set"><div><b>Ekadashi</b><div class="t">Twice a month · next Sat 31 Oct</div></div><span class="tog"></span></div>
+      <div class="set"><div><b>The great festivals</b><div class="t">Makar Sankranti, Kumbh, Diwali</div></div><span class="tog on"></span></div>
+    </div>
+    <nav class="navC">
+      <a><svg><use href="#i-snan"/></svg>Snan</a>
+      <a class="on"><svg><use href="#i-cal"/></svg>Muhurat</a>
+      <a><svg><use href="#i-river"/></svg>Rivers</a>
+      <a><svg><use href="#i-patra"/></svg>Patras</a>
+    </nav>
+  </div></div>
+  <p class="cap">Muhurat: settings, not a calendar</p>
+  <p class="note">Five switches decide every notification the app sends. The marigold card is the next one, so the page always has a reason to open. Tap it for the full upcoming list.</p>
+</div>
+
+<!-- RIVERS -->
+<div class="cell">
+  <div class="phone"><div class="island"></div><div class="screen">
+    <div class="sbar"><span>5:41</span><span>●●● ▮</span></div>
+    <div class="body">
+      <div class="caps">Six waters</div>
+      <div class="small"><span class="live"><i></i>Today's flow</span> · against every day since 1997</div>
+      <div class="mine">
+        <div class="k"><span>Your river</span><span>›</span></div>
+        <b>Ganga</b>
+        <div class="s">Running full</div>
+        <div data-g="78"></div>
+        <div class="fig"><span>Har Ki Pauri, Haridwar</span><span>797 m³/s · 86th</span></div>
+      </div>
+      <div class="rv"><div class="l"><div class="top"><b>Triveni Sangam</b><span class="w">Usual</span></div><div class="p">Prayagraj</div><div data-g="52"></div></div><span class="chev">›</span></div>
+      <div class="rv"><div class="l"><div class="top"><b>Yamuna</b><span class="w">Usual</span></div><div class="p">Vishram Ghat, Mathura</div><div data-g="44"></div></div><span class="chev">›</span></div>
+      <div class="rv"><div class="l"><div class="top"><b>Godavari</b><span class="w">Thin</span></div><div class="p">Ram Kund, Nashik</div><div data-g="14"></div></div><span class="chev">›</span></div>
+      <div class="rv"><div class="l"><div class="top"><b>Shipra</b><span class="w">Low</span></div><div class="p">Ram Ghat, Ujjain</div><div data-g="27"></div></div><span class="chev">›</span></div>
+    </div>
+    <nav class="navC">
+      <a><svg><use href="#i-snan"/></svg>Snan</a>
+      <a><svg><use href="#i-cal"/></svg>Muhurat</a>
+      <a class="on"><svg><use href="#i-river"/></svg>Rivers</a>
+      <a><svg><use href="#i-patra"/></svg>Patras</a>
+    </nav>
+  </div></div>
+  <p class="cap">Rivers: live, and every row opens</p>
+  <p class="note">Your river sits on top as a raised block. Every dot pulses. A square chevron on each row says "tap me". The list scrolls to Kaveri.</p>
+</div>
+
+<!-- RIVER DETAIL -->
+<div class="cell">
+  <div class="phone"><div class="island"></div><div class="screen">
+    <div class="sbar"><span>5:41</span><span>●●● ▮</span></div>
+    <div class="body">
+      <div class="back">‹ Six waters</div>
+      <div class="hero"><svg style="width:100%;height:100%"><use href="#waves"/></svg></div>
+      <div class="caps" style="margin-top:10px"><em>Godavari</em></div>
+      <div class="small">Ram Kund, Nashik · 12,084 km from you</div>
+      <div class="sec" style="margin-top:8px">Running thin</div>
+      <div data-g="14" style="margin:6px 0"></div>
+      <svg class="spark" viewBox="0 0 268 46" preserveAspectRatio="none"><path d="M0 30 L20 28 L40 31 L60 26 L80 20 L100 14 L120 18 L140 24 L160 29 L180 33 L200 35 L220 37 L240 38 L268 39" stroke="#1d5a6a" stroke-width="2" fill="none"/><circle cx="266" cy="39" r="3.5" fill="#c8251d"/><text x="0" y="45" font-size="8" fill="#57513f">30 days ago</text><text x="268" y="10" text-anchor="end" font-size="8" fill="#57513f">today</text></svg>
+      <div class="kv"><div>Sunrise<b>6:31 IST</b></div><div>Next occasion<b>Kartik Purnima</b></div><div>Flow today<b>48 m³/s</b></div><div>Since 1997<b>12th percentile</b></div></div>
+      <div class="press">Sit with the Godavari <span>→</span></div>
+    </div>
+    <nav class="navC">
+      <a><svg><use href="#i-snan"/></svg>Snan</a>
+      <a><svg><use href="#i-cal"/></svg>Muhurat</a>
+      <a class="on"><svg><use href="#i-river"/></svg>Rivers</a>
+      <a><svg><use href="#i-patra"/></svg>Patras</a>
+    </nav>
+  </div></div>
+  <p class="cap">A river, tapped</p>
+  <p class="note">Its picture, the pulsing gauge, its last thirty days, sunrise and the next occasion. One press: sit with this water today. Below the fold: its traditions, from the site's river pages.</p>
+</div>
+
+<!-- PATRAS -->
+<div class="cell">
+  <div class="phone"><div class="island"></div><div class="screen">
+    <div class="sbar"><span>5:41</span><span>●●● ▮</span></div>
+    <div class="body">
+      <div class="caps">Your Patras</div>
+      <div class="acct">
+        <b>Keep your 4 mornings safe.</b>
+        <div class="t">Your Patras live on this phone. Save them, and they follow you to the next one.</div>
+        <div class="btns"><span>Apple</span><span>Google</span><span class="a">Email</span></div>
+      </div>
+      <div class="stats"><div><b>4</b>mornings</div><div><b>2</b>waters</div><div><b>3</b>sent home</div></div>
+      <div class="month">October 2026</div>
+      <div class="pt"><span class="thumb"></span><div class="l"><b>Wed 28 · Ganga</b><div class="t">Shukla Saptami · Running full</div></div><svg class="nth" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#c8251d"/><circle cx="15" cy="15" r="10.5" fill="none" stroke="#f2c230" stroke-dasharray="2 2"/><text x="15" y="18.5" text-anchor="middle" font-size="9" font-weight="800" fill="#f2c230" font-family="Eczar">4th</text></svg></div>
+      <div class="pt"><span class="thumb"></span><div class="l"><b>Tue 27 · Ganga</b><div class="t">Shukla Shashthi · <span class="sent">Sent</span></div></div><svg class="nth" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#c8251d"/><circle cx="15" cy="15" r="10.5" fill="none" stroke="#f2c230" stroke-dasharray="2 2"/><text x="15" y="18.5" text-anchor="middle" font-size="9" font-weight="800" fill="#f2c230" font-family="Eczar">3rd</text></svg></div>
+      <div class="pt"><span class="thumb"></span><div class="l"><b>Sun 25 · Yamuna</b><div class="t">Chhath, Kharna · <span class="sent">Sent</span></div><span class="tag">Chhath</span></div><svg class="nth" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#c8251d"/><circle cx="15" cy="15" r="10.5" fill="none" stroke="#f2c230" stroke-dasharray="2 2"/><text x="15" y="18.5" text-anchor="middle" font-size="9" font-weight="800" fill="#f2c230" font-family="Eczar">2nd</text></svg></div>
+      <div class="pt"><span class="thumb"></span><div class="l"><b>Wed 21 · Ganga</b><div class="t">Your first morning · <span class="sent">Sent</span></div></div></div>
+    </div>
+    <nav class="navC">
+      <a><svg><use href="#i-snan"/></svg>Snan</a>
+      <a><svg><use href="#i-cal"/></svg>Muhurat</a>
+      <a><svg><use href="#i-river"/></svg>Rivers</a>
+      <a class="on"><svg><use href="#i-patra"/></svg>Patras</a>
+    </nav>
+  </div></div>
+  <p class="cap">Patras: a dated list, the account up top</p>
+  <p class="note">The save card leads, in ink and marigold, with the count of mornings they'd lose. Below, newest first by month: date, water, tithi, a marigold tag on special days, the morning seal. Tap a row to open the sheet and send it again.</p>
+</div>
+
+</div>
+</div>
+<script>
+  const t=document.getElementById('g');
+  document.querySelectorAll('[data-g]').forEach(el=>{const n=t.content.cloneNode(true);n.querySelector('.dotw').style.left=el.dataset.g+'%';el.appendChild(n)});
+  document.querySelectorAll('.ring').forEach((r,i)=>r.style.animationDelay=(i*0.23)+'s');
+</script>
+</body>
+</html>
