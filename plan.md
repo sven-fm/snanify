@@ -48,6 +48,10 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
      delivery learning); the ad videos still show the 13 October recording of the old app,
      so re-record a sitting once v3 is live.
 
+4. **Share now on a real phone. P1.** On an iPhone and an Android phone with WhatsApp, share
+   from the mark (no device build exists yet) and check that the line arrives with the
+   image. If WhatsApp on iOS drops the text, record it here.
+
 ## Waiting for your go
 
 1. **The hydration flake. P2.** React error 418 on 13 of 72 loads in the ten minutes

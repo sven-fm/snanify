@@ -16,6 +16,8 @@ import { Mark } from "~/sitting/Mark";
 import { Reading } from "~/sitting/Reading";
 import { Stillness } from "~/sitting/Stillness";
 import { useSitting } from "~/sitting/useSitting";
+import { shareToday } from "~/share/share";
+import { useDevice } from "~/store/device";
 import { useProfile } from "~/store/profile";
 import { useTokens } from "~/theme/tokens";
 
@@ -99,8 +101,9 @@ function Sitting({
                 into={into}
                 finished={phase === "done"}
                 morningNo={entry?.morningNo ?? null}
-                // Task 12 wires Share now to the share sheet with the day's Patra.
-                onShare={() => {}}
+                onShare={() => {
+                  if (entry) shareToday(entry, river, lang, useDevice.getState().id).catch((e: unknown) => console.warn("share: the sheet did not open", e));
+                }}
               />
             ) : null}
           </Pull>

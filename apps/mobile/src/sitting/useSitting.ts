@@ -3,12 +3,8 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { INITIAL, readTithi, step, type GhatId, type SittingState } from "@/shared/app";
 import type { AppWater } from "@/lib/app-rivers";
-import { getLocales } from "expo-localization";
-import { deviceLang } from "~/i18n/lang";
-import { patraModel } from "~/patra/model";
+import { drawEntryImage } from "~/patra/draw";
 import { usePatras, type PatraEntry } from "~/store/patras";
-import { profileOf, useProfile } from "~/store/profile";
-import { useSettings } from "~/store/settings";
 
 /* The sitting's clock on the phone. Every change of state goes through the
    shared machine's `step()`; this hook only feeds it one-second ticks, the
@@ -32,29 +28,6 @@ export type SittingToday = { water: GhatId; reading: AppWater["reading"] };
 /** The phone's own zone, read at the moment it is needed. */
 export function phoneZone(): string {
   return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-}
-
-/**
- * Draw the new day's Patra in the background and keep its image on the entry.
- * Called once, when the mark makes a new day's entry. The sitting never waits
- * for it: a failure is logged and leaves imageUri null, for a later draw to fill.
- * The renderer is required here, not imported above, so Skia loads only when a
- * sheet is drawn (the web build has no CanvasKit until asked).
- */
-function startPatraRender(entry: PatraEntry): void {
-  try {
-    const lang = useSettings.getState().lang ?? deviceLang(getLocales());
-    const model = patraModel({ entry, profile: profileOf(useProfile.getState()), lang, now: new Date() });
-    Promise.resolve()
-      .then(() => {
-        const { renderPatra } = require("~/patra/render") as typeof import("~/patra/render");
-        return renderPatra(model, entry.day);
-      })
-      .then((uri) => usePatras.getState().setImage(entry.day, uri))
-      .catch((error: unknown) => console.warn("patra: the sheet was not drawn", error));
-  } catch (error) {
-    console.warn("patra: the sheet was not drawn", error);
-  }
 }
 
 /** One test for "the app is in front", for the first value and every change. */
@@ -110,7 +83,8 @@ export function useSitting(today: SittingToday): {
       reading,
     });
     setEntry(made.entry);
-    if (made.isNew) startPatraRender(made.entry);
+    // The sitting never waits for the sheet: a failure is logged and leaves imageUri null.
+    if (made.isNew) drawEntryImage(made.entry).catch((error: unknown) => console.warn("patra: the sheet was not drawn", error));
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
   }, [state.phase, left]);
 

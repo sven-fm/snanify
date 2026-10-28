@@ -36,7 +36,19 @@
           "backgroundColor": "#f2ead9"
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      "expo-build-properties",
+      [
+        "react-native-share",
+        {
+          "ios": [
+            "whatsapp"
+          ],
+          "android": [
+            "com.whatsapp"
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

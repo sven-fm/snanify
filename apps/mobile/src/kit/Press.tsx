@@ -30,6 +30,7 @@ export function Press({
   variant = "primary",
   chosen = false,
   icon,
+  leadingIcon,
   disabled = false,
 }: {
   label: string;
@@ -39,6 +40,8 @@ export function Press({
   chosen?: boolean;
   /** Drawn at the right, in place of the primary's arrow. */
   icon?: ReactNode;
+  /** Drawn at the left, before the label. */
+  leadingIcon?: ReactNode;
   disabled?: boolean;
 }) {
   const k = useTokens();
@@ -97,10 +100,12 @@ export function Press({
         style={[
           styles.face,
           choice ? styles.faceChoice : styles.facePrimary,
+          leadingIcon && !trailing ? styles.faceLead : null,
           { backgroundColor: face, borderColor: k.ink },
           faceStyle,
         ]}
       >
+        {leadingIcon ? <View style={styles.trailing}>{leadingIcon}</View> : null}
         <Text style={[styles.label, { color: ink }, choice && styles.labelChoice]}>{label}</Text>
         {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
       </Animated.View>
@@ -119,6 +124,7 @@ const styles = StyleSheet.create({
     gap: 12,
     borderWidth: 2,
   },
+  faceLead: { justifyContent: "flex-start" },
   facePrimary: { minHeight: 56, paddingVertical: 14, paddingHorizontal: 16 },
   faceChoice: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 14 },
   label: { flexShrink: 1, fontFamily: FONTS.textBold, fontSize: 16, lineHeight: 21 },

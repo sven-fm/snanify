@@ -92,7 +92,7 @@ export function Mark({
       <MarkLine into={into} finished={finished} />
       <Text style={[styles.after, lang === "hi" && styles.afterDeva, { color: k.ink2 }]}>{copy.after}</Text>
       <View style={styles.press}>
-        <Press variant="share" label={SNAN[lang].share} icon={<WhatsAppGlyph color={k.onMarigold} />} onPress={onShare} />
+        <Press variant="share" label={SNAN[lang].share} leadingIcon={<WhatsAppGlyph color={k.onMarigold} />} onPress={onShare} />
       </View>
     </View>
   );
