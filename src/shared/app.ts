@@ -14,7 +14,8 @@ export {
 } from "@/lib/sitting-machine";
 export { gaugeModel, type GaugeModel } from "@/lib/gauge";
 export { flowContent } from "@/content/flow";
-export { PALETTE, GAUGE_FILLS, NIGHT_RIVER } from "@/lib/palette";
+export { PALETTE, GAUGE_FILLS, NIGHT_RIVER, STILLNESS, STILLNESS_INK } from "@/lib/palette";
+export { breathCount, stillCount, OUT as STILL_FADE_OUT, IN as STILL_FADE_IN } from "@/lib/countdown";
 export { LIMITS } from "@/lib/limits";
 export { PRAYERS, PRAYER_BY_ID, prayersFor } from "@/content/prayers";
 export { RIVERS, getGhat, type Ghat } from "@/content/rivers";
@@ -29,6 +30,7 @@ export { nthMorning } from "@/lib/mornings";
 export { waveRows, sunPath, horizonSun } from "@/lib/river-geometry";
 export { closingRiver } from "@/lib/engraving";
 export type { FlowBand, LiveSnapshot, Discharge, SeasonalNormal } from "@/lib/riverdata";
-export { seasonalNormal, istDate } from "@/lib/riverdata";
+export { seasonalNormal, istDate, GAUGE_BY_SLUG } from "@/lib/riverdata";
 export { setupContent } from "@/content/setup";
+export { todayContent } from "@/content/today";
 export type { Lang } from "@/lib/locales";

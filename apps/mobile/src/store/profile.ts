@@ -50,6 +50,20 @@ export function setupComplete(p: Profile): boolean {
   );
 }
 
+/** A patch with its names and sankalp cleaned, as every store of the sheet keeps them. */
+export function cleanPatch(patch: Partial<Profile>): Partial<Profile> {
+  return {
+    ...patch,
+    ...(patch.names ? { names: cleanNames(patch.names) } : {}),
+    ...(patch.sankalp !== undefined ? { sankalp: cleanSankalp(patch.sankalp) } : {}),
+  };
+}
+
+/** Only the profile's own fields, from a store that also holds actions. */
+export function profileOf(p: Profile): Profile {
+  return { place: p.place, water: p.water, prayerId: p.prayerId, names: p.names, photoUri: p.photoUri, sankalp: p.sankalp };
+}
+
 type ProfileStore = Profile & {
   update: (patch: Partial<Profile>) => void;
   reset: () => void;
@@ -59,12 +73,7 @@ export const useProfile = create<ProfileStore>()(
   persist(
     (set) => ({
       ...EMPTY_PROFILE,
-      update: (patch) =>
-        set({
-          ...patch,
-          ...(patch.names ? { names: cleanNames(patch.names) } : {}),
-          ...(patch.sankalp !== undefined ? { sankalp: cleanSankalp(patch.sankalp) } : {}),
-        }),
+      update: (patch) => set(cleanPatch(patch)),
       reset: () => set({ ...EMPTY_PROFILE }),
     }),
     { name: "snanify.profile", version: 1, storage: createJSONStorage(() => AsyncStorage) },

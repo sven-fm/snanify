@@ -7,7 +7,7 @@ import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
 import { placeFromCity, placeFromGps } from "~/place/nearest";
 import { searchCities } from "~/place/search";
-import { useProfile } from "~/store/profile";
+import { setupHref, useSetupMode, useSheet } from "~/setup/sheet";
 import { Field, Frame, Label, QuietLink, Small } from "~/ui/Onboarding";
 
 /** A fix that takes longer than this gives way to the search field. */
@@ -31,8 +31,9 @@ async function fix(): Promise<{ lat: number; lon: number } | null> {
 export default function PlaceScreen() {
   const lang = useLang();
   const copy = t(ONBOARDING, lang);
-  const place = useProfile((s) => s.place);
-  const update = useProfile((s) => s.update);
+  const mode = useSetupMode();
+  const place = useSheet((s) => s.place);
+  const update = useSheet((s) => s.update);
   const [query, setQuery] = useState("");
   const [locating, setLocating] = useState(false);
   const [refused, setRefused] = useState(false);
@@ -58,7 +59,7 @@ export default function PlaceScreen() {
     <Frame
       title={copy.place.title}
       hint={copy.place.hint}
-      press={<Press label={copy.next} disabled={!place} onPress={() => router.push("/onboarding/water")} />}
+      press={<Press label={copy.next} disabled={!place} onPress={() => router.push(setupHref(mode, "water"))} />}
     >
       <Label>{copy.place.label}</Label>
       <Field

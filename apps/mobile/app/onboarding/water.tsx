@@ -3,15 +3,16 @@ import { prayersFor, RIVERS, setupContent, type GhatId } from "@/shared/app";
 import { ONBOARDING } from "~/copy/onboarding";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
-import { useProfile } from "~/store/profile";
+import { setupHref, useSetupMode, useSheet } from "~/setup/sheet";
 import { Frame } from "~/ui/Onboarding";
 
 export default function WaterScreen() {
   const lang = useLang();
   const copy = t(ONBOARDING, lang);
-  const water = useProfile((s) => s.water);
-  const prayerId = useProfile((s) => s.prayerId);
-  const update = useProfile((s) => s.update);
+  const mode = useSetupMode();
+  const water = useSheet((s) => s.water);
+  const prayerId = useSheet((s) => s.prayerId);
+  const update = useSheet((s) => s.update);
 
   const choose = (id: GhatId) => {
     // A prayer kept from another water stays only when this water offers it too.
@@ -22,7 +23,7 @@ export default function WaterScreen() {
   return (
     <Frame
       title={setupContent[lang].water.label}
-      press={<Press label={copy.next} disabled={!water} onPress={() => router.push("/onboarding/sheet")} />}
+      press={<Press label={copy.next} disabled={!water} onPress={() => router.push(setupHref(mode, "sheet"))} />}
     >
       {RIVERS.map((r) => (
         <Press

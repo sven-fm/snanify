@@ -49,6 +49,10 @@ function Root() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={ready}>
           <Stack.Screen name="(tabs)" />
+          {/* The sitting owns the screen: no tab bar, and only the cross leaves it. */}
+          <Stack.Screen name="sitting" options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }} />
+          <Stack.Screen name="settings" />
+          <Stack.Screen name="edit" />
         </Stack.Protected>
         <Stack.Protected guard={!ready}>
           <Stack.Screen name="onboarding" />

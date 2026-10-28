@@ -6,8 +6,9 @@ import { LIMITS, prayersFor, setupContent } from "@/shared/app";
 import { ONBOARDING } from "~/copy/onboarding";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
-import { cropPortrait, forgetPortrait } from "~/photo/portrait";
-import { cleanNames, useProfile } from "~/store/profile";
+import { cropPortrait } from "~/photo/portrait";
+import { releasePhoto, setupHref, useSetupMode, useSheet } from "~/setup/sheet";
+import { cleanNames } from "~/store/profile";
 import { useTokens } from "~/theme/tokens";
 import { Field, Frame, Label, QuietLink, Small } from "~/ui/Onboarding";
 
@@ -16,11 +17,12 @@ export default function SheetScreen() {
   const k = useTokens();
   const copy = t(ONBOARDING, lang);
   const setup = setupContent[lang];
-  const water = useProfile((s) => s.water);
-  const prayerId = useProfile((s) => s.prayerId);
-  const photoUri = useProfile((s) => s.photoUri);
-  const saved = useProfile((s) => s.names);
-  const update = useProfile((s) => s.update);
+  const mode = useSetupMode();
+  const water = useSheet((s) => s.water);
+  const prayerId = useSheet((s) => s.prayerId);
+  const photoUri = useSheet((s) => s.photoUri);
+  const saved = useSheet((s) => s.names);
+  const update = useSheet((s) => s.update);
   // The fields hold what is typed, empty ones included; the store gets the cleaned list on Next.
   const [names, setNames] = useState<string[]>(saved.length ? saved : [""]);
   const [cutting, setCutting] = useState(false);
@@ -38,7 +40,7 @@ export default function SheetScreen() {
       if (picked.canceled || !picked.assets[0]) return;
       setCutting(true);
       const kept = await cropPortrait(picked.assets[0].uri);
-      forgetPortrait(photoUri);
+      releasePhoto(mode, photoUri);
       update({ photoUri: kept });
     } catch {
       setPhotoFailed(true);
@@ -48,13 +50,13 @@ export default function SheetScreen() {
   };
 
   const removePhoto = () => {
-    forgetPortrait(photoUri);
+    releasePhoto(mode, photoUri);
     update({ photoUri: null });
   };
 
   const next = () => {
     update({ names: cleanNames(names) });
-    router.push("/onboarding/sankalp");
+    router.push(setupHref(mode, "sankalp"));
   };
 
   return (
