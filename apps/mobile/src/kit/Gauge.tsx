@@ -24,13 +24,13 @@ import { useTokens } from "~/theme/tokens";
 /** A percentile as a share of the strip, rounded so the layout is stable. */
 const pct = (f: number) => `${Number((f * 100).toFixed(2))}%`;
 
-/** "Running full, 86th percentile" / "भरी धार, 86वाँ प्रतिशतक". */
+/** "Running full, 86th percentile" / "भरी धार, प्रतिशतक 86". Hindi puts the bare number after the noun. */
 function gaugeLabel(percentile: number | null, lang: Lang): string {
   const words = flowContent[lang];
   const model = gaugeModel(percentile);
   if (model.band === null || model.dot === null) return words.stateMedian;
   const n = Math.round(model.dot * 100);
-  return lang === "hi" ? `${words.state[model.band]}, ${n}वाँ प्रतिशतक` : `${words.state[model.band]}, ${ordinal(n, "en")} percentile`;
+  return lang === "hi" ? `${words.state[model.band]}, प्रतिशतक ${n}` : `${words.state[model.band]}, ${ordinal(n, "en")} percentile`;
 }
 
 /** The pulse: scale 1 to 2.1 and opacity 0.55 to 0 across the first 70% of 1.6s, then rest. */

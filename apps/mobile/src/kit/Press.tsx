@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
   Easing,
@@ -52,6 +52,14 @@ export function Press({
     sunk.value = withTiming(to, { duration: still ? 0 : ms, easing: Easing.out(Easing.quad) });
   };
 
+  // A choice follows `chosen`: the one picked sinks and stays, the one left rises.
+  useEffect(() => {
+    sunk.value = withTiming(held ? 1 : 0, {
+      duration: still ? 0 : held ? SINK_DOWN : SINK_UP,
+      easing: Easing.out(Easing.quad),
+    });
+  }, [held, still, sunk]);
+
   const faceStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: sunk.value * depth }, { translateY: sunk.value * depth }],
   }));
@@ -73,19 +81,19 @@ export function Press({
         move(1, SINK_DOWN);
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       }}
-      onPressOut={() => {
-        if (!held) move(0, SINK_UP);
-      }}
+      onPressOut={() => move(held ? 1 : 0, SINK_UP)}
       style={[styles.root, disabled && styles.disabled]}
     >
-      {Array.from({ length: depth }, (_, i) => (
-        <Animated.View
-          key={i}
-          pointerEvents="none"
-          style={[styles.wall, { top: i + 1, left: i + 1, right: -(i + 1), bottom: -(i + 1), backgroundColor: k.wall }, wallStyle]}
-        />
-      ))}
+      <Animated.View testID="press-walls" pointerEvents="none" style={[StyleSheet.absoluteFill, wallStyle]}>
+        {Array.from({ length: depth }, (_, i) => (
+          <View
+            key={i}
+            style={[styles.wall, { top: i + 1, left: i + 1, right: -(i + 1), bottom: -(i + 1), backgroundColor: k.wall }]}
+          />
+        ))}
+      </Animated.View>
       <Animated.View
+        testID="press-face"
         style={[
           styles.face,
           choice ? styles.faceChoice : styles.facePrimary,
