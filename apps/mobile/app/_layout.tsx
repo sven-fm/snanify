@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { useColorScheme } from "react-native";
 import { useHydrated } from "~/store/hydrated";
+import { setupComplete, useProfile } from "~/store/profile";
 import { FONT_FILES } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
@@ -34,6 +35,8 @@ export default function RootLayout() {
 function Root() {
   const scheme = useColorScheme();
   const k = useTokens();
+  // Until the place, the water, the sheet and the sankalp are in, every open lands on first open.
+  const ready = useProfile(setupComplete);
   const base = scheme === "dark" ? DarkTheme : DefaultTheme;
   const theme = {
     ...base,
@@ -44,7 +47,12 @@ function Root() {
     <ThemeProvider value={theme}>
       <StatusBar style="auto" />
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
+        <Stack.Protected guard={ready}>
+          <Stack.Screen name="(tabs)" />
+        </Stack.Protected>
+        <Stack.Protected guard={!ready}>
+          <Stack.Screen name="onboarding" />
+        </Stack.Protected>
       </Stack>
     </ThemeProvider>
   );

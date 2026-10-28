@@ -1,0 +1,111 @@
+import * as ImagePicker from "expo-image-picker";
+import { router } from "expo-router";
+import { useState } from "react";
+import { Image, StyleSheet, View } from "react-native";
+import { LIMITS, prayersFor, setupContent } from "@/shared/app";
+import { ONBOARDING } from "~/copy/onboarding";
+import { t, useLang } from "~/i18n/lang";
+import { Press } from "~/kit/Press";
+import { cropPortrait, forgetPortrait } from "~/photo/portrait";
+import { cleanNames, useProfile } from "~/store/profile";
+import { useTokens } from "~/theme/tokens";
+import { Field, Frame, Label, QuietLink, Small } from "~/ui/Onboarding";
+
+export default function SheetScreen() {
+  const lang = useLang();
+  const k = useTokens();
+  const copy = t(ONBOARDING, lang);
+  const setup = setupContent[lang];
+  const water = useProfile((s) => s.water);
+  const prayerId = useProfile((s) => s.prayerId);
+  const photoUri = useProfile((s) => s.photoUri);
+  const saved = useProfile((s) => s.names);
+  const update = useProfile((s) => s.update);
+  // The fields hold what is typed, empty ones included; the store gets the cleaned list on Next.
+  const [names, setNames] = useState<string[]>(saved.length ? saved : [""]);
+  const [cutting, setCutting] = useState(false);
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  const prayers = water ? prayersFor(water) : [];
+  const ready = prayerId !== null && cleanNames(names).length > 0;
+
+  const setName = (i: number, value: string) => setNames((all) => all.map((n, j) => (j === i ? value : n)));
+
+  const choosePhoto = async () => {
+    setPhotoFailed(false);
+    try {
+      const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 1 });
+      if (picked.canceled || !picked.assets[0]) return;
+      setCutting(true);
+      const kept = await cropPortrait(picked.assets[0].uri);
+      forgetPortrait(photoUri);
+      update({ photoUri: kept });
+    } catch {
+      setPhotoFailed(true);
+    } finally {
+      setCutting(false);
+    }
+  };
+
+  const removePhoto = () => {
+    forgetPortrait(photoUri);
+    update({ photoUri: null });
+  };
+
+  const next = () => {
+    update({ names: cleanNames(names) });
+    router.push("/onboarding/sankalp");
+  };
+
+  return (
+    <Frame title={copy.sheet.title} press={<Press label={copy.next} disabled={!ready} onPress={next} />}>
+      <Label>{setup.prayer.label}</Label>
+      {prayers.map((p) => (
+        <Press
+          key={p.id}
+          variant="choice"
+          chosen={prayerId === p.id}
+          label={`${p.title[lang]}\n${p.devanagari[0]}`}
+          onPress={() => update({ prayerId: p.id })}
+        />
+      ))}
+
+      <Label>{setup.names.label}</Label>
+      <Small>{setup.names.hint}</Small>
+      {names.map((name, i) => (
+        <Field
+          key={i}
+          value={name}
+          onChangeText={(v) => setName(i, v)}
+          placeholder={setup.names.placeholder}
+          maxLength={LIMITS.nameChars}
+          autoCapitalize="words"
+          autoCorrect={false}
+          accessibilityLabel={`${setup.names.placeholder} ${i + 1}`}
+        />
+      ))}
+      {names.length < LIMITS.maxNames ? (
+        <QuietLink label={setup.names.add} onPress={() => setNames((all) => [...all, ""])} />
+      ) : null}
+
+      <Label>{setup.portrait.label}</Label>
+      {photoUri ? (
+        <View style={styles.photoRow}>
+          <Image source={{ uri: photoUri }} style={[styles.photo, { borderColor: k.ink }]} />
+          <View>
+            <QuietLink label={setup.portrait.change} disabled={cutting} onPress={choosePhoto} />
+            <QuietLink label={setup.portrait.remove} disabled={cutting} onPress={removePhoto} />
+          </View>
+        </View>
+      ) : (
+        <QuietLink label={copy.sheet.addPhoto} disabled={cutting} onPress={choosePhoto} />
+      )}
+      {photoFailed ? <Small>{copy.sheet.photoFailed}</Small> : null}
+    </Frame>
+  );
+}
+
+const styles = StyleSheet.create({
+  photoRow: { flexDirection: "row", gap: 16, alignItems: "center" },
+  photo: { width: 96, height: 120, borderWidth: 2 },
+});
