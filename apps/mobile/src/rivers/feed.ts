@@ -34,9 +34,24 @@ export function istToday(now: Date = new Date()): string {
   return istDate(now);
 }
 
-function isFeed(value: unknown): value is AppRivers {
+function isWater(value: unknown): value is AppWater {
+  const w = value as AppWater | null;
+  const kind = (w?.reading as { kind?: unknown } | null | undefined)?.kind;
+  return (
+    typeof w === "object" &&
+    w !== null &&
+    typeof w.slug === "string" &&
+    typeof w.reading === "object" &&
+    w.reading !== null &&
+    (kind === "modelled" || kind === "normal")
+  );
+}
+
+/** The feed with malformed waters dropped, or null when it is not a feed at all. */
+function cleanFeed(value: unknown): AppRivers | null {
   const v = value as AppRivers | null;
-  return !!v && typeof v.generatedAt === "string" && Array.isArray(v.waters);
+  if (!v || typeof v.generatedAt !== "string" || !Array.isArray(v.waters)) return null;
+  return { ...v, waters: v.waters.filter(isWater) };
 }
 
 /** One request for the feed. Resolves null on any failure, so the caller falls to the cache. */
@@ -47,7 +62,7 @@ export async function fetchFeed(timeoutMs = 10_000): Promise<AppRivers | null> {
     const res = await fetch(FEED_URL, { signal: ctl.signal });
     if (!res.ok) return null;
     const body: unknown = await res.json();
-    return isFeed(body) ? body : null;
+    return cleanFeed(body);
   } catch {
     return null;
   } finally {

@@ -91,3 +91,23 @@ describe("fetchFeed", () => {
     await expect(fetchFeed()).resolves.toEqual(live);
   });
 });
+
+describe("fetchFeed validation", () => {
+  const realFetch = globalThis.fetch;
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+  });
+
+  it("drops malformed waters and keeps the good ones", async () => {
+    const good = feedAt("2026-10-29T01:00:00.000Z", 812).waters[0];
+    const body = {
+      generatedAt: "2026-10-29T01:00:00.000Z",
+      waters: [good, null, { slug: 5, reading: { kind: "normal" } }, { slug: "x", reading: { kind: "odd" } }, { slug: "y" }],
+    };
+    globalThis.fetch = jest
+      .fn()
+      .mockResolvedValue({ ok: true, json: async () => body }) as unknown as typeof fetch;
+    const feed = await fetchFeed();
+    expect(feed?.waters).toEqual([good]);
+  });
+});

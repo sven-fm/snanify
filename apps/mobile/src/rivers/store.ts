@@ -4,11 +4,17 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 type RiversStore = {
-  /** The last feed that arrived whole. */
+  /** The last feed that arrived whole. Persisted. */
   feed: AppRivers | null;
-  /** Epoch ms of the last good fetch. */
+  /** Epoch ms of the last good fetch. Persisted. */
   fetchedAt: number;
+  /** This session's live feed. Not persisted, shared by every useRivers consumer. */
+  live: AppRivers | null;
+  /** Epoch ms of the last try, failed or not. Not persisted. */
+  triedAt: number;
   keep: (feed: AppRivers, at: number) => void;
+  setLive: (feed: AppRivers) => void;
+  tried: (at: number) => void;
 };
 
 export const useRiversCache = create<RiversStore>()(
@@ -16,8 +22,17 @@ export const useRiversCache = create<RiversStore>()(
     (set) => ({
       feed: null,
       fetchedAt: 0,
-      keep: (feed, at) => set({ feed, fetchedAt: at }),
+      live: null,
+      triedAt: 0,
+      keep: (feed, at) => set({ feed, fetchedAt: at, live: feed }),
+      setLive: (live) => set({ live }),
+      tried: (triedAt) => set({ triedAt }),
     }),
-    { name: "snanify.rivers", version: 1, storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "snanify.rivers",
+      version: 1,
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: (s) => ({ feed: s.feed, fetchedAt: s.fetchedAt }),
+    },
   ),
 );
