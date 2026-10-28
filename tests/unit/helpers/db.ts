@@ -1,7 +1,10 @@
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
-import * as schema from "@/db/schema";
+import * as websiteSchema from "@/db/schema";
+import * as appSchema from "@/db/app-schema";
+
+const schema = { ...websiteSchema, ...appSchema };
 
 /**
  * A real Postgres for a test, compiled to WebAssembly and run in this process.
