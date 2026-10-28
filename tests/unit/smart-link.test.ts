@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { linkClicks } from "@/db/app-schema";
 import { aasa, assetlinks, jsonOr404 } from "@/lib/association";
-import { cleanRef, platformOf, recordClick, smartTarget } from "@/lib/smart-link";
+import { cleanRef, isPreviewBot, platformOf, recordClick, smartTarget } from "@/lib/smart-link";
 import { freshDb } from "./helpers/db";
 
 const IPHONE =
@@ -40,6 +40,17 @@ describe("smartTarget", () => {
   });
 });
 
+describe("isPreviewBot", () => {
+  it("flags link previewers and crawlers, not phones", () => {
+    expect(isPreviewBot("WhatsApp/2.23.20.0 A")).toBe(true);
+    expect(isPreviewBot("facebookexternalhit/1.1")).toBe(true);
+    expect(isPreviewBot("Mozilla/5.0 (compatible; Googlebot/2.1)")).toBe(true);
+    expect(isPreviewBot(IPHONE)).toBe(false);
+    expect(isPreviewBot(PIXEL)).toBe(false);
+    expect(isPreviewBot(null)).toBe(false);
+  });
+});
+
 describe("cleanRef", () => {
   it("keeps a plain ref and drops anything else", () => {
     expect(cleanRef("abc-1")).toBe("abc-1");
@@ -63,7 +74,7 @@ describe("recordClick", () => {
 describe("the association files", () => {
   it("builds the Apple file from the team id", () => {
     expect(aasa("ABCDE12345")?.applinks.details[0].appIDs[0]).toBe("ABCDE12345.com.snanify.app");
-    expect(aasa("ABCDE12345")?.applinks.details[0].components).toEqual([{ "/": "/a*" }, { "/": "/hi/a*" }]);
+    expect(aasa("ABCDE12345")?.applinks.details[0].components).toEqual([{ "/": "/a" }, { "/": "/hi/a" }]);
     expect(aasa(undefined)).toBeNull();
   });
 
@@ -72,6 +83,8 @@ describe("the association files", () => {
     expect(statement.relation).toEqual(["delegate_permission/common.handle_all_urls"]);
     expect(statement.target).toMatchObject({ package_name: "com.snanify.app", sha256_cert_fingerprints: ["AA:BB"] });
     expect(assetlinks(undefined)).toBeNull();
+    const two = assetlinks("AA:BB, CC:DD,, ")![0];
+    expect(two.target.sha256_cert_fingerprints).toEqual(["AA:BB", "CC:DD"]);
   });
 
   it("answers 404 when unset and JSON when set", async () => {

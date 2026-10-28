@@ -19,6 +19,14 @@ export function platformOf(userAgent: string | null): Platform {
   return "desktop";
 }
 
+const PREVIEW_BOT =
+  /WhatsApp|facebookexternalhit|Facebot|Twitterbot|Slackbot|TelegramBot|LinkedInBot|Discordbot|Googlebot|bingbot|Applebot|bot|crawler|spider|preview/i;
+
+/** A link previewer or crawler: it follows the link but is not a person opening it. */
+export function isPreviewBot(userAgent: string | null): boolean {
+  return !!userAgent && PREVIEW_BOT.test(userAgent);
+}
+
 /** The ref a share carries: lowercase letters, digits and hyphens, at most 32. */
 export function cleanRef(value: string | null): string | null {
   if (!value) return null;

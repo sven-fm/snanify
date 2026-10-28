@@ -13,22 +13,24 @@ export function aasa(teamId: string | undefined) {
       details: [
         {
           appIDs: [`${teamId}.${BUNDLE}`],
-          components: [{ "/": "/a*" }, { "/": "/hi/a*" }],
+          components: [{ "/": "/a" }, { "/": "/hi/a" }],
         },
       ],
     },
   };
 }
 
+/** `sha256` may list several fingerprints, comma separated (Play App Signing and the upload key). */
 export function assetlinks(sha256: string | undefined) {
-  if (!sha256) return null;
+  const prints = (sha256 ?? "").split(",").map((f) => f.trim()).filter(Boolean);
+  if (prints.length === 0) return null;
   return [
     {
       relation: ["delegate_permission/common.handle_all_urls"],
       target: {
         namespace: "android_app",
         package_name: BUNDLE,
-        sha256_cert_fingerprints: [sha256],
+        sha256_cert_fingerprints: prints,
       },
     },
   ];
