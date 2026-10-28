@@ -2,7 +2,13 @@ import { AppState } from "react-native";
 import { act, renderHook } from "@testing-library/react-native";
 import { SITTING } from "@/shared/app";
 import { useSitting, type SittingToday } from "~/sitting/useSitting";
+import { renderPatra } from "~/patra/render";
 import { usePatras } from "~/store/patras";
+import { useProfile } from "~/store/profile";
+
+// The sheet is drawn by Skia, which has no native side under Jest; the hook only has to hand it over.
+jest.mock("~/patra/render", () => ({ renderPatra: jest.fn() }));
+const render = renderPatra as jest.MockedFunction<typeof renderPatra>;
 
 const TODAY: SittingToday = {
   water: "ganga-haridwar",
@@ -20,6 +26,9 @@ beforeEach(() => {
   jest.useFakeTimers();
   jest.setSystemTime(new Date("2026-10-29T01:00:00Z"));
   usePatras.setState({ entries: [] });
+  useProfile.setState({ names: ["Rekha Sharma"], prayerId: "sapta-nadi", sankalp: "My own words" });
+  render.mockReset();
+  render.mockResolvedValue("file:///documents/patras/2026-10-28.png");
   // The clock runs only while the app is in front.
   Object.defineProperty(AppState, "currentState", { value: "active", configurable: true });
 });
@@ -106,5 +115,49 @@ describe("useSitting", () => {
     await ticks(SITTING.breath + SITTING.hold + SITTING.stillness + SITTING.mark + 10);
     expect(result.current.state.phase).toBe("breath");
     expect(usePatras.getState().entries).toHaveLength(0);
+  });
+
+  async function toTheMark() {
+    const hook = await mount();
+    await act(() => hook.result.current.next());
+    await act(() => hook.result.current.next());
+    await act(() => hook.result.current.holdStart());
+    await ticks(SITTING.hold);
+    await act(() => hook.result.current.holdEnd());
+    await act(() => hook.result.current.next());
+    return hook;
+  }
+
+  it("draws the new morning's sheet once and keeps its image on the entry", async () => {
+    const { result } = await toTheMark();
+    expect(result.current.state.phase).toBe("mark");
+    await act(async () => {});
+    expect(render).toHaveBeenCalledTimes(1);
+    const [model, day] = render.mock.calls[0];
+    expect(day).toBe(usePatras.getState().entries[0].day);
+    expect(model.names).toEqual(["Rekha Sharma"]);
+    expect(JSON.stringify(model)).not.toContain("My own words");
+    expect(usePatras.getState().entries[0].imageUri).toBe("file:///documents/patras/2026-10-28.png");
+  });
+
+  it("finishes the sitting without an image when the drawing fails", async () => {
+    render.mockRejectedValue(new Error("no surface"));
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const { result } = await toTheMark();
+    await act(async () => {});
+    expect(usePatras.getState().entries[0].imageUri).toBeNull();
+    expect(warn).toHaveBeenCalled();
+    await ticks(SITTING.mark);
+    expect(result.current.state.phase).toBe("done");
+    warn.mockRestore();
+  });
+
+  it("draws nothing for a second sitting the same day", async () => {
+    await toTheMark();
+    await act(async () => {});
+    const second = await toTheMark();
+    await act(async () => {});
+    expect(second.result.current.entry).not.toBeNull();
+    expect(render).toHaveBeenCalledTimes(1);
   });
 });

@@ -1,3 +1,5 @@
+const preset = require("jest-expo/jest-preset");
+
 /** @type {import('jest').Config} */
 module.exports = {
   preset: "jest-expo",
@@ -10,5 +12,9 @@ module.exports = {
   moduleDirectories: ["node_modules", "<rootDir>/node_modules"],
   resolver: "<rootDir>/jest.resolver.js",
   setupFiles: ["<rootDir>/jest.setup.js"],
+  // Skia ships ES modules; it is compiled like the rest of React Native.
+  transformIgnorePatterns: preset.transformIgnorePatterns.map((p) =>
+    p.startsWith("/node_modules/(?!(") ? p.replace("/node_modules/(?!(", "/node_modules/(?!(@shopify/react-native-skia|") : p,
+  ),
   testMatch: ["<rootDir>/src/**/*.test.ts", "<rootDir>/src/**/*.test.tsx"],
 };

@@ -3,7 +3,12 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { INITIAL, readTithi, step, type GhatId, type SittingState } from "@/shared/app";
 import type { AppWater } from "@/lib/app-rivers";
+import { getLocales } from "expo-localization";
+import { deviceLang } from "~/i18n/lang";
+import { patraModel } from "~/patra/model";
 import { usePatras, type PatraEntry } from "~/store/patras";
+import { profileOf, useProfile } from "~/store/profile";
+import { useSettings } from "~/store/settings";
 
 /* The sitting's clock on the phone. Every change of state goes through the
    shared machine's `step()`; this hook only feeds it one-second ticks, the
@@ -30,11 +35,26 @@ export function phoneZone(): string {
 }
 
 /**
- * Where the Patra image will be drawn (Task 11 builds the renderer). Called
- * once, when the mark makes a new day's entry.
+ * Draw the new day's Patra in the background and keep its image on the entry.
+ * Called once, when the mark makes a new day's entry. The sitting never waits
+ * for it: a failure is logged and leaves imageUri null, for a later draw to fill.
+ * The renderer is required here, not imported above, so Skia loads only when a
+ * sheet is drawn (the web build has no CanvasKit until asked).
  */
-function startPatraRender(_entry: PatraEntry): void {
-  // The hook point for Task 11's renderPatra; nothing is drawn yet.
+function startPatraRender(entry: PatraEntry): void {
+  try {
+    const lang = useSettings.getState().lang ?? deviceLang(getLocales());
+    const model = patraModel({ entry, profile: profileOf(useProfile.getState()), lang, now: new Date() });
+    Promise.resolve()
+      .then(() => {
+        const { renderPatra } = require("~/patra/render") as typeof import("~/patra/render");
+        return renderPatra(model, entry.day);
+      })
+      .then((uri) => usePatras.getState().setImage(entry.day, uri))
+      .catch((error: unknown) => console.warn("patra: the sheet was not drawn", error));
+  } catch (error) {
+    console.warn("patra: the sheet was not drawn", error);
+  }
 }
 
 /** One test for "the app is in front", for the first value and every change. */

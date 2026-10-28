@@ -175,29 +175,34 @@ export type ClosingRiverInput = {
   weight?: number;
 };
 
-export function closingRiver(input: ClosingRiverInput): string {
-  const { seed, percentile, width, height, horizon, sunX, sunR, colours } = input;
+/** The closing river as shapes, in drawing order, every number rounded: the
+    SVG below and the phone's canvas both draw from this. */
+export type ClosingRiverShapes = {
+  sun: { cx: number; cy: number; r: number };
+  /** The water's paper, which hides the sun's lower half. */
+  water: { x: number; y: number; width: number; height: number };
+  /** Where the lines and the dashes start, down the box. */
+  top: number;
+  lines: { d: string; width: number; opacity: number }[];
+  /** The sun's path, relative to `top`. */
+  dashes: { x: number; y: number; width: number; height: number }[];
+  /** The horizon's ink rule, drawn last. */
+  rule: { x: number; y: number; width: number; height: number };
+};
+
+export function closingRiverShapes(input: Omit<ClosingRiverInput, "colours">): ClosingRiverShapes {
+  const { seed, percentile, width, height, horizon, sunX, sunR } = input;
   const rule = input.rule ?? 5;
   const weight = input.weight ?? 2.2;
-  const r2 = (n: number) => round(n).toString();
 
   /* The sun first, so the water's paper hides its lower part: the horizon
      cuts it, as on every river the site draws (src/lib/river-geometry.ts). */
   const at = horizonSun({ cx: sunX, horizonY: horizon, r: sunR });
-  const sun = `<circle cx="${r2(at.cx)}" cy="${r2(at.cy)}" r="${r2(at.r)}" fill="${colours.sindoor}" />`;
-  const water = `<rect x="0" y="${r2(horizon)}" width="${r2(width)}" height="${r2(height - horizon)}" fill="${colours.paper}" />`;
 
   const top = horizon + rule;
   const depth = Math.max(1, height - top);
   const drawn = engrave({ seed, percentile, width, height: depth });
   const n = drawn.lines.length;
-
-  const lines = drawn.lines
-    .map(
-      (d, i) =>
-        `<path d="${d}" fill="none" stroke="${colours.teal}" stroke-width="${r2(strokeWidth(i, n) * weight)}" stroke-opacity="${r2(Math.min(1, strokeOpacity(i, n) * 1.25))}" />`,
-    )
-    .join("");
 
   /* The path lies on the drawing's own lines, about ten of them however many
      the river drew: each row of dashes sits at its line's mean height, so the
@@ -218,14 +223,45 @@ export function closingRiver(input: ClosingRiverInput): string {
     const stroke = Math.min(strokeWidth(i, n) * weight * 1.2, (gap * 0.5) / 3.6);
     return { y: round(y), amp: 0, period: 0, stroke: round(stroke), opacity: 1, points: "", drift: 0 };
   });
-  const dashes = sunPath(rows, { sunX, width })
-    .map((d) => `<rect x="${r2(d.x)}" y="${r2(d.y)}" width="${r2(d.w)}" height="${r2(d.h)}" fill="${colours.marigold}" />`)
+
+  return {
+    sun: { cx: round(at.cx), cy: round(at.cy), r: round(at.r) },
+    water: { x: 0, y: round(horizon), width: round(width), height: round(height - horizon) },
+    top: round(top),
+    lines: drawn.lines.map((d, i) => ({
+      d,
+      width: round(strokeWidth(i, n) * weight),
+      opacity: round(Math.min(1, strokeOpacity(i, n) * 1.25)),
+    })),
+    dashes: sunPath(rows, { sunX, width }).map((d) => ({
+      x: round(d.x),
+      y: round(d.y),
+      width: round(d.w),
+      height: round(d.h),
+    })),
+    rule: { x: 0, y: round(horizon), width: round(width), height: round(rule) },
+  };
+}
+
+export function closingRiver(input: ClosingRiverInput): string {
+  const { colours } = input;
+  const s = closingRiverShapes(input);
+  const sun = `<circle cx="${s.sun.cx}" cy="${s.sun.cy}" r="${s.sun.r}" fill="${colours.sindoor}" />`;
+  const water = `<rect x="0" y="${s.water.y}" width="${s.water.width}" height="${s.water.height}" fill="${colours.paper}" />`;
+  const lines = s.lines
+    .map(
+      (l) =>
+        `<path d="${l.d}" fill="none" stroke="${colours.teal}" stroke-width="${l.width}" stroke-opacity="${l.opacity}" />`,
+    )
+    .join("");
+  const dashes = s.dashes
+    .map((d) => `<rect x="${d.x}" y="${d.y}" width="${d.width}" height="${d.height}" fill="${colours.marigold}" />`)
     .join("");
 
   return (
     sun +
     water +
-    `<g transform="translate(0 ${r2(top)})">${lines}${dashes}</g>` +
-    `<rect x="0" y="${r2(horizon)}" width="${r2(width)}" height="${r2(rule)}" fill="${colours.ink}" />`
+    `<g transform="translate(0 ${s.top})">${lines}${dashes}</g>` +
+    `<rect x="0" y="${s.rule.y}" width="${s.rule.width}" height="${s.rule.height}" fill="${colours.ink}" />`
   );
 }
