@@ -380,6 +380,16 @@ function normalFrom(k: Knots): SeasonalNormal {
 }
 
 /**
+ * The usual flow of one water for the week of an IST civil date ("2026-08-11"):
+ * the 10th, 50th and 90th percentile of its own 1997 to 2025 record. A pure
+ * lookup, so the phone can show the usual flow with no network. It is the
+ * usual flow for the week, never a reading for the day.
+ */
+export function seasonalNormal(slug: WaterSlug, date: string): SeasonalNormal {
+  return normalFrom(knotsFor(slug, date));
+}
+
+/**
  * Where today's value sits in this cell's own record for this week of the year.
  *
  * Absolute discharge is meaningless across the six: 5,688 at Prayagraj and 5.8

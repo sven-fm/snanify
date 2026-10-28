@@ -28,6 +28,7 @@ export { ordinal } from "@/lib/ordinal";
 export { nthMorning } from "@/lib/mornings";
 export { waveRows, sunPath, horizonSun } from "@/lib/river-geometry";
 export { closingRiver } from "@/lib/engraving";
-export type { FlowBand, LiveSnapshot, Discharge } from "@/lib/riverdata";
+export type { FlowBand, LiveSnapshot, Discharge, SeasonalNormal } from "@/lib/riverdata";
+export { seasonalNormal, istDate } from "@/lib/riverdata";
 export { setupContent } from "@/content/setup";
 export type { Lang } from "@/lib/locales";
