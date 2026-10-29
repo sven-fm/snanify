@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
-import { Text, withLeading } from "~/kit/Text";
+import { Text } from "~/kit/Text";
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -52,8 +52,15 @@ export function Stillness({ into }: { into: number }) {
     <View style={styles.root}>
       <Text style={[styles.line, lang === "hi" && styles.lineDeva]}>{copy.line}</Text>
       <View style={styles.seconds} aria-hidden>
-        <Animated.Text style={[withLeading(styles.count), nowStyle]}>{c.now}</Animated.Text>
-        {c.next !== null && !still ? <Animated.Text style={[withLeading(styles.count), styles.layer, nextStyle]}>{c.next}</Animated.Text> : null}
+        {/* The fades move views, not text: an animated Text on iOS took the touch from Next each second. */}
+        <Animated.View style={nowStyle}>
+          <Text style={styles.count}>{c.now}</Text>
+        </Animated.View>
+        {c.next !== null && !still ? (
+          <Animated.View style={[styles.layer, nextStyle]}>
+            <Text style={styles.count}>{c.next}</Text>
+          </Animated.View>
+        ) : null}
       </View>
     </View>
   );
