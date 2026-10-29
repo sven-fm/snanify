@@ -11,7 +11,7 @@ import {
   type Lang,
 } from "@/shared/app";
 import { PATRA } from "~/copy/patra";
-import { flowFigure, morningWords } from "~/copy/snan";
+import { flowFigure, morningWords, shortDate } from "~/copy/snan";
 import type { PatraEntry } from "~/store/patras";
 import type { Profile } from "~/store/profile";
 
@@ -47,7 +47,7 @@ export type PatraModel = {
   state: string;
   /** The plain sentence under the state, only for a modelled figure. */
   sentence: string | null;
-  /** "797 m³/s", only for a modelled figure. */
+  /** "797 m³/s", only for a modelled figure; dated when it was not the morning's own. */
   figure: string | null;
   /** Beside the gauge: the rank of a modelled figure, or the median's label. */
   figureNote: string;
@@ -120,7 +120,11 @@ export function patraModel(input: { entry: PatraEntry; profile: Profile; lang: L
     prayer: profile.prayerId ? [...(PRAYER_BY_ID[profile.prayerId]?.devanagari ?? [])] : [],
     state: `${modelled ? flow.state[reading.band] : flow.stateMedian}${copy.stop}`,
     sentence: modelled ? flow.plain[reading.band] : null,
-    figure: modelled ? flowFigure(reading.cumecs) : null,
+    figure: !modelled
+      ? null
+      : reading.stale
+        ? copy.dated.replace("{flow}", flowFigure(reading.cumecs)).replace("{date}", shortDate(reading.modelledFor, lang))
+        : flowFigure(reading.cumecs),
     figureNote: modelled ? copy.rank.replace("{n}", rank) : copy.median,
     percentile: modelled ? reading.percentile : null,
     badge: entry.morningNo >= 2 ? morningWords(entry.morningNo, lang) : null,

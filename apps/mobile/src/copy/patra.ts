@@ -17,6 +17,8 @@ type PatraCopy = {
   rank: string;
   /** Beside the gauge when the sheet stands on the seasonal median. */
   median: string;
+  /** The figure when it was not the morning's own: "{flow}" and the day it is for. */
+  dated: string;
   /** "11,650 km away". */
   distance: string;
   /** After India's clock in the foot. */
@@ -31,6 +33,7 @@ export const PATRA = {
     stop: ".",
     rank: "{n} percentile since 1997",
     median: "Seasonal median, 1997 to 2025",
+    dated: "{flow}, figure for {date}",
     distance: "{km} km away",
     ist: "IST",
   },
@@ -41,6 +44,7 @@ export const PATRA = {
     stop: "।",
     rank: "1997 से {n}वाँ प्रतिशतक",
     median: "1997 से 2025 का सामान्य स्तर",
+    dated: "{flow}, {date} का आँकड़ा",
     distance: "{km} कि.मी. दूर",
     ist: "IST",
   },

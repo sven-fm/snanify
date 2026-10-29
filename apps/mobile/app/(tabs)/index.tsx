@@ -68,7 +68,7 @@ export default function SnanScreen() {
   if (!ghat) return null;
 
   const river = ghat.river[lang];
-  const { reading, offline } = readingFor(feed, cached, water, istToday(now));
+  const { reading, offline } = readingFor(feed, cached, water, istToday(now), now);
   const words = readingWords(reading, { river, city: ghat.city[lang] }, lang, offline);
   const km = greatCircleKm([place.lat, place.lon], GAUGE_BY_SLUG[water].ghat);
   const title = headline(lang, now.getHours()).replace("{river}", river);

@@ -81,6 +81,15 @@ describe("patraModel", () => {
     expect(m.sentence).toBe("Fuller than usual for this time of year.");
   });
 
+  it("dates a figure that was not the morning's own, in either edition", () => {
+    const kept = { ...modelled, stale: true } as PatraEntry["reading"];
+    const en = model({ reading: kept });
+    expect(en.figure).toMatch(/ m³\/s, figure for \d{1,2} \w{3}$/);
+    const hi = model({ reading: kept }, {}, "hi");
+    expect(hi.figure).toMatch(/ m³\/s, .+ का आँकड़ा$/);
+    expect(model({ reading: modelled }).figure).not.toMatch(/figure for/);
+  });
+
   it("gives a seasonal median no figure, no percentile and no sentence", () => {
     const m = model({ reading: normal });
     expect(m.figure).toBeNull();

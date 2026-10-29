@@ -1,8 +1,11 @@
 import type { AppRivers } from "@/lib/app-rivers";
 import { seasonalNormal } from "@/shared/app";
+import { readingWords } from "~/copy/snan";
 import { fetchFeed, readingFor } from "~/rivers/feed";
 
 const TODAY = "2026-10-29";
+/** The phone's clock in these tests: five hours after the live feed was made. */
+const NOW = new Date("2026-10-29T06:00:00.000Z");
 
 function feedAt(generatedAt: string, cumecs: number): AppRivers {
   return {
@@ -31,21 +34,49 @@ describe("readingFor", () => {
   const old = feedAt("2026-10-25T01:00:00.000Z", 640);
 
   it("uses the live feed first, online", () => {
-    const r = readingFor(live, old, "ganga-haridwar", TODAY);
+    const r = readingFor(live, old, "ganga-haridwar", TODAY, NOW);
     expect(r.offline).toBe(false);
     expect(r.asOf).toBe(live.generatedAt);
     expect(r.reading).toMatchObject({ kind: "modelled", cumecs: 812, percentile: 62 });
   });
 
   it("falls to the cache offline, with the cache's own date", () => {
-    const r = readingFor(null, old, "ganga-haridwar", TODAY);
+    const r = readingFor(null, old, "ganga-haridwar", TODAY, NOW);
     expect(r.offline).toBe(true);
     expect(r.asOf).toBe(old.generatedAt);
-    expect(r.reading).toMatchObject({ kind: "modelled", cumecs: 640 });
+    expect(r.reading).toMatchObject({ kind: "modelled", cumecs: 640, stale: true });
+  });
+
+  it("dates the server's stale figure, as offline", () => {
+    const stale = feedAt("2026-10-29T01:00:00.000Z", 812);
+    stale.waters[0].reading = { ...stale.waters[0].reading, stale: true } as typeof stale.waters[0]["reading"];
+    const r = readingFor(stale, old, "ganga-haridwar", TODAY, NOW);
+    expect(r.offline).toBe(true);
+    expect(r.asOf).toBe(stale.generatedAt);
+    expect(r.reading).toMatchObject({ kind: "modelled", cumecs: 812, stale: true });
+  });
+
+  it("dates a live feed made more than a day ago, as offline", () => {
+    const r = readingFor(live, old, "ganga-haridwar", TODAY, new Date("2026-10-30T01:00:01.000Z"));
+    expect(r.offline).toBe(true);
+    expect(r.reading).toMatchObject({ cumecs: 812, stale: true });
+    // A day to the minute is still fresh.
+    expect(readingFor(live, old, "ganga-haridwar", TODAY, new Date("2026-10-30T01:00:00.000Z")).offline).toBe(false);
+  });
+
+  it("gives the Snan tab and the sitting a dated figure line for an old feed", () => {
+    const r = readingFor(live, old, "ganga-haridwar", TODAY, new Date("2026-10-31T06:00:00.000Z"));
+    const names = { river: "Ganga", city: "Haridwar" };
+    expect(readingWords(r.reading, names, "en", r.offline).figure).toMatch(/, figure for 29 Oct$/);
+    expect(readingWords(r.reading, names, "hi", r.offline).figure).toMatch(/का आँकड़ा$/);
+  });
+
+  it("keeps a fresh live figure undated", () => {
+    expect(readingFor(live, old, "ganga-haridwar", TODAY, NOW).reading).toMatchObject({ stale: false });
   });
 
   it("falls to the usual flow for the week when nothing has arrived, with no percentile", () => {
-    const r = readingFor(null, null, "ganga-haridwar", TODAY);
+    const r = readingFor(null, null, "ganga-haridwar", TODAY, NOW);
     expect(r.offline).toBe(true);
     expect(r.reading.kind).toBe("normal");
     expect(r.reading).toEqual({
@@ -57,7 +88,7 @@ describe("readingFor", () => {
   });
 
   it("uses the usual flow for a water the feed and the cache both lack", () => {
-    const r = readingFor(live, old, "shipra-ujjain", TODAY);
+    const r = readingFor(live, old, "shipra-ujjain", TODAY, NOW);
     expect(r.reading.kind).toBe("normal");
     expect(r.offline).toBe(true);
   });
