@@ -49,6 +49,14 @@ describe("isPreviewBot", () => {
     expect(isPreviewBot(PIXEL)).toBe(false);
     expect(isPreviewBot(null)).toBe(false);
   });
+
+  it("reads bot as a word or a crawler's versioned name, so a Cubot phone is a person", () => {
+    expect(isPreviewBot("Mozilla/5.0 (Linux; Android 10; CUBOT X30) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36")).toBe(false);
+    expect(isPreviewBot("Mozilla/5.0 (Linux; Android 11; Cubot_Note_8 Build/RP1A) Chrome/120.0 Mobile Safari/537.36")).toBe(false);
+    expect(isPreviewBot("Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)")).toBe(true);
+    expect(isPreviewBot("some bot 1.0")).toBe(true);
+    expect(isPreviewBot("Mozilla/5.0 (compatible; bingbot/2.0)")).toBe(true);
+  });
 });
 
 describe("cleanRef", () => {

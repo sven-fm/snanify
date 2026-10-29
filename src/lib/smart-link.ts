@@ -19,8 +19,10 @@ export function platformOf(userAgent: string | null): Platform {
   return "desktop";
 }
 
+/* "bot" counts as a word, or as the end of a crawler's versioned name
+   ("AhrefsBot/7.0"), never inside a phone's model ("CUBOT X30"). */
 const PREVIEW_BOT =
-  /WhatsApp|facebookexternalhit|Facebot|Twitterbot|Slackbot|TelegramBot|LinkedInBot|Discordbot|Googlebot|bingbot|Applebot|bot|crawler|spider|preview/i;
+  /WhatsApp|facebookexternalhit|Facebot|Twitterbot|Slackbot|TelegramBot|LinkedInBot|Discordbot|Googlebot|bingbot|Applebot|\bbot\b|bot\/|crawler|spider|preview/i;
 
 /** A link previewer or crawler: it follows the link but is not a person opening it. */
 export function isPreviewBot(userAgent: string | null): boolean {
