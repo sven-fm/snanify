@@ -1,5 +1,3 @@
-import { ScreenTitle } from "~/ui/ScreenTitle";
+import PatrasScreen from "~/patras/PatrasScreen";
 
-export default function PatrasScreen() {
-  return <ScreenTitle tab="patras" />;
-}
+export default PatrasScreen;

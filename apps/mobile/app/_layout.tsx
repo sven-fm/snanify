@@ -58,6 +58,7 @@ function Root() {
           <Stack.Screen name="settings" />
           <Stack.Screen name="upcoming" />
           <Stack.Screen name="river/[slug]" />
+          <Stack.Screen name="patra/[day]" />
           <Stack.Screen name="edit" />
         </Stack.Protected>
         <Stack.Protected guard={!ready}>

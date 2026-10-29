@@ -1,0 +1,56 @@
+import { fireEvent, render, screen } from "@testing-library/react-native";
+import { router } from "expo-router";
+import PatrasScreen from "~/patras/PatrasScreen";
+import { shareToday } from "~/share/share";
+import { usePatras, type PatraEntry } from "~/store/patras";
+import { useSettings } from "~/store/settings";
+
+jest.mock("expo-router", () => ({ router: { push: jest.fn() } }));
+jest.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock("~/share/share", () => ({ shareToday: jest.fn(() => Promise.resolve("completed")) }));
+
+const reading = { kind: "normal" } as unknown as PatraEntry["reading"];
+const entry = (day: string, shared: boolean, occasion: PatraEntry["occasion"] = null): PatraEntry => ({
+  day,
+  water: "ganga-haridwar",
+  madeAt: `${day}T05:00:00.000Z`,
+  timeZone: "UTC",
+  morningNo: 1,
+  tithi: { en: "Shukla Saptami", hi: "शुक्ल सप्तमी" },
+  occasion,
+  reading,
+  imageUri: null,
+  shared,
+});
+
+beforeEach(() => {
+  useSettings.setState({ lang: "en" });
+  usePatras.setState({ entries: [entry("2026-10-27", true), entry("2026-10-28", false, { en: "Chhath", hi: "छठ" })] });
+});
+
+describe("the Patras tab", () => {
+  it("shows the count strip, a month, and each row's share state", async () => {
+    await render(<PatrasScreen />);
+    expect(screen.getByText("October 2026")).toBeTruthy();
+    expect(screen.getByText("Wed 28, Ganga")).toBeTruthy();
+    expect(screen.getByText("Sent ✓")).toBeTruthy();
+    expect(screen.getByText("Not sent yet")).toBeTruthy();
+    expect(screen.getByText("Chhath")).toBeTruthy();
+    expect(screen.getByText("Keep your 2 mornings safe.")).toBeTruthy();
+  });
+
+  it("sends an unsent sheet from its row and opens a sheet from the row body", async () => {
+    await render(<PatrasScreen />);
+    await fireEvent.press(screen.getByLabelText("Send, Wed 28, Ganga"));
+    expect(shareToday).toHaveBeenCalledWith(expect.objectContaining({ day: "2026-10-28" }), "Ganga", "en", expect.anything());
+    await fireEvent.press(screen.getByLabelText("Tue 27, Ganga"));
+    expect(router.push).toHaveBeenCalledWith("/patra/2026-10-27");
+  });
+
+  it("shows the empty line and no save card before the first morning", async () => {
+    usePatras.setState({ entries: [] });
+    await render(<PatrasScreen />);
+    expect(screen.getByText(/first Patra/)).toBeTruthy();
+    expect(screen.queryByText(/safe\./)).toBeNull();
+  });
+});
