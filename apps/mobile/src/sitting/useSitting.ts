@@ -63,7 +63,7 @@ export function useSitting(today: SittingToday): {
 
   const started = useRef(false);
 
-  // The sitting opened. A remount of the same sitting does not count twice.
+  // The sitting opened. The ref guards the double effect of StrictMode, so one sitting counts once.
   useEffect(() => {
     if (started.current) return;
     started.current = true;

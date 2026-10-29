@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { TRACK } from "~/copy/track";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
@@ -7,11 +7,12 @@ import { useDevice } from "~/store/device";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 import { flush, touchDevice } from "~/track/track";
-import { Frame, QuietLink } from "~/ui/Onboarding";
+import { Frame } from "~/ui/Onboarding";
 
 /* The consent question: shown once, after the first snan's reminder screen,
    where the intake says the law asks it. Until it is answered the device record
-   goes out as "denied". */
+   goes out as "denied". The two answers are two presses of the same size and
+   style, so refusing weighs as much as allowing. */
 
 /** Whether the question is due: the intake asked for it and the person has not answered. */
 export function consentDue(): boolean {
@@ -41,16 +42,27 @@ export function ConsentScreen() {
   return (
     <Frame
       title={copy.title}
-      press={<Press label={copy.allow} onPress={() => answer("granted")} />}
+      press={
+        <View style={styles.foot}>
+          <View style={styles.press}>
+            <Press label={copy.allow} onPress={() => answer("granted")} />
+          </View>
+          <View style={styles.press}>
+            <Press label={copy.needed} onPress={() => answer("denied")} />
+          </View>
+        </View>
+      }
     >
       <Text style={[styles.line, hi && styles.deva, { color: k.ink }]}>{copy.line}</Text>
       <Text style={[styles.line, hi && styles.deva, { color: k.ink2 }]}>{copy.kept}</Text>
-      <QuietLink label={copy.needed} onPress={() => answer("denied")} />
+      <Text style={[styles.line, hi && styles.deva, { color: k.ink2 }]}>{copy.basics}</Text>
     </Frame>
   );
 }
 
 const styles = StyleSheet.create({
+  foot: { gap: 4 },
+  press: { marginRight: 6, marginBottom: 6 },
   line: { fontFamily: FONTS.text, fontSize: 16, lineHeight: 24 },
   deva: { lineHeight: 28 },
 });

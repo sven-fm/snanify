@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { AppState, Platform } from "react-native";
 import { isSecondSession, useDevice } from "~/store/device";
 import { phoneZone } from "~/sitting/useSitting";
-import { flush, trackOnce } from "~/track/track";
+import { flush, touchDevice, trackOnce } from "~/track/track";
 
 /* What the app reports on its own: the first open, the second session, and a
    flush on launch and on every return to the foreground. */
@@ -34,6 +34,8 @@ export async function onOpen(now = new Date()): Promise<void> {
     trackOnce("first_open");
   }
   if (isSecondSession(useDevice.getState().sessions)) trackOnce("second_session");
+  // The device goes out on every open, so its last-seen moves on an open with no events.
+  touchDevice();
   await flush();
 }
 

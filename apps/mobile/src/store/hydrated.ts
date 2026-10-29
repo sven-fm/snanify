@@ -4,8 +4,9 @@ import { useDevice } from "~/store/device";
 import { usePatras } from "~/store/patras";
 import { useProfile } from "~/store/profile";
 import { useSettings } from "~/store/settings";
+import { useQueue } from "~/track/track";
 
-const STORES = [useDevice, useProfile, usePatras, useSettings, useOccasionDates];
+const STORES = [useDevice, useProfile, usePatras, useSettings, useOccasionDates, useQueue];
 
 function allHydrated(): boolean {
   return STORES.every((s) => s.persist.hasHydrated());

@@ -1,7 +1,8 @@
 import type { Lang } from "@/shared/app";
 
 /* The consent question, asked once where the law asks it. Plain words on what
-   is collected and why. The two answers carry equal weight on the screen. */
+   is collected and why, and on what the basics are. The two answers are two
+   presses of the same size and style. */
 
 type TrackCopy = {
   consent: {
@@ -10,8 +11,10 @@ type TrackCopy = {
     line: string;
     /** What stays on the phone. */
     kept: string;
+    /** What the basics are, the data that goes out whatever the answer. */
+    basics: string;
     allow: string;
-    /** The quiet answer: the app's own needs and nothing more. */
+    /** The second answer: the basics alone. */
     needed: string;
   };
 };
@@ -23,7 +26,8 @@ export const TRACK = {
       line: "Your phone model, your city and the steps you take in the app. We use them to improve Snanify, and to show advertisers who uses it.",
       kept: "Your names and your sankalp stay on your phone.",
       allow: "Allow",
-      needed: "Only what the app needs",
+      basics: "The basics are your country, phone type, app version, language, time zone and how you use the app. Your IP address, city and phone model stay with you.",
+      needed: "Only the basics",
     },
   },
   hi: {
@@ -32,7 +36,8 @@ export const TRACK = {
       line: "आपके फ़ोन का मॉडल, आपका शहर और ऐप में आपके उठाए क़दम। हम इनसे Snanify को बेहतर बनाते हैं और विज्ञापनदाताओं को दिखाते हैं कि इसे कौन इस्तेमाल करता है।",
       kept: "आपके नाम और आपका संकल्प आपके फ़ोन में ही रहते हैं।",
       allow: "अनुमति दीजिए",
-      needed: "सिर्फ़ वही जो ऐप को चाहिए",
+      basics: "बुनियादी जानकारी यह है: आपका देश, फ़ोन का प्रकार, ऐप का संस्करण, भाषा, समय क्षेत्र और ऐप का इस्तेमाल। आपका IP पता, शहर और फ़ोन का मॉडल आपके पास ही रहते हैं।",
+      needed: "सिर्फ़ बुनियादी जानकारी",
     },
   },
 } satisfies Record<Lang, TrackCopy>;

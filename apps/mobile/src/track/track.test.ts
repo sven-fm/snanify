@@ -49,7 +49,7 @@ describe("the queue", () => {
     await flush();
     expect(useQueue.getState().events).toHaveLength(2);
 
-    fetchMock.mockResolvedValueOnce(ok(false));
+    fetchMock.mockResolvedValueOnce(ok(true));
     await flush();
     expect(useQueue.getState().events).toHaveLength(0);
     expect(fetchMock).toHaveBeenCalledTimes(3);
@@ -78,7 +78,7 @@ describe("the queue", () => {
 
   it("runs one flush at a time, so a batch is never sent twice", async () => {
     track("first_open");
-    fetchMock.mockResolvedValue(ok(false));
+    fetchMock.mockResolvedValue(ok(true));
     await Promise.all([flush(), flush()]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -153,5 +153,61 @@ describe("the second session", () => {
     expect(isSecondSession(["2026-10-28"])).toBe(false);
     expect(isSecondSession(["2026-10-28", "2026-10-29"])).toBe(true);
     expect(isSecondSession(["2026-10-28", "2026-10-29", "2026-10-30"])).toBe(false);
+  });
+});
+
+describe("a refused post", () => {
+  it("drops a batch the intake rejects with 400 and sends the next", async () => {
+    for (let i = 0; i < BATCH + 1; i++) track("share_pressed", { i });
+    const last = useQueue.getState().events[BATCH].id;
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 400 }).mockResolvedValueOnce(ok(true));
+    await flush();
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(sent(1).events.map((e: { id: string }) => e.id)).toEqual([last]);
+    expect(useQueue.getState().events).toHaveLength(0);
+  });
+
+  it.each([429, 500, 503])("keeps the batch on a %i", async (status) => {
+    track("first_open");
+    fetchMock.mockResolvedValueOnce({ ok: false, status });
+    await flush();
+    expect(useQueue.getState().events).toHaveLength(1);
+  });
+});
+
+describe("the device record follows what the intake learns", () => {
+  it("resends the device once when a denied post learns consent is not required", async () => {
+    track("first_open");
+    fetchMock.mockResolvedValue(ok(false));
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(sent(0).device.consent).toBe("denied");
+    expect(sent(0).events).toHaveLength(1);
+    expect(sent(1).device.consent).toBe("not-required");
+    expect(sent(1).events).toHaveLength(0);
+  });
+
+  it("does not resend when consent is required", async () => {
+    track("first_open");
+    fetchMock.mockResolvedValue(ok(true));
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("the queue and its hydration", () => {
+  it("keeps an event pushed around rehydrate alongside the stored ones", async () => {
+    const AsyncStorage = require("@react-native-async-storage/async-storage");
+    const stored = { id: "22222222-2222-4222-8222-222222222222", name: "snan_done", at: "2026-10-28T06:00:00.000Z" };
+    await AsyncStorage.setItem("snanify.track", JSON.stringify({ state: { events: [stored] }, version: 1 }));
+    track("first_open");
+    await new Promise((r) => setTimeout(r, 0));
+    await AsyncStorage.setItem("snanify.track", JSON.stringify({ state: { events: [stored] }, version: 1 }));
+    await useQueue.persist.rehydrate();
+    const names = useQueue.getState().events.map((e) => e.name);
+    expect(names).toEqual(["snan_done", "first_open"]);
   });
 });

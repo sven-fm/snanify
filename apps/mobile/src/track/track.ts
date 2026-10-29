@@ -9,6 +9,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import type { EventName } from "@/db/app-schema";
 import type { IngestInput } from "@/lib/app-events";
 import { deviceLang } from "~/i18n/lang";
+import { phoneZone } from "~/sitting/useSitting";
 import { useDevice } from "~/store/device";
 import { useSettings } from "~/store/settings";
 
@@ -48,7 +49,17 @@ export const useQueue = create<QueueStore>()(
       push: (e) => set((s) => ({ events: [...s.events, e].slice(-QUEUE_CAP) })),
       drop: (ids) => set((s) => ({ events: s.events.filter((e) => !ids.includes(e.id)) })),
     }),
-    { name: "snanify.track", version: 1, storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "snanify.track",
+      version: 1,
+      storage: createJSONStorage(() => AsyncStorage),
+      // An event queued before the stored queue is read stays, after the stored ones.
+      merge: (saved, current) => {
+        const stored = (saved as Partial<QueueStore> | undefined)?.events ?? [];
+        const ids = new Set(stored.map((e) => e.id));
+        return { ...current, events: [...stored, ...current.events.filter((e) => !ids.has(e.id))].slice(-QUEUE_CAP) };
+      },
+    },
   ),
 );
 
@@ -91,14 +102,16 @@ export function deviceBlock(): IngestInput["device"] {
     appVersion: text(Application.nativeApplicationVersion),
     locale: text(locales[0]?.languageTag),
     lang: useSettings.getState().lang ?? deviceLang(locales),
-    timeZone: text(Intl.DateTimeFormat().resolvedOptions().timeZone),
+    timeZone: text(phoneZone()),
     ...(installRef ? { installRef: installRef.slice(0, 100) } : {}),
     consent: consentFor(),
   };
 }
 
-/** One post of the device and up to BATCH events. True when the intake took them. */
-async function post(events: Queued[]): Promise<boolean> {
+/** "sent": the intake took them. "rejected": a 400, the batch can never be accepted. "retry": offline, 429 or 5xx. */
+type Outcome = "sent" | "rejected" | "retry";
+
+async function post(events: Queued[]): Promise<Outcome> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {
@@ -109,12 +122,13 @@ async function post(events: Queued[]): Promise<boolean> {
       body: JSON.stringify(body),
       signal: ctl.signal,
     });
-    if (!res.ok) return false;
+    if (res.status === 400) return "rejected";
+    if (!res.ok) return "retry";
     const answer = (await res.json()) as { consentRequired?: unknown };
     if (typeof answer.consentRequired === "boolean") useDevice.getState().setConsentRequired(answer.consentRequired);
-    return true;
+    return "sent";
   } catch {
-    return false;
+    return "retry";
   } finally {
     clearTimeout(timer);
   }
@@ -134,10 +148,15 @@ async function drain(): Promise<void> {
   for (;;) {
     const batch = useQueue.getState().events.slice(0, BATCH);
     if (batch.length === 0 && !stale) return;
-    if (!(await post(batch))) return;
+    const sentConsent = consentFor();
+    const outcome = await post(batch);
+    if (outcome === "retry") return;
+    if (outcome === "rejected") console.warn("track: the intake refused a batch, dropped", batch.length);
     stale = false;
     useQueue.getState().drop(batch.map((e) => e.id));
-    if (batch.length < BATCH) return;
+    // Sent as "denied" and then told consent is not asked: send the device again with all it may carry.
+    if (outcome === "sent" && sentConsent === "denied" && consentFor() === "not-required") stale = true;
+    if (batch.length < BATCH && !stale) return;
   }
 }
 

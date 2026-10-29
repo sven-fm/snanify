@@ -47,3 +47,13 @@ describe("onOpen", () => {
     expect(names()).toEqual(["first_open"]);
   });
 });
+
+describe("onOpen sends the device", () => {
+  it("posts the device on an open with no events waiting", async () => {
+    useDevice.setState({ fired: ["first_open"], sessions: ["2026-10-28"], consentRequired: true });
+    fetchMock.mockResolvedValue({ ok: true, json: async () => ({ consentRequired: true }) });
+    await onOpen(new Date("2026-10-28T09:00:00Z"));
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).events).toEqual([]);
+  });
+});
