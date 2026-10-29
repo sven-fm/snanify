@@ -27,14 +27,14 @@ type OnboardingCopy = {
     /** Under the chosen place when it came from the phone's location. */
     fromLocation: string;
   };
-  sheet: { title: string; addPhoto: string; photoFailed: string };
+  sheet: { title: string; hint: string; addPhoto: string; photoFailed: string };
   sankalp: { title: string; writeOwn: string; begin: string };
 };
 
 export const ONBOARDING = {
   en: {
     next: "Next",
-    steps: { place: "City", water: "Water", sheet: "Sheet", sankalp: "Sankalp" },
+    steps: { place: "City", water: "Water", sheet: "Patra", sankalp: "Sankalp" },
     stepOf: "Step {n} of {total}: {step}",
     place: {
       title: "Where do you live?",
@@ -49,7 +49,8 @@ export const ONBOARDING = {
       fromLocation: "From your location",
     },
     sheet: {
-      title: "Your sheet",
+      title: "Your Sankalp Patra",
+      hint: "After each snan this sheet goes to your family. Your names go on it.",
       addPhoto: "Add a photograph",
       photoFailed: "Try another photograph.",
     },
@@ -72,7 +73,8 @@ export const ONBOARDING = {
       fromLocation: "आपकी लोकेशन से",
     },
     sheet: {
-      title: "आपका पत्र",
+      title: "आपका संकल्प पत्र",
+      hint: "हर स्नान के बाद यह पत्र आपके परिवार तक जाता है। इस पर आपके नाम आते हैं।",
       addPhoto: "फ़ोटो जोड़िए",
       photoFailed: "कोई दूसरी फ़ोटो चुनिए।",
     },

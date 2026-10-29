@@ -6,7 +6,9 @@ import { SNAN } from "~/copy/snan";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
 import { saveEdit, useSetupMode, useSheet } from "~/setup/sheet";
+import { startAfterSetup } from "~/setup/start";
 import { cleanSankalp, useProfile } from "~/store/profile";
+import { useSettings } from "~/store/settings";
 import { trackOnce } from "~/track/track";
 import { Field, Frame, Small } from "~/ui/Onboarding";
 
@@ -29,11 +31,11 @@ export default function SankalpScreen() {
   const sankalp = cleanSankalp(choice === "own" ? own : choice !== null ? setup.examples[choice] : "");
 
   const begin = () => {
+    // Set before the profile completes, so the Snan tab finds it when it mounts.
+    startAfterSetup(useSettings.getState().remindersAsked ? "/sitting" : "/after-snan?before=1");
     update({ sankalp });
     const water = useProfile.getState().water;
     trackOnce("setup_done", water ? { water } : undefined);
-    // The guard opens the app on the next render; the sitting goes on top of the Snan tab.
-    setTimeout(() => router.push("/sitting"), 0);
   };
 
   const save = () => {

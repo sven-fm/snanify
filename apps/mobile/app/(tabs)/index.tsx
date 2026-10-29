@@ -1,21 +1,29 @@
-import { router, useFocusEffect, useIsFocused } from "expo-router";
+import { router, useFocusEffect, useIsFocused, type Href } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { AppState, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
 import { GAUGE_BY_SLUG, getGhat, greatCircleKm } from "@/shared/app";
-import { distanceLine, headline, readingWords, SNAN } from "~/copy/snan";
+import { PATRAS } from "~/copy/patras";
+import { distanceLine, headline, morningWords, readingWords, SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
 import { Gauge } from "~/kit/Gauge";
 import { Press } from "~/kit/Press";
 import { River } from "~/kit/River";
+import { WhatsAppGlyph } from "~/kit/WhatsAppGlyph";
+import { Thumb } from "~/patra/Thumb";
 import { useNextOccasion } from "~/reminders/next";
 import { istToday, readingFor } from "~/rivers/feed";
 import { useRivers } from "~/rivers/useRivers";
+import { useStartAfterSetup } from "~/setup/start";
 import { phoneZone } from "~/sitting/useSitting";
+import { shareToday } from "~/share/share";
+import { localDay } from "~/store/day";
+import { useDevice } from "~/store/device";
+import { usePatras } from "~/store/patras";
 import { useProfile } from "~/store/profile";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
@@ -24,7 +32,9 @@ import { QuietLink } from "~/ui/Onboarding";
 
 /* The Snan tab: the morning's ready screen. The river and its state, the next
    occasion when there is one, one press into the sitting, and the sheet's edit
-   under it. The river at the foot runs only while this tab is on screen. */
+   under it. Once today's snan is done the tab says so: the day's sheet with its
+   morning and whether it went home, the one press shares it, and sitting again
+   is a link. The river at the foot runs only while this tab is on screen. */
 
 const FOOT = 150;
 
@@ -62,6 +72,12 @@ export default function SnanScreen() {
     return () => sub.remove();
   }, []);
 
+  // First open's Begin lands here and goes on to the reminders or the sitting.
+  useStartAfterSetup();
+
+  const zone = phoneZone();
+  const today = usePatras((s) => s.entries.find((e) => e.day === localDay(now, zone)));
+
   const occasion = useNextOccasion(water && place ? { water, place, timeZone: phoneZone(), lang, now } : null);
 
   // setupComplete gates this screen, so the water and the place are always set here.
@@ -73,8 +89,12 @@ export default function SnanScreen() {
   const { reading, offline } = readingFor(feed, cached, water, istToday(now), now);
   const words = readingWords(reading, { river, city: ghat.city[lang] }, lang, offline);
   const km = greatCircleKm([place.lat, place.lon], GAUGE_BY_SLUG[water].ghat);
-  const title = headline(lang, now.getHours()).replace("{river}", river);
+  const title = (today ? copy.done : headline(lang, now.getHours())).replace("{river}", river);
+  const share = () => {
+    if (today) shareToday(today, river, lang, useDevice.getState().id).catch((e: unknown) => console.warn("share: the sheet did not open", e));
+  };
   const hi = lang === "hi";
+  const done = PATRAS[lang];
 
   return (
     <View style={[styles.screen, { backgroundColor: k.paper }]}>
@@ -108,7 +128,27 @@ export default function SnanScreen() {
           <Text style={[styles.small, hi && styles.deva, { color: k.ink2, marginTop: 8 }]}>{words.figure}</Text>
         </Arrive>
 
-        {occasion ? (
+        {today ? (
+          <Arrive index={2}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${morningWords(today.morningNo, lang)}, ${today.shared ? done.sent : done.notSent}`}
+              onPress={() => router.push(`/patra/${today.day}` as Href)}
+              style={({ pressed }) => [styles.today, { borderColor: k.ink }, pressed && { backgroundColor: k.paper2 }]}
+            >
+              <Thumb entry={today} width={54} />
+              <View style={styles.todayText}>
+                <Text style={[styles.morning, hi && styles.morningDeva, { color: k.ink }]}>{morningWords(today.morningNo, lang)}</Text>
+                <Text style={[styles.small, hi && styles.deva, { color: today.shared ? k.teal : k.ink2 }]}>
+                  {today.shared ? `✓ ${done.sent}` : done.notSent}
+                </Text>
+              </View>
+              <Text style={[styles.chevron, { color: k.ink }]}>›</Text>
+            </Pressable>
+          </Arrive>
+        ) : null}
+
+        {occasion && !today ? (
           <Arrive index={2}>
             <NextCard river={river} occasion={occasion} />
           </Arrive>
@@ -117,10 +157,29 @@ export default function SnanScreen() {
         <View style={styles.spacer} />
         <Arrive index={3}>
           <View style={styles.press}>
-            <Press label={copy.begin} onPress={() => router.push("/sitting")} />
+            {today ? (
+              <Press
+                variant="share"
+                label={today.shared ? copy.shareAgain : SNAN[lang].share}
+                leadingIcon={<WhatsAppGlyph color={k.onMarigold} />}
+                onPress={share}
+              />
+            ) : (
+              <Press label={copy.begin} onPress={() => router.push("/sitting")} />
+            )}
           </View>
+          {today ? <QuietLink label={copy.sitAgain} onPress={() => router.push("/sitting")} /> : null}
           <QuietLink label={copy.edit} onPress={() => router.push("/edit/place")} />
         </Arrive>
+
+        {/* Once today is done the press comes first, and the next occasion follows it. */}
+        {occasion && today ? (
+          <Arrive index={4}>
+            <View style={styles.after}>
+              <NextCard river={river} occasion={occasion} />
+            </View>
+          </Arrive>
+        ) : null}
       </ScrollView>
       <View style={styles.foot}>{focused ? <River height={FOOT} band={words.band ?? undefined} /> : null}</View>
     </View>
@@ -137,6 +196,12 @@ const styles = StyleSheet.create({
   deva: { lineHeight: 24 },
   state: { fontFamily: FONTS.displayBold, fontSize: 22, lineHeight: 28, marginTop: 20 },
   gauge: { marginTop: 14 },
+  after: { marginTop: 8 },
+  today: { flexDirection: "row", alignItems: "center", gap: 14, borderWidth: 1.5, padding: 10, marginTop: 20 },
+  todayText: { flex: 1, gap: 2 },
+  morning: { fontFamily: FONTS.displayBold, fontSize: 20, lineHeight: 25 },
+  morningDeva: { lineHeight: 31 },
+  chevron: { fontFamily: FONTS.textHeavy, fontSize: 20, lineHeight: 24, paddingHorizontal: 4 },
   spacer: { flexGrow: 1, minHeight: 24 },
   press: { marginRight: 6, marginBottom: 6 },
   foot: { height: FOOT },

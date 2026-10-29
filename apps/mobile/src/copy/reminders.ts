@@ -38,6 +38,14 @@ type RemindersCopy = {
     daily: string;
     remind: string;
     notNow: string;
+    /** Before the first snan: the headline names the hour, the line says the snan comes next. */
+    before: {
+      title: string;
+      titleNoTime: string;
+      next: string;
+      remind: string;
+      begin: string;
+    };
   };
 };
 
@@ -65,6 +73,13 @@ export const REMINDERS = {
       lineDays: "A reminder at Brahma muhurat on the days the {river} keeps.",
       remind: "Remind me",
       notNow: "Not now",
+      before: {
+        title: "Every morning at {time}.",
+        titleNoTime: "Every morning.",
+        next: "Your first snan begins next.",
+        remind: "Remind me, then begin",
+        begin: "Begin the snan",
+      },
     },
   },
   hi: {
@@ -90,6 +105,13 @@ export const REMINDERS = {
       lineDays: "{river} के पर्वों पर ब्रह्म मुहूर्त में एक रिमाइंडर।",
       remind: "मुझे याद दिलाइए",
       notNow: "अभी नहीं",
+      before: {
+        title: "हर सुबह {time} पर।",
+        titleNoTime: "हर सुबह।",
+        next: "इसके बाद आपका पहला स्नान शुरू होगा।",
+        remind: "याद दिलाइए, फिर शुरू कीजिए",
+        begin: "स्नान शुरू कीजिए",
+      },
     },
   },
 } satisfies Record<Lang, RemindersCopy>;
@@ -102,9 +124,15 @@ export function fill(line: string, values: Record<string, string>): string {
 /** The after-snan screen's headline, line and row: the daily reminder's time when there is one, the river's days when it is off. */
 export function afterSnanWords(
   lang: Lang,
-  { daily, fixed, time, river }: { daily: boolean; fixed: boolean; time: string | null; river: string },
+  { daily, fixed, time, river, before = false }: { daily: boolean; fixed: boolean; time: string | null; river: string; before?: boolean },
 ): { title: string; line: string; row: string } {
   const c = REMINDERS[lang].afterSnan;
+  if (before) {
+    // Before the first snan the line ends on what comes next, and the hour is the daily one.
+    const words = afterSnanWords(lang, { daily, fixed, time, river });
+    const title = daily ? (time ? fill(c.before.title, { time }) : c.before.titleNoTime) : words.title;
+    return { title, line: `${words.line} ${c.before.next}`, row: words.row };
+  }
   const row = time ? fill(c.daily, { time }) : c.dailyNoTime;
   if (!daily) return { title: c.titleDays, line: fill(c.lineDays, { river }), row };
   if (!time) return { title: c.titleNoTime, line: c.lineNoTime, row };

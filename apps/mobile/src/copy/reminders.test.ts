@@ -31,3 +31,19 @@ describe("afterSnanWords", () => {
     });
   });
 });
+
+describe("afterSnanWords before the first snan", () => {
+  const base = { daily: true, fixed: false, time: "06:12", river: "Ganga", before: true };
+
+  it("names the hour and says the snan comes next", () => {
+    expect(afterSnanWords("en", base)).toEqual({
+      title: "Every morning at 06:12.",
+      line: "A reminder each morning at Brahma muhurat, 06:12 where you are. Your first snan begins next.",
+      row: "Every morning, 06:12",
+    });
+  });
+
+  it("speaks Hindi", () => {
+    expect(afterSnanWords("hi", base).title).toBe("हर सुबह 06:12 पर।");
+  });
+});

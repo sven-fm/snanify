@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { getGhat } from "@/shared/app";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -19,9 +19,16 @@ import { consentDue } from "~/track/consent";
 import { useTokens } from "~/theme/tokens";
 import { Frame, QuietLink } from "~/ui/Onboarding";
 
-/* After the first snan's mark, once: the daily reminder, on, at tomorrow's
-   time on the person's own clock, one press that asks the phone here and only
-   here, and a quiet way past it. */
+/* Once, the daily reminder: on, at tomorrow's time on the person's own clock,
+   one press that asks the phone here and only here, and a quiet way past it.
+   First open asks it between the sankalp and the first snan (`?before=1`), so a
+   person who sends the sheet and closes the app is already reminded; the mark
+   asks it after the snan only of someone who was never asked. */
+
+/** Before the first snan, both answers go on into the sitting. */
+function begin() {
+  router.replace("/sitting");
+}
 
 function leave() {
   // The consent question follows the reminders, once, where the intake says the law asks it.
@@ -39,6 +46,8 @@ export default function AfterSnanScreen() {
   const reminders = useSettings((s) => s.reminders);
   const setReminders = useSettings((s) => s.setReminders);
   const setAsked = useSettings((s) => s.setRemindersAsked);
+  const before = useLocalSearchParams<{ before?: string }>().before === "1";
+  const next = before ? begin : leave;
   const [zone] = useState(phoneZone);
   const [tomorrow] = useState(() => addDays(localDay(new Date(), zone), 1));
 
@@ -46,7 +55,7 @@ export default function AfterSnanScreen() {
   const at = fixed ? atLocal(tomorrow, fixed.hour, fixed.minute, zone) : place ? brahmaOn(place, zone, tomorrow)?.start : undefined;
   const time = at ? sayTime(at, zone, lang) : null;
   const river = (water ? getGhat(water)?.river[lang] : undefined) ?? "";
-  const words = afterSnanWords(lang, { daily: reminders.daily, fixed: fixed !== null, time, river });
+  const words = afterSnanWords(lang, { daily: reminders.daily, fixed: fixed !== null, time, river, before });
   const hi = lang === "hi";
 
   const remind = async () => {
@@ -56,12 +65,12 @@ export default function AfterSnanScreen() {
     } catch (e: unknown) {
       console.warn("reminders: the phone did not answer", e);
     }
-    leave();
+    next();
   };
 
   const notNow = () => {
     setAsked();
-    leave();
+    next();
   };
 
   return (
@@ -71,9 +80,9 @@ export default function AfterSnanScreen() {
       press={
         <View style={styles.foot}>
           <View style={styles.press}>
-            <Press label={copy.remind} onPress={() => void remind()} />
+            <Press label={before ? copy.before.remind : copy.remind} onPress={() => void remind()} />
           </View>
-          <QuietLink label={copy.notNow} onPress={notNow} />
+          <QuietLink label={before ? copy.before.begin : copy.notNow} onPress={notNow} />
         </View>
       }
     >

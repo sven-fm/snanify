@@ -1,6 +1,6 @@
 import { router, type Href } from "expo-router";
-import { useEffect, useMemo } from "react";
-import { Image, Platform, Pressable, SectionList, StyleSheet, View } from "react-native";
+import { useMemo } from "react";
+import { Pressable, SectionList, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getGhat } from "@/shared/app";
@@ -11,7 +11,7 @@ import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
 import { useAccountActions } from "~/account/actions";
 import { AccountCard } from "~/account/card";
-import { drawInTurn, thumbUri } from "~/patra/draw";
+import { Thumb } from "~/patra/Thumb";
 import { counts, dayLabel, groupByMonth } from "~/patras/group";
 import { sendEntry } from "~/patras/send";
 import { usePatras, type PatraEntry } from "~/store/patras";
@@ -50,23 +50,6 @@ function Stats({ entries }: { entries: PatraEntry[] }) {
   );
 }
 
-function Thumb({ entry }: { entry: PatraEntry }) {
-  const k = useTokens();
-  const uri = useMemo(() => thumbUri(entry), [entry]);
-  useEffect(() => {
-    // The web build keeps no sheet to draw.
-    if (uri || Platform.OS === "web") return;
-    drawInTurn(entry).catch((e: unknown) => console.warn("patra: a thumbnail was not drawn", entry.day, e));
-    // Drawing keys on the day and the missing file; the entry changes when the image lands.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [entry.day, uri]);
-  return (
-    <View style={[styles.thumb, { borderColor: k.ink, backgroundColor: k.paper3 }]}>
-      {uri ? <Image testID={`thumb-${entry.day}`} source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
-    </View>
-  );
-}
-
 function Row({ entry, lang }: { entry: PatraEntry; lang: Lang }) {
   const k = useTokens();
   const hi = lang === "hi";
@@ -82,7 +65,7 @@ function Row({ entry, lang }: { entry: PatraEntry; lang: Lang }) {
         onPress={() => router.push(`/patra/${entry.day}` as Href)}
         style={({ pressed }) => [styles.rowMain, pressed && { backgroundColor: k.paper2 }]}
       >
-        <Thumb entry={entry} />
+        <Thumb entry={entry} width={46} />
         <View style={styles.rowText}>
           <Text style={[styles.rowTitle, hi && styles.rowTitleDeva, { color: k.ink }]}>{title}</Text>
           <Text style={[styles.rowSub, hi && styles.rowSubDeva, { color: k.ink2 }]}>{entry.tithi[lang]}</Text>
@@ -166,7 +149,6 @@ const styles = StyleSheet.create({
   month: { fontFamily: FONTS.textHeavy, fontSize: 13, lineHeight: 18, marginTop: 18, marginBottom: 2 },
   row: { borderBottomWidth: 1.5, paddingBottom: 10 },
   rowMain: { flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 10, minHeight: 44 },
-  thumb: { width: 46, height: 82, borderWidth: 1.5, overflow: "hidden" },
   rowText: { flex: 1 },
   rowTitle: { fontFamily: FONTS.displayBold, fontSize: 18, lineHeight: 21 },
   rowTitleDeva: { lineHeight: 27 },

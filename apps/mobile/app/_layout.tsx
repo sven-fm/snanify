@@ -93,7 +93,8 @@ function Root() {
           <Stack.Screen name="(tabs)" />
           {/* The sitting owns the screen: no tab bar, and only the cross leaves it. */}
           <Stack.Screen name="sitting" options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }} />
-          <Stack.Screen name="after-snan" options={{ gestureEnabled: false }} />
+          {/* A modal, like the sitting: first open pushes it as the guard opens the tabs, and a pushed card would be lost in that swap. */}
+          <Stack.Screen name="after-snan" options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }} />
           <Stack.Screen name="consent" options={{ gestureEnabled: false }} />
           <Stack.Screen name="settings" />
           <Stack.Screen name="delete-account" />

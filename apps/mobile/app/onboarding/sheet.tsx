@@ -6,6 +6,7 @@ import { LIMITS, prayersFor, setupContent } from "@/shared/app";
 import { ONBOARDING } from "~/copy/onboarding";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
+import { Specimen } from "~/patra/Specimen";
 import { cropPortrait } from "~/photo/portrait";
 import { photoChanged, releasePhoto, setupHref, useSetupMode, useSheet } from "~/setup/sheet";
 import { keptUri } from "~/store/kept";
@@ -20,6 +21,7 @@ export default function SheetScreen() {
   const setup = setupContent[lang];
   const mode = useSetupMode();
   const water = useSheet((s) => s.water);
+  const place = useSheet((s) => s.place);
   const prayerId = useSheet((s) => s.prayerId);
   const photoUri = useSheet((s) => s.photoUri);
   const saved = useSheet((s) => s.names);
@@ -63,7 +65,34 @@ export default function SheetScreen() {
   };
 
   return (
-    <Frame step="sheet" title={copy.sheet.title} press={<Press label={copy.next} disabled={!ready} onPress={next} />}>
+    <Frame step="sheet" title={copy.sheet.title} hint={copy.sheet.hint} press={<Press label={copy.next} disabled={!ready} onPress={next} />}>
+      <View style={styles.namesRow}>
+        {water ? (
+          <View style={[styles.specimen, { borderColor: k.ink }]}>
+            <Specimen water={water} names={cleanNames(names)} prayerId={prayerId} photoUri={photoUri} place={place} width={SPECIMEN_W} />
+          </View>
+        ) : null}
+        <View style={styles.namesCol}>
+          <Label>{setup.names.label}</Label>
+          <Small>{setup.names.hint}</Small>
+          {names.map((name, i) => (
+            <Field
+              key={i}
+              value={name}
+              onChangeText={(v) => setName(i, v)}
+              placeholder={setup.names.placeholder}
+              maxLength={LIMITS.nameChars}
+              autoCapitalize="words"
+              autoCorrect={false}
+              accessibilityLabel={`${setup.names.placeholder} ${i + 1}`}
+            />
+          ))}
+          {names.length < LIMITS.maxNames ? (
+            <QuietLink label={setup.names.add} onPress={() => setNames((all) => [...all, ""])} />
+          ) : null}
+        </View>
+      </View>
+
       <Label>{setup.prayer.label}</Label>
       {prayers.map((p) => (
         <Press
@@ -74,24 +103,6 @@ export default function SheetScreen() {
           onPress={() => update({ prayerId: p.id })}
         />
       ))}
-
-      <Label>{setup.names.label}</Label>
-      <Small>{setup.names.hint}</Small>
-      {names.map((name, i) => (
-        <Field
-          key={i}
-          value={name}
-          onChangeText={(v) => setName(i, v)}
-          placeholder={setup.names.placeholder}
-          maxLength={LIMITS.nameChars}
-          autoCapitalize="words"
-          autoCorrect={false}
-          accessibilityLabel={`${setup.names.placeholder} ${i + 1}`}
-        />
-      ))}
-      {names.length < LIMITS.maxNames ? (
-        <QuietLink label={setup.names.add} onPress={() => setNames((all) => [...all, ""])} />
-      ) : null}
 
       <Label>{setup.portrait.label}</Label>
       {photoUri ? (
@@ -110,7 +121,13 @@ export default function SheetScreen() {
   );
 }
 
+/** The live sheet beside the names: a 9:16 card this wide. */
+const SPECIMEN_W = 104;
+
 const styles = StyleSheet.create({
+  namesRow: { flexDirection: "row", gap: 14, alignItems: "flex-start", marginBottom: 8 },
+  specimen: { borderWidth: 1.5, marginTop: 6 },
+  namesCol: { flex: 1, gap: 8 },
   photoRow: { flexDirection: "row", gap: 16, alignItems: "center" },
   photo: { width: 96, height: 120, borderWidth: 2 },
 });

@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
@@ -87,16 +87,27 @@ export function Cross({ onPress, dark }: { onPress: () => void; dark: boolean })
   );
 }
 
-/** Next, quiet, at the foot where the thumb is. */
+/** Next, quiet, at the foot where the thumb is. It moves on as the thumb lands: the sitting
+ *  redraws every second, and a touch that spans a redraw could lose its release. */
 export function NextLink({ onPress, dark }: { onPress: () => void; dark: boolean }) {
   const k = useTokens();
   const lang = useLang();
   const label = sittingCopy(lang).next;
+  // A touch moves on at press-in; a press that arrives without one (VoiceOver) moves on at press.
+  const landed = useRef(false);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      onPress={onPress}
+      onPressIn={() => {
+        landed.current = true;
+        onPress();
+      }}
+      onPress={() => {
+        if (!landed.current) onPress();
+        landed.current = false;
+      }}
+      hitSlop={8}
       style={({ pressed }) => [
         styles.next,
         pressed && { backgroundColor: dark ? STILLNESS_INK.edge : k.paper2 },

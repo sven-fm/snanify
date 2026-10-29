@@ -14,6 +14,10 @@ type SnanCopy = {
     settings: string;
     /** Over the next-muhurat card. */
     comingUp: string;
+    /** Once today's snan is done: the headline, the second press as a link, and the share press again. */
+    done: string;
+    sitAgain: string;
+    shareAgain: string;
   };
   /** After the figure when the phone shows the last figure it kept. */
   asOf: string;
@@ -42,6 +46,9 @@ export const SNAN = {
       edit: "Edit your sheet",
       settings: "Settings",
       comingUp: "Coming up for your {river}",
+      done: "Your {river} snan is done.",
+      sitAgain: "Sit again",
+      shareAgain: "Share again",
     },
     asOf: "figure for {date}",
     proof: "{flow}, {n} percentile since 1997",
@@ -66,6 +73,9 @@ export const SNAN = {
       edit: "अपना पत्र बदलिए",
       settings: "सेटिंग्स",
       comingUp: "{river} के लिए अगला मुहूर्त",
+      done: "आज का {river} स्नान हो गया।",
+      sitAgain: "फिर से बैठिए",
+      shareAgain: "फिर से साझा कीजिए",
     },
     asOf: "{date} का आँकड़ा",
     proof: "{flow}, 1997 से प्रतिशतक {n}",
