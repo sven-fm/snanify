@@ -59,10 +59,10 @@ describe("a kept sheet", () => {
     expect(screen.getByText("Drawing your sheet")).toBeTruthy();
   });
 
-  it("says so when the day is not on this phone", async () => {
+  it("points to the shelf when the day is one this phone has not kept", async () => {
     mockDay = "2026-01-01";
     await render(<PatraScreen />);
-    expect(screen.getByText("This morning is not on this phone.")).toBeTruthy();
+    expect(screen.getByText("Every morning this phone keeps waits in Your Patras.")).toBeTruthy();
     expect(screen.queryByLabelText("Share now")).toBeNull();
   });
 

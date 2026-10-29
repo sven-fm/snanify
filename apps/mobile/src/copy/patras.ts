@@ -47,7 +47,7 @@ export const PATRAS = {
       yourWords: "Your sankalp",
       preparing: "Drawing your sheet",
       drawFailed: "Your sheet draws again when you reopen this page.",
-      missing: "This morning is not on this phone.",
+      missing: "Every morning this phone keeps waits in Your Patras.",
     },
   },
   hi: {
@@ -69,7 +69,7 @@ export const PATRAS = {
       yourWords: "आपका संकल्प",
       preparing: "आपका पत्र बन रहा है",
       drawFailed: "यह पृष्ठ दोबारा खोलने पर आपका पत्र फिर बनेगा।",
-      missing: "यह सुबह इस फ़ोन में नहीं है।",
+      missing: "इस फ़ोन की हर सुबह आपके पत्र में रखी है।",
     },
   },
 } satisfies Record<Lang, PatrasCopy>;
