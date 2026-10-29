@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountProvider } from "~/account/auth";
 import { AccountPrompt } from "~/account/prompt";
 import { Launch } from "~/kit/Launch";
+import { useReminderTaps } from "~/reminders/opened";
 import { useReminderSchedule } from "~/reminders/schedule";
 import { useHydrated } from "~/store/hydrated";
 import { setupComplete, useProfile } from "~/store/profile";
@@ -61,6 +62,8 @@ function Root() {
   const insets = useSafeAreaInsets();
   // Every open plans the reminders again, so the phone always holds the nearest sixty.
   useReminderSchedule();
+  // A tapped reminder lands on the Snan tab.
+  useReminderTaps();
   // The first open and the second session are queued, and every open sends what waits.
   useTrackLifecycle();
   // The root view under every screen takes the paper of the scheme, so night stays night between screens.
