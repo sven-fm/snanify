@@ -4,6 +4,7 @@ import type { Lang } from "@/shared/app";
 import { SHARE } from "~/copy/share";
 import { drawEntryImage } from "~/patra/draw";
 import { usePatras, type PatraEntry } from "~/store/patras";
+import { track } from "~/track/track";
 
 /* Share now: the Patra's image and one line with the link, WhatsApp first.
    The share link host is www: iOS Universal Links do not follow redirects. */
@@ -60,6 +61,14 @@ async function shareOnWeb(line: string): Promise<ShareResult> {
  * and the entry is then marked shared.
  */
 export async function sharePatra(entry: PatraEntry, line: string): Promise<ShareResult> {
+  const props = { water: entry.water, morning: entry.morningNo };
+  track("share_pressed", props);
+  const result = await openShare(entry, line);
+  if (result === "completed") track("share_completed", props);
+  return result;
+}
+
+async function openShare(entry: PatraEntry, line: string): Promise<ShareResult> {
   if (Platform.OS === "web") return shareOnWeb(line);
   const Share = require("react-native-share").default as typeof import("react-native-share").default;
   const options = {

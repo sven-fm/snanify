@@ -10,6 +10,7 @@ import { searchCities } from "~/place/search";
 import { setupHref, useSetupMode, useSheet } from "~/setup/sheet";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
+import { trackOnce } from "~/track/track";
 import { Dot, Field, Frame, Label, QuietLink, Small } from "~/ui/Onboarding";
 
 /** The chosen place as a plain line: the bindu, its name, and where it came from. */
@@ -74,12 +75,18 @@ export default function PlaceScreen() {
     }
   };
 
+  const next = () => {
+    // Once per install, however often the person comes back to this screen.
+    if (mode === "first" && place) trackOnce("location_set", { source: place.source });
+    router.push(setupHref(mode, "water"));
+  };
+
   return (
     <Frame
       step="place"
       title={copy.place.title}
       hint={copy.place.hint}
-      press={<Press label={copy.next} disabled={!place} onPress={() => router.push(setupHref(mode, "water"))} />}
+      press={<Press label={copy.next} disabled={!place} onPress={next} />}
     >
       <Label>{copy.place.label}</Label>
       <Field

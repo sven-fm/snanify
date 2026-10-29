@@ -7,6 +7,7 @@ import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
 import { saveEdit, useSetupMode, useSheet } from "~/setup/sheet";
 import { cleanSankalp, useProfile } from "~/store/profile";
+import { trackOnce } from "~/track/track";
 import { Field, Frame, Small } from "~/ui/Onboarding";
 
 /** Which line is chosen: one of the three examples, or the person's own words. */
@@ -29,6 +30,8 @@ export default function SankalpScreen() {
 
   const begin = () => {
     update({ sankalp });
+    const water = useProfile.getState().water;
+    trackOnce("setup_done", water ? { water } : undefined);
     // The guard opens the app on the next render; the sitting goes on top of the Snan tab.
     setTimeout(() => router.push("/sitting"), 0);
   };

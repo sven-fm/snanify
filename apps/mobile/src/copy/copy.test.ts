@@ -6,11 +6,12 @@ import * as reminders from "~/copy/reminders";
 import * as rivers from "~/copy/rivers";
 import * as share from "~/copy/share";
 import * as snan from "~/copy/snan";
+import * as track from "~/copy/track";
 
 /* Every string the app ships from its copy files, in both languages, keeps the
    project's copy rule: no em dash, no middle dot. */
 
-const MODULES = { muhurat, onboarding, patra, patras, reminders, rivers, share, snan };
+const MODULES = { muhurat, onboarding, patra, patras, reminders, rivers, share, snan, track };
 
 function strings(value: unknown, path: string, out: [string, string][]): [string, string][] {
   if (typeof value === "string") out.push([path, value]);

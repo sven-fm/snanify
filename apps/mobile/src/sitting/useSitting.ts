@@ -8,6 +8,7 @@ import { occasionToday } from "~/reminders/plan";
 import { tithiNames } from "~/sitting/tithi";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { useProfile } from "~/store/profile";
+import { flush, track } from "~/track/track";
 
 /* The sitting's clock on the phone. Every change of state goes through the
    shared machine's `step()`; this hook only feeds it one-second ticks, the
@@ -60,6 +61,15 @@ export function useSitting(today: SittingToday): {
   /** The day's occasion, worked out as the sitting opens. The mark only reads it. */
   const occasion = useRef<Record<Lang, string> | null>(null);
 
+  const started = useRef(false);
+
+  // The sitting opened. A remount of the same sitting does not count twice.
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    track("snan_started", { water: todayRef.current.water });
+  }, []);
+
   const running = !left && active && state.phase !== "ready" && state.phase !== "done";
 
   useEffect(() => {
@@ -97,6 +107,8 @@ export function useSitting(today: SittingToday): {
       sankalp: useProfile.getState().sankalp,
     });
     setEntry(made.entry);
+    track("snan_done", { water, morning: made.entry.morningNo });
+    flush().catch((e: unknown) => console.warn("track: not sent", e));
     // The sitting never waits for the sheet: a failure is logged and leaves imageUri null.
     if (made.isNew) drawEntryImage(made.entry).catch((error: unknown) => console.warn("patra: the sheet was not drawn", error));
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});

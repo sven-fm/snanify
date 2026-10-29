@@ -8,6 +8,7 @@ import { MAX_REMINDERS, planReminders, type Reminder } from "~/reminders/plan";
 import { phoneZone } from "~/sitting/useSitting";
 import { useProfile } from "~/store/profile";
 import { useSettings } from "~/store/settings";
+import { trackOnce } from "~/track/track";
 
 /* The reminders on the phone: local notifications from expo-notifications,
    each one a single date. Every run cancels everything and schedules the plan
@@ -54,7 +55,9 @@ export async function remindersAllowed(): Promise<boolean> {
 /** Ask the phone. Only the after-snan screen calls this. */
 export async function askForReminders(): Promise<boolean> {
   if (!native()) return false;
-  return (await Notifications.requestPermissionsAsync()).granted;
+  const granted = (await Notifications.requestPermissionsAsync()).granted;
+  if (granted) trackOnce("reminders_granted");
+  return granted;
 }
 
 /** Plan from what the stores hold now and schedule it, when the phone allows reminders. */

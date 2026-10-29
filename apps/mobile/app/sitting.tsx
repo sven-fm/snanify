@@ -22,6 +22,7 @@ import { useDevice } from "~/store/device";
 import { useProfile } from "~/store/profile";
 import { useSettings } from "~/store/settings";
 import { useTokens } from "~/theme/tokens";
+import { consentDue } from "~/track/consent";
 
 /* The sitting: five parts, three minutes, over the whole screen with no tab
    bar. Nothing to tap but Next, the hold, the share press at the mark and the
@@ -79,6 +80,8 @@ function Sitting({
     leave();
     // After the first mark, the reminders are offered once, on their own screen.
     if (entry && !useSettings.getState().remindersAsked) router.replace("/after-snan");
+    // Also asked here when the reminders were settled before the intake could answer.
+    else if (entry && consentDue()) router.replace("/consent");
     else if (router.canGoBack()) router.back();
     else router.replace("/");
   };

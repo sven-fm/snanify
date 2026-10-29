@@ -14,6 +14,7 @@ import { localDay } from "~/store/day";
 import { useProfile } from "~/store/profile";
 import { useSettings } from "~/store/settings";
 import { FONTS } from "~/theme/fonts";
+import { consentDue } from "~/track/consent";
 import { useTokens } from "~/theme/tokens";
 import { Frame, QuietLink } from "~/ui/Onboarding";
 
@@ -22,7 +23,9 @@ import { Frame, QuietLink } from "~/ui/Onboarding";
    here, and a quiet way past it. */
 
 function leave() {
-  if (router.canGoBack()) router.back();
+  // The consent question follows the reminders, once, where the intake says the law asks it.
+  if (consentDue()) router.replace("/consent");
+  else if (router.canGoBack()) router.back();
   else router.replace("/");
 }
 

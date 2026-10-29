@@ -8,6 +8,7 @@ import { useReminderSchedule } from "~/reminders/schedule";
 import { useHydrated } from "~/store/hydrated";
 import { setupComplete, useProfile } from "~/store/profile";
 import { FONT_FILES } from "~/theme/fonts";
+import { useTrackLifecycle } from "~/track/lifecycle";
 import { useTokens } from "~/theme/tokens";
 
 export { ErrorBoundary } from "expo-router";
@@ -40,6 +41,8 @@ function Root() {
   const ready = useProfile(setupComplete);
   // Every open plans the reminders again, so the phone always holds the nearest sixty.
   useReminderSchedule();
+  // The first open and the second session are queued, and every open sends what waits.
+  useTrackLifecycle();
   const base = scheme === "dark" ? DarkTheme : DefaultTheme;
   const theme = {
     ...base,
@@ -55,6 +58,7 @@ function Root() {
           {/* The sitting owns the screen: no tab bar, and only the cross leaves it. */}
           <Stack.Screen name="sitting" options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }} />
           <Stack.Screen name="after-snan" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="consent" options={{ gestureEnabled: false }} />
           <Stack.Screen name="settings" />
           <Stack.Screen name="upcoming" />
           <Stack.Screen name="river/[slug]" />
