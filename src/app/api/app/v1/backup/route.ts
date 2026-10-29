@@ -13,6 +13,7 @@ export const dynamic = "force-dynamic";
 function handle(request: Request): Promise<Response> | Response {
   const secretKey = process.env.CLERK_APP_SECRET_KEY;
   if (!secretKey) return Response.json({ error: "accounts are off" }, { status: 503 });
+  // authorizedParties and iss go unchecked: the JWKS is this instance's own, keyed on the app's secret, and native tokens may carry no azp.
   const verify = async (token: string) => (await verifyToken(token, { secretKey })).sub || null;
   return handleBackup(request, { db, verify });
 }

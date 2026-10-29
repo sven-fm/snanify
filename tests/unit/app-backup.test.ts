@@ -99,6 +99,28 @@ describe("saveBackup and loadBackup", () => {
     expect(h.del).toHaveBeenCalledWith(first);
   });
 
+  it("keeps every day when two phones on one account save disjoint mornings, the incoming entry winning a shared day", async () => {
+    const db = await freshDb();
+    await saveBackup(db, "user_a", DEVICE, { profile, patras: [patra("2026-10-26"), patra("2026-10-27", false)] });
+    await saveBackup(db, "user_a", DEVICE, { profile, patras: [patra("2026-10-27", true), patra("2026-10-28")] });
+    const back = await loadBackup(db, "user_a");
+    expect(back?.patras.map((p) => [p.day, p.shared])).toEqual([
+      ["2026-10-26", false],
+      ["2026-10-27", true],
+      ["2026-10-28", false],
+    ]);
+  });
+
+  it("links a device once, and never moves another account's device", async () => {
+    const db = await freshDb();
+    await seedDevice(db);
+    await saveBackup(db, "user_a", DEVICE, { profile, patras: [] });
+    await saveBackup(db, "user_b", DEVICE, { profile, patras: [] });
+    expect((await db.select().from(devices).where(eq(devices.id, DEVICE)))[0].accountId).toBe("user_a");
+    await saveBackup(db, "user_a", DEVICE, { profile, patras: [] });
+    expect((await db.select().from(devices).where(eq(devices.id, DEVICE)))[0].accountId).toBe("user_a");
+  });
+
   it("answers null for an account that never saved", async () => {
     const db = await freshDb();
     expect(await loadBackup(db, "user_none")).toBeNull();
@@ -148,6 +170,10 @@ describe("the backup route", () => {
     expect((await handleBackup(req("PUT", "token-a", { ...body, profile: tooMany }), { db, verify })).status).toBe(400);
     expect((await handleBackup(req("PUT", "token-a", { ...body, deviceId: "nope" }), { db, verify })).status).toBe(400);
     expect((await handleBackup(req("PUT", "token-a", { ...body, patras: [{ day: "yesterday" }] }), { db, verify })).status).toBe(400);
+    const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).toString("base64");
+    const refused = await handleBackup(req("PUT", "token-a", { ...body, photo: png }), { db, verify });
+    expect(refused.status).toBe(400);
+    expect(await refused.json()).toEqual({ error: "photo" });
     const big = Buffer.alloc(1024 * 1024 + 1).toString("base64");
     expect((await handleBackup(req("PUT", "token-a", { ...body, photo: big }), { db, verify })).status).toBe(400);
   });

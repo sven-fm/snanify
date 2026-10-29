@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq, isNull, or } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { del, put } from "@vercel/blob";
 import { accounts, backups, devices } from "@/db/app-schema";
@@ -67,6 +67,14 @@ async function removePhoto(url: string): Promise<void> {
   }
 }
 
+/** The stored entries with the incoming ones laid over them by day, oldest day first. The app never deletes a Patra. */
+export function mergeByDay(stored: BackupPatra[], incoming: BackupPatra[]): BackupPatra[] {
+  const byDay = new Map<string, BackupPatra>();
+  for (const e of stored) byDay.set(e.day, e);
+  for (const e of incoming) byDay.set(e.day, e);
+  return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
+}
+
 /** Keep this account's backup: the account row, the device's link to it, the one backup row. */
 export async function saveBackup(db: AnyDb, accountId: string, deviceId: string, body: BackupBody): Promise<void> {
   const before = await db.select({ photoUrl: backups.photoUrl }).from(backups).where(eq(backups.accountId, accountId));
@@ -79,8 +87,15 @@ export async function saveBackup(db: AnyDb, accountId: string, deviceId: string,
   await db.transaction(async (tx) => {
     await tx.insert(accounts).values({ id: accountId }).onConflictDoNothing();
     // The device row may not have reached the intake yet; then there is nothing to link.
-    await tx.update(devices).set({ accountId }).where(eq(devices.id, deviceId));
-    const row = { profile: body.profile, patras: body.patras, photoUrl, updatedAt: new Date() };
+    // A device already linked to another account stays with it.
+    await tx
+      .update(devices)
+      .set({ accountId })
+      .where(and(eq(devices.id, deviceId), or(isNull(devices.accountId), eq(devices.accountId, accountId))));
+    // Two phones on one account each send their own list: the stored days stay, and an incoming day wins.
+    const stored = await tx.select({ patras: backups.patras }).from(backups).where(eq(backups.accountId, accountId)).for("update");
+    const patras = mergeByDay((stored[0]?.patras as BackupPatra[] | undefined) ?? [], body.patras);
+    const row = { profile: body.profile, patras, photoUrl, updatedAt: new Date() };
     await tx
       .insert(backups)
       .values({ accountId, ...row })
@@ -120,6 +135,9 @@ export function parseBackup(json: unknown): (BackupBody & { deviceId: string }) 
   if (json.photo !== undefined && json.photo !== null) {
     if (typeof json.photo !== "string" || !BASE64.test(json.photo)) return "photo";
     if (Buffer.byteLength(json.photo, "base64") > MAX_PHOTO_BYTES) return "photo too large";
+    // Stored public as image/jpeg, so it must be one: a JPEG opens FF D8 FF.
+    const head = Buffer.from(json.photo.slice(0, 8), "base64");
+    if (head[0] !== 0xff || head[1] !== 0xd8 || head[2] !== 0xff) return "photo";
   }
   return json as BackupBody & { deviceId: string };
 }

@@ -1,11 +1,14 @@
 import { backupNow, mergeEntries, restore, setTokenSource } from "~/account/backup";
+import { File } from "expo-file-system";
 import { drawEntryImage } from "~/patra/draw";
+import { forgetPortrait } from "~/photo/portrait";
 import { useAccount } from "~/store/account";
 import { useDevice } from "~/store/device";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { EMPTY_PROFILE, profileOf, useProfile, type Profile } from "~/store/profile";
 
 jest.mock("~/patra/draw", () => ({ drawEntryImage: jest.fn(() => Promise.resolve("file:///drawn.png")) }));
+jest.mock("~/photo/portrait", () => ({ forgetPortrait: jest.fn() }));
 jest.mock("expo-file-system", () => ({
   Paths: { document: { uri: "file:///docs/" } },
   File: Object.assign(
@@ -98,6 +101,23 @@ describe("restore", () => {
     expect(entries[1].imageUri).toBe("file:///mine.png");
     expect(useProfile.getState().names).toEqual(["Meera"]);
     expect((drawEntryImage as jest.Mock).mock.calls.map(([e]) => e.day)).toEqual(["2026-10-27"]);
+  });
+
+  it("keeps the photograph this phone just chose when the backup has none, or its download fails", async () => {
+    for (const [photoUrl, fail] of [[null, false], ["https://blob.test/app/user_a/portrait-abc.jpg", true]] as const) {
+      (forgetPortrait as jest.Mock).mockClear();
+      usePatras.setState({ entries: [] });
+      useProfile.setState({ ...remoteProfile, photoUri: "file:///docs/mine.jpg" });
+      useAccount.setState({ restored: false, photoSent: null });
+      if (fail) (File.downloadFileAsync as jest.Mock).mockRejectedValueOnce(new Error("offline"));
+      answer(200, { profile: remoteProfile, patras: [entry("2026-10-27")], photoUrl });
+      expect(await restore()).toBe("restored");
+      expect(useProfile.getState().photoUri).toBe("file:///docs/mine.jpg");
+      expect(useProfile.getState().names).toEqual(["Asha", "Ravi"]);
+      // The backup lacks it, so the next save sends it.
+      expect(useAccount.getState().photoSent).toBeNull();
+      expect(forgetPortrait).not.toHaveBeenCalled();
+    }
   });
 
   it("leaves the phone as it is when the account holds no backup", async () => {

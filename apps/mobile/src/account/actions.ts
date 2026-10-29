@@ -38,6 +38,15 @@ export type AccountActions = {
 
 type Via = "apple" | "google" | "email";
 
+/** What a door ends with: the session to set active, and whether a sign-up made it. */
+type Outcome = { session: string | null | undefined; fresh: boolean };
+
+/** Apple and Google finish as a sign-in or as a sign-up; only the sign-up made an account. */
+function outcome(r: { createdSessionId: string | null; signUp?: { createdSessionId: string | null } | null }): Outcome {
+  const session = r.createdSessionId;
+  return { session, fresh: !!session && r.signUp?.createdSessionId === session };
+}
+
 const nothing = () => {};
 
 function useNoAccount(): AccountActions {
@@ -64,17 +73,17 @@ function useClerkAccount(): AccountActions {
   const [address, setAddress] = useState("");
   const [mode, setMode] = useState<"signIn" | "signUp">("signIn");
 
-  /** Run one door. A session made is a session set active and an account_made counted. */
+  /** Run one door. A session made is set active; an account made is counted as account_made. */
   const attempt = useCallback(
-    (via: Via, run: () => Promise<string | null | undefined>) => {
+    (via: Via, run: () => Promise<Outcome>) => {
       if (busy) return;
       setBusy(true);
       setFailed(false);
       run()
-        .then(async (session) => {
+        .then(async ({ session, fresh }) => {
           if (!session || !setActive) return;
           await setActive({ session });
-          track("account_made", { via });
+          if (fresh) track("account_made", { via });
         })
         .catch((e: unknown) => {
           console.warn("account: sign-in stopped", e);
@@ -88,8 +97,7 @@ function useClerkAccount(): AccountActions {
   const google = useCallback(
     () =>
       attempt("google", async () => {
-        const r = await startSSOFlow({ strategy: "oauth_google", redirectUrl: AuthSession.makeRedirectUri() });
-        return r.createdSessionId;
+        return outcome(await startSSOFlow({ strategy: "oauth_google", redirectUrl: AuthSession.makeRedirectUri() }));
       }),
     [attempt, startSSOFlow],
   );
@@ -98,9 +106,8 @@ function useClerkAccount(): AccountActions {
     () =>
       attempt("apple", async () => {
         // iOS asks Apple natively; elsewhere Apple signs in through the browser.
-        if (Platform.OS === "ios") return (await startAppleAuthenticationFlow()).createdSessionId;
-        const r = await startSSOFlow({ strategy: "oauth_apple", redirectUrl: AuthSession.makeRedirectUri() });
-        return r.createdSessionId;
+        if (Platform.OS === "ios") return outcome(await startAppleAuthenticationFlow());
+        return outcome(await startSSOFlow({ strategy: "oauth_apple", redirectUrl: AuthSession.makeRedirectUri() }));
       }),
     [attempt, startAppleAuthenticationFlow, startSSOFlow],
   );
@@ -125,7 +132,7 @@ function useClerkAccount(): AccountActions {
         }
         setAddress(email);
         setStage("code");
-        return null;
+        return { session: null, fresh: false };
       });
     },
     [attempt, signIn, signUp, signInLoaded, signUpLoaded],
@@ -142,7 +149,7 @@ function useClerkAccount(): AccountActions {
             : await signUp.attemptEmailAddressVerification({ code });
         if (r.status !== "complete") throw new Error(`email code: ${r.status}`);
         setStage("closed");
-        return r.createdSessionId;
+        return { session: r.createdSessionId, fresh: mode === "signUp" };
       });
     },
     [attempt, mode, signIn, signUp, signInLoaded, signUpLoaded],

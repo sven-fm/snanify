@@ -114,12 +114,13 @@ export async function restore(): Promise<RestoreOutcome> {
   usePatras.setState({ entries: merged });
 
   if (phone.length === 0 && remote.profile) {
-    const photoUri = remote.photoUrl ? await fetchPhoto(remote.photoUrl) : null;
+    const fetched = remote.photoUrl ? await fetchPhoto(remote.photoUrl) : null;
     const before = useProfile.getState().photoUri;
-    useProfile.getState().update({ ...profileOf(remote.profile), photoUri });
-    if (before !== photoUri) forgetPortrait(before);
-    // The photograph on the phone is the one the backup holds.
-    useAccount.getState().setPhotoSent(photoUri);
+    // With no photograph to bring, the one this phone chose stays, and the next save sends it.
+    useProfile.getState().update({ ...profileOf(remote.profile), photoUri: fetched ?? before });
+    if (fetched && before !== fetched) forgetPortrait(before);
+    // The photograph the backup holds, when it came down.
+    useAccount.getState().setPhotoSent(fetched);
   }
   useAccount.getState().markRestored();
 
