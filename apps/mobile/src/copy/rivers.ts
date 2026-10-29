@@ -1,6 +1,7 @@
 import { flowContent, ordinal, type Lang } from "@/shared/app";
 import type { AppWater } from "@/lib/app-rivers";
 import { shortDate } from "~/copy/snan";
+import type { RiverReading } from "~/rivers/feed";
 
 /* The Rivers tab and a river's screen. The state words and the figure line come
    from snan.ts (readingWords), the site's own flow words; this file holds only
@@ -91,4 +92,14 @@ export function flowLabel(reading: AppWater["reading"], offline: boolean, lang: 
   const c = RIVERS_COPY[lang].river;
   if (reading.kind === "normal") return c.flowUsual;
   return offline ? c.flowOn.replace("{date}", shortDate(reading.modelledFor, lang)) : c.flowToday;
+}
+
+/**
+ * A water's state as a choice in setup shows it: today's word while the feed
+ * holds today's figure, else the usual-flow line, which claims nothing about today.
+ */
+export function waterWord(found: RiverReading, lang: Lang): { text: string; today: boolean } {
+  const words = flowContent[lang];
+  if (found.offline || found.reading.kind === "normal") return { text: words.stateMedian, today: false };
+  return { text: words.word[found.reading.band], today: true };
 }

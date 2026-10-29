@@ -33,3 +33,27 @@ export function placeFromGps(lat: number, lon: number, lang: Lang = "en"): NonNu
 export function placeFromCity(city: City, lang: Lang): NonNullable<Profile["place"]> {
   return { lat: city.lat, lon: city.lon, label: city.name[lang], source: "city", citySlug: city.slug };
 }
+
+type Place = Profile["place"];
+
+/** Whether a listed city is the chosen place: picked from the search, or a GPS fix that took its name. */
+export function chosenCity(place: Place, city: City): boolean {
+  return place?.citySlug === city.slug;
+}
+
+/** Whether the chosen place needs its own line, because the list on screen does not show it. */
+export function placeLine(place: Place, shown: readonly City[]): boolean {
+  return place !== null && !shown.some((city) => chosenCity(place, city));
+}
+
+/**
+ * The place's name in the language the app speaks now. A listed city is named
+ * from the list; a far fix is "your location"; only a city the list has lost
+ * falls back to the label kept at setup.
+ */
+export function placeLabel(place: NonNullable<Place>, lang: Lang): string {
+  const city = place.citySlug ? CITIES.find((c) => c.slug === place.citySlug) : undefined;
+  if (city) return city.name[lang];
+  if (place.source === "gps") return ONBOARDING[lang].place.yourLocation;
+  return place.label;
+}

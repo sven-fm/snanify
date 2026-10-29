@@ -21,6 +21,7 @@ const SINK_DOWN = 70;
 const SINK_UP = 120;
 /** White type on the sindoor face, the same in both schemes. */
 const ON_SINDOOR = "#ffffff";
+const DEVANAGARI = /[\u0900-\u097F]/;
 
 export type PressVariant = "primary" | "share" | "choice";
 
@@ -32,7 +33,9 @@ export function Press({
   icon,
   leadingIcon,
   disabled = false,
+  children,
 }: {
+  /** The accessible name, and the face's text unless `children` draws the face. */
   label: string;
   onPress: () => void;
   variant?: PressVariant;
@@ -43,6 +46,8 @@ export function Press({
   /** Drawn at the left, before the label. */
   leadingIcon?: ReactNode;
   disabled?: boolean;
+  /** A face of its own, flush to the walls (a choice with a picture), given the ink it sits in. */
+  children?: (ink: string) => ReactNode;
 }) {
   const k = useTokens();
   const still = useReducedMotion();
@@ -70,6 +75,8 @@ export function Press({
 
   const face = held || variant === "primary" ? k.sindoor : variant === "share" ? k.marigold : k.paper;
   const ink = held || variant === "primary" ? ON_SINDOOR : variant === "share" ? k.onMarigold : k.ink;
+  // Devanagari needs its own leading, whichever edition the label sits in.
+  const deva = DEVANAGARI.test(label);
   const trailing = icon ?? (variant === "primary" ? <Text style={[styles.label, { color: ink }]}>→</Text> : null);
 
   return (
@@ -99,15 +106,21 @@ export function Press({
         testID="press-face"
         style={[
           styles.face,
-          choice ? styles.faceChoice : styles.facePrimary,
+          children ? styles.faceFlush : choice ? styles.faceChoice : styles.facePrimary,
           leadingIcon && !trailing ? styles.faceLead : null,
           { backgroundColor: face, borderColor: k.ink },
           faceStyle,
         ]}
       >
-        {leadingIcon ? <View style={styles.trailing}>{leadingIcon}</View> : null}
-        <Text style={[styles.label, { color: ink }, choice && styles.labelChoice]}>{label}</Text>
-        {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
+        {children ? (
+          children(ink)
+        ) : (
+          <>
+            {leadingIcon ? <View style={styles.trailing}>{leadingIcon}</View> : null}
+            <Text style={[styles.label, { color: ink }, choice && styles.labelChoice, deva && styles.labelDeva]}>{label}</Text>
+            {trailing ? <View style={styles.trailing}>{trailing}</View> : null}
+          </>
+        )}
       </Animated.View>
     </Pressable>
   );
@@ -125,9 +138,11 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
   faceLead: { justifyContent: "flex-start" },
+  faceFlush: { alignItems: "stretch", justifyContent: "flex-start", gap: 0 },
   facePrimary: { minHeight: 56, paddingVertical: 14, paddingHorizontal: 16 },
   faceChoice: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 14 },
   label: { flexShrink: 1, fontFamily: FONTS.textBold, fontSize: 16, lineHeight: 21 },
   labelChoice: { fontSize: 15, lineHeight: 20 },
+  labelDeva: { lineHeight: 26 },
   trailing: { flexShrink: 0 },
 });

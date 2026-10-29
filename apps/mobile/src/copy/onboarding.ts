@@ -1,4 +1,5 @@
 import type { Lang } from "@/shared/app";
+import type { SetupStep } from "~/setup/sheet";
 
 /* First open: the place, the water, the sheet, the sankalp. One press a screen.
    Where the website's setup (src/content/setup.ts) already has the line, the
@@ -6,6 +7,10 @@ import type { Lang } from "@/shared/app";
 
 type OnboardingCopy = {
   next: string;
+  /** The step line at the top, one short word a step, in the order the screens come. */
+  steps: Record<SetupStep, string>;
+  /** The step line read aloud: "Step 2 of 4: Water". */
+  stepOf: string;
   place: {
     title: string;
     hint: string;
@@ -19,6 +24,8 @@ type OnboardingCopy = {
     nearest: string;
     /** The label for a fix far from every listed city. */
     yourLocation: string;
+    /** Under the chosen place when it came from the phone's location. */
+    fromLocation: string;
   };
   sheet: { title: string; addPhoto: string; photoFailed: string };
   sankalp: { title: string; writeOwn: string; begin: string };
@@ -27,6 +34,8 @@ type OnboardingCopy = {
 export const ONBOARDING = {
   en: {
     next: "Next",
+    steps: { place: "City", water: "Water", sheet: "Sheet", sankalp: "Sankalp" },
+    stepOf: "Step {n} of {total}: {step}",
     place: {
       title: "Where do you live?",
       hint: "Your sunrise and muhurat times come from here.",
@@ -37,6 +46,7 @@ export const ONBOARDING = {
       typeInstead: "Type your city here.",
       nearest: "Try the nearest big city.",
       yourLocation: "Your location",
+      fromLocation: "From your location",
     },
     sheet: {
       title: "Your sheet",
@@ -47,22 +57,25 @@ export const ONBOARDING = {
   },
   hi: {
     next: "आगे",
+    steps: { place: "शहर", water: "जल", sheet: "पत्र", sankalp: "संकल्प" },
+    stepOf: "{total} में से चरण {n}: {step}",
     place: {
       title: "आप कहाँ रहते हैं?",
       hint: "सूर्योदय और मुहूर्त का समय इसी जगह से आता है।",
       label: "आपका शहर",
       placeholder: "अपना शहर लिखिए",
-      useLocation: "मेरा स्थान लीजिए",
-      locating: "आपका स्थान ढूँढ रहे हैं",
+      useLocation: "मेरी लोकेशन इस्तेमाल कीजिए",
+      locating: "आपकी लोकेशन ढूँढ रहे हैं",
       typeInstead: "अपना शहर यहाँ लिखिए।",
       nearest: "पास का कोई बड़ा शहर लिखिए।",
       yourLocation: "आपका स्थान",
+      fromLocation: "आपकी लोकेशन से",
     },
     sheet: {
       title: "आपका पत्र",
       addPhoto: "फ़ोटो जोड़िए",
       photoFailed: "कोई दूसरी फ़ोटो चुनिए।",
     },
-    sankalp: { title: "आपका संकल्प", writeOwn: "या अपना लिखिए", begin: "शुरू कीजिए" },
+    sankalp: { title: "आपका संकल्प", writeOwn: "या अपने शब्दों में लिखिए", begin: "शुरू कीजिए" },
   },
 } satisfies Record<Lang, OnboardingCopy>;

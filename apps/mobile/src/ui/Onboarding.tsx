@@ -1,5 +1,7 @@
-import { forwardRef, useState, type ReactNode } from "react";
+import { useIsFocused } from "expo-router";
+import { forwardRef, useEffect, useState, type ReactNode } from "react";
 import {
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -7,26 +9,100 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
   type TextInputInstance,
   type TextInputProps,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Capitals } from "~/kit/Capitals";
+import Svg, { Circle } from "react-native-svg";
+import { ONBOARDING } from "~/copy/onboarding";
 import { useLang } from "~/i18n/lang";
+import { Capitals } from "~/kit/Capitals";
+import { River } from "~/kit/River";
+import { SETUP_STEPS, type SetupStep } from "~/setup/sheet";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
-/* The frame every first-open screen shares: one column, the headline in tight
-   capitals, a short hint, the fields, and the one press at the foot where the
-   thumb rests. See DESIGNSYSTEM.md, "/begin, sign-in and setup". */
+/* The frame the setup screens and the after-snan screen share: the step line
+   (setup only), one column, the headline in tight capitals, a short hint, the
+   fields, the one press, and the river below it, as on the Snan tab. The river
+   takes whatever height the fields leave, so a short screen has no empty half;
+   a long one scrolls over a low river. The river steps aside while the keyboard
+   is up. See DESIGNSYSTEM.md, "/begin, sign-in and setup". */
+
+/** The open ring of a step still ahead, as the site's step line draws it. */
+function Ring({ color }: { color: string }) {
+  return (
+    <Svg width={9} height={9} viewBox="0 0 10 10">
+      <Circle cx={5} cy={5} r={4.25} fill="none" stroke={color} strokeWidth={1.5} />
+    </Svg>
+  );
+}
+
+/** A filled dot: the bindu on the step in hand, smaller and in ink on the steps behind. */
+export function Dot({ color, size = 10 }: { color: string; size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 10 10">
+      <Circle cx={5} cy={5} r={5} fill={color} />
+    </Svg>
+  );
+}
+
+/** The site's step line with the app's four steps: the bindu on this one, rings ahead, ink dots behind. */
+export function StepLine({ step }: { step: SetupStep }) {
+  const k = useTokens();
+  const lang = useLang();
+  const copy = ONBOARDING[lang];
+  const here = SETUP_STEPS.indexOf(step);
+  const said = copy.stepOf
+    .replace("{n}", String(here + 1))
+    .replace("{total}", String(SETUP_STEPS.length))
+    .replace("{step}", copy.steps[step]);
+  return (
+    <View accessible accessibilityLabel={said} style={styles.steps}>
+      {SETUP_STEPS.map((s, i) => (
+        <View key={s} style={styles.step}>
+          {i === here ? <Dot color={k.sindoor} /> : i < here ? <Dot color={k.ink} size={7} /> : <Ring color={k.ink2} />}
+          <Text
+            style={[
+              styles.stepText,
+              lang === "hi" && styles.stepTextDeva,
+              { color: i === here ? k.ink : k.ink2 },
+              i === here && styles.stepHere,
+            ]}
+          >
+            {copy.steps[s]}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Whether the on-screen keyboard is up. Always false where there is none. */
+function useKeyboardUp(): boolean {
+  const [up, setUp] = useState(false);
+  useEffect(() => {
+    const show = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow", () => setUp(true));
+    const hide = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide", () => setUp(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return up;
+}
 
 export function Frame({
+  step,
   title,
   hint,
   children,
   press,
 }: {
+  /** The setup step this screen is; the step line shows only on the four setup screens. */
+  step?: SetupStep;
   title: string;
   hint?: string;
   children: ReactNode;
@@ -34,6 +110,16 @@ export function Frame({
 }) {
   const k = useTokens();
   const insets = useSafeAreaInsets();
+  const focused = useIsFocused();
+  const typing = useKeyboardUp();
+  const { height } = useWindowDimensions();
+  // The river takes what the fields leave, and at least this much: less on a short phone.
+  const least = (height < 800 ? 72 : 96) + insets.bottom;
+  const [river, setRiver] = useState(0);
+  // The rule over the press shows only while the fields run on under it.
+  const [view, setView] = useState(0);
+  const [content, setContent] = useState(0);
+  const overflows = content > view + 1;
 
   return (
     <KeyboardAvoidingView
@@ -41,14 +127,25 @@ export function Frame({
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
+        style={typing ? styles.fill : styles.fit}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[styles.column, { paddingTop: insets.top + 24 }]}
+        onLayout={(e) => setView(e.nativeEvent.layout.height)}
+        onContentSizeChange={(_, h) => setContent(h)}
+        contentContainerStyle={[styles.column, { paddingTop: insets.top + 16 }]}
       >
+        {step ? <StepLine step={step} /> : null}
         <Capitals size={32}>{title}</Capitals>
         {hint ? <Small>{hint}</Small> : null}
         <View style={styles.body}>{children}</View>
       </ScrollView>
-      <View style={[styles.foot, { paddingBottom: insets.bottom + 16, borderTopColor: k.rule }]}>{press}</View>
+      <View style={[styles.foot, { borderTopColor: overflows ? k.rule : "transparent" }, typing && styles.footTyping]}>
+        {press}
+      </View>
+      {typing ? null : (
+        <View style={[styles.river, { minHeight: least }]} onLayout={(e) => setRiver(Math.round(e.nativeEvent.layout.height))}>
+          {focused && river > 0 ? <River height={river} /> : null}
+        </View>
+      )}
     </KeyboardAvoidingView>
   );
 }
@@ -107,9 +204,18 @@ export function QuietLink({ label, onPress, disabled }: { label: string; onPress
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  column: { paddingHorizontal: 16, paddingBottom: 24, width: "100%", maxWidth: 448, alignSelf: "center", gap: 10 },
-  body: { marginTop: 14, gap: 12 },
-  foot: { paddingTop: 12, paddingHorizontal: 16, borderTopWidth: 1, width: "100%", maxWidth: 448, alignSelf: "center" },
+  fit: { flexGrow: 0, flexShrink: 1 },
+  fill: { flexGrow: 1, flexShrink: 1 },
+  river: { flex: 1, marginTop: 28 },
+  footTyping: { paddingBottom: 12 },
+  column: { paddingHorizontal: 16, paddingBottom: 24, width: "100%", maxWidth: 448, alignSelf: "center", gap: 8 },
+  steps: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 4, marginBottom: 16 },
+  step: { flexDirection: "row", alignItems: "center", gap: 6 },
+  stepText: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20 },
+  stepTextDeva: { lineHeight: 24 },
+  stepHere: { fontFamily: FONTS.textBold },
+  body: { marginTop: 16, gap: 12 },
+  foot: { paddingTop: 12, paddingBottom: 16, paddingHorizontal: 16, borderTopWidth: 1, width: "100%", maxWidth: 448, alignSelf: "center" },
   label: { fontFamily: FONTS.textBold, fontSize: 15, lineHeight: 22, marginTop: 8 },
   small: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20 },
   smallDeva: { lineHeight: 24 },

@@ -60,7 +60,7 @@ export default function SheetScreen() {
   };
 
   return (
-    <Frame title={copy.sheet.title} press={<Press label={copy.next} disabled={!ready} onPress={next} />}>
+    <Frame step="sheet" title={copy.sheet.title} press={<Press label={copy.next} disabled={!ready} onPress={next} />}>
       <Label>{setup.prayer.label}</Label>
       {prayers.map((p) => (
         <Press

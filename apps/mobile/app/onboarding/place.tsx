@@ -1,14 +1,33 @@
 import * as Location from "expo-location";
 import { router } from "expo-router";
 import { useMemo, useRef, useState } from "react";
-import type { TextInputInstance } from "react-native";
+import { StyleSheet, Text, View, type TextInputInstance } from "react-native";
 import { ONBOARDING } from "~/copy/onboarding";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
-import { placeFromCity, placeFromGps } from "~/place/nearest";
+import { chosenCity, placeFromCity, placeFromGps, placeLabel, placeLine } from "~/place/nearest";
 import { searchCities } from "~/place/search";
 import { setupHref, useSetupMode, useSheet } from "~/setup/sheet";
-import { Field, Frame, Label, QuietLink, Small } from "~/ui/Onboarding";
+import { FONTS } from "~/theme/fonts";
+import { useTokens } from "~/theme/tokens";
+import { Dot, Field, Frame, Label, QuietLink, Small } from "~/ui/Onboarding";
+
+/** The chosen place as a plain line: the bindu, its name, and where it came from. */
+function Chosen({ name, sub }: { name: string; sub?: string }) {
+  const k = useTokens();
+  const hi = useLang() === "hi";
+  return (
+    <View style={styles.chosen} accessibilityRole="text">
+      <View style={styles.bindu}>
+        <Dot color={k.sindoor} />
+      </View>
+      <View style={styles.chosenText}>
+        <Text style={[styles.name, hi && styles.nameDeva, { color: k.ink }]}>{name}</Text>
+        {sub ? <Small>{sub}</Small> : null}
+      </View>
+    </View>
+  );
+}
 
 /** A fix that takes longer than this gives way to the search field. */
 const FIX_TIMEOUT_MS = 15_000;
@@ -57,6 +76,7 @@ export default function PlaceScreen() {
 
   return (
     <Frame
+      step="place"
       title={copy.place.title}
       hint={copy.place.hint}
       press={<Press label={copy.next} disabled={!place} onPress={() => router.push(setupHref(mode, "water"))} />}
@@ -78,13 +98,14 @@ export default function PlaceScreen() {
         <Press
           key={city.slug}
           variant="choice"
-          chosen={place?.citySlug === city.slug && place.source === "city"}
+          chosen={chosenCity(place, city)}
           label={[city.name[lang], city.region?.[lang] ?? city.country[lang]].join(", ")}
-          onPress={() => update({ place: placeFromCity(city, lang) })}
+          // A fix that already took this city's name keeps its own, closer coordinates.
+          onPress={() => (chosenCity(place, city) ? undefined : update({ place: placeFromCity(city, lang) }))}
         />
       ))}
-      {place && !results.some((c) => c.slug === place.citySlug && place.source === "city") ? (
-        <Press variant="choice" chosen label={place.label} onPress={() => {}} />
+      {place && placeLine(place, results) ? (
+        <Chosen name={placeLabel(place, lang)} sub={place.source === "gps" ? copy.place.fromLocation : undefined} />
       ) : null}
       <QuietLink
         label={locating ? copy.place.locating : copy.place.useLocation}
@@ -94,3 +115,11 @@ export default function PlaceScreen() {
     </Frame>
   );
 }
+
+const styles = StyleSheet.create({
+  chosen: { flexDirection: "row", gap: 12, minHeight: 44, alignItems: "flex-start", paddingTop: 4 },
+  bindu: { height: 26, justifyContent: "center" },
+  chosenText: { flexShrink: 1 },
+  name: { fontFamily: FONTS.displayBold, fontSize: 20, lineHeight: 26 },
+  nameDeva: { lineHeight: 32 },
+});

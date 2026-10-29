@@ -7,6 +7,7 @@ import { fill } from "~/copy/reminders";
 import { MUHURAT } from "~/copy/muhurat";
 import { TABS } from "~/i18n/copy";
 import { t, useLang } from "~/i18n/lang";
+import { placeLabel } from "~/place/nearest";
 import { Capitals } from "~/kit/Capitals";
 import { Toggle } from "~/kit/Toggle";
 import { useDeferred } from "~/reminders/deferred";
@@ -103,7 +104,7 @@ export default function MuhuratScreen() {
     <View style={[styles.screen, { backgroundColor: k.paper }]}>
       <ScrollView contentContainerStyle={[styles.column, { paddingTop: insets.top + 24, paddingBottom: 24 }]}>
         <Capitals size={36}>{t(TABS, lang).muhurat}</Capitals>
-        <Text style={[styles.intro, hi && styles.subDeva, { color: k.ink2 }]}>{fill(copy.intro, { city: place.label })}</Text>
+        <Text style={[styles.intro, hi && styles.subDeva, { color: k.ink2 }]}>{fill(copy.intro, { city: placeLabel(place, lang) })}</Text>
 
         {occasion ? <NextCard river={ghat.river[lang]} occasion={occasion} onPress={() => router.push("/upcoming")} /> : null}
 

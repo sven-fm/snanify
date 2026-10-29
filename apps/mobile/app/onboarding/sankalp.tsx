@@ -39,6 +39,7 @@ export default function SankalpScreen() {
 
   return (
     <Frame
+      step="sankalp"
       title={copy.sankalp.title}
       hint={setup.hint}
       press={

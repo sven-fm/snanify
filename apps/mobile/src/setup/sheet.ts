@@ -35,6 +35,9 @@ export function useSheet<T>(selector: (s: SheetStore) => T): T {
 
 export type SetupStep = "place" | "water" | "sheet" | "sankalp";
 
+/** The steps in the order the screens come. */
+export const SETUP_STEPS: readonly SetupStep[] = ["place", "water", "sheet", "sankalp"];
+
 const HREF = {
   first: { place: "/onboarding/place", water: "/onboarding/water", sheet: "/onboarding/sheet", sankalp: "/onboarding/sankalp" },
   edit: { place: "/edit/place", water: "/edit/water", sheet: "/edit/sheet", sankalp: "/edit/sankalp" },
