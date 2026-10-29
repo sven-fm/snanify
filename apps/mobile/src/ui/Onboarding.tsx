@@ -27,8 +27,8 @@ import { useTokens } from "~/theme/tokens";
 /* The frame the setup screens and the after-snan screen share: the step line
    (setup only), one column, the headline in tight capitals, a short hint, the
    fields, the one press, and the river below it, as on the Snan tab. The river
-   takes whatever height the fields leave, so a short screen has no empty half;
-   a long one scrolls over a low river. The river steps aside while the keyboard
+   takes the height the fields leave, up to its full height, so a short screen
+   has no empty half; a long one scrolls over a low river. The river steps aside while the keyboard
    is up. See DESIGNSYSTEM.md, "/begin, sign-in and setup". */
 
 /** The open ring of a step still ahead, as the site's step line draws it. */
@@ -138,6 +138,7 @@ export function Frame({
         {hint ? <Small>{hint}</Small> : null}
         <View style={styles.body}>{children}</View>
       </ScrollView>
+      {typing ? null : <View style={styles.give} />}
       <View style={[styles.foot, { borderTopColor: overflows ? k.rule : "transparent" }, typing && styles.footTyping]}>
         {press}
       </View>
@@ -206,7 +207,9 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   fit: { flexGrow: 0, flexShrink: 1 },
   fill: { flexGrow: 1, flexShrink: 1 },
-  river: { flex: 1, marginTop: 28 },
+  // What the fields leave goes to the river first, up to its full height, and the rest above the press.
+  give: { flexGrow: 1 },
+  river: { flexGrow: 4, maxHeight: 320, marginTop: 28 },
   footTyping: { paddingBottom: 12 },
   column: { paddingHorizontal: 16, paddingBottom: 24, width: "100%", maxWidth: 448, alignSelf: "center", gap: 8 },
   steps: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 4, marginBottom: 16 },

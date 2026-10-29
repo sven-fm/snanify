@@ -117,7 +117,8 @@ export default function SnanScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  column: { flexGrow: 1, paddingHorizontal: 16, paddingBottom: 12, width: "100%", maxWidth: 448, alignSelf: "center" },
+  // The bottom clears the sun, which stands above the river's horizon.
+  column: { flexGrow: 1, paddingHorizontal: 16, paddingBottom: 32, width: "100%", maxWidth: 448, alignSelf: "center" },
   top: { flexDirection: "row", justifyContent: "flex-end" },
   gear: { width: 44, height: 44, alignItems: "center", justifyContent: "center", marginRight: -10 },
   small: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20 },
