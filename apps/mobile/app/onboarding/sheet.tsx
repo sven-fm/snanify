@@ -7,7 +7,7 @@ import { ONBOARDING } from "~/copy/onboarding";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
 import { cropPortrait } from "~/photo/portrait";
-import { releasePhoto, setupHref, useSetupMode, useSheet } from "~/setup/sheet";
+import { photoChanged, releasePhoto, setupHref, useSetupMode, useSheet } from "~/setup/sheet";
 import { keptUri } from "~/store/kept";
 import { cleanNames } from "~/store/profile";
 import { useTokens } from "~/theme/tokens";
@@ -43,6 +43,7 @@ export default function SheetScreen() {
       const kept = await cropPortrait(picked.assets[0].uri);
       releasePhoto(mode, photoUri);
       update({ photoUri: kept });
+      photoChanged(mode);
     } catch {
       setPhotoFailed(true);
     } finally {
@@ -53,6 +54,7 @@ export default function SheetScreen() {
   const removePhoto = () => {
     releasePhoto(mode, photoUri);
     update({ photoUri: null });
+    photoChanged(mode);
   };
 
   const next = () => {

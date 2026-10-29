@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { create } from "zustand";
+import { backupNow } from "~/account/backup";
 import { forgetPortrait } from "~/photo/portrait";
 import { cleanPatch, EMPTY_PROFILE, profileOf, setupComplete, useProfile, type Profile } from "~/store/profile";
 
@@ -7,7 +8,16 @@ import { cleanPatch, EMPTY_PROFILE, profileOf, setupComplete, useProfile, type P
    into the profile, which completes setup on Begin. From the Snan tab they edit
    a draft: the stored profile is the gate to the whole app (setupComplete), so
    it changes only when the draft is complete and the person saves. Leaving the
-   edit leaves the profile exactly as it was. */
+   edit leaves the profile exactly as it was.
+
+   A change to the stored profile goes to the account at once (backupNow
+   answers "signed-out" and sends nothing while nobody is signed in), so a
+   second phone sees it before the next open. */
+
+/** The stored profile changed: send it to the account. */
+function saveToAccount(): void {
+  backupNow().catch((e: unknown) => console.warn("account: the sheet is still on the phone", e));
+}
 
 export type SetupMode = "first" | "edit";
 
@@ -74,7 +84,13 @@ export function saveEdit(sankalp: string): boolean {
   useProfile.getState().update(next);
   if (was && was !== next.photoUri) forgetPortrait(was);
   useDraft.setState({ ...EMPTY_PROFILE });
+  saveToAccount();
   return true;
+}
+
+/** A photograph was chosen or removed. On first open that is the stored profile, so it goes to the account now; an edit sends it on save. */
+export function photoChanged(mode: SetupMode): void {
+  if (mode === "first") saveToAccount();
 }
 
 /** Leaves an edit unsaved: a photograph chosen in it goes, the profile stays. */

@@ -1,7 +1,10 @@
 const mockForget = jest.fn();
 jest.mock("~/photo/portrait", () => ({ forgetPortrait: (uri: string | null) => mockForget(uri) }));
 
-import { beginEdit, discardEdit, releasePhoto, saveEdit, useDraft } from "~/setup/sheet";
+const mockBackup = jest.fn(() => Promise.resolve("saved"));
+jest.mock("~/account/backup", () => ({ backupNow: () => mockBackup() }));
+
+import { beginEdit, discardEdit, photoChanged, releasePhoto, saveEdit, useDraft } from "~/setup/sheet";
 import { profileOf, setupComplete, useProfile, type Profile } from "~/store/profile";
 
 const FULL: Profile = {
@@ -15,8 +18,27 @@ const FULL: Profile = {
 
 beforeEach(() => {
   mockForget.mockClear();
+  mockBackup.mockClear();
   useProfile.setState({ ...FULL });
   beginEdit();
+});
+
+describe("the sheet reaching the backup", () => {
+  it("saves to the account as soon as an edit is saved, and not for a refused one", () => {
+    useDraft.getState().update({ names: [] });
+    expect(saveEdit("New words")).toBe(false);
+    expect(mockBackup).not.toHaveBeenCalled();
+    beginEdit();
+    expect(saveEdit("New words")).toBe(true);
+    expect(mockBackup).toHaveBeenCalledTimes(1);
+  });
+
+  it("saves a photograph changed on first open at once; in an edit it waits for the save", () => {
+    photoChanged("first");
+    expect(mockBackup).toHaveBeenCalledTimes(1);
+    photoChanged("edit");
+    expect(mockBackup).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("editing the sheet", () => {
