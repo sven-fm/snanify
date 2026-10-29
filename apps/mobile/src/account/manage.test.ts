@@ -43,7 +43,7 @@ beforeEach(() => {
   mockClerk.email = "asha@example.com";
   usePatras.setState({ entries: [entry] });
   useProfile.setState({ ...EMPTY_PROFILE, names: ["Asha"] });
-  useAccount.setState({ accountId: "user_a", restored: true, photoSent: "file:///docs/portrait.jpg", promptSeen: true });
+  useAccount.setState({ accountId: "user_a", restored: true, photoSent: "file:///docs/portrait.jpg", promptSeen: true, deleting: false });
   (deleteBackup as jest.Mock).mockImplementation(async () => {
     order.push("server");
     return true;
@@ -78,6 +78,7 @@ describe("the signed-in account", () => {
     expect(done).toBe(true);
     expect(order).toEqual(["server", "user.delete", "signOut"]);
     expect(useAccount.getState().accountId).toBeNull();
+    expect(useAccount.getState().deleting).toBe(false);
     expect(usePatras.getState().entries).toEqual([entry]);
     expect(view.result.current.failed).toBe(false);
   });
@@ -94,6 +95,7 @@ describe("the signed-in account", () => {
     expect(mockClerk.signOut).not.toHaveBeenCalled();
     expect(useAccount.getState().accountId).toBe("user_a");
     expect(useAccount.getState().restored).toBe(true);
+    expect(useAccount.getState().deleting).toBe(false);
     expect(view.result.current.failed).toBe(true);
     expect(view.result.current.busy).toBe(false);
   });
@@ -111,6 +113,9 @@ describe("the signed-in account", () => {
     expect(view.result.current.failed).toBe(true);
     // The server copy is gone: a save before the retry reads first, and finds nothing to merge.
     expect(useAccount.getState().restored).toBe(false);
+    expect(useAccount.getState().deleting).toBe(true);
+    await act(async () => view.result.current.keep());
+    expect(useAccount.getState().deleting).toBe(false);
     warn.mockRestore();
   });
 });

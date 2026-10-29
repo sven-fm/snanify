@@ -111,7 +111,8 @@ export async function restore(): Promise<RestoreOutcome> {
   const res = await call("GET", bearer);
   if (!res) return "retry";
   if (res.status === 404) {
-    useAccount.getState().markRestored();
+    // A backup deleted a moment ago is no backup to build on yet.
+    if (!useAccount.getState().deleting) useAccount.getState().markRestored();
     return "none";
   }
   if (!res.ok) return "retry";
@@ -153,11 +154,13 @@ async function photoField(photoUri: string | null): Promise<string | null | unde
   }
 }
 
-export type BackupOutcome = "saved" | "signed-out" | "retry";
+export type BackupOutcome = "saved" | "signed-out" | "retry" | "deleting";
 
 async function send(): Promise<BackupOutcome> {
   const bearer = await token();
   if (!bearer) return "signed-out";
+  // Mid-delete, a save would bring back the rows just deleted.
+  if (useAccount.getState().deleting) return "deleting";
   // A save before the backup is read would replace mornings this phone has never seen.
   if (!useAccount.getState().restored && (await restore()) === "retry") return "retry";
   const deviceId = useDevice.getState().id;

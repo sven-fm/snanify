@@ -56,6 +56,11 @@ export function DeleteAccount() {
     router.back();
   };
 
+  const keep = () => {
+    account.keep();
+    router.back();
+  };
+
   if (!present) return null;
   return (
     <ScrollView
@@ -69,7 +74,7 @@ export function DeleteAccount() {
         <Press label={copy.confirm} disabled={account.busy} onPress={() => void confirm()} />
       </View>
       {account.failed ? <Text style={[styles.body, hi && styles.deva, { color: k.sindoor }]}>{copy.failed}</Text> : null}
-      <QuietLink label={copy.keep} tone="ink" disabled={account.busy} onPress={() => router.back()} />
+      <QuietLink label={copy.keep} tone="ink" disabled={account.busy} onPress={keep} />
     </ScrollView>
   );
 }

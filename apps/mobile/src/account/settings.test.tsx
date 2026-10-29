@@ -17,6 +17,7 @@ function manage(over: Partial<AccountManage> = {}): AccountManage {
     busy: false,
     failed: false,
     signOut: jest.fn(),
+    keep: jest.fn(),
     remove: jest.fn(async () => true),
     ...over,
   };
@@ -73,6 +74,7 @@ describe("the confirm screen", () => {
     await render(<DeleteAccount />);
     await fireEvent.press(screen.getByLabelText("Keep it"));
     expect(router.back).toHaveBeenCalled();
+    expect(m.keep).toHaveBeenCalled();
     expect(m.remove).not.toHaveBeenCalled();
   });
 

@@ -55,7 +55,7 @@ beforeEach(() => {
   setTokenSource(() => Promise.resolve("token-a"));
   usePatras.setState({ entries: [] });
   useProfile.setState({ ...EMPTY_PROFILE });
-  useAccount.setState({ accountId: "user_a", restored: true, photoSent: null, promptSeen: false });
+  useAccount.setState({ accountId: "user_a", restored: true, photoSent: null, promptSeen: false, deleting: false });
   useDevice.setState({ id: "6f1c2b9e-1111-4222-8333-444455556666" });
 });
 
@@ -218,6 +218,37 @@ describe("restoring the place", () => {
     answer(200, { profile: { ...remoteProfile, place: theirs }, patras: [], photoUrl: null });
     await restore();
     expect(useProfile.getState().place).toEqual(theirs);
+  });
+});
+
+describe("while the account is being deleted", () => {
+  it("sends nothing, and a read finding no backup leaves the account unread", async () => {
+    usePatras.setState({ entries: [entry("2026-10-28")] });
+    useAccount.setState({ restored: false });
+    useAccount.getState().startDeleting();
+    expect(await backupNow()).toBe("deleting");
+    expect(fetchMock).not.toHaveBeenCalled();
+    answer(404, { error: "no backup" });
+    expect(await restore()).toBe("none");
+    expect(useAccount.getState().restored).toBe(false);
+  });
+
+  it("sends again once the person keeps the account, rebuilding the backup from the phone", async () => {
+    usePatras.setState({ entries: [entry("2026-10-28")] });
+    useAccount.setState({ restored: false });
+    useAccount.getState().startDeleting();
+    useAccount.getState().keepAccount();
+    answer(404, { error: "no backup" });
+    answer(200, { ok: true });
+    expect(await backupNow()).toBe("saved");
+    expect(fetchMock.mock.calls.map(([, init]) => init.method)).toEqual(["GET", "PUT"]);
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body).patras.map((e: PatraEntry) => e.day)).toEqual(["2026-10-28"]);
+  });
+
+  it("ends with the sign-out that clears the store", () => {
+    useAccount.getState().startDeleting();
+    useAccount.getState().signedOut();
+    expect(useAccount.getState().deleting).toBe(false);
   });
 });
 

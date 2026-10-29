@@ -19,10 +19,18 @@ type AccountStore = {
   photoSent: string | null;
   /** The second-session sheet has been shown once. */
   promptSeen: boolean;
+  /**
+   * The server copy is deleted and the Clerk user is still to go. Until the
+   * sign-out clears it, or the person keeps the account, the phone saves nothing.
+   */
+  deleting: boolean;
   /** A different account starts again: its backup is read first, its photograph sent afresh. */
   signedInAs: (accountId: string) => void;
   /** Signed out, or the account deleted: the next sign-in reads its backup first again. The phone's own data stays. */
   signedOut: () => void;
+  startDeleting: () => void;
+  /** The person kept the account after a delete stopped short: saves resume and rebuild the backup from the phone. */
+  keepAccount: () => void;
   markRestored: () => void;
   setPhotoSent: (uri: string | null) => void;
   seePrompt: () => void;
@@ -35,10 +43,13 @@ export const useAccount = create<AccountStore>()(
       restored: false,
       photoSent: null,
       promptSeen: false,
+      deleting: false,
       signedInAs: (accountId) => {
         if (get().accountId !== accountId) set({ accountId, restored: false, photoSent: null });
       },
-      signedOut: () => set({ accountId: null, restored: false, photoSent: null }),
+      signedOut: () => set({ accountId: null, restored: false, photoSent: null, deleting: false }),
+      startDeleting: () => set({ deleting: true, restored: false }),
+      keepAccount: () => set({ deleting: false }),
       markRestored: () => set({ restored: true }),
       setPhotoSent: (photoSent) => set({ photoSent }),
       seePrompt: () => set({ promptSeen: true }),

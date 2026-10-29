@@ -22,6 +22,8 @@ export type AccountManage = {
   /** The last delete stopped short; the confirm screen says so and offers the press again. */
   failed: boolean;
   signOut: () => void;
+  /** Keep the account after a delete stopped short: saves resume. */
+  keep: () => void;
   /** True once the account is gone and the phone signed out. */
   remove: () => Promise<boolean>;
 };
@@ -37,6 +39,7 @@ function useNoAccount(): AccountManage {
     busy: false,
     failed: false,
     signOut: nothing,
+    keep: nothing,
     remove: () => Promise.resolve(false),
   };
 }
@@ -70,8 +73,8 @@ function useClerkManage(): AccountManage {
       return false;
     };
     if (!(await deleteBackup())) return stop();
-    // The server holds nothing now: a save before a retried delete reads first, as on a new account.
-    useAccount.setState({ restored: false });
+    // The server holds nothing now: saves wait until the delete ends or the person keeps the account.
+    useAccount.getState().startDeleting();
     try {
       await user.delete();
     } catch (e) {
@@ -94,6 +97,7 @@ function useClerkManage(): AccountManage {
     busy,
     failed,
     signOut,
+    keep: () => useAccount.getState().keepAccount(),
     remove,
   };
 }
