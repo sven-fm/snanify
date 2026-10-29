@@ -99,8 +99,9 @@ describe("useSitting", () => {
     expect(usePatras.getState().entries[0].sankalp).toBe("My own words");
     expect(result.current.entry?.water).toBe("ganga-haridwar");
     // The tithi is kept in both languages, so a Hindi sheet prints a Hindi tithi.
-    expect(result.current.entry?.tithi.en).toMatch(/\S/);
-    expect(result.current.entry?.tithi.hi).toMatch(/[\u0900-\u097F]/);
+    // With its paksha, as the website's Patra prints it: "Shukla Chaturdashi".
+    expect(result.current.entry?.tithi.en).toMatch(/^(Shukla|Krishna) \S/);
+    expect(result.current.entry?.tithi.hi).toMatch(/^(\u0936\u0941\u0915\u094D\u0932|\u0915\u0943\u0937\u094D\u0923) [\u0900-\u097F]/);
     await ticks(SITTING.mark);
     expect(result.current.state.phase).toBe("done");
     expect(usePatras.getState().entries).toHaveLength(1);

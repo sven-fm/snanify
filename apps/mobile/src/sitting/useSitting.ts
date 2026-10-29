@@ -5,6 +5,7 @@ import { INITIAL, readTithi, step, type GhatId, type Lang, type SittingState } f
 import type { AppWater } from "@/lib/app-rivers";
 import { drawEntryImage } from "~/patra/draw";
 import { occasionToday } from "~/reminders/plan";
+import { tithiNames } from "~/sitting/tithi";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { useProfile } from "~/store/profile";
 
@@ -90,7 +91,7 @@ export function useSitting(today: SittingToday): {
       at,
       timeZone: zone,
       water,
-      tithi: { ...readTithi(at).name },
+      tithi: tithiNames(readTithi(at)),
       occasion: occasion.current,
       reading,
       sankalp: useProfile.getState().sankalp,
