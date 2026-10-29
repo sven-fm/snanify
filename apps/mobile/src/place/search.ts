@@ -43,3 +43,11 @@ export function searchCities(query: string, lang: Lang): City[] {
   }
   return ranked.flat().slice(0, MAX_RESULTS);
 }
+
+/** A city as a result row reads it: the name, then the region or the country,
+ *  unless the name already carries its region ("London, Ontario"). */
+export function cityLabel(city: City, lang: Lang): string {
+  const name = city.name[lang];
+  if (name.includes(",")) return name;
+  return [name, city.region?.[lang] ?? city.country[lang]].join(", ");
+}

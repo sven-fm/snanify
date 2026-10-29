@@ -7,7 +7,7 @@ import { ONBOARDING } from "~/copy/onboarding";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
 import { chosenCity, placeFromCity, placeFromGps, placeLabel, placeLine } from "~/place/nearest";
-import { searchCities } from "~/place/search";
+import { cityLabel, searchCities } from "~/place/search";
 import { setupHref, useSetupMode, useSheet } from "~/setup/sheet";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
@@ -107,7 +107,7 @@ export default function PlaceScreen() {
           key={city.slug}
           variant="choice"
           chosen={chosenCity(place, city)}
-          label={[city.name[lang], city.region?.[lang] ?? city.country[lang]].join(", ")}
+          label={cityLabel(city, lang)}
           // A fix that already took this city's name keeps its own, closer coordinates.
           onPress={() => (chosenCity(place, city) ? undefined : update({ place: placeFromCity(city, lang) }))}
         />

@@ -1,4 +1,4 @@
-import { searchCities } from "~/place/search";
+import { cityLabel, searchCities } from "~/place/search";
 
 describe("searchCities", () => {
   it("finds Toronto first from a Latin prefix", () => {
@@ -33,5 +33,18 @@ describe("searchCities", () => {
 
   it("returns nothing for an empty query", () => {
     expect(searchCities("   ", "en")).toEqual([]);
+  });
+});
+
+describe("cityLabel", () => {
+  const find = (slug: string) => searchCities(slug.split("-")[0], "en").find((c) => c.slug === slug)!;
+
+  it("names the region once when the city's name already carries it", () => {
+    expect(cityLabel(find("london-ontario"), "en")).toBe("London, Ontario");
+    expect(cityLabel(find("london-ontario"), "hi")).toBe("लंदन, ओंटारियो");
+  });
+
+  it("adds the region or the country to a bare name", () => {
+    expect(cityLabel(find("london"), "en")).toBe("London, England");
   });
 });
