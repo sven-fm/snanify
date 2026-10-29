@@ -2,7 +2,8 @@ name: CI
 
 # Lint, types and the unit tests on every push to main and every pull request. The e2e
 # specs need a running server and the provider keys, so they stay a local
-# step for now; see plan.md.
+# step for now; see plan.md. The app (apps/mobile) has its own job: its own
+# install, its typed routes written without a dev server, its types and its tests.
 on:
   push:
     branches: [main]
@@ -22,3 +23,21 @@ jobs:
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm test
+
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci
+      - run: npm run typed-routes
+      - run: npx tsc --noEmit
+      - run: npx jest
