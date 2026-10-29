@@ -1,5 +1,3 @@
-import { ScreenTitle } from "~/ui/ScreenTitle";
+import MuhuratScreen from "~/muhurat/MuhuratScreen";
 
-export default function MuhuratScreen() {
-  return <ScreenTitle tab="muhurat" />;
-}
+export default MuhuratScreen;

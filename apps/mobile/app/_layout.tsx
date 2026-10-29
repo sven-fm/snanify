@@ -56,6 +56,7 @@ function Root() {
           <Stack.Screen name="sitting" options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }} />
           <Stack.Screen name="after-snan" options={{ gestureEnabled: false }} />
           <Stack.Screen name="settings" />
+          <Stack.Screen name="upcoming" />
           <Stack.Screen name="edit" />
         </Stack.Protected>
         <Stack.Protected guard={!ready}>

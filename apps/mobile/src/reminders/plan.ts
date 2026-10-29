@@ -112,7 +112,7 @@ export function byWeight(a: DatedOccasion, b: DatedOccasion): number {
 }
 
 /** The kinds an occasion can remind as, in order of preference. */
-function kindsOf(o: Occasion, water: GhatId): ReminderKind[] {
+export function kindsOf(o: Occasion, water: GhatId): ReminderKind[] {
   const generic = GENERIC[o.slug];
   if (generic) return [generic];
   const great = o.tier === "mahaparva" ? (["festival"] as const) : [];

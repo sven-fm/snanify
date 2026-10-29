@@ -19,7 +19,7 @@ export type NextOccasionInput = {
 const LOCALE: Record<Lang, string> = { en: "en-IN", hi: "hi-IN" };
 
 /** "Sun, 8 Nov" for a civil day. */
-function sayDay(day: string, lang: Lang): string {
+export function sayDay(day: string, lang: Lang): string {
   return new Intl.DateTimeFormat(LOCALE[lang], { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(
     new Date(`${day}T12:00:00Z`),
   );

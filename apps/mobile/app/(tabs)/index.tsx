@@ -17,6 +17,7 @@ import { phoneZone } from "~/sitting/useSitting";
 import { useProfile } from "~/store/profile";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
+import { NextCard } from "~/ui/NextCard";
 import { QuietLink } from "~/ui/Onboarding";
 
 /* The Snan tab: the morning's ready screen. The river and its state, the next
@@ -101,15 +102,7 @@ export default function SnanScreen() {
         </View>
         <Text style={[styles.small, hi && styles.deva, { color: k.ink2, marginTop: 8 }]}>{words.figure}</Text>
 
-        {occasion ? (
-          <View style={[styles.card, { backgroundColor: k.marigold, borderColor: k.ink }]}>
-            <Text style={[styles.cardKey, { color: k.onMarigold }]}>{copy.comingUp.replace("{river}", river)}</Text>
-            <Text style={[styles.cardName, { color: k.onMarigold }]}>{occasion.name}</Text>
-            <Text style={[styles.cardWhen, { color: k.onMarigold }]}>
-              {occasion.day}, {occasion.window}
-            </Text>
-          </View>
-        ) : null}
+        {occasion ? <NextCard river={river} occasion={occasion} /> : null}
 
         <View style={styles.spacer} />
         <View style={styles.press}>
@@ -131,10 +124,6 @@ const styles = StyleSheet.create({
   deva: { lineHeight: 24 },
   state: { fontFamily: FONTS.displayBold, fontSize: 22, lineHeight: 28, marginTop: 20 },
   gauge: { marginTop: 14 },
-  card: { borderWidth: 2, paddingVertical: 10, paddingHorizontal: 12, marginTop: 20 },
-  cardKey: { fontFamily: FONTS.textBold, fontSize: 12, lineHeight: 17 },
-  cardName: { fontFamily: FONTS.display, fontSize: 20, lineHeight: 24 },
-  cardWhen: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17 },
   spacer: { flexGrow: 1, minHeight: 24 },
   press: { marginRight: 6, marginBottom: 6 },
   foot: { height: FOOT },

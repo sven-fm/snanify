@@ -1,0 +1,44 @@
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { SNAN } from "~/copy/snan";
+import { useLang } from "~/i18n/lang";
+import { Chevron } from "~/kit/Chevron";
+import type { NextOccasion } from "~/reminders/next";
+import { FONTS } from "~/theme/fonts";
+import { useTokens } from "~/theme/tokens";
+
+/* The marigold card of the next occasion for the person's river: on the Snan tab
+   a plain card, on the Muhurat tab a button that opens the coming days. */
+
+export function NextCard({ river, occasion, onPress }: { river: string; occasion: NextOccasion; onPress?: () => void }) {
+  const k = useTokens();
+  const lang = useLang();
+  const hi = lang === "hi";
+  const body = (pressed: boolean) => (
+    <View style={[styles.card, { backgroundColor: pressed ? k.haldi : k.marigold, borderColor: k.ink }]}>
+      <View style={styles.text}>
+        <Text style={[styles.key, hi && styles.keyDeva, { color: k.onMarigold }]}>{SNAN[lang].tab.comingUp.replace("{river}", river)}</Text>
+        <Text style={[styles.name, hi && styles.nameDeva, { color: k.onMarigold }]}>{occasion.name}</Text>
+        <Text style={[styles.when, hi && styles.keyDeva, { color: k.onMarigold }]}>
+          {occasion.day}, {occasion.window}
+        </Text>
+      </View>
+      {onPress ? <Chevron /> : null}
+    </View>
+  );
+  if (!onPress) return body(false);
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress}>
+      {({ pressed }) => body(pressed)}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { borderWidth: 2, paddingVertical: 10, paddingHorizontal: 12, marginTop: 20, flexDirection: "row", alignItems: "center", gap: 10 },
+  text: { flex: 1 },
+  key: { fontFamily: FONTS.textBold, fontSize: 12, lineHeight: 17 },
+  keyDeva: { lineHeight: 21 },
+  name: { fontFamily: FONTS.display, fontSize: 20, lineHeight: 24 },
+  nameDeva: { lineHeight: 28 },
+  when: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17 },
+});
