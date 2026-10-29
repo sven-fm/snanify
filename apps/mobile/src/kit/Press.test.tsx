@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import * as Haptics from "expo-haptics";
 import { getAnimatedStyle } from "react-native-reanimated";
 
 // Typed from Reanimated's web stub (no arguments); under Jest it is the native helper that reads a component.
@@ -51,6 +52,22 @@ describe("Press", () => {
       await rerender(<Press label="Ganga" variant="choice" chosen={false} onPress={() => {}} />);
       await settle();
       expect(sunkState()).toEqual(RAISED);
+    });
+
+    it("answers the thumb when already chosen: a tick, and a point further down until it lifts", async () => {
+      const tick = jest.spyOn(Haptics, "impactAsync").mockResolvedValue();
+      await render(<Press label="Ganga" variant="choice" chosen onPress={() => {}} />);
+      await settle();
+      expect(sunkState()).toEqual(SUNK);
+      const button = screen.getByRole("button", { name: /Ganga/ });
+      await fireEvent(button, "pressIn");
+      await settle();
+      expect(tick).toHaveBeenCalledTimes(1);
+      expect(sunkState()).toEqual({ transform: [{ translateX: 4 }, { translateY: 4 }], wall: 0 });
+      await fireEvent(button, "pressOut");
+      await settle();
+      expect(sunkState()).toEqual(SUNK);
+      tick.mockRestore();
     });
   });
 });

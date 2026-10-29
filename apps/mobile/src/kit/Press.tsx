@@ -14,11 +14,15 @@ import { useTokens } from "~/theme/tokens";
 /* The press: every primary action is the top of a solid ink box. Its walls are
    one-point ink steps, drawn as offset rects because a native shadow blurs.
    Under the thumb it sinks the depth of its walls in 70ms and the walls go;
-   it rises back in 120ms. One press per screen; setup's choices are the one
-   exception. See DESIGNSYSTEM.md, "The press". */
+   it rises back in 120ms. A chosen choice is already down: under the thumb it
+   gives the same tick and goes one point further, so it still answers the
+   touch. One press per screen; setup's choices are the one exception. See
+   DESIGNSYSTEM.md, "The press". */
 
 const SINK_DOWN = 70;
 const SINK_UP = 120;
+/** How far a chosen choice goes under the thumb, past its own depth. */
+const NUDGE = 1;
 /** White type on the sindoor face, the same in both schemes. */
 const ON_SINDOOR = "#ffffff";
 const DEVANAGARI = /[\u0900-\u097F]/;
@@ -55,9 +59,13 @@ export function Press({
   const depth = choice ? 3 : 6;
   const held = choice && chosen;
   const sunk = useSharedValue(held ? 1 : 0);
+  const nudge = useSharedValue(0);
 
   const move = (to: number, ms: number) => {
     sunk.value = withTiming(to, { duration: still ? 0 : ms, easing: Easing.out(Easing.quad) });
+  };
+  const nudgeTo = (to: number, ms: number) => {
+    nudge.value = withTiming(to, { duration: still ? 0 : ms, easing: Easing.out(Easing.quad) });
   };
 
   // A choice follows `chosen`: the one picked sinks and stays, the one left rises.
@@ -69,7 +77,10 @@ export function Press({
   }, [held, still, sunk]);
 
   const faceStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: sunk.value * depth }, { translateY: sunk.value * depth }],
+    transform: [
+      { translateX: sunk.value * depth + nudge.value * NUDGE },
+      { translateY: sunk.value * depth + nudge.value * NUDGE },
+    ],
   }));
   const wallStyle = useAnimatedStyle(() => ({ opacity: 1 - sunk.value }));
 
@@ -87,11 +98,14 @@ export function Press({
       disabled={disabled}
       onPress={onPress}
       onPressIn={() => {
-        if (held) return;
-        move(1, SINK_DOWN);
+        if (held) nudgeTo(1, SINK_DOWN);
+        else move(1, SINK_DOWN);
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       }}
-      onPressOut={() => move(held ? 1 : 0, SINK_UP)}
+      onPressOut={() => {
+        nudgeTo(0, SINK_UP);
+        move(held ? 1 : 0, SINK_UP);
+      }}
       style={[styles.root, disabled && styles.disabled]}
     >
       <Animated.View testID="press-walls" pointerEvents="none" style={[StyleSheet.absoluteFill, wallStyle]}>
