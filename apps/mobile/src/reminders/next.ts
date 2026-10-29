@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { GhatId, Lang } from "@/shared/app";
 import { fill, REMINDERS } from "~/copy/reminders";
-import { brahmaOn, byWeight, datedOccasions, listsWater } from "~/reminders/plan";
+import { datedOccasions } from "~/reminders/dates";
+import { brahmaOn, byWeight, listsWater } from "~/reminders/plan";
 import { localDay } from "~/store/day";
 
 /** The next occasion for a water, as the Snan tab's card and the Muhurat card show it. */
@@ -53,8 +54,8 @@ export function nextOccasion(input: NextOccasionInput): NextOccasion | null {
 }
 
 /**
- * `nextOccasion` for a screen, computed after the frame: the first reading of
- * a day works through a year of the sky, and the screen draws before it. Null
+ * `nextOccasion` for a screen, computed after the frame: the first reading of a
+ * day in India works out weeks of the sky, and the screen draws before it. Null
  * until it is in, so the card simply appears.
  */
 export function useNextOccasion(input: NextOccasionInput | null): NextOccasion | null {

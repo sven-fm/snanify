@@ -22,7 +22,7 @@ export { RIVERS, getGhat, type Ghat } from "@/content/rivers";
 export { CITIES, type City } from "@/content/cities";
 export { greatCircleKm } from "@/lib/distance";
 export { readTithi, type TithiReading } from "@/lib/sky";
-export { resolveAll, sayResolvedShort, type ResolvedDate } from "@/lib/occasions";
+export { resolveAll, resolveOccasion, sayResolvedShort, type ResolvedDate } from "@/lib/occasions";
 export { OCCASIONS, WINDOWS, GHAT_BY_ID, type Occasion, type GhatId } from "@/content/muhurat";
 export { cityDay, type CityDay } from "@/lib/city-day";
 export { ordinal } from "@/lib/ordinal";

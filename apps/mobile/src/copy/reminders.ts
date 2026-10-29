@@ -28,6 +28,13 @@ type RemindersCopy = {
     line: string;
     /** The same line when the person picked a fixed time. */
     lineFixed: string;
+    /** The row when the time is unknown: a morning without a sunrise to count from. */
+    dailyNoTime: string;
+    titleNoTime: string;
+    lineNoTime: string;
+    /** With the daily reminder off: the river's days remain. */
+    titleDays: string;
+    lineDays: string;
     daily: string;
     remind: string;
     notNow: string;
@@ -51,6 +58,11 @@ export const REMINDERS = {
       line: "A reminder each morning at Brahma muhurat, {time} where you are.",
       lineFixed: "A reminder each morning at {time}.",
       daily: "Every morning, {time}",
+      dailyNoTime: "Every morning",
+      titleNoTime: "Every morning.",
+      lineNoTime: "A reminder each morning at Brahma muhurat.",
+      titleDays: "On your river's days.",
+      lineDays: "A reminder at Brahma muhurat on the days the {river} keeps.",
       remind: "Remind me",
       notNow: "Not now",
     },
@@ -71,6 +83,11 @@ export const REMINDERS = {
       line: "हर सुबह ब्रह्म मुहूर्त पर एक रिमाइंडर, आपके यहाँ {time} पर।",
       lineFixed: "हर सुबह {time} पर एक रिमाइंडर।",
       daily: "हर सुबह, {time}",
+      dailyNoTime: "हर सुबह",
+      titleNoTime: "हर सुबह।",
+      lineNoTime: "हर सुबह ब्रह्म मुहूर्त पर एक रिमाइंडर।",
+      titleDays: "आपकी नदी के पर्वों पर।",
+      lineDays: "{river} के पर्वों पर ब्रह्म मुहूर्त में एक रिमाइंडर।",
       remind: "मुझे याद दिलाइए",
       notNow: "अभी नहीं",
     },
@@ -80,4 +97,16 @@ export const REMINDERS = {
 /** Fill `{key}` slots in a line. */
 export function fill(line: string, values: Record<string, string>): string {
   return line.replace(/\{(\w+)\}/g, (whole, key: string) => values[key] ?? whole);
+}
+
+/** The after-snan screen's headline, line and row: the daily reminder's time when there is one, the river's days when it is off. */
+export function afterSnanWords(
+  lang: Lang,
+  { daily, fixed, time, river }: { daily: boolean; fixed: boolean; time: string | null; river: string },
+): { title: string; line: string; row: string } {
+  const c = REMINDERS[lang].afterSnan;
+  const row = time ? fill(c.daily, { time }) : c.dailyNoTime;
+  if (!daily) return { title: c.titleDays, line: fill(c.lineDays, { river }), row };
+  if (!time) return { title: c.titleNoTime, line: c.lineNoTime, row };
+  return { title: fill(c.title, { time }), line: fill(fixed ? c.lineFixed : c.line, { time }), row };
 }

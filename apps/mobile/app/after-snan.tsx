@@ -1,7 +1,8 @@
 import { router } from "expo-router";
+import { getGhat } from "@/shared/app";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { fill, REMINDERS } from "~/copy/reminders";
+import { afterSnanWords, REMINDERS } from "~/copy/reminders";
 import { useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
 import { Toggle } from "~/kit/Toggle";
@@ -30,6 +31,7 @@ export default function AfterSnanScreen() {
   const lang = useLang();
   const copy = REMINDERS[lang].afterSnan;
   const place = useProfile((s) => s.place);
+  const water = useProfile((s) => s.water);
   const reminders = useSettings((s) => s.reminders);
   const setReminders = useSettings((s) => s.setReminders);
   const setAsked = useSettings((s) => s.setRemindersAsked);
@@ -38,7 +40,9 @@ export default function AfterSnanScreen() {
 
   const fixed = reminders.dailyAt === "brahma" ? null : reminders.dailyAt;
   const at = fixed ? atLocal(tomorrow, fixed.hour, fixed.minute, zone) : place ? brahmaOn(place, zone, tomorrow)?.start : undefined;
-  const time = at ? sayTime(at, zone, lang) : "";
+  const time = at ? sayTime(at, zone, lang) : null;
+  const river = (water ? getGhat(water)?.river[lang] : undefined) ?? "";
+  const words = afterSnanWords(lang, { daily: reminders.daily, fixed: fixed !== null, time, river });
   const hi = lang === "hi";
 
   const remind = async () => {
@@ -58,8 +62,8 @@ export default function AfterSnanScreen() {
 
   return (
     <Frame
-      title={fill(copy.title, { time })}
-      hint={fill(fixed ? copy.lineFixed : copy.line, { time })}
+      title={words.title}
+      hint={words.line}
       press={
         <View style={styles.foot}>
           <View style={styles.press}>
@@ -70,8 +74,8 @@ export default function AfterSnanScreen() {
       }
     >
       <View style={[styles.row, { borderColor: k.rule }]}>
-        <Text style={[styles.rowLabel, hi && styles.deva, { color: k.ink }]}>{fill(copy.daily, { time })}</Text>
-        <Toggle value={reminders.daily} onChange={(daily) => setReminders({ daily })} label={fill(copy.daily, { time })} />
+        <Text style={[styles.rowLabel, hi && styles.deva, { color: k.ink }]}>{words.row}</Text>
+        <Toggle value={reminders.daily} onChange={(daily) => setReminders({ daily })} label={words.row} />
       </View>
     </Frame>
   );

@@ -1,4 +1,5 @@
-import { cityDay, getGhat, OCCASIONS, resolveAll, type City, type GhatId, type Lang, type Occasion, type ResolvedDate } from "@/shared/app";
+import { cityDay, getGhat, type City, type GhatId, type Lang, type Occasion } from "@/shared/app";
+import { datedOccasions, type DatedOccasion } from "~/reminders/dates";
 import { fill, REMINDERS } from "~/copy/reminders";
 import { localDay } from "~/store/day";
 import type { ReminderSettings } from "~/store/settings";
@@ -35,7 +36,6 @@ export type PlanInput = {
 
 export const MAX_REMINDERS = 60;
 const DEFAULT_DAYS = 30;
-const DAY_MS = 86_400_000;
 
 /* --- the person's clock -------------------------------------------------- */
 
@@ -92,9 +92,7 @@ export function brahmaOn(place: Place, zone: string, day: string): { start: Date
 
 /* --- the occasions ------------------------------------------------------- */
 
-export type DatedOccasion = { occasion: Occasion; resolved: ResolvedDate };
-
-const OCCASION_BY_SLUG = new Map(OCCASIONS.map((o) => [o.slug, o]));
+export type { DatedOccasion };
 
 const TIER_RANK: Record<Occasion["tier"], number> = { mahaparva: 0, parva: 1, punya: 2, nitya: 3 };
 
@@ -111,20 +109,6 @@ export function byWeight(a: DatedOccasion, b: DatedOccasion): number {
     TIER_RANK[a.occasion.tier] - TIER_RANK[b.occasion.tier] ||
     Number(a.resolved.kind === "span") - Number(b.resolved.kind === "span")
   );
-}
-
-/**
- * Every occasion with its dates, computed at this water, from a day before
- * `now` so that a phone west of India still sees its own today.
- */
-export function datedOccasions(water: GhatId, now: Date): DatedOccasion[] {
-  const resolved = resolveAll(new Date(now.getTime() - DAY_MS), water);
-  const out: DatedOccasion[] = [];
-  for (const [slug, dates] of resolved) {
-    const occasion = OCCASION_BY_SLUG.get(slug);
-    if (occasion) for (const r of dates) out.push({ occasion, resolved: r });
-  }
-  return out;
 }
 
 /** The kinds an occasion can remind as, in order of preference. */
@@ -146,9 +130,10 @@ function enabled(kind: ReminderKind, s: ReminderSettings): boolean {
 const KIND_RANK: Record<ReminderKind, number> = { river: 0, festival: 1, moon: 2, ekadashi: 3, daily: 4 };
 
 /** The occasion each civil day reminds for, under the person's toggles. A span reminds on its first day. */
-function occasionDays(water: GhatId, now: Date, s: ReminderSettings): Map<string, DatedOccasion & { kind: ReminderKind }> {
+function occasionDays(water: GhatId, now: Date, days: number, s: ReminderSettings): Map<string, DatedOccasion & { kind: ReminderKind }> {
   const byDay = new Map<string, DatedOccasion & { kind: ReminderKind }>();
-  for (const d of datedOccasions(water, now)) {
+  // The window runs two days past the plan, so every local day it covers is inside it.
+  for (const d of datedOccasions(water, now, days + 2)) {
     const kind = kindsOf(d.occasion, water).find((k) => enabled(k, s));
     if (!kind) continue;
     const held = byDay.get(d.resolved.date);
@@ -165,7 +150,7 @@ export function planReminders(input: PlanInput): Reminder[] {
   const days = input.days ?? DEFAULT_DAYS;
   const copy = REMINDERS[lang].notify;
   const river = getGhat(water)?.river[lang] ?? "";
-  const occasions = occasionDays(water, now, settings);
+  const occasions = occasionDays(water, now, days, settings);
   const today = localDay(now, timeZone);
   const out: Reminder[] = [];
 

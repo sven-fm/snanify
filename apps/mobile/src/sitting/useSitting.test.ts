@@ -10,6 +10,10 @@ import { useProfile } from "~/store/profile";
 jest.mock("~/patra/render", () => ({ renderPatra: jest.fn() }));
 const render = renderPatra as jest.MockedFunction<typeof renderPatra>;
 
+// The day's occasion comes from the reminders' dates; here it is a fixed answer, and the test counts the calls.
+jest.mock("~/reminders/plan", () => ({ occasionToday: jest.fn(() => null) }));
+const occasionToday = (jest.requireMock("~/reminders/plan") as { occasionToday: jest.Mock }).occasionToday;
+
 const TODAY: SittingToday = {
   water: "ganga-haridwar",
   reading: { kind: "normal", cumecs: 1000, forDate: "2026-10-29" },
@@ -28,6 +32,8 @@ beforeEach(() => {
   usePatras.setState({ entries: [] });
   useProfile.setState({ names: ["Rekha Sharma"], prayerId: "sapta-nadi", sankalp: "My own words" });
   render.mockReset();
+  occasionToday.mockReset();
+  occasionToday.mockReturnValue(null);
   render.mockResolvedValue("file:///documents/patras/2026-10-28.png");
   // The clock runs only while the app is in front.
   Object.defineProperty(AppState, "currentState", { value: "active", configurable: true });
@@ -97,6 +103,23 @@ describe("useSitting", () => {
     await ticks(SITTING.mark);
     expect(result.current.state.phase).toBe("done");
     expect(usePatras.getState().entries).toHaveLength(1);
+  });
+
+  it("records the occasion worked out at open, and the mark works nothing out", async () => {
+    occasionToday.mockReturnValue({ en: "Kartik Purnima", hi: "कार्तिक पूर्णिमा" });
+    const { result } = await mount();
+    await ticks(0);
+    expect(occasionToday).toHaveBeenCalledTimes(1);
+    expect(occasionToday.mock.calls[0][0]).toBe("ganga-haridwar");
+    await act(() => result.current.next());
+    await act(() => result.current.next());
+    await act(() => result.current.holdStart());
+    await ticks(SITTING.hold);
+    await act(() => result.current.holdEnd());
+    await act(() => result.current.next());
+    expect(result.current.state.phase).toBe("mark");
+    expect(result.current.entry?.occasion).toEqual({ en: "Kartik Purnima", hi: "कार्तिक पूर्णिमा" });
+    expect(occasionToday).toHaveBeenCalledTimes(1);
   });
 
   it("holds the clock while the app is away", async () => {

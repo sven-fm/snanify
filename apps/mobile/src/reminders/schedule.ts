@@ -5,6 +5,7 @@ import { AppState, Platform } from "react-native";
 import { REMINDERS } from "~/copy/reminders";
 import { deviceLang, useLang } from "~/i18n/lang";
 import { MAX_REMINDERS, planReminders, type Reminder } from "~/reminders/plan";
+import { phoneZone } from "~/sitting/useSitting";
 import { useProfile } from "~/store/profile";
 import { useSettings } from "~/store/settings";
 
@@ -66,7 +67,7 @@ export async function refreshReminders(now = new Date()): Promise<void> {
     planReminders({
       settings: reminders,
       place,
-      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+      timeZone: phoneZone(),
       water,
       lang: lang ?? deviceLang(getLocales()),
       now,
@@ -75,7 +76,7 @@ export async function refreshReminders(now = new Date()): Promise<void> {
 }
 
 function refreshSoon(): () => void {
-  // After the frame: the plan reads a year of the sky, and the screen draws first.
+  // After the frame: a new day in India works out the dates again, and the screen draws first.
   const id = setTimeout(() => refreshReminders().catch((e: unknown) => console.warn("reminders: not scheduled", e)), 0);
   return () => clearTimeout(id);
 }

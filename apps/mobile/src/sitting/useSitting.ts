@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { AppState } from "react-native";
-import { INITIAL, readTithi, step, type GhatId, type SittingState } from "@/shared/app";
+import { INITIAL, readTithi, step, type GhatId, type Lang, type SittingState } from "@/shared/app";
 import type { AppWater } from "@/lib/app-rivers";
 import { drawEntryImage } from "~/patra/draw";
 import { occasionToday } from "~/reminders/plan";
@@ -55,6 +55,8 @@ export function useSitting(today: SittingToday): {
   const recorded = useRef(false);
   const todayRef = useRef(today);
   todayRef.current = today;
+  /** The day's occasion, worked out as the sitting opens. The mark only reads it. */
+  const occasion = useRef<Record<Lang, string> | null>(null);
 
   const running = !left && active && state.phase !== "ready" && state.phase !== "done";
 
@@ -69,6 +71,14 @@ export function useSitting(today: SittingToday): {
     return () => clearInterval(id);
   }, [running, beat]);
 
+  // After the first frame: a new day in India works out its dates, and the reading draws first.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      occasion.current = occasionToday(todayRef.current.water, new Date(), phoneZone());
+    }, 0);
+    return () => clearTimeout(id);
+  }, []);
+
   useEffect(() => {
     if (state.phase !== "mark" || recorded.current || left) return;
     recorded.current = true;
@@ -80,7 +90,7 @@ export function useSitting(today: SittingToday): {
       timeZone: zone,
       water,
       tithi: { ...readTithi(at).name },
-      occasion: occasionToday(water, at, zone),
+      occasion: occasion.current,
       reading,
     });
     setEntry(made.entry);
