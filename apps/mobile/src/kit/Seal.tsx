@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import Svg, { Circle } from "react-native-svg";
 import { useLang } from "~/i18n/lang";
 import { FONTS } from "~/theme/fonts";

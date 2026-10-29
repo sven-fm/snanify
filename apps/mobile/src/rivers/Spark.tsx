@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { StyleSheet, Text, View, type LayoutChangeEvent } from "react-native";
+import { StyleSheet, View, type LayoutChangeEvent } from "react-native";
+import { Text } from "~/kit/Text";
 import Svg, { Circle, Polyline } from "react-native-svg";
 import { shortDate } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";

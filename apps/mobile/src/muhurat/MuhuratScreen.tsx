@@ -1,6 +1,7 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { AppState, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getGhat } from "@/shared/app";
 import { fill } from "~/copy/reminders";

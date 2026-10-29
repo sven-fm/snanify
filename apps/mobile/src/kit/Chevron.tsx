@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 

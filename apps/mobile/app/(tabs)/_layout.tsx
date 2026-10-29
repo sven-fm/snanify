@@ -1,5 +1,6 @@
 import { Tabs, type BottomTabBarProps } from "expo-router/js-tabs";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { PALETTE } from "@/shared/app";
 import { TABS, type TabKey } from "~/i18n/copy";

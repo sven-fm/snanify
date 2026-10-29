@@ -7,13 +7,13 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
   TextInput,
   useWindowDimensions,
   View,
   type TextInputInstance,
   type TextInputProps,
 } from "react-native";
+import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
 import { ONBOARDING } from "~/copy/onboarding";

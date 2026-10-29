@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import type { ReadingWords } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";

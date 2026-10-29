@@ -1,6 +1,7 @@
 import { router, type Href } from "expo-router";
 import { useEffect, useMemo } from "react";
-import { Image, Platform, Pressable, SectionList, StyleSheet, Text, View } from "react-native";
+import { Image, Platform, Pressable, SectionList, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getGhat } from "@/shared/app";
 import { PATRAS } from "~/copy/patras";

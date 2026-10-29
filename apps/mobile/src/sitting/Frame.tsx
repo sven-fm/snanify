@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
 import { LIMB_ORDER, STILLNESS_INK, partNumber, progress, type Lang, type Phase, type SittingState } from "@/shared/app";

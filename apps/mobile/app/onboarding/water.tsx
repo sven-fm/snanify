@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { PALETTE, prayersFor, RIVERS, setupContent, type GhatId } from "@/shared/app";
 import { ONBOARDING } from "~/copy/onboarding";
 import { waterWord } from "~/copy/rivers";

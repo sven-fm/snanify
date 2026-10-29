@@ -1,6 +1,7 @@
 import { router, useIsFocused, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cityDay, GAUGE_BY_SLUG, PALETTE, getGhat, greatCircleKm, type City, type GhatId } from "@/shared/app";
 import { flowLabel, percentileWords, RIVERS_COPY } from "~/copy/rivers";

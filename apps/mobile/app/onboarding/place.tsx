@@ -1,7 +1,8 @@
 import * as Location from "expo-location";
 import { router } from "expo-router";
 import { useMemo, useRef, useState } from "react";
-import { StyleSheet, Text, View, type TextInputInstance } from "react-native";
+import { StyleSheet, View, type TextInputInstance } from "react-native";
+import { Text } from "~/kit/Text";
 import { ONBOARDING } from "~/copy/onboarding";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";

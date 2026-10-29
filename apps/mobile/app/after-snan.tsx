@@ -1,7 +1,8 @@
 import { router } from "expo-router";
 import { getGhat } from "@/shared/app";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { afterSnanWords, REMINDERS } from "~/copy/reminders";
 import { useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";

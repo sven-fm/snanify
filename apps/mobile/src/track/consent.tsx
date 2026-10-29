@@ -1,5 +1,6 @@
 import { router } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { TRACK } from "~/copy/track";
 import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";

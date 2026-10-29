@@ -1,6 +1,7 @@
 import { router, useFocusEffect, useIsFocused } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { AppState, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
 import { GAUGE_BY_SLUG, getGhat, greatCircleKm } from "@/shared/app";

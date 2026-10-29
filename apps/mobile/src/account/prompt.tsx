@@ -1,5 +1,6 @@
 import { usePathname } from "expo-router";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAccountActions } from "~/account/actions";
 import { AccountCard } from "~/account/card";

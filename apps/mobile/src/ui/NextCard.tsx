@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
 import { SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Chevron } from "~/kit/Chevron";
