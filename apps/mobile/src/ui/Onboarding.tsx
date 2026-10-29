@@ -143,7 +143,7 @@ export function Frame({
         {press}
       </View>
       {typing ? null : (
-        <View style={[styles.river, { minHeight: least }]} onLayout={(e) => setRiver(Math.round(e.nativeEvent.layout.height))}>
+        <View style={[styles.river, { minHeight: least }, step ? styles.riverCapped : null]} onLayout={(e) => setRiver(Math.round(e.nativeEvent.layout.height))}>
           {focused && river > 0 ? <River height={river} /> : null}
         </View>
       )}
@@ -209,7 +209,9 @@ const styles = StyleSheet.create({
   fill: { flexGrow: 1, flexShrink: 1 },
   // What the fields leave goes to the river first, up to its full height, and the rest above the press.
   give: { flexGrow: 1 },
-  river: { flexGrow: 4, maxHeight: 320, marginTop: 28 },
+  river: { flexGrow: 4, marginTop: 28 },
+  // Under setup's fields the river stops at its full height; a screen with no step line (after the snan) gives it all.
+  riverCapped: { maxHeight: 320 },
   footTyping: { paddingBottom: 12 },
   column: { paddingHorizontal: 16, paddingBottom: 24, width: "100%", maxWidth: 448, alignSelf: "center", gap: 8 },
   steps: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 4, marginBottom: 16 },

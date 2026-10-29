@@ -40,7 +40,7 @@ export const PATRAS = {
     stats: { mornings: "mornings", waters: "waters", sent: "sent home" },
     empty: "Your first Patra arrives when your first snan is done.",
     sent: "Sent",
-    notSent: "Not sent yet",
+    notSent: "Ready to send",
     send: "Send",
     sheet: {
       back: "Your Patras",
@@ -62,7 +62,7 @@ export const PATRAS = {
     stats: { mornings: "सुबहें", waters: "नदियाँ", sent: "भेजे गए" },
     empty: "आपका पहला पत्र पहला स्नान पूरा होते ही यहाँ आएगा।",
     sent: "भेजा गया",
-    notSent: "अभी भेजा नहीं",
+    notSent: "भेजने के लिए तैयार",
     send: "भेजिए",
     sheet: {
       back: "आपके पत्र",

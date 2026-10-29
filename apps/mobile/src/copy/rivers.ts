@@ -95,11 +95,13 @@ export function flowLabel(reading: AppWater["reading"], offline: boolean, lang: 
 }
 
 /**
- * A water's state as a choice in setup shows it: today's word while the feed
- * holds today's figure, else the usual-flow line, which claims nothing about today.
+ * A water's state as a choice in setup shows it: today's word, with the dot,
+ * while the feed holds today's figure; the word alone when the feed's figure is
+ * stale; else the usual-flow line, which claims nothing about today.
  */
 export function waterWord(found: RiverReading, lang: Lang): { text: string; today: boolean } {
   const words = flowContent[lang];
   if (found.offline || found.reading.kind === "normal") return { text: words.stateMedian, today: false };
-  return { text: words.word[found.reading.band], today: true };
+  // A stale figure is the feed's last, not today's: its word, without the dot.
+  return { text: words.word[found.reading.band], today: !found.reading.stale };
 }

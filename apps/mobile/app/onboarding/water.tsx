@@ -52,7 +52,7 @@ export default function WaterScreen() {
             key={slug}
             variant="choice"
             chosen={chosen}
-            label={`${r.river[lang]}, ${r.ghat[lang]}, ${r.city[lang]}. ${word.text}`}
+            label={`${r.river[lang]}, ${r.ghat[lang]}, ${r.city[lang]}${hi ? "। " : ". "}${word.text}`}
             onPress={() => choose(slug)}
           >
             {(ink) => (

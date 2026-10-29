@@ -1,5 +1,6 @@
 import { flowContent } from "@/shared/app";
 import { percentileWords, waterWord } from "~/copy/rivers";
+import { readingWords } from "~/copy/snan";
 
 const modelled = {
   kind: "modelled" as const,
@@ -28,5 +29,20 @@ describe("percentileWords", () => {
   it("puts the bare number after the noun in Hindi, so a low rank reads right", () => {
     expect(percentileWords(4, "hi")).toBe("प्रतिशतक 4");
     expect(percentileWords(86, "en")).toBe("86th percentile");
+  });
+});
+
+describe("waterWord on a stale figure", () => {
+  it("gives the plain word with no today dot when the feed's figure is stale", () => {
+    const stale = { ...modelled, stale: true };
+    expect(waterWord({ reading: stale, asOf: "2026-10-29", offline: false }, "en")).toEqual({ text: "Full", today: false });
+  });
+});
+
+describe("readingWords' rank line", () => {
+  it("puts the bare number after the noun in Hindi, everywhere the app prints it", () => {
+    const names = { river: "गंगा", city: "हरिद्वार" };
+    expect(readingWords({ ...modelled, percentile: 4 }, names, "hi", false).figure).toBe("900 m³/s, 1997 से प्रतिशतक 4");
+    expect(readingWords(modelled, { river: "Ganga", city: "Haridwar" }, "en", false).figure).toBe("900 m³/s, 86th percentile since 1997");
   });
 });

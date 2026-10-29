@@ -16,7 +16,7 @@ import { useTokens } from "~/theme/tokens";
 /* The Patras tab: a dated shelf. The save card leads while nobody is signed in,
    then the three counts, then the months newest first. Each row is the sheet's
    own picture, the day and the water, the tithi, a marigold tag on an occasion,
-   and the share state: "Sent" in teal, or "Not sent yet" with a small Send. */
+   and the share state: "Sent" in teal, or "Ready to send" with a small Send. */
 
 const SIDE = 16;
 

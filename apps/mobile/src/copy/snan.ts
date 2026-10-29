@@ -17,6 +17,8 @@ type SnanCopy = {
   };
   /** After the figure when the phone shows the last figure it kept. */
   asOf: string;
+  /** The figure and its rank. The site's line, except that Hindi puts the bare number after the noun. */
+  proof: string;
   share: string;
   settings: {
     title: string;
@@ -42,6 +44,7 @@ export const SNAN = {
       comingUp: "Coming up for your {river}",
     },
     asOf: "figure for {date}",
+    proof: "{flow}, {n} percentile since 1997",
     share: "Share now",
     settings: {
       title: "Settings",
@@ -65,6 +68,7 @@ export const SNAN = {
       comingUp: "{river} के लिए अगला मुहूर्त",
     },
     asOf: "{date} का आँकड़ा",
+    proof: "{flow}, 1997 से प्रतिशतक {n}",
     share: "अभी साझा कीजिए",
     settings: {
       title: "सेटिंग्स",
@@ -146,8 +150,8 @@ export function readingWords(
   }
   const n = Math.round(reading.percentile);
   const rank = lang === "hi" ? String(n) : ordinal(n, "en");
-  // The website's own proof line: "{flow}, {n} percentile since 1997".
-  const figure = words.proof.replace("{flow}", flowFigure(reading.cumecs)).replace("{n}", rank);
+  // "{flow}, {n} percentile since 1997"; the Hindi rank reads "प्रतिशतक {n}", as the Gauge says it.
+  const figure = SNAN[lang].proof.replace("{flow}", flowFigure(reading.cumecs)).replace("{n}", rank);
   const kept = offline ? `, ${SNAN[lang].asOf.replace("{date}", shortDate(reading.modelledFor, lang))}` : "";
   return {
     state: words.state[reading.band],

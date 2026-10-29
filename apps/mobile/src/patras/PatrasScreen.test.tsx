@@ -35,7 +35,7 @@ describe("the Patras tab", () => {
     expect(screen.getByText("October 2026")).toBeTruthy();
     expect(screen.getByText("Wed 28, Ganga")).toBeTruthy();
     expect(screen.getByText("Sent ✓")).toBeTruthy();
-    expect(screen.getByText("Not sent yet")).toBeTruthy();
+    expect(screen.getByText("Ready to send")).toBeTruthy();
     expect(screen.getByText("Chhath")).toBeTruthy();
     expect(screen.getByText("Keep your 2 mornings safe.")).toBeTruthy();
   });
