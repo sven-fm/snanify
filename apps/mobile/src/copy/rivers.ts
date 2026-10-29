@@ -23,6 +23,8 @@ type RiversCopy = {
     since: string;
     percentile: string;
     traditions: string;
+    /** Over a water's caution, the site's own label. */
+    caution: string;
     sit: string;
     /** The spark's label for its end, where the series stops. */
     today: string;
@@ -45,6 +47,7 @@ export const RIVERS_COPY = {
       since: "Since 1997",
       percentile: "{n} percentile",
       traditions: "Traditions",
+      caution: "Before you choose this water",
       sit: "Sit with the {river}",
       today: "today",
     },
@@ -62,8 +65,9 @@ export const RIVERS_COPY = {
       flowOn: "{date} का बहाव",
       flowUsual: "इस सप्ताह का सामान्य बहाव",
       since: "1997 से",
-      percentile: "{n}वाँ प्रतिशतक",
+      percentile: "प्रतिशतक {n}",
       traditions: "परंपराएँ",
+      caution: "यह जल चुनने से पहले",
       sit: "{river} के साथ बैठिए",
       today: "आज",
     },
@@ -76,7 +80,7 @@ export function rowWord(reading: AppWater["reading"], lang: Lang): string {
   return reading.kind === "normal" ? words.stateMedian : words.word[reading.band];
 }
 
-/** "86th percentile" / "86वाँ प्रतिशतक". */
+/** "86th percentile" / "प्रतिशतक 86": Hindi puts the bare number after the noun, as the Gauge does. */
 export function percentileWords(percentile: number, lang: Lang): string {
   const n = Math.round(percentile);
   return RIVERS_COPY[lang].river.percentile.replace("{n}", lang === "hi" ? String(n) : ordinal(n, "en"));

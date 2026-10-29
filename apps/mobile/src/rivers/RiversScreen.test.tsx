@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { router } from "expo-router";
 import type { AppRivers } from "@/lib/app-rivers";
-import { RIVERS } from "@/shared/app";
+import { getGhat, RIVERS } from "@/shared/app";
 import RiverScreen from "~/rivers/RiverScreen";
 import RiversScreen from "~/rivers/RiversScreen";
 import { useRiversCache } from "~/rivers/store";
@@ -170,4 +170,44 @@ describe("a river's screen", () => {
     await flush();
     expect(screen.getByText(/^\d\d:\d\d IST$/)).toBeTruthy();
   });
+
+  it("names a water's caution before the press, under the site's label", async () => {
+    await render(<RiverScreen />);
+    await flush();
+    const ghat = getGhat("godavari-nashik")!;
+    const tree = JSON.stringify(screen.toJSON());
+    expect(screen.getByText("Before you choose this water")).toBeTruthy();
+    expect(screen.getByText(ghat.caution!.en)).toBeTruthy();
+    expect(tree.indexOf(ghat.caution!.en)).toBeLessThan(tree.indexOf("Sit with the Godavari"));
+  });
+
+  it("at Talakaveri says the caution before anything else on the screen", async () => {
+    mockSlug = "kaveri-talakaveri";
+    await render(<RiverScreen />);
+    await flush();
+    const caution = getGhat("kaveri-talakaveri")!.caution!.en;
+    const tree = JSON.stringify(screen.toJSON());
+    const at = tree.indexOf(caution);
+    expect(at).toBeGreaterThan(-1);
+    // Before the plate, the river's name and the reading.
+    expect(at).toBeLessThan(tree.indexOf("Talakaveri, Kodagu"));
+    expect(at).toBeLessThan(tree.indexOf("Running low"));
+    expect(at).toBeLessThan(tree.indexOf("Sit with the Kaveri"));
+  });
+
+  it("shows no caution where a water has none", async () => {
+    mockSlug = "ganga-haridwar";
+    await render(<RiverScreen />);
+    await flush();
+    expect(screen.queryByText("Before you choose this water")).toBeNull();
+  });
+
+  it("puts the rank's number after the noun in Hindi", async () => {
+    useSettings.setState({ lang: "hi" });
+    await render(<RiverScreen />);
+    await flush();
+    expect(screen.getByText("प्रतिशतक 44")).toBeTruthy();
+    expect(screen.getByText("यह जल चुनने से पहले")).toBeTruthy();
+  });
 });
+

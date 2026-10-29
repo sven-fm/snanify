@@ -21,17 +21,31 @@ import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 import { QuietLink } from "~/ui/Onboarding";
 
-/* One river: its plate (a print, so it stays on day paper in both schemes), its name in capitals, the state and the gauge, the last
-   days as a line, sunrise, the next occasion for this water, the figure and its
-   rank, then the one press (sit with this water, today only) and the traditions
-   from the site's river pages, in the third person. The Gauge pulses only
-   while the screen is in front. */
+/* One river: its plate (a print, so it stays on day paper in both schemes), its
+   name in capitals, the state and the gauge, the last days as a line, sunrise,
+   the next occasion for this water, the figure and its rank, the site's caution
+   where the water has one, then the one press (sit with this water, today only)
+   and the traditions from the site's river pages, in the third person. At
+   Talakaveri the caution comes first of all. The Gauge pulses only while the
+   screen is in front. */
 
 const IST = "Asia/Kolkata";
 
 /** "06:31 IST" from the feed's IST wall clock "2026-10-29T06:31", when it is today's. */
 function feedSunrise(sunrise: string | null, today: string): string | null {
   return sunrise && sunrise.slice(0, 10) === today ? `${sunrise.slice(11, 16)} IST` : null;
+}
+
+/** A fact to read before choosing this water, set off by a sindoor rule at its edge, as on the site. */
+function Caution({ label, text }: { label: string; text: string }) {
+  const k = useTokens();
+  const hi = useLang() === "hi";
+  return (
+    <View style={[styles.caution, { borderLeftColor: k.sindoor }]}>
+      <Text style={[styles.cautionLabel, hi && styles.cautionLabelDeva, { color: k.ink }]}>{label}</Text>
+      <Text style={[styles.cautionText, hi && styles.cautionTextDeva, { color: k.ink }]}>{text}</Text>
+    </View>
+  );
 }
 
 function Cell({ label, value, sub }: { label: string; value: string; sub?: string }) {
@@ -80,6 +94,9 @@ export default function RiverScreen() {
   const { reading, offline } = found;
   const words = readingWords(reading, { river, city: ghat.city[lang] }, lang, offline);
   const km = place ? greatCircleKm([place.lat, place.lon], GAUGE_BY_SLUG[water].ghat) : null;
+  // Talakaveri is a spring in a temple tank: its screen says so before anything else (rivers.ts, rule 6).
+  const caution = ghat.caution ? <Caution label={copy.river.caution} text={ghat.caution[lang]} /> : null;
+  const cautionFirst = ghat.form === "temple-tank";
   const back = () => (router.canGoBack() ? router.back() : router.replace("/rivers"));
 
   return (
@@ -88,6 +105,7 @@ export default function RiverScreen() {
         <View style={[styles.top, { paddingTop: insets.top + 8 }]}>
           <QuietLink label={`‹ ${copy.back}`} onPress={back} />
         </View>
+        {cautionFirst ? <View style={styles.cautionFirst}>{caution}</View> : null}
         <Image
           accessibilityIgnoresInvertColors
           accessibilityLabel={`${ghat.ghat[lang]}, ${ghat.city[lang]}`}
@@ -123,6 +141,8 @@ export default function RiverScreen() {
               <Cell label={copy.river.since} value={percentileWords(reading.percentile, lang)} />
             ) : null}
           </View>
+
+          {cautionFirst ? null : caution}
 
           <View style={styles.press}>
             <Press
@@ -163,6 +183,12 @@ const styles = StyleSheet.create({
   cellValue: { fontFamily: FONTS.displayBold, fontSize: 16, lineHeight: 20 },
   cellValueDeva: { lineHeight: 26 },
   press: { marginTop: 18, marginRight: 6 },
+  caution: { borderLeftWidth: 4, paddingLeft: 16, marginTop: 24, gap: 6 },
+  cautionFirst: { paddingHorizontal: 16, paddingBottom: 20, marginTop: -16, width: "100%", maxWidth: 448, alignSelf: "center" },
+  cautionLabel: { fontFamily: FONTS.displayBold, fontSize: 17, lineHeight: 22 },
+  cautionLabelDeva: { lineHeight: 28 },
+  cautionText: { fontFamily: FONTS.text, fontSize: 15, lineHeight: 24 },
+  cautionTextDeva: { lineHeight: 27 },
   heading: { fontFamily: FONTS.displayBold, fontSize: 20, lineHeight: 26, marginTop: 28 },
   headingDeva: { lineHeight: 32 },
   tradition: { paddingVertical: 12, borderBottomWidth: 1.5, gap: 4 },
