@@ -4,7 +4,8 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import { useEffect } from "react";
-import { useColorScheme } from "react-native";
+import { StyleSheet, useColorScheme, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountProvider } from "~/account/auth";
 import { AccountPrompt } from "~/account/prompt";
 import { useReminderSchedule } from "~/reminders/schedule";
@@ -46,6 +47,7 @@ function Root() {
   const k = useTokens();
   // Until the place, the water, the sheet and the sankalp are in, every open lands on first open.
   const ready = useProfile(setupComplete);
+  const insets = useSafeAreaInsets();
   // Every open plans the reminders again, so the phone always holds the nearest sixty.
   useReminderSchedule();
   // The first open and the second session are queued, and every open sends what waits.
@@ -81,8 +83,15 @@ function Root() {
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
       </Stack>
+      {/* Paper behind the clock: scrolled content passes under it rather than through it. The
+          sitting is a native full-screen modal and draws above this. */}
+      <View pointerEvents="none" style={[styles.shade, { height: insets.top, backgroundColor: k.paper }]} />
       {/* The second visit offers the account once, over a tab. */}
       {ready ? <AccountPrompt /> : null}
     </ThemeProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  shade: { position: "absolute", top: 0, left: 0, right: 0 },
+});
