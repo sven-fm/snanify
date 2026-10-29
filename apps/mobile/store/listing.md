@@ -5,8 +5,7 @@ The words for the App Store and Google Play, in English and Hindi, under the rul
 negative constructions beyond a two-word fear remover, no em dashes, no coined names, the
 flow never called "measured". The brand stays Latin, "Snanify", in both editions.
 
-Each field sits in its own block so it can be pasted as it is. The counts are characters, as
-the stores count them, and every one is under its limit.
+Each field sits in its own block so it can be pasted as it is. The counts are characters (the Hindi keyword lines also give bytes), and every one is under its limit.
 
 | Field | Store | Limit |
 | --- | --- | --- |
@@ -28,7 +27,12 @@ The Google Play full description and the App Store description are the same text
 
 ---
 
-## English (`en-US`, and `en-GB` and `en-IN` copied from it)
+## English
+
+The English master. Copy it unchanged into each English locale the stores offer:
+
+- **App Store:** `en-US` (the primary), `en-GB`, `en-AU`, `en-CA`.
+- **Google Play:** `en-US` (the default), `en-GB`, `en-IN`, `en-AU`, `en-CA`.
 
 ### Name (App Store) and app name (Google Play), 29
 
@@ -60,7 +64,7 @@ panchang,muhurat,tithi,ekadashi,purnima,amavasya,yamuna,godavari,kaveri,shipra,g
 Your Ganga snan. From home. 3 minutes with your river, every morning.
 ```
 
-### Description (App Store) and full description (Google Play), 2219
+### Description (App Store) and full description (Google Play), 2265
 
 ```
 Your Ganga snan. From home.
@@ -79,23 +83,25 @@ THE SANKALP PATRA
 Each morning makes one sheet. It carries your family's names, your water, the day's flow, the tithi, your distance from the river, the time where you are and in India, and the prayer you chose. Pin your own photograph on it if you like. From the second morning, the sheet counts your mornings. Press "Share now" and it goes to the family on WhatsApp.
 
 MUHURAT REMINDERS
-Choose a reminder at Brahma muhurat, or at an hour you pick. Add your river's own days, Purnima and Amavasya, Ekadashi and the great festivals. The tithi and the muhurat come from the sky over your ghat.
+Choose a reminder at Brahma muhurat, or at an hour you pick. Add your river's own days, Purnima and Amavasya, Ekadashi and the great festivals. The tithi comes from the sky over your ghat, the Brahma muhurat from the sky over your home.
 
 SIX WATERS
-The Ganga at Har Ki Pauri, Haridwar. The Triveni Sangam at Prayagraj. The Yamuna at Vishram Ghat, Mathura. The Godavari at Ram Kund, Nashik. The Shipra at Ram Ghat, Ujjain. The Kaveri at Talakaveri. Each water shows its flow today, its last thirty days, its sunrise, its next occasion and its traditions.
+The Ganga at Har Ki Pauri, Haridwar. The Triveni Sangam at Prayagraj. The Yamuna at Vishram Ghat, Mathura. The Godavari at Ram Kund, Nashik. The Shipra at Ram Ghat, Ujjain. The Kaveri at Talakaveri. Each water shows its flow today and on the days before, its sunrise, its next occasion and its traditions.
 
 THE RIVER IS REAL
 Every figure is the river's published daily flow from the Copernicus GloFAS flood model, at the ghat's own grid cell. The panchang is worked out for each ghat and checked against Drik Panchang.
 
 FREE, AND YOURS
-Snanify is free. No sign-up: your first snan starts a few minutes after you open the app. Your names, your sankalp and your photograph stay on your phone. Make an account when you want one, and your mornings move with you to a new phone.
+Snanify is free. No sign-up: your first snan starts a few minutes after you open the app. Your names, your sankalp and your photograph stay on your phone until you save them to an account. With an account, your mornings move with you to a new phone.
 
 In English and Hindi. Snanify follows your phone's language, and you can switch it in settings.
 ```
 
 ---
 
-## Hindi (`hi`)
+## Hindi
+
+App Store: `hi`. Google Play: `hi-IN`.
 
 ### Name (App Store) and app name (Google Play), 29
 
@@ -115,7 +121,15 @@ Snanify: गंगा स्नान और संकल्प
 आज सुबह बहती गंगा के साथ बैठिए। अपना संकल्प लीजिए। परिवार को WhatsApp पर संकल्प पत्र भेजिए।
 ```
 
-### Keywords (App Store), 89
+### Keywords (App Store), 35
+
+The primary line, 97 bytes in UTF-8, so it fits whether App Store Connect counts characters or bytes:
+
+```
+पंचांग,मुहूर्त,तिथि,एकादशी,पूर्णिमा
+```
+
+The longer line, 89 characters and 243 bytes, for when App Store Connect takes 100 characters of Devanagari:
 
 ```
 पंचांग,मुहूर्त,तिथि,एकादशी,पूर्णिमा,अमावस्या,यमुना,गोदावरी,कावेरी,शिप्रा,घाट,हरिद्वार,नदी
@@ -127,7 +141,7 @@ Snanify: गंगा स्नान और संकल्प
 आपका गंगा स्नान। घर से। हर सुबह अपनी नदी के साथ 3 मिनट।
 ```
 
-### Description (App Store) and full description (Google Play), 1973
+### Description (App Store) and full description (Google Play), 2035
 
 ```
 आपका गंगा स्नान। घर से।
@@ -146,16 +160,16 @@ Snanify आपको हर सुबह भारत की एक पवित
 हर सुबह एक पत्र बनता है। उस पर आपके परिवार के नाम, आपका जल, उस दिन का प्रवाह, तिथि, नदी से आपकी दूरी, आपके यहाँ का और भारत का समय, और आपकी चुनी हुई प्रार्थना होती है। चाहें तो उस पर अपनी तस्वीर लगाइए। दूसरी सुबह से पत्र आपकी सुबहें गिनता है। "अभी साझा कीजिए" दबाइए, और पत्र WhatsApp पर परिवार तक पहुँचता है।
 
 मुहूर्त के रिमाइंडर
-ब्रह्म मुहूर्त पर, या अपने चुने समय पर रिमाइंडर लगाइए। अपनी नदी के खास दिन, पूर्णिमा और अमावस्या, एकादशी और बड़े पर्व भी जोड़िए। तिथि और मुहूर्त आपके घाट के आकाश से निकलते हैं।
+ब्रह्म मुहूर्त पर, या अपने चुने समय पर रिमाइंडर लगाइए। अपनी नदी के खास दिन, पूर्णिमा और अमावस्या, एकादशी और बड़े पर्व भी जोड़िए। तिथि आपके घाट के आकाश से निकलती है, और ब्रह्म मुहूर्त आपके घर के आकाश से।
 
 छह जल
-हर की पौड़ी, हरिद्वार पर गंगा। प्रयागराज में त्रिवेणी संगम। विश्राम घाट, मथुरा पर यमुना। रामकुंड, नासिक पर गोदावरी। रामघाट, उज्जैन पर शिप्रा। तलकावेरी पर कावेरी। हर जल का आज का प्रवाह, पिछले तीस दिन, सूर्योदय, अगला अवसर और उसकी परंपराएँ यहाँ हैं।
+हर की पौड़ी, हरिद्वार पर गंगा। प्रयागराज में त्रिवेणी संगम। विश्राम घाट, मथुरा पर यमुना। रामकुंड, नासिक पर गोदावरी। रामघाट, उज्जैन पर शिप्रा। तलकावेरी पर कावेरी। हर जल का आज का और पिछले दिनों का प्रवाह, सूर्योदय, अगला अवसर और उसकी परंपराएँ यहाँ हैं।
 
 नदी असली है
 हर अंक नदी का प्रकाशित दैनिक प्रवाह है, Copernicus GloFAS बाढ़ मॉडल से, घाट के अपने ग्रिड सेल पर। पंचांग हर घाट के लिए गणना करके निकाला जाता है और दृक पंचांग से मिलाया गया है।
 
 मुफ़्त, और आपका
-Snanify मुफ़्त है। साइन-अप की ज़रूरत नहीं: ऐप खोलने के कुछ ही मिनट बाद आपका पहला स्नान शुरू होता है। आपके नाम, आपका संकल्प और आपकी तस्वीर आपके फ़ोन में रहते हैं। जब चाहें खाता बनाइए, और आपकी सुबहें नए फ़ोन पर आपके साथ चलती हैं।
+Snanify मुफ़्त है। साइन-अप की ज़रूरत नहीं: ऐप खोलने के कुछ ही मिनट बाद आपका पहला स्नान शुरू होता है। आपके नाम, आपका संकल्प और आपकी तस्वीर आपके फ़ोन में ही रहते हैं, जब तक आप इन्हें किसी खाते में सहेज न लें। खाते के साथ आपकी सुबहें नए फ़ोन पर आपके साथ चलती हैं।
 
 अंग्रेज़ी और हिंदी में। Snanify आपके फ़ोन की भाषा अपनाता है, और आप इसे सेटिंग्स में बदल सकते हैं।
 ```
@@ -169,5 +183,5 @@ Snanify मुफ़्त है। साइन-अप की ज़रूर�
   the same way. If the app's labels change, change these too.
 - Every Hindi line is a draft for the owner's pass, as on the website.
 - Screenshots are still owed: see `checklist.md`.
-- App Store Connect counts the keyword field in characters. If it refuses the Hindi line as
-  too long, drop names from its end (नदी first) until it takes it.
+- The Hindi keywords come in two lines: paste the byte-safe one first; if App Store Connect
+  shows room left, try the longer one.

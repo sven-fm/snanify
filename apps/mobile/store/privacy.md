@@ -52,8 +52,9 @@ on, and the Clerk user id. The backup (`app.backups`, one row per account) holds
 - the profile: the place (its label, and its latitude and longitude rounded to two decimals,
   about a kilometre, or the chosen city's own point), the water, the prayer, up to five
   household names, the sankalp;
-- every Patra entry: the day, the water, the morning number, the tithi, the day's river
-  reading, the time zone, the sankalp of that morning, whether it was shared;
+- every Patra entry: the day, the moment it was made (`madeAt`), the time zone, the water,
+  the morning number, the tithi, the day's occasion when there was one, the day's river
+  reading, the sankalp of that morning, whether it was shared;
 - the photograph, once, as a JPEG in Vercel Blob at an unguessable URL.
 
 The sheets' images stay on the phone; a new phone draws them again from the entries. Making
@@ -78,6 +79,12 @@ and no third-party analytics SDK ships in the app.
 **Tracking.** No. The app links no data with third-party data for advertising, shares
 nothing with a data broker, reads no advertising identifier and shows no App Tracking
 Transparency prompt. `NSPrivacyTracking` is false and `NSPrivacyTrackingDomains` empty.
+
+**Household names.** Both stores get the same answer: the up to five names on the sheet are
+filed as user content (Apple: Other User Content; Google: Other user-generated content),
+never as Name. They are what the person writes onto the sheet they make, the household
+they hold in mind, and travel only inside the backup with the sankalp. Name, in both forms,
+means the account holder's own name, which reaches Clerk only from Apple or Google sign-in.
 
 **Linked to the user.** Apple's form asks per data type, with no "sometimes". Every type
 below is answered **linked**: the account data always is, and the device id and everything
@@ -118,14 +125,14 @@ Google's form does not count as sharing.
 
 | Google category | Data type | Collected | Optional or required | Purposes |
 | --- | --- | --- | --- | --- |
-| Location | Approximate location | Country always; region and city from the IP with consent | Required (the country) | Analytics, App functionality |
+| Location | Approximate location | Country always; region and city from the IP with consent; the backup's place when it was picked from the city list (the city's own point) | Required (the country) | Analytics, App functionality |
 | Location | Precise location | The backup's place, when it came from GPS: two decimals is finer than Google's 3 km² line | Optional (an account and a GPS place) | App functionality |
-| Personal info | Name | From Apple or Google sign-in, and the household names a person may write their own name among | Optional | App functionality, Account management |
+| Personal info | Name | From Apple or Google sign-in, when the person lets them pass it on | Optional | Account management |
 | Personal info | Email address | Held by Clerk, with an account | Optional | Account management |
 | Personal info | User IDs | The Clerk user id | Optional | Account management |
 | Photos and videos | Photos | The one photograph, in the backup | Optional | App functionality |
 | App activity | App interactions | The ten events, and the install source | Required | Analytics |
-| App activity | Other user-generated content | The sankalp, the prayer, the Patra entries | Optional | App functionality |
+| App activity | Other user-generated content | Household names, the sankalp, the prayer, the Patra entries, in the backup | Optional | App functionality |
 | App info and performance | Diagnostics | Phone model (with consent), OS version, app version | Required | Analytics |
 | Device or other IDs | Device or other IDs | The app's own random device UUID | Required | Analytics, App functionality |
 
