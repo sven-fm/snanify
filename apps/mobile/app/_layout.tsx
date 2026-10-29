@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountProvider } from "~/account/auth";
 import { AccountPrompt } from "~/account/prompt";
 import { Launch } from "~/kit/Launch";
+import { markLaunched } from "~/kit/launched";
 import { useReminderTaps } from "~/reminders/opened";
 import { useReminderSchedule } from "~/reminders/schedule";
 import { useHydrated } from "~/store/hydrated";
@@ -37,13 +38,21 @@ export default function RootLayout() {
   const shown = useCallback(() => {
     SplashScreen.hideAsync().catch(() => {});
   }, []);
-  const finished = useCallback(() => setLaunched(true), []);
+  const finished = useCallback(() => {
+    setLaunched(true);
+    markLaunched();
+  }, []);
   // Whatever the launch does, the splash never outstays the first frame by more than this.
   useEffect(() => {
     if (!loaded) return;
     const id = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 800);
-    return () => clearTimeout(id);
-  }, [loaded]);
+    // And the launch never holds the app: an interrupted animation still lets it through.
+    const lift = setTimeout(finished, 3000);
+    return () => {
+      clearTimeout(id);
+      clearTimeout(lift);
+    };
+  }, [loaded, finished]);
 
   if (!loaded) return null;
   return (

@@ -9,6 +9,7 @@ import { RIVERS, type GhatId } from "@/shared/app";
 import { RIVERS_COPY, rowWord } from "~/copy/rivers";
 import { readingWords } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
+import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
 import { Chevron } from "~/kit/Chevron";
 import { Gauge } from "~/kit/Gauge";
@@ -124,6 +125,7 @@ export default function RiversScreen() {
       </View>
 
       {mine ? (
+        <Arrive index={0}>
         <Raised label={`${mine.g.river[lang]}, ${mine.words.state}`} onPress={() => open(mine.slug)}>
           <View style={styles.mineTop}>
             <Text style={[styles.key, hi && styles.keyDeva, { color: k.ink2 }]}>{copy.yours}</Text>
@@ -141,12 +143,13 @@ export default function RiversScreen() {
             <Text style={[styles.figText, hi && styles.keyDeva, { color: k.ink2 }]}>{mine.words.figure}</Text>
           </View>
         </Raised>
+        </Arrive>
       ) : null}
 
       <View style={styles.list}>
-        {others.map((r) => (
+        {others.map((r, i) => (
+          <Arrive key={r.slug} index={i + 1}>
           <Pressable
-            key={r.slug}
             accessibilityRole="button"
             accessibilityLabel={`${r.g.river[lang]}, ${rowWord(r.reading, lang)}`}
             onPress={() => open(r.slug)}
@@ -164,6 +167,7 @@ export default function RiversScreen() {
             </View>
             <Chevron />
           </Pressable>
+          </Arrive>
         ))}
       </View>
       <Text style={[styles.source, hi && styles.sourceDeva, { color: k.ink2 }]}>{copy.source}</Text>

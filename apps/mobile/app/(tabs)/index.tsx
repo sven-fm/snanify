@@ -7,6 +7,7 @@ import Svg, { Circle, Path } from "react-native-svg";
 import { GAUGE_BY_SLUG, getGhat, greatCircleKm } from "@/shared/app";
 import { distanceLine, headline, readingWords, SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
+import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
 import { Gauge } from "~/kit/Gauge";
 import { Press } from "~/kit/Press";
@@ -89,27 +90,37 @@ export default function SnanScreen() {
           </Pressable>
         </View>
 
-        <Capitals size={36} accent={river}>
-          {title}
-        </Capitals>
-        <Text style={[styles.small, hi && styles.deva, { color: k.ink2, marginTop: 10 }]}>
-          {ghat.ghat[lang]}, {ghat.city[lang]}
-        </Text>
-        <Text style={[styles.small, hi && styles.deva, { color: k.ink2 }]}>{distanceLine(km, lang)}</Text>
+        <Arrive index={0}>
+          <Capitals size={36} accent={river}>
+            {title}
+          </Capitals>
+          <Text style={[styles.small, hi && styles.deva, { color: k.ink2, marginTop: 10 }]}>
+            {ghat.ghat[lang]}, {ghat.city[lang]}
+          </Text>
+          <Text style={[styles.small, hi && styles.deva, { color: k.ink2 }]}>{distanceLine(km, lang)}</Text>
+        </Arrive>
 
-        <Text style={[styles.state, { color: k.ink }]}>{words.state}</Text>
-        <View style={styles.gauge}>
-          <Gauge percentile={words.percentile} />
-        </View>
-        <Text style={[styles.small, hi && styles.deva, { color: k.ink2, marginTop: 8 }]}>{words.figure}</Text>
+        <Arrive index={1}>
+          <Text style={[styles.state, { color: k.ink }]}>{words.state}</Text>
+          <View style={styles.gauge}>
+            <Gauge percentile={words.percentile} />
+          </View>
+          <Text style={[styles.small, hi && styles.deva, { color: k.ink2, marginTop: 8 }]}>{words.figure}</Text>
+        </Arrive>
 
-        {occasion ? <NextCard river={river} occasion={occasion} /> : null}
+        {occasion ? (
+          <Arrive index={2}>
+            <NextCard river={river} occasion={occasion} />
+          </Arrive>
+        ) : null}
 
         <View style={styles.spacer} />
-        <View style={styles.press}>
-          <Press label={copy.begin} onPress={() => router.push("/sitting")} />
-        </View>
-        <QuietLink label={copy.edit} onPress={() => router.push("/edit/place")} />
+        <Arrive index={3}>
+          <View style={styles.press}>
+            <Press label={copy.begin} onPress={() => router.push("/sitting")} />
+          </View>
+          <QuietLink label={copy.edit} onPress={() => router.push("/edit/place")} />
+        </Arrive>
       </ScrollView>
       <View style={styles.foot}>{focused ? <River height={FOOT} band={words.band ?? undefined} /> : null}</View>
     </View>

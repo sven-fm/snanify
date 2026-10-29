@@ -8,6 +8,7 @@ import { fill } from "~/copy/reminders";
 import { MUHURAT } from "~/copy/muhurat";
 import { TABS } from "~/i18n/copy";
 import { t, useLang } from "~/i18n/lang";
+import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
 import { Toggle } from "~/kit/Toggle";
 import { useDeferred } from "~/reminders/deferred";
@@ -28,17 +29,30 @@ import { sayClock, TimePick } from "~/ui/TimePick";
    reminders are planned again (useReminderSchedule, in the root layout, watches
    the settings). */
 
-function Row({ title, children, value, onChange }: { title: string; children: ReactNode; value: boolean; onChange: (next: boolean) => void }) {
+function Row({
+  index,
+  title,
+  children,
+  value,
+  onChange,
+}: {
+  /** Its place down the screen, for the entrance. */
+  index: number;
+  title: string;
+  children: ReactNode;
+  value: boolean;
+  onChange: (next: boolean) => void;
+}) {
   const k = useTokens();
   const hi = useLang() === "hi";
   return (
-    <View style={[styles.row, { borderBottomColor: k.rule }]}>
+    <Arrive index={index} style={[styles.row, { borderBottomColor: k.rule }]}>
       <View style={styles.rowText}>
         <Text style={[styles.rowTitle, hi && styles.rowTitleDeva, { color: k.ink }]}>{title}</Text>
         {children}
       </View>
       <Toggle label={title} value={value} onChange={onChange} />
-    </View>
+    </Arrive>
   );
 }
 
@@ -106,11 +120,15 @@ export default function MuhuratScreen() {
         <Capitals size={36}>{t(TABS, lang).muhurat}</Capitals>
         <Text style={[styles.intro, hi && styles.subDeva, { color: k.ink2 }]}>{fill(copy.intro, { city: zonePlace(zone) })}</Text>
 
-        {occasion ? <NextCard river={ghat.river[lang]} occasion={occasion} onPress={() => router.push("/upcoming")} /> : null}
+        {occasion ? (
+          <Arrive index={0}>
+            <NextCard river={ghat.river[lang]} occasion={occasion} onPress={() => router.push("/upcoming")} />
+          </Arrive>
+        ) : null}
 
         <Text style={[styles.section, { color: k.ink }]}>{copy.remind}</Text>
 
-        <Row title={copy.daily.title} value={reminders.daily} onChange={(daily) => setReminders({ daily })}>
+        <Row index={1} title={copy.daily.title} value={reminders.daily} onChange={(daily) => setReminders({ daily })}>
           <Sub>{daily}</Sub>
           {reminders.daily ? (
             <View style={styles.links}>
@@ -126,16 +144,16 @@ export default function MuhuratScreen() {
             />
           ) : null}
         </Row>
-        <Row title={copy.river.title} value={reminders.riverDays} onChange={(riverDays) => setReminders({ riverDays })}>
+        <Row index={2} title={copy.river.title} value={reminders.riverDays} onChange={(riverDays) => setReminders({ riverDays })}>
           <Sub>{names(facts?.riverNames, copy.river.fallback)}</Sub>
         </Row>
-        <Row title={copy.moon.title} value={reminders.moon} onChange={(moon) => setReminders({ moon })}>
+        <Row index={3} title={copy.moon.title} value={reminders.moon} onChange={(moon) => setReminders({ moon })}>
           <Sub>{copy.moon.line}</Sub>
         </Row>
-        <Row title={copy.ekadashi.title} value={reminders.ekadashi} onChange={(ekadashi) => setReminders({ ekadashi })}>
+        <Row index={4} title={copy.ekadashi.title} value={reminders.ekadashi} onChange={(ekadashi) => setReminders({ ekadashi })}>
           <Sub>{facts?.nextEkadashi ? fill(copy.ekadashi.lineNext, { day: facts.nextEkadashi }) : copy.ekadashi.line}</Sub>
         </Row>
-        <Row title={copy.festivals.title} value={reminders.festivals} onChange={(festivals) => setReminders({ festivals })}>
+        <Row index={5} title={copy.festivals.title} value={reminders.festivals} onChange={(festivals) => setReminders({ festivals })}>
           <Sub>{names(facts?.festivalNames, copy.festivals.fallback)}</Sub>
         </Row>
       </ScrollView>

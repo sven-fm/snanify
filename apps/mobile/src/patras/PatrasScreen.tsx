@@ -7,6 +7,7 @@ import { getGhat } from "@/shared/app";
 import { PATRAS } from "~/copy/patras";
 import { TABS } from "~/i18n/copy";
 import { t, useLang, type Lang } from "~/i18n/lang";
+import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
 import { useAccountActions } from "~/account/actions";
 import { AccountCard } from "~/account/card";
@@ -132,14 +133,22 @@ export default function PatrasScreen() {
         ListHeaderComponent={
           <>
             <Capitals size={34}>{t(TABS, lang).patras}</Capitals>
-            <AccountCard mornings={entries.length} actions={account} />
-            {entries.length > 0 ? <Stats entries={entries} /> : <Text style={[styles.empty, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.empty}</Text>}
+            <Arrive index={0}>
+              <AccountCard mornings={entries.length} actions={account} />
+            </Arrive>
+            <Arrive index={1}>
+              {entries.length > 0 ? <Stats entries={entries} /> : <Text style={[styles.empty, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.empty}</Text>}
+            </Arrive>
           </>
         }
         renderSectionHeader={({ section }) => (
           <Text style={[styles.month, lang === "hi" && styles.labelDeva, { color: k.ink2 }]}>{section.title}</Text>
         )}
-        renderItem={({ item }) => <Row entry={item} lang={lang} />}
+        renderItem={({ item, index }) => (
+          <Arrive index={index + 2}>
+            <Row entry={item} lang={lang} />
+          </Arrive>
+        )}
       />
     </View>
   );
