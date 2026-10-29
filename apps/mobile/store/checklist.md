@@ -88,18 +88,27 @@ and Android Studio with an emulator image installed. The rest need real phones.
       seconds.
 - [ ] **The onboarding keyboard.** On a small phone, every field in setup stays above the
       keyboard, and the press stays reachable.
-- [ ] **Dark mode on Android.** The app follows the phone into night. If it stays in day,
-      `expo-system-ui` is the missing piece (prebuild warns about it).
+- [ ] **Dark mode on Android.** The app follows the phone into night (`expo-system-ui` is
+      in the build), with no day-coloured flash between screens.
+- [ ] **Sign out and delete, with the real Clerk app.** Sign in, sign out: every Patra stays.
+      Sign in again, then Settings, Your account, Delete my account: the account is gone
+      from Clerk's dashboard, the backup row from `app.backups`, the photograph from Blob,
+      and the phone keeps its Patras.
 - [ ] **The splash and the icon.** Day and night, both platforms, and the themed icon on
       Android 13 and later.
 
 ## 6. Before submitting: two things the stores require
 
-- [ ] **Account deletion, in the app.** Apple (guideline 5.1.1(v)) and Google both require
-      an app that makes accounts to let the person delete the account from inside the app,
-      and Google also wants a web page for the request. The app has no deletion today:
-      it needs a task (a press in settings, a DELETE on the backup route that removes the
-      backup, the photograph and the Clerk user, and revokes the Apple token).
+- [x] **Account deletion, in the app.** Apple (guideline 5.1.1(v)) and Google both require
+      it. The path: Settings, Your account, Delete my account, then the press on the
+      confirm screen. It removes the backup, the photograph, the account row and the Clerk
+      user. Name this path in App Review notes and in Google's Data safety answer.
+- [ ] **Sign in with Apple token revocation.** Apple asks that deleting an account revokes
+      its Sign in with Apple token. Check in Clerk's Apple connection that deleting the user
+      revokes it; if Clerk does not, it needs a task.
+- [ ] **The web deletion page Google asks for.** Google also wants a web link where a person
+      can ask for deletion without the app. It belongs with the `/privacy` app section in
+      Task 20 (below), and its URL then goes into Data safety.
 - [ ] **The privacy policy's app section.** `/privacy` must describe the app's data
       (`privacy.md` is the source) before either store sees the policy URL. That page
       waits for the website phase (Task 20) and your go.

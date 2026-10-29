@@ -187,9 +187,21 @@ export const Field = forwardRef<TextInputInstance, TextInputProps>(function Fiel
   );
 });
 
-/** A quiet link: sindoor text, 44 points tall, a tint under the thumb. */
-export function QuietLink({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) {
+/** A quiet link: sindoor text unless told ink, 44 points tall, a tint under the thumb. */
+export function QuietLink({
+  label,
+  onPress,
+  disabled,
+  tone = "sindoor",
+}: {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  /** Sindoor by default; ink for a link that sits beside a sindoor one. */
+  tone?: "sindoor" | "ink";
+}) {
   const k = useTokens();
+  const color = tone === "ink" ? k.ink : k.sindoor;
   return (
     <Pressable
       accessibilityRole="button"
@@ -198,7 +210,7 @@ export function QuietLink({ label, onPress, disabled }: { label: string; onPress
       onPress={onPress}
       style={({ pressed }) => [styles.link, pressed && { backgroundColor: k.paper2 }, disabled && styles.dim]}
     >
-      <Text style={[styles.linkText, { color: k.sindoor, textDecorationColor: k.sindoor }]}>{label}</Text>
+      <Text style={[styles.linkText, { color, textDecorationColor: color }]}>{label}</Text>
     </Pressable>
   );
 }

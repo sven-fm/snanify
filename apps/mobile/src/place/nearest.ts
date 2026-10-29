@@ -16,6 +16,7 @@ export function nearestCity(lat: number, lon: number): { city: City; km: number 
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
+const round1 = (n: number) => Math.round(n * 10) / 10;
 
 /**
  * The place a GPS fix makes. The coordinates are always the fix's own, so the
@@ -27,6 +28,16 @@ export function placeFromGps(lat: number, lon: number, lang: Lang = "en"): NonNu
   return near.km <= NAMED_WITHIN_KM
     ? { ...at, label: near.city.name[lang], citySlug: near.city.slug }
     : { ...at, label: ONBOARDING[lang].place.yourLocation };
+}
+
+/**
+ * The place as a backup carries it. A GPS place leaves the phone at one
+ * decimal (about 11 km), so both stores read it as approximate; the phone
+ * keeps its own two. A listed city is already its city's public point.
+ */
+export function backupPlace(place: Profile["place"]): Profile["place"] {
+  if (!place || place.source !== "gps") return place;
+  return { ...place, lat: round1(place.lat), lon: round1(place.lon) };
 }
 
 /** The place a city picked from the search makes. */

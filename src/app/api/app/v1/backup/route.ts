@@ -20,3 +20,4 @@ function handle(request: Request): Promise<Response> | Response {
 
 export const GET = handle;
 export const PUT = handle;
+export const DELETE = handle;

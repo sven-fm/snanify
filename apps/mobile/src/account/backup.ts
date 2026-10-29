@@ -2,6 +2,7 @@ import { File, Paths } from "expo-file-system";
 import { Platform } from "react-native";
 import type { BackupBody } from "@/lib/app-backup";
 import { drawEntryImage } from "~/patra/draw";
+import { backupPlace } from "~/place/nearest";
 import { forgetPortrait } from "~/photo/portrait";
 import { useAccount } from "~/store/account";
 import { useDevice } from "~/store/device";
@@ -9,10 +10,11 @@ import { usePatras, type PatraEntry } from "~/store/patras";
 import { profileOf, useProfile, type Profile } from "~/store/profile";
 import { ORIGIN } from "~/track/track";
 
-/* The account's backup, from the phone's side. backupNow() sends the profile,
-   every entry and, when it changed, the photograph. restore() brings a backup
-   onto this phone and draws each arriving sheet again from its entry: images
-   stay on the phone that drew them.
+/* The account's backup, from the phone's side. backupNow() sends the profile
+   (a GPS place at one decimal), every entry and, when it changed, the
+   photograph. deleteBackup() removes the account's copy from the server.
+   restore() brings a backup onto this phone and draws each arriving sheet
+   again from its entry: images stay on the phone that drew them.
 
    The token comes from Clerk through setTokenSource, which the account's
    provider calls on sign-in and sign-out (src/account/auth.tsx). */
@@ -33,7 +35,7 @@ export function setTokenSource(source: TokenSource | null): void {
 
 type Remote = { profile: Profile; patras: PatraEntry[]; photoUrl: string | null };
 
-async function call(method: "GET" | "PUT", token: string, body?: string): Promise<Response | null> {
+async function call(method: "GET" | "PUT" | "DELETE", token: string, body?: string): Promise<Response | null> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {
@@ -156,7 +158,7 @@ async function send(): Promise<BackupOutcome> {
   const photo = await photoField(profile.photoUri);
   const body: BackupBody & { deviceId: string } = {
     deviceId,
-    profile,
+    profile: { ...profile, place: backupPlace(profile.place) },
     patras: usePatras.getState().entries.map((e) => ({ ...e, imageUri: null })),
     ...(photo !== undefined ? { photo } : {}),
   };
@@ -171,6 +173,22 @@ let chain: Promise<unknown> = Promise.resolve();
 /** Save the profile and every entry to the account. One save runs at a time; a second waits for the first. */
 export function backupNow(): Promise<BackupOutcome> {
   const run = chain.then(send);
+  chain = run.catch(() => {});
+  return run;
+}
+
+/**
+ * Delete the account's backup on the server: the sheet, the photograph,
+ * every entry and the account row. True once the server answers that it is
+ * done. It waits for a save already running, so that save cannot land after it.
+ */
+export function deleteBackup(): Promise<boolean> {
+  const run = chain.then(async () => {
+    const bearer = await token();
+    if (!bearer) return false;
+    const res = await call("DELETE", bearer);
+    return !!res && res.ok;
+  });
   chain = run.catch(() => {});
   return run;
 }

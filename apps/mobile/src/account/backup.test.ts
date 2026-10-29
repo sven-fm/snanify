@@ -1,4 +1,4 @@
-import { backupNow, mergeEntries, restore, setTokenSource } from "~/account/backup";
+import { backupNow, deleteBackup, mergeEntries, restore, setTokenSource } from "~/account/backup";
 import { File } from "expo-file-system";
 import { drawEntryImage } from "~/patra/draw";
 import { forgetPortrait } from "~/photo/portrait";
@@ -178,5 +178,45 @@ describe("backupNow", () => {
     answer(503);
     expect(await backupNow()).toBe("retry");
     expect(useAccount.getState().photoSent).toBeNull();
+  });
+});
+
+describe("the place in the backup", () => {
+  it("sends a GPS place at one decimal, while the phone keeps its own two", async () => {
+    const gps = { lat: 43.66, lon: -79.39, label: "Toronto", source: "gps" as const, citySlug: "toronto" };
+    useProfile.setState({ ...remoteProfile, place: gps, photoUri: null });
+    useAccount.setState({ photoSent: null });
+    answer(200, { ok: true });
+    expect(await backupNow()).toBe("saved");
+    const sent = JSON.parse(fetchMock.mock.calls[0][1].body).profile.place;
+    expect(sent).toEqual({ ...gps, lat: 43.7, lon: -79.4 });
+    expect(useProfile.getState().place).toEqual(gps);
+  });
+
+  it("sends a listed city at its own point", async () => {
+    useProfile.setState({ ...remoteProfile, photoUri: null });
+    answer(200, { ok: true });
+    await backupNow();
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).profile.place).toEqual(remoteProfile.place);
+  });
+});
+
+describe("deleteBackup", () => {
+  it("sends a DELETE with the bearer, and answers true on 204", async () => {
+    answer(204);
+    expect(await deleteBackup()).toBe(true);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toContain("/api/app/v1/backup");
+    expect(init).toEqual(expect.objectContaining({ method: "DELETE", headers: expect.objectContaining({ authorization: "Bearer token-a" }) }));
+  });
+
+  it("answers false when the server refuses, the network drops, or nobody is signed in", async () => {
+    answer(500);
+    expect(await deleteBackup()).toBe(false);
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    expect(await deleteBackup()).toBe(false);
+    setTokenSource(null);
+    expect(await deleteBackup()).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

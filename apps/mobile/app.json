@@ -154,6 +154,7 @@
         }
       ],
       "expo-localization",
+      "expo-system-ui",
       "expo-build-properties",
       [
         "react-native-share",

@@ -8,12 +8,13 @@ import { eq } from "drizzle-orm";
 const h = vi.hoisted(() => ({
   put: vi.fn(async (pathname: string) => ({ pathname, url: `https://blob.test/${pathname}` })),
   del: vi.fn(async () => {}),
+  list: vi.fn(async () => ({ blobs: [] as { pathname: string; url: string }[], hasMore: false, cursor: undefined as string | undefined })),
 }));
 
-vi.mock("@vercel/blob", () => ({ put: h.put, del: h.del, list: vi.fn() }));
+vi.mock("@vercel/blob", () => ({ put: h.put, del: h.del, list: h.list }));
 
-import { accounts, backups, devices } from "@/db/app-schema";
-import { handleBackup, loadBackup, saveBackup, type BackupBody } from "@/lib/app-backup";
+import { accounts, backups, devices, events } from "@/db/app-schema";
+import { deleteAccount, handleBackup, loadBackup, saveBackup, type BackupBody } from "@/lib/app-backup";
 import { freshDb, type TestDb } from "./helpers/db";
 
 const DEVICE = "6f1c2b9e-1111-4222-8333-444455556666";
@@ -57,6 +58,7 @@ async function seedDevice(db: TestDb) {
 beforeEach(() => {
   h.put.mockClear();
   h.del.mockClear();
+  h.list.mockClear();
 });
 
 describe("saveBackup and loadBackup", () => {
@@ -127,11 +129,62 @@ describe("saveBackup and loadBackup", () => {
   });
 });
 
+describe("deleteAccount", () => {
+  const OTHER = "7a2d3c0f-2222-4333-8444-555566667777";
+
+  it("removes the backup and the account, unlinks the device, keeps its events, and leaves another account whole", async () => {
+    const db = await freshDb();
+    await seedDevice(db);
+    await db.insert(devices).values({
+      id: OTHER,
+      platform: "android",
+      osVersion: "15",
+      appVersion: "1.0.0",
+      locale: "hi-IN",
+      lang: "hi",
+      timeZone: "Asia/Kolkata",
+      consent: "not-required",
+    });
+    await db.insert(events).values({ clientId: "9b3e4d1a-3333-4444-8555-666677778888", deviceId: DEVICE, name: "snan_done", at: new Date() });
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString("base64");
+    await saveBackup(db, "user_a", DEVICE, { profile, patras: [patra("2026-10-28")], photo: jpeg });
+    await saveBackup(db, "user_b", OTHER, { profile, patras: [patra("2026-10-27")] });
+    h.list.mockResolvedValueOnce({
+      blobs: [
+        { pathname: "app/user_a/portrait-old.jpg", url: "https://blob.test/app/user_a/portrait-old.jpg" },
+        { pathname: "app/user_ab/portrait.jpg", url: "https://blob.test/app/user_ab/portrait.jpg" },
+      ],
+      hasMore: false,
+      cursor: undefined,
+    });
+
+    await deleteAccount(db, "user_a");
+
+    expect(await loadBackup(db, "user_a")).toBeNull();
+    expect((await db.select().from(accounts)).map((a) => a.id)).toEqual(["user_b"]);
+    expect((await db.select().from(devices).where(eq(devices.id, DEVICE)))[0].accountId).toBeNull();
+    expect((await db.select().from(devices).where(eq(devices.id, OTHER)))[0].accountId).toBe("user_b");
+    expect(await db.select().from(events)).toHaveLength(1);
+    expect((await loadBackup(db, "user_b"))?.patras.map((p) => p.day)).toEqual(["2026-10-27"]);
+
+    expect(h.list).toHaveBeenCalledWith(expect.objectContaining({ prefix: "app/user_a/" }));
+    const removed = h.del.mock.calls.map((c) => (c as unknown[])[0]);
+    expect(removed).toContain("https://blob.test/app/user_a/portrait.jpg");
+    expect(removed).toContain("https://blob.test/app/user_a/portrait-old.jpg");
+    expect(removed).not.toContain("https://blob.test/app/user_ab/portrait.jpg");
+  });
+
+  it("finishes calmly for an account that never saved", async () => {
+    const db = await freshDb();
+    await expect(deleteAccount(db, "user_none")).resolves.toBeUndefined();
+  });
+});
+
 describe("the backup route", () => {
   const tokens: Record<string, string> = { "token-a": "user_a", "token-b": "user_b" };
   const verify = async (token: string) => tokens[token] ?? null;
 
-  function req(method: "GET" | "PUT", token: string | null, body?: unknown): Request {
+  function req(method: "GET" | "PUT" | "DELETE", token: string | null, body?: unknown): Request {
     return new Request("https://www.snanify.com/api/app/v1/backup", {
       method,
       headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), "content-type": "application/json" },
@@ -156,6 +209,17 @@ describe("the backup route", () => {
     await handleBackup(req("PUT", "token-a", body), { db, verify });
     const res = await handleBackup(req("GET", "token-b"), { db, verify });
     expect(res.status).toBe(404);
+  });
+
+  it("deletes with the account's own token, answering 204, and leaves the other account's backup", async () => {
+    const db = await freshDb();
+    await handleBackup(req("PUT", "token-a", body), { db, verify });
+    await handleBackup(req("PUT", "token-b", body), { db, verify });
+    expect((await handleBackup(req("DELETE", null), { db, verify })).status).toBe(401);
+    const res = await handleBackup(req("DELETE", "token-a"), { db, verify });
+    expect(res.status).toBe(204);
+    expect((await handleBackup(req("GET", "token-a"), { db, verify })).status).toBe(404);
+    expect((await handleBackup(req("GET", "token-b"), { db, verify })).status).toBe(200);
   });
 
   it("refuses a missing or unknown token", async () => {

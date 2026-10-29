@@ -9,7 +9,7 @@ vi.mock("@/db", () => ({ db: {} }));
 vi.mock("@vercel/blob", () => ({ put: vi.fn(), del: vi.fn(), list: vi.fn() }));
 vi.mock("@clerk/nextjs/server", () => ({ verifyToken: h.verifyToken }));
 
-import { GET, PUT } from "@/app/api/app/v1/backup/route";
+import { DELETE, GET, PUT } from "@/app/api/app/v1/backup/route";
 
 const req = (method: string, token = "token-a") =>
   new Request("https://www.snanify.com/api/app/v1/backup", { method, headers: { authorization: `Bearer ${token}` } });
@@ -25,6 +25,7 @@ describe("the backup route", () => {
     vi.stubEnv("CLERK_SECRET_KEY", "sk_test_website");
     expect((await GET(req("GET"))).status).toBe(503);
     expect((await PUT(req("PUT"))).status).toBe(503);
+    expect((await DELETE(req("DELETE"))).status).toBe(503);
     expect(h.verifyToken).not.toHaveBeenCalled();
   });
 
@@ -35,5 +36,12 @@ describe("the backup route", () => {
     expect(h.verifyToken).toHaveBeenCalledWith("bad", expect.objectContaining({ secretKey: "sk_test_app" }));
     h.verifyToken.mockResolvedValueOnce({ sub: "" });
     expect((await GET(req("GET", "empty"))).status).toBe(401);
+  });
+
+  it("refuses a DELETE without a token, before the database", async () => {
+    vi.stubEnv("CLERK_APP_SECRET_KEY", "sk_test_app");
+    const bare = new Request("https://www.snanify.com/api/app/v1/backup", { method: "DELETE" });
+    expect((await DELETE(bare)).status).toBe(401);
+    expect(h.verifyToken).not.toHaveBeenCalled();
   });
 });

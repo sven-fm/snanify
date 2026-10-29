@@ -1,7 +1,8 @@
 import type { Lang } from "@/shared/app";
 
 /* The account's words beyond the card's title and line (src/copy/patras.ts):
-   the email door's two steps, a failed attempt, and the prompt's way out. */
+   the email door's two steps, a failed attempt, the prompt's way out, and the
+   signed-in account in settings with its delete screen. */
 
 type AccountCopy = {
   email: {
@@ -22,6 +23,27 @@ type AccountCopy = {
     /** Closes the second-session sheet. */
     later: string;
   };
+  settings: {
+    /** The section's label. */
+    label: string;
+    /** "Signed in with {provider}", for an account without an email. */
+    via: string;
+    signOut: string;
+    /** Opens the delete screen. */
+    remove: string;
+  };
+  remove: {
+    title: string;
+    /** What leaves the server. */
+    goes: string;
+    /** What stays on the phone. */
+    stays: string;
+    confirm: string;
+    /** Back to settings, the account whole. */
+    keep: string;
+    /** A delete that stopped short. */
+    failed: string;
+  };
 };
 
 export const ACCOUNT = {
@@ -36,6 +58,20 @@ export const ACCOUNT = {
     },
     again: "Try once more.",
     prompt: { later: "Later" },
+    settings: {
+      label: "Your account",
+      via: "Signed in with {provider}",
+      signOut: "Sign out",
+      remove: "Delete my account",
+    },
+    remove: {
+      title: "Delete your account",
+      goes: "This removes from our server the backup of your sheet, your photograph, every Patra and the account itself.",
+      stays: "Everything on this phone stays: your sheet, your photograph and every Patra.",
+      confirm: "Delete my account",
+      keep: "Keep it",
+      failed: "Your account is still here. Try once more.",
+    },
   },
   hi: {
     email: {
@@ -48,5 +84,19 @@ export const ACCOUNT = {
     },
     again: "एक बार फिर कोशिश कीजिए।",
     prompt: { later: "बाद में" },
+    settings: {
+      label: "आपका खाता",
+      via: "{provider} से साइन इन",
+      signOut: "साइन आउट कीजिए",
+      remove: "मेरा खाता हटाइए",
+    },
+    remove: {
+      title: "अपना खाता हटाइए",
+      goes: "इससे हमारे सर्वर से आपके पत्र का बैकअप, आपकी तस्वीर, हर सुबह का पत्र और आपका खाता हट जाएगा।",
+      stays: "इस फ़ोन पर सब कुछ रहेगा: आपका पत्र, आपकी तस्वीर और हर सुबह का पत्र।",
+      confirm: "मेरा खाता हटाइए",
+      keep: "रहने दीजिए",
+      failed: "आपका खाता अभी बना हुआ है। एक बार फिर कोशिश कीजिए।",
+    },
   },
 } satisfies Record<Lang, AccountCopy>;

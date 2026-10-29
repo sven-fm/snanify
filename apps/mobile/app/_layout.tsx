@@ -2,6 +2,7 @@ import { useFonts } from "expo-font";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
+import * as SystemUI from "expo-system-ui";
 import { useEffect } from "react";
 import { useColorScheme } from "react-native";
 import { AccountProvider } from "~/account/auth";
@@ -49,6 +50,10 @@ function Root() {
   useReminderSchedule();
   // The first open and the second session are queued, and every open sends what waits.
   useTrackLifecycle();
+  // The root view under every screen takes the paper of the scheme, so night stays night between screens.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(k.paper).catch(() => {});
+  }, [k.paper]);
   const base = scheme === "dark" ? DarkTheme : DefaultTheme;
   const theme = {
     ...base,
@@ -66,6 +71,7 @@ function Root() {
           <Stack.Screen name="after-snan" options={{ gestureEnabled: false }} />
           <Stack.Screen name="consent" options={{ gestureEnabled: false }} />
           <Stack.Screen name="settings" />
+          <Stack.Screen name="delete-account" />
           <Stack.Screen name="upcoming" />
           <Stack.Screen name="river/[slug]" />
           <Stack.Screen name="patra/[day]" />

@@ -21,6 +21,8 @@ type AccountStore = {
   promptSeen: boolean;
   /** A different account starts again: its backup is read first, its photograph sent afresh. */
   signedInAs: (accountId: string) => void;
+  /** Signed out, or the account deleted: the next sign-in reads its backup first again. The phone's own data stays. */
+  signedOut: () => void;
   markRestored: () => void;
   setPhotoSent: (uri: string | null) => void;
   seePrompt: () => void;
@@ -36,6 +38,7 @@ export const useAccount = create<AccountStore>()(
       signedInAs: (accountId) => {
         if (get().accountId !== accountId) set({ accountId, restored: false, photoSent: null });
       },
+      signedOut: () => set({ accountId: null, restored: false, photoSent: null }),
       markRestored: () => set({ restored: true }),
       setPhotoSent: (photoSent) => set({ photoSent }),
       seePrompt: () => set({ promptSeen: true }),

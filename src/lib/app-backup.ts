@@ -1,6 +1,6 @@
 import { and, eq, isNull, or } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
-import { del, put } from "@vercel/blob";
+import { del, list, put } from "@vercel/blob";
 import { accounts, backups, devices } from "@/db/app-schema";
 import { LIMITS } from "@/lib/limits";
 import { allow, clientKey } from "@/lib/limiter";
@@ -113,6 +113,44 @@ export async function loadBackup(db: AnyDb, accountId: string): Promise<Backup |
   return { profile: row.profile as BackupProfile, patras: row.patras as BackupPatra[], photoUrl: row.photoUrl };
 }
 
+/** Every file stored under this account's folder, whatever row points at it. */
+async function photosOf(accountId: string): Promise<string[]> {
+  const prefix = `app/${accountId}/`;
+  const urls: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await list({ prefix, cursor, limit: 1000 });
+    // The trailing slash keeps "user_ab"'s folder out of "user_a"'s.
+    urls.push(...page.blobs.filter((b) => b.pathname.startsWith(prefix)).map((b) => b.url));
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return urls;
+}
+
+/**
+ * Delete this account: its backup and its row go, and its devices stay,
+ * unlinked, with their events. Then every photograph under its folder goes
+ * from Blob. The Clerk user itself is deleted from the app, after this.
+ */
+export async function deleteAccount(db: AnyDb, accountId: string): Promise<void> {
+  const before = await db.select({ photoUrl: backups.photoUrl }).from(backups).where(eq(backups.accountId, accountId));
+  await db.transaction(async (tx) => {
+    await tx.delete(backups).where(eq(backups.accountId, accountId));
+    await tx.update(devices).set({ accountId: null }).where(eq(devices.accountId, accountId));
+    await tx.delete(accounts).where(eq(accounts.id, accountId));
+  });
+
+  const urls = new Set<string>();
+  if (before[0]?.photoUrl) urls.add(before[0].photoUrl);
+  try {
+    for (const url of await photosOf(accountId)) urls.add(url);
+  } catch (error) {
+    // The stored URL still goes; a listing that failed is worth knowing about.
+    console.warn("app-backup: could not list", accountId, error);
+  }
+  for (const url of urls) await removePhoto(url);
+}
+
 function isObject(v: unknown): v is Record<string, unknown> {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
@@ -148,7 +186,7 @@ export type BackupDeps = {
   verify: (token: string) => Promise<string | null>;
 };
 
-/** GET loads this account's backup; PUT replaces it. */
+/** GET loads this account's backup; PUT replaces it; DELETE removes the account and its backup. */
 export async function handleBackup(request: Request, { db, verify }: BackupDeps): Promise<Response> {
   if (!allow(`backup:${clientKey(request)}`, 30, 60_000)) {
     return Response.json({ error: "slow down" }, { status: 429 });
@@ -161,6 +199,11 @@ export async function handleBackup(request: Request, { db, verify }: BackupDeps)
   if (request.method === "GET") {
     const backup = await loadBackup(db, accountId);
     return backup ? Response.json(backup) : Response.json({ error: "no backup" }, { status: 404 });
+  }
+
+  if (request.method === "DELETE") {
+    await deleteAccount(db, accountId);
+    return new Response(null, { status: 204 });
   }
 
   const text = await request.text();

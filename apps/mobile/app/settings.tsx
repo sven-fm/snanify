@@ -3,6 +3,7 @@ import * as WebBrowser from "expo-web-browser";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { Lang } from "@/shared/app";
+import { AccountSettings } from "~/account/settings";
 import { SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";
@@ -12,7 +13,7 @@ import { useTokens } from "~/theme/tokens";
 import { Label, QuietLink } from "~/ui/Onboarding";
 
 /* Settings, from the gear on the Snan tab: the language, the sheet, the
-   reminders and the privacy page. */
+   reminders, the account while someone is signed in, and the privacy page. */
 
 const PRIVACY: Record<Lang, string> = {
   en: "https://www.snanify.com/privacy",
@@ -59,6 +60,8 @@ export default function SettingsScreen() {
 
       <Label>{copy.reminders}</Label>
       <QuietLink label={copy.remindersLink} onPress={() => router.navigate("/muhurat")} />
+
+      <AccountSettings />
 
       <Label>{copy.privacy}</Label>
       <QuietLink label="snanify.com/privacy" onPress={() => void WebBrowser.openBrowserAsync(PRIVACY[lang])} />
