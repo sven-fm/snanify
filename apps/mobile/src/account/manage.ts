@@ -1,5 +1,5 @@
 import { useAuth, useUser } from "@clerk/clerk-expo";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ACCOUNTS_ON } from "~/account/auth";
 import { deleteBackup } from "~/account/backup";
 import { useAccount } from "~/store/account";
@@ -56,6 +56,22 @@ function useClerkManage(): AccountManage {
   const { user } = useUser();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  // This screen paused the saves, a delete is running, and the screen is still open.
+  const paused = useRef(false);
+  const running = useRef(false);
+  const open = useRef(true);
+
+  // Leaving without the delete (a back gesture, Android's back) keeps the account, as Keep it does.
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+      if (paused.current && !running.current) {
+        paused.current = false;
+        useAccount.getState().keepAccount();
+      }
+    };
+  }, []);
 
   const signOut = useCallback(() => {
     clerkSignOut()
@@ -67,7 +83,14 @@ function useClerkManage(): AccountManage {
     if (busy || !user) return false;
     setBusy(true);
     setFailed(false);
+    running.current = true;
     const stop = () => {
+      running.current = false;
+      // The person left while it ran: the account stays, and saves resume.
+      if (paused.current && !open.current) {
+        paused.current = false;
+        useAccount.getState().keepAccount();
+      }
       setFailed(true);
       setBusy(false);
       return false;
@@ -75,6 +98,7 @@ function useClerkManage(): AccountManage {
     if (!(await deleteBackup())) return stop();
     // The server holds nothing now: saves wait until the delete ends or the person keeps the account.
     useAccount.getState().startDeleting();
+    paused.current = true;
     try {
       await user.delete();
     } catch (e) {
@@ -85,6 +109,8 @@ function useClerkManage(): AccountManage {
     // The user is gone; a sign-out that stumbles now still leaves the phone signed out.
     await clerkSignOut().catch(() => {});
     useAccount.getState().signedOut();
+    running.current = false;
+    paused.current = false;
     setBusy(false);
     return true;
   }, [busy, user, clerkSignOut]);
@@ -97,7 +123,10 @@ function useClerkManage(): AccountManage {
     busy,
     failed,
     signOut,
-    keep: () => useAccount.getState().keepAccount(),
+    keep: () => {
+      paused.current = false;
+      useAccount.getState().keepAccount();
+    },
     remove,
   };
 }

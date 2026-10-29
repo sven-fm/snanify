@@ -207,5 +207,7 @@ export function deleteBackup(): Promise<boolean> {
 /** A signed-in open: the account's backup comes down once, then the phone's state is saved to it. */
 export async function syncAccount(accountId: string): Promise<void> {
   useAccount.getState().signedInAs(accountId);
+  // Signed in means the Clerk user is still there: a delete that stopped short keeps the account.
+  if (useAccount.getState().deleting) useAccount.getState().keepAccount();
   await backupNow();
 }

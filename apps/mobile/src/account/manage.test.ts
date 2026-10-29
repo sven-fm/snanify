@@ -118,4 +118,45 @@ describe("the signed-in account", () => {
     expect(useAccount.getState().deleting).toBe(false);
     warn.mockRestore();
   });
+
+  it("keeps the account when the person leaves the confirm screen after a delete stopped short", async () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    mockClerk.remove.mockRejectedValueOnce(new Error("offline"));
+    const view = await renderHook(() => useAccountManage());
+    await act(async () => {
+      await view.result.current.remove();
+    });
+    expect(useAccount.getState().deleting).toBe(true);
+    await act(async () => view.unmount());
+    expect(useAccount.getState().deleting).toBe(false);
+    warn.mockRestore();
+  });
+
+  it("keeps the account when the person leaves while the delete runs and it then stops short", async () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    let refuse: (e: Error) => void = () => {};
+    mockClerk.remove.mockImplementationOnce(() => new Promise<void>((_, reject) => (refuse = reject)));
+    const view = await renderHook(() => useAccountManage());
+    let running: Promise<boolean> = Promise.resolve(true);
+    await act(async () => {
+      running = view.result.current.remove();
+    });
+    await waitFor(() => expect(mockClerk.remove).toHaveBeenCalled());
+    await act(async () => view.unmount());
+    // Still running: saves stay paused until the delete answers.
+    expect(useAccount.getState().deleting).toBe(true);
+    await act(async () => {
+      refuse(new Error("offline"));
+      await running;
+    });
+    expect(useAccount.getState().deleting).toBe(false);
+    warn.mockRestore();
+  });
+
+  it("leaves the store alone when a screen that started nothing closes", async () => {
+    useAccount.setState({ deleting: true });
+    const view = await renderHook(() => useAccountManage());
+    await act(async () => view.unmount());
+    expect(useAccount.getState().deleting).toBe(true);
+  });
 });

@@ -1,4 +1,4 @@
-import { backupNow, deleteBackup, mergeEntries, restore, setTokenSource } from "~/account/backup";
+import { backupNow, deleteBackup, mergeEntries, restore, setTokenSource, syncAccount } from "~/account/backup";
 import { File } from "expo-file-system";
 import { drawEntryImage } from "~/patra/draw";
 import { forgetPortrait } from "~/photo/portrait";
@@ -243,6 +243,17 @@ describe("while the account is being deleted", () => {
     expect(await backupNow()).toBe("saved");
     expect(fetchMock.mock.calls.map(([, init]) => init.method)).toEqual(["GET", "PUT"]);
     expect(JSON.parse(fetchMock.mock.calls[1][1].body).patras.map((e: PatraEntry) => e.day)).toEqual(["2026-10-28"]);
+  });
+
+  it("resumes at a signed-in open: the Clerk user is still there, so the delete stopped short", async () => {
+    usePatras.setState({ entries: [entry("2026-10-28")] });
+    useAccount.setState({ restored: false });
+    useAccount.getState().startDeleting();
+    answer(404, { error: "no backup" });
+    answer(200, { ok: true });
+    await syncAccount("user_a");
+    expect(useAccount.getState().deleting).toBe(false);
+    expect(fetchMock.mock.calls.map(([, init]) => init.method)).toEqual(["GET", "PUT"]);
   });
 
   it("ends with the sign-out that clears the store", () => {

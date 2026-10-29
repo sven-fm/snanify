@@ -30,6 +30,9 @@ The app signs in through a **second Clerk application**, never the website's.
       Android certificate fingerprints from step 4) and enter them in Clerk's Google
       connection.
 - [ ] Under Native applications in Clerk, allow the app's redirect (`snanify://`).
+- [ ] Under User and authentication, Account settings (or Restrictions), turn on **users
+      can delete their own account**. The app's Delete account calls Clerk's own delete,
+      and Clerk refuses it while this is off.
 - [ ] Copy the keys:
   - `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`: into EAS (`npx eas env:create`, for the
     development, preview and production environments). It is compiled into the app.
