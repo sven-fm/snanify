@@ -15,6 +15,11 @@ type RiversCopy = {
   kept: string;
   yours: string;
   back: string;
+  /**
+   * The data's source, at the foot of the Rivers tab and a river's screen,
+   * as the site's /live and /rivers name it. Never in the sitting or on the Patra.
+   */
+  source: string;
   river: {
     sunrise: string;
     next: string;
@@ -39,6 +44,7 @@ export const RIVERS_COPY = {
     kept: "The last figures kept on this phone",
     yours: "Your river",
     back: "Six waters",
+    source: "Modelled river discharge: Copernicus Emergency Management Service, GloFAS flood model, served by Open-Meteo, CC BY 4.0.",
     river: {
       sunrise: "Sunrise",
       next: "Next occasion",
@@ -59,6 +65,7 @@ export const RIVERS_COPY = {
     kept: "इस फ़ोन में रखे पिछले आँकड़े",
     yours: "आपकी नदी",
     back: "छह जल",
+    source: "मॉडल किया हुआ नदी-प्रवाह: Copernicus Emergency Management Service, GloFAS बाढ़-मॉडल, Open-Meteo के माध्यम से, CC BY 4.0.",
     river: {
       sunrise: "सूर्योदय",
       next: "अगला अवसर",

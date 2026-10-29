@@ -112,6 +112,13 @@ describe("the Rivers tab", () => {
     await flush();
     expect(screen.getByText("आपकी नदी")).toBeTruthy();
     expect(screen.getByText("आज का बहाव, 1997 से हर दिन के सामने")).toBeTruthy();
+    expect(screen.getByText(/^मॉडल किया हुआ नदी-प्रवाह: Copernicus .*GloFAS.*Open-Meteo.*CC BY 4\.0\.$/)).toBeTruthy();
+  });
+
+  it("names the data's source at its foot", async () => {
+    await render(<RiversScreen />);
+    await flush();
+    expect(screen.getByText("Modelled river discharge: Copernicus Emergency Management Service, GloFAS flood model, served by Open-Meteo, CC BY 4.0.")).toBeTruthy();
   });
 });
 
@@ -131,6 +138,7 @@ describe("a river's screen", () => {
     await fireEvent(screen.getByText("19 Oct").parent!.parent!, "layout", { nativeEvent: { layout: { width: 300, height: 46 } } });
     expect(screen.getByTestId("spark-today", { hidden: true })).toBeTruthy();
     expect(screen.getByText("The dip at the kund")).toBeTruthy();
+    expect(screen.getByText(/^Modelled river discharge: .*GloFAS.*Open-Meteo, CC BY 4\.0\.$/)).toBeTruthy();
   });
 
   it("sits with this water for today only, leaving the profile alone", async () => {

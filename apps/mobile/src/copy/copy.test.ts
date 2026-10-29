@@ -34,4 +34,26 @@ describe("the app's copy", () => {
   it("carries no em dash and no middle dot", () => {
     expect(all.filter(([, s]) => /[—·]/.test(s))).toEqual([]);
   });
+
+  it("names the river data's source, modelled, in both languages", () => {
+    for (const lang of ["en", "hi"] as const) {
+      const line = rivers.RIVERS_COPY[lang].source;
+      expect(line).toMatch(/Copernicus.*GloFAS.*Open-Meteo.*CC BY 4\.0/);
+      expect(line).not.toMatch(/measured|मापा/i);
+    }
+    expect(rivers.RIVERS_COPY.en.source).toMatch(/^Modelled/);
+  });
+
+  it("keeps the source line out of the sitting and the Patra", () => {
+    const { readdirSync, readFileSync } = jest.requireActual<{ readdirSync(d: string): string[]; readFileSync(f: string, e: "utf8"): string }>("fs");
+    const resolve = (id: string) => (require as unknown as { resolve(id: string): string }).resolve(id);
+    const app = resolve("../../package.json").replace(/package\.json$/, "");
+    const files = [
+      ...["src/sitting", "src/patra"].flatMap((d) => readdirSync(app + d).map((f) => `${d}/${f}`)),
+      "app/sitting.tsx",
+      "app/after-snan.tsx",
+    ].filter((f) => /\.tsx?$/.test(f) && !/\.test\./.test(f));
+    expect(files.length).toBeGreaterThan(10);
+    for (const f of files) expect([f, /\.source\b|GloFAS|Open-Meteo/.test(readFileSync(app + f, "utf8"))]).toEqual([f, false]);
+  });
 });

@@ -25,7 +25,8 @@ import { QuietLink } from "~/ui/Onboarding";
    name in capitals, the state and the gauge, the last days as a line, sunrise,
    the next occasion for this water, the figure and its rank, the site's caution
    where the water has one, then the one press (sit with this water, today only)
-   and the traditions from the site's river pages, in the third person. At
+   and the traditions from the site's river pages, in the third person, and
+   the data's source line at the foot, as on the site's /rivers. At
    Talakaveri the caution comes first of all. The Gauge pulses only while the
    screen is in front. */
 
@@ -158,6 +159,7 @@ export default function RiverScreen() {
               <Text style={[styles.small, hi && styles.deva, { color: k.ink2 }]}>{t.note[lang]}</Text>
             </View>
           ))}
+          <Text style={[styles.source, hi && styles.sourceDeva, { color: k.ink2 }]}>{copy.source}</Text>
         </View>
       </ScrollView>
     </View>
@@ -194,4 +196,6 @@ const styles = StyleSheet.create({
   tradition: { paddingVertical: 12, borderBottomWidth: 1.5, gap: 4 },
   tName: { fontFamily: FONTS.displayBold, fontSize: 17, lineHeight: 22 },
   tNameDeva: { lineHeight: 28 },
+  source: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17, marginTop: 20 },
+  sourceDeva: { lineHeight: 21 },
 });

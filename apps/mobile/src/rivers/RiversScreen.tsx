@@ -165,6 +165,7 @@ export default function RiversScreen() {
           </Pressable>
         ))}
       </View>
+      <Text style={[styles.source, hi && styles.sourceDeva, { color: k.ink2 }]}>{copy.source}</Text>
     </ScrollView>
   );
 }
@@ -173,6 +174,8 @@ const styles = StyleSheet.create({
   column: { paddingHorizontal: 16, width: "100%", maxWidth: 448, alignSelf: "center" },
   small: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20, flexShrink: 1 },
   deva: { lineHeight: 24 },
+  source: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17, marginTop: 20 },
+  sourceDeva: { lineHeight: 21 },
   liveRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 6, marginBottom: 14 },
   raisedRoot: { marginRight: WALLS, marginBottom: WALLS, position: "relative" },
   wall: { position: "absolute" },
