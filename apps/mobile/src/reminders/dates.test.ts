@@ -30,20 +30,23 @@ describe("datedOccasions", () => {
     expect(next?.name).toBe("Kartik Purnima");
   });
 
-  it("works out a cold day over its own window, keeps it on the phone, and reads it after", async () => {
+  it("works out a cold day over the card's window once, keeps it on the phone, and cuts the plan's from it", async () => {
     const dates = datedOccasions("ganga-haridwar", NOW, 32);
     // Only the occasions whose months can touch the window are worked out.
     expect(resolver.mock.calls.length).toBeGreaterThan(0);
-    expect(resolver.mock.calls.length).toBeLessThan(OCCASIONS.length / 2);
-    expect(resolver.mock.calls.every(([, from, to]) => from === "2026-10-27" && to === "2026-11-28")).toBe(true);
+    expect(resolver.mock.calls.length).toBeLessThan(OCCASIONS.length);
+    expect(resolver.mock.calls.every(([, from, to]) => from === "2026-10-27" && to === "2027-02-24")).toBe(true);
     expect(dates.every((d) => d.resolved.date <= "2026-11-28" && (d.resolved.to ?? d.resolved.date) >= "2026-10-27")).toBe(true);
     expect(dates.some((d) => d.occasion.slug === "kartik-purnima-2026" && d.resolved.date === "2026-11-24")).toBe(true);
 
     resolver.mockClear();
     datedOccasions("ganga-haridwar", NOW, 32);
+    // The card asks next: the same kept window, nothing worked out twice.
+    const card = datedOccasions("ganga-haridwar", NOW);
     expect(resolver).not.toHaveBeenCalled();
+    expect(card.length).toBeGreaterThan(dates.length);
     const saved = JSON.parse((await AsyncStorage.getItem("snanify.occasion-dates")) ?? "{}");
-    expect(Object.keys(saved.state.entries)).toEqual(["2026-10-28|ganga-haridwar|32"]);
+    expect(Object.keys(saved.state.entries)).toEqual([KEY]);
   });
 
   it("drops the days in India that have passed", () => {

@@ -58,17 +58,22 @@ function resolveWindow(water: GhatId, from: string, to: string): ResolvedDate[] 
 
 /**
  * The occasions with their dates from the day before today in India (so a
- * phone west of India still sees its own today) through `days` days on.
+ * phone west of India still sees its own today) through `days` days on. A
+ * window up to CARD_DAYS long is cut from the card's, so the sky is worked
+ * out once a day per water, whoever asks first.
  */
 export function datedOccasions(water: GhatId, now: Date, days: number = CARD_DAYS): DatedOccasion[] {
   const today = istDate(now);
-  const key = `${today}|${water}|${days}`;
+  const from = shift(today, -1);
+  const span = Math.max(days, CARD_DAYS);
+  const key = `${today}|${water}|${span}`;
   let dates = useOccasionDates.getState().entries[key];
   if (!dates) {
-    const from = shift(today, -1);
-    dates = resolveWindow(water, from, shift(from, days));
+    dates = resolveWindow(water, from, shift(from, span));
     useOccasionDates.getState().put(key, dates);
   }
+  const to = shift(from, days);
+  if (days < span) dates = dates.filter((r) => r.date <= to && (r.to ?? r.date) >= from);
   return dates.flatMap((resolved) => {
     const occasion = OCCASION_BY_SLUG.get(resolved.slug);
     return occasion ? [{ occasion, resolved }] : [];
