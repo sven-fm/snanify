@@ -41,9 +41,10 @@ The app signs in through a **second Clerk application**, never the website's.
 
 ## 3. The database
 
-- [ ] Run the two app migrations on production: `0003_calm_kitty_pryde.sql` (the `app`
-      schema and its tables) and `0004_colossal_the_leader.sql` (the event ids, the
-      nullable model), in `src/db/migrations`. From the repo root, with
+- [ ] Run the three app migrations on production: `0003_calm_kitty_pryde.sql` (the `app`
+      schema and its tables), `0004_colossal_the_leader.sql` (the event ids, the
+      nullable model) and `0005_polite_juggernaut.sql` (the indexes on events by device
+      and devices by account, and the unused email column dropped), in `src/db/migrations`. From the repo root, with
       `vercel env pull .env.local` done: `npx drizzle-kit migrate`. Without them the events
       and backup routes fail and the smart link cannot count clicks.
 

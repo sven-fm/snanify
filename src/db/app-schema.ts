@@ -22,40 +22,44 @@ import {
 
 export const app = pgSchema("app");
 
-/** The account the app offers after a few mornings, so a backup survives a new phone. */
+/** The account the app offers after a few mornings, so a backup survives a new phone. Clerk holds the email. */
 export const accounts = app.table("accounts", {
   /** The app's Clerk user id. */
   id: text("id").primaryKey(),
-  email: text("email"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 /** One install of the app. */
-export const devices = app.table("devices", {
-  /** Minted on the phone. */
-  id: uuid("id").primaryKey(),
-  /** "ios" or "android". */
-  platform: text("platform").notNull(),
-  /** Null when the person has denied consent. */
-  model: text("model"),
-  osVersion: text("os_version").notNull(),
-  appVersion: text("app_version").notNull(),
-  locale: text("locale").notNull(),
-  /** The edition the app is read in: "en" or "hi". */
-  lang: text("lang").notNull(),
-  timeZone: text("time_zone").notNull(),
-  /** The share link ref the install came from, when there was one. */
-  installRef: text("install_ref"),
-  ip: text("ip"),
-  country: text("country"),
-  region: text("region"),
-  city: text("city"),
-  /** "granted", "denied" or "not-required". */
-  consent: text("consent").notNull(),
-  accountId: text("account_id").references(() => accounts.id),
-  firstSeen: timestamp("first_seen", { withTimezone: true }).notNull().defaultNow(),
-  lastSeen: timestamp("last_seen", { withTimezone: true }).notNull().defaultNow(),
-});
+export const devices = app.table(
+  "devices",
+  {
+    /** Minted on the phone. */
+    id: uuid("id").primaryKey(),
+    /** "ios" or "android". */
+    platform: text("platform").notNull(),
+    /** Null when the person has denied consent. */
+    model: text("model"),
+    osVersion: text("os_version").notNull(),
+    appVersion: text("app_version").notNull(),
+    locale: text("locale").notNull(),
+    /** The edition the app is read in: "en" or "hi". */
+    lang: text("lang").notNull(),
+    timeZone: text("time_zone").notNull(),
+    /** The share link ref the install came from, when there was one. */
+    installRef: text("install_ref"),
+    ip: text("ip"),
+    country: text("country"),
+    region: text("region"),
+    city: text("city"),
+    /** "granted", "denied" or "not-required". */
+    consent: text("consent").notNull(),
+    accountId: text("account_id").references(() => accounts.id),
+    firstSeen: timestamp("first_seen", { withTimezone: true }).notNull().defaultNow(),
+    lastSeen: timestamp("last_seen", { withTimezone: true }).notNull().defaultNow(),
+  },
+  // An account's delete clears its devices' link by this column.
+  (t) => [index("app_devices_account_idx").on(t.accountId)],
+);
 
 /** The names an event may carry. */
 export const EVENT_NAMES = [
@@ -88,7 +92,7 @@ export const events = app.table(
     props: jsonb("props").notNull().default({}),
     receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("app_events_name_at_idx").on(t.name, t.at)],
+  (t) => [index("app_events_name_at_idx").on(t.name, t.at), index("app_events_device_idx").on(t.deviceId)],
 );
 
 /** A tap on a share link, before anyone has the app. */

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { sql } from "drizzle-orm";
 import { freshDb } from "./helpers/db";
 import { devices, events, EVENT_NAMES } from "@/db/app-schema";
 import { users } from "@/db/schema";
@@ -57,6 +58,22 @@ describe("the app schema", () => {
     const e = { clientId: "c0000000-0000-4000-8000-000000000009", deviceId: DEVICE, name: "first_open", at: new Date() };
     await db.insert(events).values(e);
     await expect(db.insert(events).values(e)).rejects.toThrow();
+  });
+
+  it("indexes the lookups the routes make: events by device, devices by account", async () => {
+    const db = await freshDb();
+    const res = await db.execute<{ indexdef: string }>(sql`select indexdef from pg_indexes where schemaname = 'app'`);
+    const defs = res.rows.map((r) => r.indexdef);
+    expect(defs.some((d) => /ON app\.events .*\(device_id\)/.test(d))).toBe(true);
+    expect(defs.some((d) => /ON app\.devices .*\(account_id\)/.test(d))).toBe(true);
+  });
+
+  it("keeps no email on the account: Clerk holds it", async () => {
+    const db = await freshDb();
+    const res = await db.execute<{ column_name: string }>(
+      sql`select column_name from information_schema.columns where table_schema = 'app' and table_name = 'accounts'`,
+    );
+    expect(res.rows.map((r) => r.column_name).sort()).toEqual(["created_at", "id"]);
   });
 
   it("keeps the website's tables beside it", async () => {
