@@ -18,6 +18,8 @@ export type PatraEntry = {
   reading: AppWater["reading"];
   imageUri: string | null;
   shared: boolean;
+  /** The words made that morning, kept with the sheet. Shown to its owner only. */
+  sankalp: string;
 };
 
 export type MarkInput = {
@@ -29,6 +31,8 @@ export type MarkInput = {
   /** The day's occasion for this water in both editions, when the day is one. */
   occasion: Record<Lang, string> | null;
   reading: AppWater["reading"];
+  /** The profile's sankalp as it stands when the mark begins. */
+  sankalp: string;
 };
 
 /**
@@ -53,6 +57,7 @@ export function recordMark(
     reading: input.reading,
     imageUri: null,
     shared: false,
+    sankalp: input.sankalp,
   };
   return { entries: [...entries, entry], entry, isNew: true };
 }

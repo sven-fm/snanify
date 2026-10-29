@@ -57,6 +57,7 @@ const ENTRY: PatraEntry = {
   reading: { kind: "modelled", cumecs: 797, modelledFor: "2026-10-15", stale: false, percentile: 86, band: "full", series: [] },
   imageUri: null,
   shared: false,
+  sankalp: "",
 };
 
 const PROFILE: Profile = {

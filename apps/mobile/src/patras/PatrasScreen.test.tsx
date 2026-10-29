@@ -21,6 +21,7 @@ const entry = (day: string, shared: boolean, occasion: PatraEntry["occasion"] = 
   reading,
   imageUri: null,
   shared,
+  sankalp: "Peace for my home.",
 });
 
 beforeEach(() => {

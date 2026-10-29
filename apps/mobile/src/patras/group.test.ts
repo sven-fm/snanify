@@ -13,6 +13,7 @@ const entry = (day: string, water: PatraEntry["water"], shared = false): PatraEn
   reading,
   imageUri: null,
   shared,
+  sankalp: "",
 });
 
 const list = [entry("2026-09-30", "ganga-haridwar"), entry("2026-10-02", "ganga-haridwar", true), entry("2026-10-28", "yamuna-mathura")];

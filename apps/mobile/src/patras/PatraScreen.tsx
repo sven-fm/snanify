@@ -12,7 +12,6 @@ import { drawEntryImage } from "~/patra/draw";
 import { dayLabel } from "~/patras/group";
 import { sendEntry } from "~/patras/send";
 import { usePatras } from "~/store/patras";
-import { useProfile } from "~/store/profile";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 import { QuietLink } from "~/ui/Onboarding";
@@ -29,7 +28,6 @@ export default function PatraScreen() {
   const { width } = useWindowDimensions();
   const { day } = useLocalSearchParams<{ day: string }>();
   const entry = usePatras((s) => s.entries.find((e) => e.day === day));
-  const sankalp = useProfile((s) => s.sankalp);
   const copy = PATRAS[lang];
   const [failed, setFailed] = useState(false);
 
@@ -63,10 +61,10 @@ export default function PatraScreen() {
                 <Text style={[styles.note, hi && styles.deva, styles.drawing, { color: k.ink2 }]}>{failed ? copy.sheet.drawFailed : copy.sheet.preparing}</Text>
               )}
             </View>
-            {sankalp ? (
+            {entry.sankalp ? (
               <View style={styles.words}>
                 <Text style={[styles.wordsKey, hi && styles.deva, { color: k.ink2 }]}>{copy.sheet.yourWords}</Text>
-                <Text style={[styles.sankalp, hi && styles.sankalpDeva, { color: k.ink }]}>{sankalp}</Text>
+                <Text style={[styles.sankalp, hi && styles.sankalpDeva, { color: k.ink }]}>{entry.sankalp}</Text>
               </View>
             ) : null}
             <View style={styles.press}>

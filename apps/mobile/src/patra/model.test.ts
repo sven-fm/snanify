@@ -25,6 +25,7 @@ const ENTRY: PatraEntry = {
   reading: modelled,
   imageUri: null,
   shared: false,
+  sankalp: "",
 };
 
 const SANKALP = "May my mother walk without pain by Diwali";

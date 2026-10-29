@@ -29,6 +29,7 @@ const ENTRY: PatraEntry = {
   reading: { kind: "normal", cumecs: 1000, forDate: "2026-10-29" } as PatraEntry["reading"],
   imageUri: "file:///documents/patras/2026-10-29.png",
   shared: false,
+  sankalp: "",
 };
 
 const shared = () => usePatras.getState().entries[0].shared;

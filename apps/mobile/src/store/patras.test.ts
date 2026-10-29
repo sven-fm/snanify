@@ -2,7 +2,7 @@ import { recordMark, type PatraEntry } from "~/store/patras";
 import { isSecondSession } from "~/store/device";
 
 const reading = { kind: "normal", cumecs: 1000, forDate: "2026-10-28" } as PatraEntry["reading"];
-const base = { water: "ganga-haridwar" as const, tithi: { en: "Panchami", hi: "पंचमी" }, occasion: null, reading };
+const base = { water: "ganga-haridwar" as const, tithi: { en: "Panchami", hi: "पंचमी" }, occasion: null, reading, sankalp: "May all be well." };
 const TO = "America/Toronto";
 
 describe("recordMark", () => {
@@ -13,6 +13,11 @@ describe("recordMark", () => {
     expect(b.isNew).toBe(false);
     expect(b.entries).toHaveLength(1);
     expect(b.entry).toBe(a.entry);
+  });
+
+  it("keeps the words made that morning on the entry", () => {
+    const a = recordMark([], { ...base, at: new Date("2026-10-28T10:00:00Z"), timeZone: TO });
+    expect(a.entry.sankalp).toBe("May all be well.");
   });
 
   it("makes two entries across local midnight", () => {

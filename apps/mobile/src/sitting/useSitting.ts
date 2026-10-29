@@ -6,6 +6,7 @@ import type { AppWater } from "@/lib/app-rivers";
 import { drawEntryImage } from "~/patra/draw";
 import { occasionToday } from "~/reminders/plan";
 import { usePatras, type PatraEntry } from "~/store/patras";
+import { useProfile } from "~/store/profile";
 
 /* The sitting's clock on the phone. Every change of state goes through the
    shared machine's `step()`; this hook only feeds it one-second ticks, the
@@ -92,6 +93,7 @@ export function useSitting(today: SittingToday): {
       tithi: { ...readTithi(at).name },
       occasion: occasion.current,
       reading,
+      sankalp: useProfile.getState().sankalp,
     });
     setEntry(made.entry);
     // The sitting never waits for the sheet: a failure is logged and leaves imageUri null.

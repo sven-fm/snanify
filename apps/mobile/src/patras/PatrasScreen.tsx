@@ -1,7 +1,7 @@
 import { router, type Href } from "expo-router";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getGhat } from "@/shared/app";
+import { getGhat, PALETTE } from "@/shared/app";
 import { PATRAS } from "~/copy/patras";
 import { TABS } from "~/i18n/copy";
 import { t, useLang, type Lang } from "~/i18n/lang";
@@ -28,9 +28,9 @@ function AccountCard({ mornings }: { mornings: number }) {
   const actions = useAccountActions();
   if (actions.signedIn || mornings === 0) return null;
   const title = mornings === 1 ? copy.titleOne : copy.title.replace("{n}", String(mornings));
-  // Ink ground in both schemes: the card is a dark block, its type is the day paper.
-  const ground = "#141210";
-  const paper = "#f2ead9";
+  // An ink block in both schemes: its ground is the day ink, its type the day paper.
+  const ground = PALETTE.day.ink;
+  const paper = PALETTE.day.paper;
   const doors: { label: string; onPress: () => void; filled: boolean }[] = [
     { label: copy.apple, onPress: actions.apple, filled: true },
     { label: copy.google, onPress: actions.google, filled: true },
@@ -39,7 +39,7 @@ function AccountCard({ mornings }: { mornings: number }) {
   return (
     <View style={[styles.card, { backgroundColor: ground, borderColor: k.ink }]}>
       <Text style={[styles.cardTitle, hi && styles.cardTitleDeva, { color: k.marigold }]}>{title}</Text>
-      <Text style={[styles.cardLine, hi && styles.cardLineDeva, { color: "#cfc6b2" }]}>{copy.line}</Text>
+      <Text style={[styles.cardLine, hi && styles.cardLineDeva, { color: PALETTE.night.ink2 }]}>{copy.line}</Text>
       <View style={styles.doors}>
         {doors.map((d) => (
           <Pressable
@@ -52,7 +52,9 @@ function AccountCard({ mornings }: { mornings: number }) {
               { borderColor: paper, backgroundColor: pressed ? k.marigold : d.filled ? paper : ground },
             ]}
           >
-            <Text style={[styles.doorText, { color: d.filled ? "#141210" : paper }]}>{d.label}</Text>
+            {({ pressed }) => (
+              <Text style={[styles.doorText, { color: pressed ? k.onMarigold : d.filled ? ground : paper }]}>{d.label}</Text>
+            )}
           </Pressable>
         ))}
       </View>
