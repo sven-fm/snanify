@@ -15,6 +15,8 @@ type MuhuratCopy = {
     /** The daily reminder at a time the person picked. */
     fixed: string;
     pick: string;
+    /** The same link once a time is set. */
+    change: string;
     useBrahma: string;
     done: string;
     hours: string;
@@ -46,6 +48,7 @@ export const MUHURAT = {
       brahmaNoTime: "At Brahma muhurat",
       fixed: "Each morning at {time}",
       pick: "or pick a time",
+      change: "change the time",
       useBrahma: "or use Brahma muhurat",
       done: "Done",
       hours: "Hour",
@@ -75,6 +78,7 @@ export const MUHURAT = {
       brahmaNoTime: "ब्रह्म मुहूर्त पर",
       fixed: "हर सुबह {time} पर",
       pick: "या समय चुनिए",
+      change: "समय बदलिए",
       useBrahma: "या ब्रह्म मुहूर्त रखिए",
       done: "पूरा हुआ",
       hours: "घंटा",

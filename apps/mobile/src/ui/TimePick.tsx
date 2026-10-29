@@ -1,4 +1,5 @@
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { useState } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { MUHURAT } from "~/copy/muhurat";
 import { useLang } from "~/i18n/lang";
@@ -48,6 +49,8 @@ function Field({ name, value, onStep }: { name: string; value: number; onStep: (
 export function TimePick({ value, onChange, onClose }: { value: Clock; onChange: (next: Clock) => void; onClose: () => void }) {
   const lang = useLang();
   const c = MUHURAT[lang].daily;
+  // iOS: the wheel turns a draft; the settings, and so the reminders, change once, on Done.
+  const [draft, setDraft] = useState(value);
 
   if (Platform.OS === "web") {
     return (
@@ -65,14 +68,17 @@ export function TimePick({ value, onChange, onClose }: { value: Clock; onChange:
         mode="time"
         display={Platform.OS === "ios" ? "spinner" : "default"}
         is24Hour
-        value={new Date(2000, 0, 1, value.hour, value.minute)}
+        value={new Date(2000, 0, 1, draft.hour, draft.minute)}
         onChange={(event, at) => {
           // Android's dialog closes itself, on a pick or a dismissal.
           if (Platform.OS === "android") onClose();
-          if (event.type !== "dismissed" && at) onChange({ hour: at.getHours(), minute: at.getMinutes() });
+          if (event.type === "dismissed" || !at) return;
+          const next = { hour: at.getHours(), minute: at.getMinutes() };
+          if (Platform.OS === "ios") setDraft(next);
+          else onChange(next);
         }}
       />
-      {Platform.OS === "ios" ? <QuietLink label={c.done} onPress={onClose} /> : null}
+      {Platform.OS === "ios" ? <QuietLink label={c.done} onPress={() => (onChange(draft), onClose())} /> : null}
     </View>
   );
 }

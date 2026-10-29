@@ -44,6 +44,8 @@ afterEach(() => {
 const scheduledIds = () => N.scheduleNotificationAsync.mock.calls.map((c) => c[0].identifier ?? "");
 const flush = () => act(async () => void (await jest.advanceTimersByTimeAsync(50)));
 
+jest.mock("@react-native-community/datetimepicker", () => ({ __esModule: true, default: () => null }));
+
 describe("the Muhurat tab", () => {
   it("shows the next occasion for the river on the card", async () => {
     const expected = nextOccasion({ water: "ganga-haridwar", place: TORONTO, timeZone: phoneZone(), lang: "en", now: new Date() });
@@ -78,6 +80,16 @@ describe("the Muhurat tab", () => {
     await flush();
     await fireEvent.press(screen.getByRole("switch", { name: "Every morning" }));
     expect(useSettings.getState().reminders.daily).toBe(false);
+  });
+
+  it("reads \"or pick a time\" until a time is set, then \"change the time\"", async () => {
+    await render(<Screen />);
+    await flush();
+    expect(screen.getByText("or pick a time")).toBeTruthy();
+    await act(async () => useSettings.getState().setReminders({ dailyAt: { hour: 6, minute: 0 } }));
+    await flush();
+    expect(screen.getByText("change the time")).toBeTruthy();
+    expect(screen.queryByText("or pick a time")).toBeNull();
   });
 
   it("speaks Hindi when the edition is Hindi", async () => {

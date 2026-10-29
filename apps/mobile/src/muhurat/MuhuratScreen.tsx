@@ -113,7 +113,7 @@ export default function MuhuratScreen() {
           <Sub>{daily}</Sub>
           {reminders.daily ? (
             <View style={styles.links}>
-              <Link label={copy.daily.pick} onPress={() => setPicking((p) => !p)} />
+              <Link label={fixed ? copy.daily.change : copy.daily.pick} onPress={() => setPicking((p) => !p)} />
               {fixed ? <Link label={copy.daily.useBrahma} onPress={() => (setPicking(false), setReminders({ dailyAt: "brahma" }))} /> : null}
             </View>
           ) : null}
