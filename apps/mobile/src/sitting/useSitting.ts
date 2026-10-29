@@ -3,6 +3,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { INITIAL, readTithi, step, type GhatId, type Lang, type SittingState } from "@/shared/app";
 import type { AppWater } from "@/lib/app-rivers";
+import { backupNow } from "~/account/backup";
 import { drawEntryImage } from "~/patra/draw";
 import { occasionToday } from "~/reminders/plan";
 import { tithiNames } from "~/sitting/tithi";
@@ -111,6 +112,8 @@ export function useSitting(today: SittingToday): {
     flush().catch((e: unknown) => console.warn("track: not sent", e));
     // The sitting never waits for the sheet: a failure is logged and leaves imageUri null.
     if (made.isNew) drawEntryImage(made.entry).catch((error: unknown) => console.warn("patra: the sheet was not drawn", error));
+    // A signed-in phone saves the new entry to its account; signed out, this returns at once.
+    if (made.isNew) backupNow().catch((e: unknown) => console.warn("account: the backup is still on the phone", e));
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
   }, [state.phase, left]);
 

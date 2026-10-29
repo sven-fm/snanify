@@ -22,7 +22,7 @@ import { useSettings } from "~/store/settings";
    NOTHING PERSONAL TRAVELS IN AN EVENT. Props are the water's slug, a morning
    number, a source: never a name, the sankalp or a coordinate. */
 
-const ORIGIN = process.env.EXPO_PUBLIC_API_ORIGIN || "https://www.snanify.com";
+export const ORIGIN = process.env.EXPO_PUBLIC_API_ORIGIN || "https://www.snanify.com";
 export const EVENTS_URL = `${ORIGIN}/api/app/v1/events`;
 
 /** The intake takes at most this many events a post. */

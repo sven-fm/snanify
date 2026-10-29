@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useOccasionDates } from "~/reminders/dates";
+import { useAccount } from "~/store/account";
 import { useDevice } from "~/store/device";
 import { usePatras } from "~/store/patras";
 import { useProfile } from "~/store/profile";
 import { useSettings } from "~/store/settings";
 import { useQueue } from "~/track/track";
 
-const STORES = [useDevice, useProfile, usePatras, useSettings, useOccasionDates, useQueue];
+const STORES = [useAccount, useDevice, useProfile, usePatras, useSettings, useOccasionDates, useQueue];
 
 function allHydrated(): boolean {
   return STORES.every((s) => s.persist.hasHydrated());

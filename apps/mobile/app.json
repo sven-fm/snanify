@@ -9,7 +9,8 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.snanify.app"
+      "bundleIdentifier": "com.snanify.app",
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.snanify.app",
@@ -49,7 +50,10 @@
           ]
         }
       ],
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-apple-authentication"
     ],
     "experiments": {
       "typedRoutes": true

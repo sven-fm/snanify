@@ -7,6 +7,18 @@ import { useSettings } from "~/store/settings";
 
 jest.mock("expo-router", () => ({ router: { push: jest.fn() } }));
 jest.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+// The card shows while accounts are on and nobody is signed in; this build has no Clerk key.
+jest.mock("~/account/actions", () => ({
+  useAccountActions: () => ({
+    available: true,
+    signedIn: false,
+    busy: false,
+    failed: false,
+    apple: jest.fn(),
+    google: jest.fn(),
+    email: { stage: "closed", address: "", open: jest.fn(), close: jest.fn(), send: jest.fn(), confirm: jest.fn() },
+  }),
+}));
 jest.mock("~/share/share", () => ({ shareToday: jest.fn(() => Promise.resolve("completed")) }));
 
 const reading = { kind: "normal" } as unknown as PatraEntry["reading"];

@@ -1,0 +1,162 @@
+import { backupNow, mergeEntries, restore, setTokenSource } from "~/account/backup";
+import { drawEntryImage } from "~/patra/draw";
+import { useAccount } from "~/store/account";
+import { useDevice } from "~/store/device";
+import { usePatras, type PatraEntry } from "~/store/patras";
+import { EMPTY_PROFILE, profileOf, useProfile, type Profile } from "~/store/profile";
+
+jest.mock("~/patra/draw", () => ({ drawEntryImage: jest.fn(() => Promise.resolve("file:///drawn.png")) }));
+jest.mock("expo-file-system", () => ({
+  Paths: { document: { uri: "file:///docs/" } },
+  File: Object.assign(
+    jest.fn((uri: string) => ({ uri, base64: () => Promise.resolve("/9j/AAAA") })),
+    { downloadFileAsync: jest.fn(() => Promise.resolve({ uri: "file:///docs/portrait-restored.jpg" })) },
+  ),
+}));
+
+const reading = { kind: "normal" } as unknown as PatraEntry["reading"];
+const entry = (day: string, over: Partial<PatraEntry> = {}): PatraEntry => ({
+  day,
+  water: "ganga-haridwar",
+  madeAt: `${day}T05:00:00.000Z`,
+  timeZone: "UTC",
+  morningNo: 1,
+  tithi: { en: "Shukla Saptami", hi: "शुक्ल सप्तमी" },
+  occasion: null,
+  reading,
+  imageUri: null,
+  shared: false,
+  sankalp: "Peace for my home.",
+  ...over,
+});
+
+const remoteProfile: Profile = {
+  place: { lat: 43.65, lon: -79.38, label: "Toronto", source: "city", citySlug: "toronto" },
+  water: "yamuna-mathura",
+  prayerId: "peace",
+  names: ["Asha", "Ravi"],
+  photoUri: "file:///other-phone/portrait.jpg",
+  sankalp: "Peace for my home.",
+};
+
+const fetchMock = jest.fn();
+global.fetch = fetchMock as unknown as typeof fetch;
+
+function answer(status: number, body?: unknown) {
+  fetchMock.mockResolvedValueOnce({ ok: status >= 200 && status < 300, status, json: () => Promise.resolve(body) });
+}
+
+beforeEach(() => {
+  fetchMock.mockReset();
+  (drawEntryImage as jest.Mock).mockClear();
+  setTokenSource(() => Promise.resolve("token-a"));
+  usePatras.setState({ entries: [] });
+  useProfile.setState({ ...EMPTY_PROFILE });
+  useAccount.setState({ accountId: "user_a", restored: true, photoSent: null, promptSeen: false });
+  useDevice.setState({ id: "6f1c2b9e-1111-4222-8333-444455556666" });
+});
+
+describe("mergeEntries", () => {
+  it("keeps the phone's entry for a day both hold, adds the rest by day, and drops the other phone's image paths", () => {
+    const phone = [entry("2026-10-28", { shared: true, imageUri: "file:///mine.png" })];
+    const remote = [entry("2026-10-27", { imageUri: "file:///theirs.png", shared: true }), entry("2026-10-28", { shared: false })];
+    const merged = mergeEntries(phone, remote);
+    expect(merged.map((e) => e.day)).toEqual(["2026-10-27", "2026-10-28"]);
+    expect(merged[0].imageUri).toBeNull();
+    expect(merged[1]).toEqual(phone[0]);
+  });
+});
+
+describe("restore", () => {
+  it("fills an empty phone with the backup's profile and entries, then draws each sheet", async () => {
+    answer(200, {
+      profile: remoteProfile,
+      patras: [entry("2026-10-27", { imageUri: "file:///x.png" }), entry("2026-10-28", { morningNo: 2 })],
+      photoUrl: "https://blob.test/app/user_a/portrait-abc.jpg",
+    });
+    expect(await restore()).toBe("restored");
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("/api/app/v1/backup"), expect.objectContaining({ method: "GET", headers: expect.objectContaining({ authorization: "Bearer token-a" }) }));
+    const entries = usePatras.getState().entries;
+    expect(entries.map((e) => e.day)).toEqual(["2026-10-27", "2026-10-28"]);
+    expect(entries.every((e) => e.imageUri === null)).toBe(true);
+    const profile = profileOf(useProfile.getState());
+    expect(profile.names).toEqual(["Asha", "Ravi"]);
+    expect(profile.water).toBe("yamuna-mathura");
+    expect(profile.photoUri).toBe("file:///docs/portrait-restored.jpg");
+    // The downloaded photograph is the one the backup holds: it is not sent back.
+    expect(useAccount.getState().photoSent).toBe("file:///docs/portrait-restored.jpg");
+    expect((drawEntryImage as jest.Mock).mock.calls.map(([e]) => e.day)).toEqual(["2026-10-27", "2026-10-28"]);
+  });
+
+  it("merges into a phone with entries by day, keeping the phone's shared flags and its own profile", async () => {
+    useProfile.setState({ ...remoteProfile, names: ["Meera"], photoUri: null });
+    usePatras.setState({ entries: [entry("2026-10-28", { shared: true, imageUri: "file:///mine.png" })] });
+    answer(200, { profile: remoteProfile, patras: [entry("2026-10-27", { shared: true }), entry("2026-10-28", { shared: false })], photoUrl: null });
+    expect(await restore()).toBe("restored");
+    const entries = usePatras.getState().entries;
+    expect(entries.map((e) => [e.day, e.shared])).toEqual([["2026-10-27", true], ["2026-10-28", true]]);
+    expect(entries[1].imageUri).toBe("file:///mine.png");
+    expect(useProfile.getState().names).toEqual(["Meera"]);
+    expect((drawEntryImage as jest.Mock).mock.calls.map(([e]) => e.day)).toEqual(["2026-10-27"]);
+  });
+
+  it("leaves the phone as it is when the account holds no backup", async () => {
+    usePatras.setState({ entries: [entry("2026-10-28")] });
+    answer(404, { error: "no backup" });
+    expect(await restore()).toBe("none");
+    expect(usePatras.getState().entries).toHaveLength(1);
+  });
+
+  it("does nothing while signed out", async () => {
+    setTokenSource(null);
+    expect(await restore()).toBe("signed-out");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("backupNow", () => {
+  it("sends the profile and the entries without image paths, and the photograph once", async () => {
+    useProfile.setState({ ...remoteProfile, photoUri: "file:///docs/portrait-1.jpg" });
+    usePatras.setState({ entries: [entry("2026-10-28", { imageUri: "file:///mine.png" })] });
+    answer(200, { ok: true });
+    expect(await backupNow()).toBe("saved");
+    const [, init] = fetchMock.mock.calls[0];
+    expect(init.method).toBe("PUT");
+    const body = JSON.parse(init.body);
+    expect(body.deviceId).toBe("6f1c2b9e-1111-4222-8333-444455556666");
+    expect(body.profile.names).toEqual(["Asha", "Ravi"]);
+    expect(body.patras[0].imageUri).toBeNull();
+    expect(body.photo).toBe("/9j/AAAA");
+
+    answer(200, { ok: true });
+    await backupNow();
+    expect("photo" in JSON.parse(fetchMock.mock.calls[1][1].body)).toBe(false);
+
+    useProfile.setState({ photoUri: null });
+    answer(200, { ok: true });
+    await backupNow();
+    expect(JSON.parse(fetchMock.mock.calls[2][1].body).photo).toBeNull();
+  });
+
+  it("reads a new account's backup before its first save, and saves nothing while that read fails", async () => {
+    useAccount.getState().signedInAs("user_b");
+    usePatras.setState({ entries: [entry("2026-10-28")] });
+    answer(503);
+    expect(await backupNow()).toBe("retry");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][1].method).toBe("GET");
+
+    answer(200, { profile: remoteProfile, patras: [entry("2026-10-27")], photoUrl: null });
+    answer(200, { ok: true });
+    expect(await backupNow()).toBe("saved");
+    const put = JSON.parse(fetchMock.mock.calls[2][1].body);
+    expect(put.patras.map((e: PatraEntry) => e.day)).toEqual(["2026-10-27", "2026-10-28"]);
+  });
+
+  it("keeps the photograph to send again when the save fails", async () => {
+    useProfile.setState({ ...remoteProfile, photoUri: "file:///docs/portrait-1.jpg" });
+    answer(503);
+    expect(await backupNow()).toBe("retry");
+    expect(useAccount.getState().photoSent).toBeNull();
+  });
+});

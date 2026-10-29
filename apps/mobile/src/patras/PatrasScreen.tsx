@@ -1,66 +1,25 @@
 import { router, type Href } from "expo-router";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getGhat, PALETTE } from "@/shared/app";
+import { getGhat } from "@/shared/app";
 import { PATRAS } from "~/copy/patras";
 import { TABS } from "~/i18n/copy";
 import { t, useLang, type Lang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";
 import { useAccountActions } from "~/account/actions";
+import { AccountCard } from "~/account/card";
 import { counts, dayLabel, groupByMonth } from "~/patras/group";
 import { sendEntry } from "~/patras/send";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
-/* The Patras tab: a dated shelf. The save card leads while nobody is signed in,
+/* The Patras tab: a dated shelf. The save card (src/account/card.tsx) leads while nobody is signed in,
    then the three counts, then the months newest first. Each row is the sheet's
    own picture, the day and the water, the tithi, a marigold tag on an occasion,
    and the share state: "Sent" in teal, or "Ready to send" with a small Send. */
 
 const SIDE = 16;
-
-function AccountCard({ mornings }: { mornings: number }) {
-  const k = useTokens();
-  const lang = useLang();
-  const hi = lang === "hi";
-  const copy = PATRAS[lang].account;
-  const actions = useAccountActions();
-  if (actions.signedIn || mornings === 0) return null;
-  const title = mornings === 1 ? copy.titleOne : copy.title.replace("{n}", String(mornings));
-  // An ink block in both schemes: its ground is the day ink, its type the day paper.
-  const ground = PALETTE.day.ink;
-  const paper = PALETTE.day.paper;
-  const doors: { label: string; onPress: () => void; filled: boolean }[] = [
-    { label: copy.apple, onPress: actions.apple, filled: true },
-    { label: copy.google, onPress: actions.google, filled: true },
-    { label: copy.email, onPress: actions.email, filled: false },
-  ];
-  return (
-    <View style={[styles.card, { backgroundColor: ground, borderColor: k.ink }]}>
-      <Text style={[styles.cardTitle, hi && styles.cardTitleDeva, { color: k.marigold }]}>{title}</Text>
-      <Text style={[styles.cardLine, hi && styles.cardLineDeva, { color: PALETTE.night.ink2 }]}>{copy.line}</Text>
-      <View style={styles.doors}>
-        {doors.map((d) => (
-          <Pressable
-            key={d.label}
-            accessibilityRole="button"
-            accessibilityLabel={d.label}
-            onPress={d.onPress}
-            style={({ pressed }) => [
-              styles.door,
-              { borderColor: paper, backgroundColor: pressed ? k.marigold : d.filled ? paper : ground },
-            ]}
-          >
-            {({ pressed }) => (
-              <Text style={[styles.doorText, { color: pressed ? k.onMarigold : d.filled ? ground : paper }]}>{d.label}</Text>
-            )}
-          </Pressable>
-        ))}
-      </View>
-    </View>
-  );
-}
 
 function Stats({ entries }: { entries: PatraEntry[] }) {
   const k = useTokens();
@@ -146,12 +105,13 @@ export default function PatrasScreen() {
   const entries = usePatras((s) => s.entries);
   const groups = groupByMonth(entries, lang);
   const copy = PATRAS[lang];
+  const account = useAccountActions();
 
   return (
     <View style={[styles.screen, { backgroundColor: k.paper }]}>
       <ScrollView contentContainerStyle={[styles.column, { paddingTop: insets.top + 24, paddingBottom: 24 }]}>
         <Capitals size={34}>{t(TABS, lang).patras}</Capitals>
-        <AccountCard mornings={entries.length} />
+        <AccountCard mornings={entries.length} actions={account} />
         {entries.length > 0 ? <Stats entries={entries} /> : <Text style={[styles.empty, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.empty}</Text>}
         {groups.map((g) => (
           <View key={g.month}>
@@ -169,14 +129,6 @@ export default function PatrasScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   column: { paddingHorizontal: SIDE, width: "100%", maxWidth: 448, alignSelf: "center" },
-  card: { padding: 14, marginTop: 14, borderWidth: 2 },
-  cardTitle: { fontFamily: FONTS.display, fontSize: 22, lineHeight: 25 },
-  cardTitleDeva: { lineHeight: 30 },
-  cardLine: { fontFamily: FONTS.text, fontSize: 13, lineHeight: 18, marginTop: 4, marginBottom: 12 },
-  cardLineDeva: { lineHeight: 23 },
-  doors: { flexDirection: "row", gap: 8 },
-  door: { flex: 1, minHeight: 44, borderWidth: 2, alignItems: "center", justifyContent: "center" },
-  doorText: { fontFamily: FONTS.textBold, fontSize: 14 },
   stats: { flexDirection: "row", borderWidth: 2, marginTop: 14 },
   stat: { flex: 1, paddingVertical: 8, paddingHorizontal: 10 },
   statN: { fontFamily: FONTS.display, fontSize: 26, lineHeight: 28 },

@@ -1,3 +1,4 @@
+import * as account from "~/copy/account";
 import * as muhurat from "~/copy/muhurat";
 import * as onboarding from "~/copy/onboarding";
 import * as patra from "~/copy/patra";
@@ -11,7 +12,7 @@ import * as track from "~/copy/track";
 /* Every string the app ships from its copy files, in both languages, keeps the
    project's copy rule: no em dash, no middle dot. */
 
-const MODULES = { muhurat, onboarding, patra, patras, reminders, rivers, share, snan, track };
+const MODULES = { account, muhurat, onboarding, patra, patras, reminders, rivers, share, snan, track };
 
 function strings(value: unknown, path: string, out: [string, string][]): [string, string][] {
   if (typeof value === "string") out.push([path, value]);

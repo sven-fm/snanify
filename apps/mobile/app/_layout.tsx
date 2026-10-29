@@ -4,6 +4,8 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { useColorScheme } from "react-native";
+import { AccountProvider } from "~/account/auth";
+import { AccountPrompt } from "~/account/prompt";
 import { useReminderSchedule } from "~/reminders/schedule";
 import { useHydrated } from "~/store/hydrated";
 import { setupComplete, useProfile } from "~/store/profile";
@@ -31,7 +33,11 @@ export default function RootLayout() {
   }, [loaded]);
 
   if (!loaded) return null;
-  return <Root />;
+  return (
+    <AccountProvider>
+      <Root />
+    </AccountProvider>
+  );
 }
 
 function Root() {
@@ -69,6 +75,8 @@ function Root() {
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
       </Stack>
+      {/* The second visit offers the account once, over a tab. */}
+      {ready ? <AccountPrompt /> : null}
     </ThemeProvider>
   );
 }
