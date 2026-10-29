@@ -65,13 +65,16 @@ async function token(): Promise<string | null> {
 /**
  * The phone's entries with the backup's added by day. A day both hold keeps
  * the phone's entry, its shared flag and its image. An arriving entry's image
- * path belonged to the other phone, so it arrives without one.
+ * path belonged to the other phone, so it arrives without one. The mornings
+ * are then counted again in day order, so the earliest is the 1st.
  */
 export function mergeEntries(phone: PatraEntry[], remote: PatraEntry[]): PatraEntry[] {
   const byDay = new Map<string, PatraEntry>();
   for (const e of remote) byDay.set(e.day, { ...e, imageUri: null });
   for (const e of phone) byDay.set(e.day, e);
-  return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
+  return [...byDay.values()]
+    .sort((a, b) => a.day.localeCompare(b.day))
+    .map((e, i) => (e.morningNo === i + 1 ? e : { ...e, morningNo: i + 1 }));
 }
 
 /** The backup's photograph, kept in this phone's documents. Its kept name, or null when it cannot be fetched. */
@@ -122,7 +125,8 @@ export async function restore(): Promise<RestoreOutcome> {
 
   const phone = usePatras.getState().entries;
   const merged = mergeEntries(phone, remote.patras ?? []);
-  const phoneDays = new Set(phone.map((e) => e.day));
+  // A sheet already drawn here is drawn again only when its morning number moved.
+  const kept = new Map(phone.map((e) => [e.day, e.morningNo]));
   usePatras.setState({ entries: merged });
 
   if (phone.length === 0 && remote.profile) {
@@ -137,7 +141,7 @@ export async function restore(): Promise<RestoreOutcome> {
   }
   useAccount.getState().markRestored();
 
-  await drawAll(merged.filter((e) => !phoneDays.has(e.day)));
+  await drawAll(merged.filter((e) => kept.get(e.day) !== e.morningNo));
   return "restored";
 }
 

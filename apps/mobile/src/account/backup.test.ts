@@ -61,7 +61,34 @@ describe("mergeEntries", () => {
     const merged = mergeEntries(phone, remote);
     expect(merged.map((e) => e.day)).toEqual(["2026-10-27", "2026-10-28"]);
     expect(merged[0].imageUri).toBeNull();
-    expect(merged[1]).toEqual(phone[0]);
+    // The phone's own entry, counted again as the 2nd morning.
+    expect(merged[1]).toEqual({ ...phone[0], morningNo: 2 });
+  });
+});
+
+describe("morning numbers after a merge", () => {
+  it("counts the mornings again in day order, so there is one 1st morning", () => {
+    const phone = [entry("2026-10-27", { morningNo: 1 }), entry("2026-10-28", { morningNo: 2 })];
+    const remote = [entry("2026-10-20", { morningNo: 1 }), entry("2026-10-21", { morningNo: 2 })];
+    const merged = mergeEntries(phone, remote);
+    expect(merged.map((e) => [e.day, e.morningNo])).toEqual([
+      ["2026-10-20", 1],
+      ["2026-10-21", 2],
+      ["2026-10-27", 3],
+      ["2026-10-28", 4],
+    ]);
+  });
+
+  it("draws again a phone's sheet whose number moved, and leaves one that kept its number", async () => {
+    usePatras.setState({ entries: [entry("2026-10-27", { morningNo: 1, imageUri: "patras/2026-10-27.png" })] });
+    useProfile.setState({ ...remoteProfile, names: ["Meera"] });
+    answer(200, { profile: remoteProfile, patras: [entry("2026-10-20")], photoUrl: null });
+    expect(await restore()).toBe("restored");
+    expect(usePatras.getState().entries.map((e) => e.morningNo)).toEqual([1, 2]);
+    expect((drawEntryImage as jest.Mock).mock.calls.map(([e]) => [e.day, e.morningNo])).toEqual([
+      ["2026-10-20", 1],
+      ["2026-10-27", 2],
+    ]);
   });
 });
 
@@ -97,7 +124,8 @@ describe("restore", () => {
     expect(entries.map((e) => [e.day, e.shared])).toEqual([["2026-10-27", true], ["2026-10-28", true]]);
     expect(entries[1].imageUri).toBe("file:///mine.png");
     expect(useProfile.getState().names).toEqual(["Meera"]);
-    expect((drawEntryImage as jest.Mock).mock.calls.map(([e]) => e.day)).toEqual(["2026-10-27"]);
+    // The 28th was this phone's 1st morning and is now its 2nd: its sheet is drawn again with the new number.
+    expect((drawEntryImage as jest.Mock).mock.calls.map(([e]) => e.day)).toEqual(["2026-10-27", "2026-10-28"]);
   });
 
   it("keeps the photograph this phone just chose when the backup has none, or its download fails", async () => {
