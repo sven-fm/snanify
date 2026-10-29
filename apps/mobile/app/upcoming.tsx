@@ -1,10 +1,10 @@
 import { router } from "expo-router";
+import { zonePlace } from "@/shared/app";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { MUHURAT } from "~/copy/muhurat";
 import { useLang } from "~/i18n/lang";
-import { placeLabel } from "~/place/nearest";
 import { Capitals } from "~/kit/Capitals";
 import { useDeferred } from "~/reminders/deferred";
 import { upcomingRows } from "~/reminders/facts";
@@ -29,7 +29,7 @@ export default function UpcomingScreen() {
   const zone = phoneZone();
   const now = new Date();
   const key = water && place ? [water, place.lat, place.lon, zone, lang, localDay(now, zone)].join("|") : null;
-  const rows = useDeferred(key, () => (water && place ? upcomingRows({ water, place, timeZone: zone, lang, now, city: placeLabel(place, lang) }) : []));
+  const rows = useDeferred(key, () => (water && place ? upcomingRows({ water, place, timeZone: zone, lang, now, city: zonePlace(zone) }) : []));
 
   return (
     <ScrollView

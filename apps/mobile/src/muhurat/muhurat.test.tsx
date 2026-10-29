@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import * as Notifications from "expo-notifications";
+import { zonePlace } from "@/shared/app";
 import Screen from "~/muhurat/MuhuratScreen";
 import { useReminderSchedule } from "~/reminders/schedule";
 import { nextOccasion } from "~/reminders/next";
@@ -53,7 +54,8 @@ describe("the Muhurat tab", () => {
     await render(<Screen />);
     await flush();
     expect(screen.getByText(expected!.name)).toBeTruthy();
-    expect(screen.getByText("We remind you. Toronto times, IST beside them.")).toBeTruthy();
+    // The times are the phone's, so the line names the phone's zone, not the chosen city.
+    expect(screen.getByText(`We remind you. ${zonePlace(phoneZone())} times, IST beside them.`)).toBeTruthy();
   });
 
   it("schedules an ekadashi reminder when Ekadashi is switched on", async () => {
@@ -97,6 +99,6 @@ describe("the Muhurat tab", () => {
     await render(<Screen />);
     await flush();
     expect(screen.getByRole("switch", { name: "हर सुबह" })).toBeTruthy();
-    expect(screen.getByText("हम याद दिलाते हैं। समय Toronto के, साथ में IST।")).toBeTruthy();
+    expect(screen.getByText(`हम याद दिलाते हैं। समय ${zonePlace(phoneZone())} के, साथ में IST।`)).toBeTruthy();
   });
 });
