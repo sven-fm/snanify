@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import Animated, {
   Easing,
@@ -21,7 +21,28 @@ import { useTokens } from "~/theme/tokens";
 
 /* The mark, 20s: "Snan done." in capitals, one ink line writing itself across
    the twenty seconds, the morning badge stamping in from the second morning,
-   and the marigold press "Share now". */
+   the day's sheet pulled from the press as soon as it is drawn, and the
+   marigold press "Share now". The sheet is shown before it is sent. */
+
+/** The sheet on the mark: a 9:16 card this wide. */
+const SHEET_W = 84;
+
+/** `pull`, longer: the sheet comes up out of the press in six steps once its picture is on the phone. */
+function Sheet({ uri }: { uri: string }) {
+  const k = useTokens();
+  const still = useReducedMotion();
+  const t = useSharedValue(still ? 1 : 0);
+  useEffect(() => {
+    if (still) return;
+    t.value = withTiming(1, { duration: 360, easing: Easing.steps(6, true) });
+  }, [still, t]);
+  const style = useAnimatedStyle(() => ({ opacity: t.value, transform: [{ translateY: (1 - t.value) * 24 }] }));
+  return (
+    <Animated.View style={[styles.sheet, { borderColor: k.ink, backgroundColor: k.paper3 }, style]}>
+      <Image source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
+    </Animated.View>
+  );
+}
 
 /** `stamp`: the seal lands from scale 1.15 and -14 degrees to its rest in 180ms, stepped. */
 function Stamp({ children }: { children: React.ReactNode }) {
@@ -65,6 +86,7 @@ export function Mark({
   into,
   finished,
   morningNo,
+  sheet,
   onShare,
 }: {
   into: number;
@@ -72,6 +94,8 @@ export function Mark({
   finished: boolean;
   /** The day's morning count, once the mark has recorded it. */
   morningNo: number | null;
+  /** The day's sheet thumbnail, once it is drawn. */
+  sheet: string | null;
   onShare: () => void;
 }) {
   const k = useTokens();
@@ -91,7 +115,10 @@ export function Mark({
         ) : null}
       </View>
       <MarkLine into={into} finished={finished} />
-      <Text style={[styles.after, lang === "hi" && styles.afterDeva, { color: k.ink2 }]}>{copy.after}</Text>
+      <View style={styles.afterRow}>
+        {sheet ? <Sheet uri={sheet} /> : null}
+        <Text style={[styles.after, lang === "hi" && styles.afterDeva, { color: k.ink2 }]}>{copy.after}</Text>
+      </View>
       <View style={styles.press}>
         <Press variant="share" label={SNAN[lang].share} leadingIcon={<WhatsAppGlyph color={k.onMarigold} />} onPress={onShare} />
       </View>
@@ -104,7 +131,9 @@ const styles = StyleSheet.create({
   title: { flex: 1 },
   track: { height: 2, marginTop: 20 },
   line: { height: 2 },
-  after: { fontFamily: FONTS.text, fontSize: 15, lineHeight: 22, marginTop: 32 },
+  afterRow: { flexDirection: "row", alignItems: "flex-end", gap: 16, marginTop: 28 },
+  sheet: { width: SHEET_W, height: Math.round((SHEET_W * 16) / 9), borderWidth: 1.5, overflow: "hidden" },
+  after: { flex: 1, fontFamily: FONTS.text, fontSize: 15, lineHeight: 22 },
   afterDeva: { lineHeight: 26 },
   press: { marginTop: 12, marginRight: 6 },
 });

@@ -18,7 +18,9 @@ import { Stillness } from "~/sitting/Stillness";
 import { useSitting } from "~/sitting/useSitting";
 import { sittingWater } from "~/sitting/water";
 import { shareToday } from "~/share/share";
+import { thumbUri } from "~/patra/draw";
 import { useDevice } from "~/store/device";
+import { usePatras } from "~/store/patras";
 import { useProfile } from "~/store/profile";
 import { useSettings } from "~/store/settings";
 import { useTokens } from "~/theme/tokens";
@@ -69,6 +71,10 @@ function Sitting({
   const river = ghat.river[lang];
   const words = readingWords(reading, { river, city: ghat.city[lang] }, lang, offline);
 
+  // The day's entry as the store holds it, so the sheet appears on the mark once it is drawn.
+  const kept = usePatras((s) => (entry ? s.entries.find((e) => e.day === entry.day) : undefined));
+  const sheet = kept ? thumbUri(kept) : null;
+
   const { phase, into, held } = state;
   const still = phase === "stillness";
   const breathing = phase === "breath";
@@ -111,6 +117,7 @@ function Sitting({
                 into={into}
                 finished={phase === "done"}
                 morningNo={entry?.morningNo ?? null}
+                sheet={sheet}
                 onShare={() => {
                   if (entry) shareToday(entry, river, lang, useDevice.getState().id).catch((e: unknown) => console.warn("share: the sheet did not open", e));
                 }}
