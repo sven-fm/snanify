@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { useEffect, useRef } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAccountManage } from "~/account/manage";
@@ -38,11 +39,24 @@ export function DeleteAccount() {
   const insets = useSafeAreaInsets();
   const copy = ACCOUNT[lang].remove;
   const account = useAccountManage();
+  const leaving = useRef(false);
+  const present = account.available && account.signedIn;
+
+  // Reached signed out, or signed out from elsewhere: there is no account here to delete.
+  useEffect(() => {
+    if (!present && !leaving.current) {
+      leaving.current = true;
+      router.back();
+    }
+  }, [present]);
 
   const confirm = async () => {
-    if (await account.remove()) router.back();
+    if (!(await account.remove()) || leaving.current) return;
+    leaving.current = true;
+    router.back();
   };
 
+  if (!present) return null;
   return (
     <ScrollView
       style={{ backgroundColor: k.paper }}

@@ -93,6 +93,7 @@ describe("the signed-in account", () => {
     expect(mockClerk.remove).not.toHaveBeenCalled();
     expect(mockClerk.signOut).not.toHaveBeenCalled();
     expect(useAccount.getState().accountId).toBe("user_a");
+    expect(useAccount.getState().restored).toBe(true);
     expect(view.result.current.failed).toBe(true);
     expect(view.result.current.busy).toBe(false);
   });
@@ -108,6 +109,8 @@ describe("the signed-in account", () => {
     expect(done).toBe(false);
     expect(mockClerk.signOut).not.toHaveBeenCalled();
     expect(view.result.current.failed).toBe(true);
+    // The server copy is gone: a save before the retry reads first, and finds nothing to merge.
+    expect(useAccount.getState().restored).toBe(false);
     warn.mockRestore();
   });
 });

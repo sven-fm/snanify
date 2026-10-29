@@ -91,6 +91,13 @@ async function drawAll(entries: PatraEntry[]): Promise<void> {
   }
 }
 
+/** The backup's place is this phone's GPS place at one decimal: the phone keeps its own two. */
+function samePlace(mine: Profile["place"], theirs: Profile["place"]): boolean {
+  if (!mine || !theirs || mine.source !== "gps" || theirs.source !== "gps") return false;
+  const sent = backupPlace(mine);
+  return sent !== null && sent.lat === theirs.lat && sent.lon === theirs.lon;
+}
+
 export type RestoreOutcome = "restored" | "none" | "signed-out" | "retry";
 
 /**
@@ -118,8 +125,9 @@ export async function restore(): Promise<RestoreOutcome> {
   if (phone.length === 0 && remote.profile) {
     const fetched = remote.photoUrl ? await fetchPhoto(remote.photoUrl) : null;
     const before = useProfile.getState().photoUri;
+    const place = samePlace(useProfile.getState().place, remote.profile.place) ? useProfile.getState().place : remote.profile.place;
     // With no photograph to bring, the one this phone chose stays, and the next save sends it.
-    useProfile.getState().update({ ...profileOf(remote.profile), photoUri: fetched ?? before });
+    useProfile.getState().update({ ...profileOf(remote.profile), place, photoUri: fetched ?? before });
     if (fetched && before !== fetched) forgetPortrait(before);
     // The photograph the backup holds, when it came down.
     useAccount.getState().setPhotoSent(fetched);

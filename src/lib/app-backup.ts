@@ -130,7 +130,9 @@ async function photosOf(accountId: string): Promise<string[]> {
 /**
  * Delete this account: its backup and its row go, and its devices stay,
  * unlinked, with their events. Then every photograph under its folder goes
- * from Blob. The Clerk user itself is deleted from the app, after this.
+ * from Blob. A Blob failure throws, so the app keeps the Clerk user and
+ * presses again: the rows are gone by then, and the listing still finds
+ * every file left. The Clerk user itself is deleted from the app, after this.
  */
 export async function deleteAccount(db: AnyDb, accountId: string): Promise<void> {
   const before = await db.select({ photoUrl: backups.photoUrl }).from(backups).where(eq(backups.accountId, accountId));
@@ -140,15 +142,9 @@ export async function deleteAccount(db: AnyDb, accountId: string): Promise<void>
     await tx.delete(accounts).where(eq(accounts.id, accountId));
   });
 
-  const urls = new Set<string>();
+  const urls = new Set<string>(await photosOf(accountId));
   if (before[0]?.photoUrl) urls.add(before[0].photoUrl);
-  try {
-    for (const url of await photosOf(accountId)) urls.add(url);
-  } catch (error) {
-    // The stored URL still goes; a listing that failed is worth knowing about.
-    console.warn("app-backup: could not list", accountId, error);
-  }
-  for (const url of urls) await removePhoto(url);
+  for (const url of urls) await del(url);
 }
 
 function isObject(v: unknown): v is Record<string, unknown> {
@@ -202,7 +198,13 @@ export async function handleBackup(request: Request, { db, verify }: BackupDeps)
   }
 
   if (request.method === "DELETE") {
-    await deleteAccount(db, accountId);
+    try {
+      await deleteAccount(db, accountId);
+    } catch (error) {
+      // The app keeps the Clerk user and offers the press again.
+      console.warn("app-backup: delete stopped", accountId, error);
+      return Response.json({ error: "try again" }, { status: 500 });
+    }
     return new Response(null, { status: 204 });
   }
 

@@ -59,7 +59,8 @@ describe("the confirm screen", () => {
     const m = manage();
     (useAccountManage as jest.Mock).mockReturnValue(m);
     await render(<DeleteAccount />);
-    expect(screen.getByText(/the backup of your sheet, your photograph, every Patra/)).toBeTruthy();
+    expect(screen.getByText(/This deletes your backup from our server\./)).toBeTruthy();
+    expect(router.back).not.toHaveBeenCalled();
     expect(screen.getByText(/Everything on this phone stays/)).toBeTruthy();
     await fireEvent.press(screen.getByLabelText("Delete my account"));
     await waitFor(() => expect(router.back).toHaveBeenCalled());
@@ -81,5 +82,15 @@ describe("the confirm screen", () => {
     expect(screen.getByText("Your account is still here. Try once more.")).toBeTruthy();
     await fireEvent.press(screen.getByLabelText("Delete my account"));
     expect(router.back).not.toHaveBeenCalled();
+  });
+
+  it("goes back at once when nobody is signed in, or accounts are off", async () => {
+    for (const over of [{ signedIn: false }, { available: false, signedIn: false }]) {
+      (router.back as jest.Mock).mockClear();
+      (useAccountManage as jest.Mock).mockReturnValue(manage(over));
+      const r = await render(<DeleteAccount />);
+      expect(r.toJSON()).toBeNull();
+      expect(router.back).toHaveBeenCalledTimes(1);
+    }
   });
 });

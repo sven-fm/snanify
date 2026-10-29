@@ -70,6 +70,8 @@ function useClerkManage(): AccountManage {
       return false;
     };
     if (!(await deleteBackup())) return stop();
+    // The server holds nothing now: a save before a retried delete reads first, as on a new account.
+    useAccount.setState({ restored: false });
     try {
       await user.delete();
     } catch (e) {

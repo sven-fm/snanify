@@ -66,7 +66,7 @@ export const ACCOUNT = {
     },
     remove: {
       title: "Delete your account",
-      goes: "This removes from our server the backup of your sheet, your photograph, every Patra and the account itself.",
+      goes: "This deletes your backup from our server. That is your sheet, your photograph and every Patra. The account goes too.",
       stays: "Everything on this phone stays: your sheet, your photograph and every Patra.",
       confirm: "Delete my account",
       keep: "Keep it",
@@ -92,7 +92,7 @@ export const ACCOUNT = {
     },
     remove: {
       title: "अपना खाता हटाइए",
-      goes: "इससे हमारे सर्वर से आपके पत्र का बैकअप, आपकी तस्वीर, हर सुबह का पत्र और आपका खाता हट जाएगा।",
+      goes: "इससे हमारे सर्वर से आपका बैकअप हट जाएगा। उसमें आपका पत्र, आपकी तस्वीर और हर सुबह का पत्र है। आपका खाता भी हट जाएगा।",
       stays: "इस फ़ोन पर सब कुछ रहेगा: आपका पत्र, आपकी तस्वीर और हर सुबह का पत्र।",
       confirm: "मेरा खाता हटाइए",
       keep: "रहने दीजिए",

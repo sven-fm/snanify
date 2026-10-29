@@ -201,6 +201,26 @@ describe("the place in the backup", () => {
   });
 });
 
+describe("restoring the place", () => {
+  it("keeps the phone's own GPS place when the backup holds the same place at one decimal", async () => {
+    const mine = { lat: 43.66, lon: -79.39, label: "Toronto", source: "gps" as const, citySlug: "toronto" };
+    useProfile.setState({ ...EMPTY_PROFILE, place: mine });
+    answer(200, { profile: { ...remoteProfile, place: { ...mine, lat: 43.7, lon: -79.4 } }, patras: [], photoUrl: null });
+    expect(await restore()).toBe("restored");
+    expect(useProfile.getState().place).toEqual(mine);
+    expect(useProfile.getState().water).toBe("yamuna-mathura");
+  });
+
+  it("takes the backup's place when it is another place", async () => {
+    const mine = { lat: 19.08, lon: 72.88, label: "Mumbai", source: "gps" as const, citySlug: "mumbai" };
+    useProfile.setState({ ...EMPTY_PROFILE, place: mine });
+    const theirs = { lat: 43.7, lon: -79.4, label: "Toronto", source: "gps" as const, citySlug: "toronto" };
+    answer(200, { profile: { ...remoteProfile, place: theirs }, patras: [], photoUrl: null });
+    await restore();
+    expect(useProfile.getState().place).toEqual(theirs);
+  });
+});
+
 describe("deleteBackup", () => {
   it("sends a DELETE with the bearer, and answers true on 204", async () => {
     answer(204);

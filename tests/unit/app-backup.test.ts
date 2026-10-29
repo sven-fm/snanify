@@ -178,6 +178,35 @@ describe("deleteAccount", () => {
     const db = await freshDb();
     await expect(deleteAccount(db, "user_none")).resolves.toBeUndefined();
   });
+
+  it("answers 500 when Blob refuses, and a retry removes the files that stayed", async () => {
+    const db = await freshDb();
+    const tokens: Record<string, string> = { "token-a": "user_a" };
+    const verify = async (token: string) => tokens[token] ?? null;
+    const del = () =>
+      new Request("https://www.snanify.com/api/app/v1/backup", { method: "DELETE", headers: { authorization: "Bearer token-a" } });
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString("base64");
+    await saveBackup(db, "user_a", DEVICE, { profile, patras: [], photo: jpeg });
+    const stored = { pathname: "app/user_a/portrait.jpg", url: "https://blob.test/app/user_a/portrait.jpg" };
+    h.list.mockResolvedValue({ blobs: [stored], hasMore: false, cursor: undefined });
+
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    h.del.mockRejectedValueOnce(new Error("blob is down"));
+    expect((await handleBackup(del(), { db, verify })).status).toBe(500);
+    warn.mockRestore();
+
+    h.del.mockClear();
+    expect((await handleBackup(del(), { db, verify })).status).toBe(204);
+    expect(h.del).toHaveBeenCalledWith(stored.url);
+    h.list.mockReset();
+    h.list.mockImplementation(async () => ({ blobs: [], hasMore: false, cursor: undefined }));
+  });
+
+  it("answers 500 when the listing fails", async () => {
+    const db = await freshDb();
+    h.list.mockRejectedValueOnce(new Error("blob is down"));
+    await expect(deleteAccount(db, "user_a")).rejects.toThrow("blob is down");
+  });
 });
 
 describe("the backup route", () => {
