@@ -51,6 +51,12 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
 4. **Share now on a real phone. P1.** On an iPhone and an Android phone with WhatsApp, share
    from the mark (no device build exists yet) and check that the line arrives with the
    image. If WhatsApp on iOS drops the text, record it here.
+5. **The apps into the stores, your steps. P1.** Newconic's Apple and Google accounts
+   (D-U-N-S 343316278), an Expo account, the app's own Clerk application, the two app
+   migrations on production, the link variables on Vercel, the device checks, then
+   TestFlight and Play's internal track. In order in `apps/mobile/store/checklist.md`.
+   Two blockers before submission: account deletion inside the app, and the app section
+   of `/privacy`.
 
 ## Waiting for your go
 

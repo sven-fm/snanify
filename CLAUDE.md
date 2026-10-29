@@ -139,6 +139,36 @@ surface, not a tier.
 `/setup`, `/today`, `/p/[id]`, `/account`, `/sign-in`, `/specimen`. Folded routes (`/ethics`,
 `/how-it-works`, `/patra`, `/verify`) are 308ed in `src/proxy.ts`.
 
+## The apps
+
+`apps/mobile` is the free Snanify app for iOS and Android: Expo and Expo Router, bundle id
+and package `com.snanify.app`. The snan, the Sankalp Patra and the muhurat reminders run on
+the phone, with no account and no payment; the mark ends on "Share now", which sends the
+Patra to WhatsApp with a link to `https://www.snanify.com/a`. The spec is
+`docs/superpowers/specs/2026-10-28-free-apps-design.md`. The two rules and every voice rule
+above hold for every string in the app.
+
+**The shared boundary.** The app imports the website's code through one file,
+`src/shared/app.ts`: the sitting plan and its machine, the palette, the limits, the prayers,
+the rivers, the cities, the sky and the occasions. Everything listed there is pure
+TypeScript; `tests/unit/app-boundary.test.ts` fails when a server, Next or database import
+becomes reachable from it. The app's server side is additive: the `app` Postgres schema
+and the three routes under `/api/app/v1`, beside the smart link and its two
+`.well-known` files. None of it touches a website page.
+
+**The website's paid flow still runs.** `/begin`, Stripe and the packs, and every locked
+decision above, stay as they are until the website phase (Task 20 in
+`docs/superpowers/plans/2026-10-28-free-apps.md`), which waits for the owner's go. Store
+submission is the owner's checklist in `apps/mobile/store/checklist.md`; the listing words
+and the privacy answers sit beside it.
+
+```bash
+cd apps/mobile
+npx tsc --noEmit && npx jest    # the app's types and tests
+npx expo start                  # Metro; a development build or the web
+npm run app-icons               # from the repo root: the icons and splash from the mark
+```
+
 ## Working in this repo
 
 ```bash
@@ -239,3 +269,4 @@ locales (`tests/e2e/fold.spec.ts`). Tables become stacked ruled rows.
 | `plan.md` | The work queue: what waits for the owner's eyes, what waits for a go, what is done |
 | `docs/seo/search-console.md` | The Search Console runbook and the hreflang contract |
 | `docs/panchang-check.md` | The occasion dates checked against Drik Panchang |
+| `apps/mobile/` | The free iOS and Android app; `store/` holds the listing, the privacy answers and the owner's submission checklist |
