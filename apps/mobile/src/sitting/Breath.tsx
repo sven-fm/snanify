@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
-import { Text } from "~/kit/Text";
+import { Text, withLeading } from "~/kit/Text";
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -76,10 +76,10 @@ export function Breath({ into }: { into: number }) {
 
   const hi = lang === "hi";
   const size = 42;
-  const head = [
+  const head = withLeading([
     styles.head,
     hi ? { fontSize: size, lineHeight: size * 1.22 } : { fontSize: size, lineHeight: size * 0.95, letterSpacing: -0.01 * size, textTransform: "uppercase" as const },
-  ];
+  ]);
 
   return (
     <View style={styles.root}>
