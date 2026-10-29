@@ -1,0 +1,90 @@
+import { flowContent, ordinal, type Lang } from "@/shared/app";
+import type { AppWater } from "@/lib/app-rivers";
+import { shortDate } from "~/copy/snan";
+
+/* The Rivers tab and a river's screen. The state words and the figure line come
+   from snan.ts (readingWords), the site's own flow words; this file holds only
+   what these two screens add. `{river}`, `{date}` and `{n}` are filled at render. */
+
+type RiversCopy = {
+  title: string;
+  /** Over the list while the figures are today's. */
+  live: string;
+  /** Over the list when the phone holds only the last figures it kept. */
+  kept: string;
+  yours: string;
+  back: string;
+  river: {
+    sunrise: string;
+    next: string;
+    flowToday: string;
+    flowOn: string;
+    flowUsual: string;
+    since: string;
+    percentile: string;
+    traditions: string;
+    sit: string;
+    /** The spark's label for its end, where the series stops. */
+    today: string;
+  };
+};
+
+export const RIVERS_COPY = {
+  en: {
+    title: "Six waters",
+    live: "Today's flow against every day since 1997",
+    kept: "The last figures kept on this phone",
+    yours: "Your river",
+    back: "Six waters",
+    river: {
+      sunrise: "Sunrise",
+      next: "Next occasion",
+      flowToday: "Flow today",
+      flowOn: "Flow on {date}",
+      flowUsual: "Usual flow this week",
+      since: "Since 1997",
+      percentile: "{n} percentile",
+      traditions: "Traditions",
+      sit: "Sit with the {river}",
+      today: "today",
+    },
+  },
+  hi: {
+    title: "छह जल",
+    live: "आज का बहाव, 1997 से हर दिन के सामने",
+    kept: "इस फ़ोन में रखे पिछले आँकड़े",
+    yours: "आपकी नदी",
+    back: "छह जल",
+    river: {
+      sunrise: "सूर्योदय",
+      next: "अगला अवसर",
+      flowToday: "आज का बहाव",
+      flowOn: "{date} का बहाव",
+      flowUsual: "इस सप्ताह का सामान्य बहाव",
+      since: "1997 से",
+      percentile: "{n}वाँ प्रतिशतक",
+      traditions: "परंपराएँ",
+      sit: "{river} के साथ बैठिए",
+      today: "आज",
+    },
+  },
+} satisfies Record<Lang, RiversCopy>;
+
+/** The short state word on a row: "Usual", "Thin". A seasonal median says so and claims nothing about today. */
+export function rowWord(reading: AppWater["reading"], lang: Lang): string {
+  const words = flowContent[lang];
+  return reading.kind === "normal" ? words.stateMedian : words.word[reading.band];
+}
+
+/** "86th percentile" / "86वाँ प्रतिशतक". */
+export function percentileWords(percentile: number, lang: Lang): string {
+  const n = Math.round(percentile);
+  return RIVERS_COPY[lang].river.percentile.replace("{n}", lang === "hi" ? String(n) : ordinal(n, "en"));
+}
+
+/** The label over the flow cell: today's, a kept day's, or the week's usual. */
+export function flowLabel(reading: AppWater["reading"], offline: boolean, lang: Lang): string {
+  const c = RIVERS_COPY[lang].river;
+  if (reading.kind === "normal") return c.flowUsual;
+  return offline ? c.flowOn.replace("{date}", shortDate(reading.modelledFor, lang)) : c.flowToday;
+}

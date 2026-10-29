@@ -1,0 +1,173 @@
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { router } from "expo-router";
+import type { AppRivers } from "@/lib/app-rivers";
+import { RIVERS } from "@/shared/app";
+import RiverScreen from "~/rivers/RiverScreen";
+import RiversScreen from "~/rivers/RiversScreen";
+import { useRiversCache } from "~/rivers/store";
+import { EMPTY_PROFILE, useProfile } from "~/store/profile";
+import { useSettings } from "~/store/settings";
+
+let mockSlug = "godavari-nashik";
+jest.mock("expo-router", () => ({
+  router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: () => true },
+  useIsFocused: () => true,
+  useLocalSearchParams: () => ({ slug: mockSlug }),
+}));
+jest.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+
+const TORONTO = { lat: 43.65, lon: -79.38, label: "Toronto", source: "city" as const };
+const NOW = "2026-10-29T01:00:00.000Z";
+
+const series = (end: number) =>
+  Array.from({ length: 11 }, (_, i) => ({ date: `2026-10-${String(19 + i).padStart(2, "0")}`, cumecs: end - (10 - i) * 3 }));
+
+/** A feed with every water modelled, Ganga full, the rest as given. */
+function feed(): AppRivers {
+  return {
+    generatedAt: NOW,
+    waters: RIVERS.map((g, i) => ({
+      slug: g.slug as never,
+      reading: {
+        kind: "modelled" as const,
+        cumecs: 797 - i * 100,
+        modelledFor: "2026-10-29",
+        stale: false,
+        percentile: i === 0 ? 86 : 14 + i * 10,
+        band: i === 0 ? ("full" as const) : ("low" as const),
+        series: series(797 - i * 100),
+      },
+      sunrise: "2026-10-29T06:31",
+      windows: [],
+    })),
+  };
+}
+
+const flush = () => act(async () => void (await jest.advanceTimersByTimeAsync(50)));
+
+beforeEach(() => {
+  jest.useFakeTimers({ now: new Date(NOW), doNotFake: ["nextTick", "queueMicrotask"] });
+  useProfile.setState({ ...EMPTY_PROFILE, place: TORONTO, water: "ganga-haridwar" });
+  useSettings.setState({ lang: "en" });
+  const f = feed();
+  useRiversCache.setState({ feed: f, fetchedAt: Date.now(), live: f, triedAt: Date.now() });
+  mockSlug = "godavari-nashik";
+});
+afterEach(() => {
+  jest.clearAllMocks();
+  jest.useRealTimers();
+});
+
+describe("the Rivers tab", () => {
+  it("leads with the person's river as the block, then the other five in the site's order", async () => {
+    await render(<RiversScreen />);
+    await flush();
+    expect(screen.getByText("Six waters")).toBeTruthy();
+    expect(screen.getByText("Today's flow against every day since 1997")).toBeTruthy();
+    expect(screen.getByText("Your river")).toBeTruthy();
+    expect(screen.getByText("Running full")).toBeTruthy();
+
+    // The block first, then the other five rows in RIVERS order.
+    const labels = screen.getAllByRole("button").map((b) => String(b.props.accessibilityLabel));
+    expect(labels).toHaveLength(6);
+    expect(labels[0]).toBe("Ganga, Running full");
+    RIVERS.slice(1).forEach((g, i) => expect(labels[i + 1].startsWith(`${g.river.en}, `)).toBe(true));
+    expect(screen.getAllByTestId("gauge-dot")).toHaveLength(6);
+  });
+
+  it("opens a river from its row and from the block", async () => {
+    await render(<RiversScreen />);
+    await flush();
+    await fireEvent.press(screen.getByRole("button", { name: /^Godavari, / }));
+    expect(router.push).toHaveBeenLastCalledWith("/river/godavari-nashik");
+    await fireEvent.press(screen.getByRole("button", { name: /^Ganga, / }));
+    expect(router.push).toHaveBeenLastCalledWith("/river/ganga-haridwar");
+  });
+
+  it("shows a usual-flow reading as the week's usual flow, with no dot", async () => {
+    const f = feed();
+    f.waters[3] = { ...f.waters[3], reading: { kind: "normal", cumecs: 48, forDate: "2026-10-29" } };
+    useRiversCache.setState({ feed: f, live: f });
+    await render(<RiversScreen />);
+    await flush();
+    expect(screen.getByRole("button", { name: "Godavari, Usual for the season" })).toBeTruthy();
+    // Five modelled dots; the usual-flow row draws none.
+    expect(screen.getAllByTestId("gauge-dot")).toHaveLength(5);
+  });
+
+  it("with nothing but the seasonal fallback, claims no day and draws no dot", async () => {
+    useRiversCache.setState({ feed: null, live: null });
+    await render(<RiversScreen />);
+    await flush();
+    expect(screen.getByText("The last figures kept on this phone")).toBeTruthy();
+    expect(screen.queryByText("Today's flow against every day since 1997")).toBeNull();
+    expect(screen.queryByTestId("gauge-dot")).toBeNull();
+    expect(screen.queryByTestId("live-mark")).toBeNull();
+    expect(screen.getAllByText("Usual for the season").length).toBeGreaterThan(0);
+  });
+
+  it("speaks Hindi", async () => {
+    useSettings.setState({ lang: "hi" });
+    await render(<RiversScreen />);
+    await flush();
+    expect(screen.getByText("आपकी नदी")).toBeTruthy();
+    expect(screen.getByText("आज का बहाव, 1997 से हर दिन के सामने")).toBeTruthy();
+  });
+});
+
+describe("a river's screen", () => {
+  it("shows the state, the line's dates, sunrise, the figure and its rank", async () => {
+    await render(<RiverScreen />);
+    await flush();
+    expect(screen.getByText("‹ Six waters")).toBeTruthy();
+    expect(screen.getByText("Running low")).toBeTruthy();
+    expect(screen.getByText("19 Oct")).toBeTruthy();
+    expect(screen.getByText("29 Oct")).toBeTruthy();
+    expect(screen.getByText("06:31 IST")).toBeTruthy();
+    expect(screen.getByText("Flow today")).toBeTruthy();
+    expect(screen.getByText("497 m³/s")).toBeTruthy();
+    expect(screen.getByText("44th percentile")).toBeTruthy();
+    // The line draws once the phone has measured its width.
+    await fireEvent(screen.getByText("19 Oct").parent!.parent!, "layout", { nativeEvent: { layout: { width: 300, height: 46 } } });
+    expect(screen.getByTestId("spark-today", { hidden: true })).toBeTruthy();
+    expect(screen.getByText("The dip at the kund")).toBeTruthy();
+  });
+
+  it("sits with this water for today only, leaving the profile alone", async () => {
+    await render(<RiverScreen />);
+    await flush();
+    await fireEvent.press(screen.getByRole("button", { name: "Sit with the Godavari" }));
+    expect(router.push).toHaveBeenCalledWith({ pathname: "/sitting", params: { water: "godavari-nashik" } });
+    expect(useProfile.getState().water).toBe("ganga-haridwar");
+  });
+
+  it("goes back", async () => {
+    await render(<RiverScreen />);
+    await flush();
+    await fireEvent.press(screen.getByRole("button", { name: "‹ Six waters" }));
+    expect(router.back).toHaveBeenCalled();
+  });
+
+  it("on a usual-flow reading shows the week's usual flow, no line and no rank", async () => {
+    const f = feed();
+    f.waters[3] = { ...f.waters[3], reading: { kind: "normal", cumecs: 48, forDate: "2026-10-29" } };
+    useRiversCache.setState({ feed: f, live: f });
+    await render(<RiverScreen />);
+    await flush();
+    expect(screen.getByText("Usual for the season")).toBeTruthy();
+    expect(screen.getByText("Usual flow this week")).toBeTruthy();
+    expect(screen.getByText("48 m³/s")).toBeTruthy();
+    expect(screen.queryByTestId("spark-today", { hidden: true })).toBeNull();
+    expect(screen.queryByTestId("gauge-dot")).toBeNull();
+    expect(screen.queryByText("Since 1997")).toBeNull();
+  });
+
+  it("works out sunrise at the ghat when the feed has none for today", async () => {
+    const f = feed();
+    f.waters[3] = { ...f.waters[3], sunrise: null };
+    useRiversCache.setState({ feed: f, live: f });
+    await render(<RiverScreen />);
+    await flush();
+    expect(screen.getByText(/^\d\d:\d\d IST$/)).toBeTruthy();
+  });
+});

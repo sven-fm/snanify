@@ -88,6 +88,32 @@ describe("useRivers", () => {
     expect(off).toHaveBeenCalledTimes(1);
   });
 
+  it("refresh() fetches inside the 30 minute window, and keeps the new feed", async () => {
+    const a = await renderHook(() => useRivers());
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    const newer: AppRivers = { ...FEED, generatedAt: "2026-10-29T01:05:00.000Z" };
+    fetchMock.mockResolvedValue({ ok: true, json: async () => newer });
+    await act(async () => {
+      await a.result.current.refresh();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(a.result.current.feed).toEqual(newer);
+  });
+
+  it("refresh() after a failed try still goes to the network", async () => {
+    fetchMock.mockRejectedValue(new Error("offline"));
+    const a = await renderHook(() => useRivers());
+    await flush();
+    fetchMock.mockResolvedValue({ ok: true, json: async () => FEED });
+    await act(async () => {
+      await a.result.current.refresh();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(a.result.current.feed).toEqual(FEED);
+  });
+
   it("refreshes on a later foreground after a mount before hydration", async () => {
     const persist = useRiversCache.persist;
     let hydrated = false;

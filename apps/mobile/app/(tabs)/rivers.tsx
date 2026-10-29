@@ -1,5 +1,3 @@
-import { ScreenTitle } from "~/ui/ScreenTitle";
+import RiversScreen from "~/rivers/RiversScreen";
 
-export default function RiversScreen() {
-  return <ScreenTitle tab="rivers" />;
-}
+export default RiversScreen;

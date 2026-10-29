@@ -1,5 +1,5 @@
 import { useKeepAwake } from "expo-keep-awake";
-import { router, useIsFocused } from "expo-router";
+import { router, useIsFocused, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -16,6 +16,7 @@ import { Mark } from "~/sitting/Mark";
 import { Reading } from "~/sitting/Reading";
 import { Stillness } from "~/sitting/Stillness";
 import { useSitting } from "~/sitting/useSitting";
+import { sittingWater } from "~/sitting/water";
 import { shareToday } from "~/share/share";
 import { useDevice } from "~/store/device";
 import { useProfile } from "~/store/profile";
@@ -33,7 +34,10 @@ const FOOT = 150;
 export default function SittingScreen() {
   // The screen stays lit for the three minutes. A browser may refuse the lock; the sitting runs either way.
   useKeepAwake(undefined, { suppressDeactivateWarnings: true });
-  const water = useProfile((s) => s.water);
+  // A river's screen may ask for its own water, for this sitting only; the profile's water is never changed.
+  const { water: asked } = useLocalSearchParams<{ water?: string }>();
+  const profileWater = useProfile((s) => s.water);
+  const water = sittingWater(asked, profileWater);
   // The reading is fixed when the sitting opens; a feed arriving mid-sitting changes nothing.
   const { feed, cached } = useRivers();
   const [today] = useState(() =>

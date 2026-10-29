@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Animated, {
+  cancelAnimation,
   Easing,
   useAnimatedStyle,
   useReducedMotion,
@@ -34,12 +35,17 @@ function gaugeLabel(percentile: number | null, lang: Lang): string {
 }
 
 /** The pulse: scale 1 to 2.1 and opacity 0.55 to 0 across the first 70% of 1.6s, then rest. */
-function PulseRing({ size, colour }: { size: number; colour: string }) {
-  const still = useReducedMotion();
+function PulseRing({ size, colour, paused }: { size: number; colour: string; paused: boolean }) {
+  const reduced = useReducedMotion();
+  const still = reduced || paused;
   const t = useSharedValue(0);
 
   useEffect(() => {
-    if (still) return;
+    if (still) {
+      cancelAnimation(t);
+      t.value = 0;
+      return;
+    }
     t.value = withRepeat(
       withSequence(
         withTiming(0, { duration: 0 }),
@@ -64,7 +70,16 @@ function PulseRing({ size, colour }: { size: number; colour: string }) {
   );
 }
 
-export function Gauge({ percentile, compact = false }: { percentile: number | null; compact?: boolean }) {
+/** `paused` stops the pulse while the screen is not in front, as the river does. */
+export function Gauge({
+  percentile,
+  compact = false,
+  paused = false,
+}: {
+  percentile: number | null;
+  compact?: boolean;
+  paused?: boolean;
+}) {
   const k = useTokens();
   const lang = useLang();
   const model = gaugeModel(percentile);
@@ -93,7 +108,7 @@ export function Gauge({ percentile, compact = false }: { percentile: number | nu
               { left: pct(model.dot), width: dot, height: dot, marginLeft: -dot / 2, top: (strip - dot) / 2 },
             ]}
           >
-            <PulseRing size={dot} colour={k.sindoor} />
+            <PulseRing size={dot} colour={k.sindoor} paused={paused} />
             <Svg width={dot} height={dot} viewBox="0 0 18 18">
               <Circle cx={9} cy={9} r={8} fill={k.sindoor} stroke={k.ink} strokeWidth={2} />
             </Svg>

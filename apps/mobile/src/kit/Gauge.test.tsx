@@ -30,6 +30,11 @@ describe("Gauge", () => {
     expect(screen.getByLabelText("Usual for the season")).toBeTruthy();
   });
 
+  it("keeps the dot where it is when paused", async () => {
+    await render(<Gauge percentile={30} paused />);
+    expect(screen.getByTestId("gauge-dot")).toHaveStyle({ left: "30%" });
+  });
+
   it("drops the words under the strip when compact", async () => {
     await render(<Gauge percentile={50} compact />);
     expect(screen.queryByText("Thin")).toBeNull();

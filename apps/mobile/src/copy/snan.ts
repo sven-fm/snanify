@@ -159,7 +159,7 @@ export function readingWords(
 }
 
 /** "27 Oct" from "2026-10-27", read as a civil date. */
-function shortDate(civil: string, lang: Lang): string {
+export function shortDate(civil: string, lang: Lang): string {
   const at = new Date(`${civil}T12:00:00Z`);
   if (Number.isNaN(at.getTime())) return civil;
   return new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(at);
