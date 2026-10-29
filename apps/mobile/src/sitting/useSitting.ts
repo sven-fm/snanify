@@ -4,6 +4,7 @@ import { AppState } from "react-native";
 import { INITIAL, readTithi, step, type GhatId, type SittingState } from "@/shared/app";
 import type { AppWater } from "@/lib/app-rivers";
 import { drawEntryImage } from "~/patra/draw";
+import { occasionToday } from "~/reminders/plan";
 import { usePatras, type PatraEntry } from "~/store/patras";
 
 /* The sitting's clock on the phone. Every change of state goes through the
@@ -73,13 +74,13 @@ export function useSitting(today: SittingToday): {
     recorded.current = true;
     const at = new Date();
     const { water, reading } = todayRef.current;
+    const zone = phoneZone();
     const made = usePatras.getState().mark({
       at,
-      timeZone: phoneZone(),
+      timeZone: zone,
       water,
       tithi: { ...readTithi(at).name },
-      // The day's occasion arrives with the reminders (Task 13).
-      occasion: null,
+      occasion: occasionToday(water, at, zone),
       reading,
     });
     setEntry(made.entry);

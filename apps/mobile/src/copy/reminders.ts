@@ -1,0 +1,83 @@
+import type { Lang } from "@/shared/app";
+
+/* The reminders: what each local notification says, the next-occasion card's
+   window line, and the screen after the first snan. `{river}` is the person's
+   water, `{occasion}` the occasion's own name, `{time}` a time on the
+   person's clock, `{from}` and `{to}` the two ends of a window. A reminder
+   names the hour and the day; it promises nothing and reports nothing done. */
+
+type RemindersCopy = {
+  /** The Android notification channel, as the phone's settings list it. */
+  channel: string;
+  notify: {
+    /** The daily reminder at the start of Brahma muhurat. */
+    brahmaTitle: string;
+    /** The daily reminder at a time the person picked. */
+    fixedTitle: string;
+    dailyBody: string;
+    /** An occasion that is one day. */
+    dayTitle: string;
+    /** The first day of an occasion that runs for days. */
+    spanTitle: string;
+    occasionBody: string;
+  };
+  /** The next-occasion card's window, "Brahma muhurat 05:41 to 06:27". */
+  window: string;
+  afterSnan: {
+    title: string;
+    line: string;
+    /** The same line when the person picked a fixed time. */
+    lineFixed: string;
+    daily: string;
+    remind: string;
+    notNow: string;
+  };
+};
+
+export const REMINDERS = {
+  en: {
+    channel: "Reminders",
+    notify: {
+      brahmaTitle: "Brahma muhurat begins",
+      fixedTitle: "Your snan",
+      dailyBody: "Your {river} snan. Three minutes, from home.",
+      dayTitle: "{occasion} today",
+      spanTitle: "{occasion} begins today",
+      occasionBody: "Brahma muhurat begins. Your {river} snan, three minutes from home.",
+    },
+    window: "Brahma muhurat {from} to {to}",
+    afterSnan: {
+      title: "Tomorrow at {time}.",
+      line: "A reminder each morning at Brahma muhurat, {time} where you are.",
+      lineFixed: "A reminder each morning at {time}.",
+      daily: "Every morning, {time}",
+      remind: "Remind me",
+      notNow: "Not now",
+    },
+  },
+  hi: {
+    channel: "रिमाइंडर",
+    notify: {
+      brahmaTitle: "ब्रह्म मुहूर्त शुरू हुआ",
+      fixedTitle: "आपका स्नान",
+      dailyBody: "आपका {river} स्नान। तीन मिनट, घर से।",
+      dayTitle: "आज {occasion}",
+      spanTitle: "{occasion} आज से",
+      occasionBody: "ब्रह्म मुहूर्त शुरू हुआ। आपका {river} स्नान, घर से तीन मिनट।",
+    },
+    window: "ब्रह्म मुहूर्त {from} से {to}",
+    afterSnan: {
+      title: "कल सुबह {time} पर।",
+      line: "हर सुबह ब्रह्म मुहूर्त पर एक रिमाइंडर, आपके यहाँ {time} पर।",
+      lineFixed: "हर सुबह {time} पर एक रिमाइंडर।",
+      daily: "हर सुबह, {time}",
+      remind: "मुझे याद दिलाइए",
+      notNow: "अभी नहीं",
+    },
+  },
+} satisfies Record<Lang, RemindersCopy>;
+
+/** Fill `{key}` slots in a line. */
+export function fill(line: string, values: Record<string, string>): string {
+  return line.replace(/\{(\w+)\}/g, (whole, key: string) => values[key] ?? whole);
+}

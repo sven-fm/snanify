@@ -1,0 +1,94 @@
+import { router } from "expo-router";
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { fill, REMINDERS } from "~/copy/reminders";
+import { useLang } from "~/i18n/lang";
+import { Press } from "~/kit/Press";
+import { Toggle } from "~/kit/Toggle";
+import { sayTime } from "~/reminders/next";
+import { addDays, atLocal, brahmaOn } from "~/reminders/plan";
+import { askForReminders, refreshReminders } from "~/reminders/schedule";
+import { phoneZone } from "~/sitting/useSitting";
+import { localDay } from "~/store/day";
+import { useProfile } from "~/store/profile";
+import { useSettings } from "~/store/settings";
+import { FONTS } from "~/theme/fonts";
+import { useTokens } from "~/theme/tokens";
+import { Frame, QuietLink } from "~/ui/Onboarding";
+
+/* After the first snan's mark, once: the daily reminder, on, at tomorrow's
+   time on the person's own clock, one press that asks the phone here and only
+   here, and a quiet way past it. */
+
+function leave() {
+  if (router.canGoBack()) router.back();
+  else router.replace("/");
+}
+
+export default function AfterSnanScreen() {
+  const k = useTokens();
+  const lang = useLang();
+  const copy = REMINDERS[lang].afterSnan;
+  const place = useProfile((s) => s.place);
+  const reminders = useSettings((s) => s.reminders);
+  const setReminders = useSettings((s) => s.setReminders);
+  const setAsked = useSettings((s) => s.setRemindersAsked);
+  const [zone] = useState(phoneZone);
+  const [tomorrow] = useState(() => addDays(localDay(new Date(), zone), 1));
+
+  const fixed = reminders.dailyAt === "brahma" ? null : reminders.dailyAt;
+  const at = fixed ? atLocal(tomorrow, fixed.hour, fixed.minute, zone) : place ? brahmaOn(place, zone, tomorrow)?.start : undefined;
+  const time = at ? sayTime(at, zone, lang) : "";
+  const hi = lang === "hi";
+
+  const remind = async () => {
+    setAsked();
+    try {
+      if (await askForReminders()) await refreshReminders();
+    } catch (e: unknown) {
+      console.warn("reminders: the phone did not answer", e);
+    }
+    leave();
+  };
+
+  const notNow = () => {
+    setAsked();
+    leave();
+  };
+
+  return (
+    <Frame
+      title={fill(copy.title, { time })}
+      hint={fill(fixed ? copy.lineFixed : copy.line, { time })}
+      press={
+        <View style={styles.foot}>
+          <View style={styles.press}>
+            <Press label={copy.remind} onPress={() => void remind()} />
+          </View>
+          <QuietLink label={copy.notNow} onPress={notNow} />
+        </View>
+      }
+    >
+      <View style={[styles.row, { borderColor: k.rule }]}>
+        <Text style={[styles.rowLabel, hi && styles.deva, { color: k.ink }]}>{fill(copy.daily, { time })}</Text>
+        <Toggle value={reminders.daily} onChange={(daily) => setReminders({ daily })} label={fill(copy.daily, { time })} />
+      </View>
+    </Frame>
+  );
+}
+
+const styles = StyleSheet.create({
+  foot: { gap: 4 },
+  press: { marginRight: 6, marginBottom: 6 },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 16,
+    minHeight: 56,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+  },
+  rowLabel: { flex: 1, fontFamily: FONTS.textBold, fontSize: 16, lineHeight: 22 },
+  deva: { lineHeight: 26 },
+});

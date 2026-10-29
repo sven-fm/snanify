@@ -25,8 +25,11 @@ type SettingsStore = {
   /** null follows the phone. */
   lang: Lang | null;
   reminders: ReminderSettings;
+  /** The after-snan screen has asked for reminders once; it never asks again. */
+  remindersAsked: boolean;
   setLang: (lang: Lang | null) => void;
   setReminders: (patch: Partial<ReminderSettings>) => void;
+  setRemindersAsked: () => void;
 };
 
 export const useSettings = create<SettingsStore>()(
@@ -34,8 +37,10 @@ export const useSettings = create<SettingsStore>()(
     (set, get) => ({
       lang: null,
       reminders: DEFAULT_REMINDERS,
+      remindersAsked: false,
       setLang: (lang) => set({ lang }),
       setReminders: (patch) => set({ reminders: { ...get().reminders, ...patch } }),
+      setRemindersAsked: () => set({ remindersAsked: true }),
     }),
     {
       name: "snanify.settings",

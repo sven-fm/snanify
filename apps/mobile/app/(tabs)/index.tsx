@@ -10,7 +10,7 @@ import { Capitals } from "~/kit/Capitals";
 import { Gauge } from "~/kit/Gauge";
 import { Press } from "~/kit/Press";
 import { River } from "~/kit/River";
-import { nextOccasion } from "~/reminders/next";
+import { useNextOccasion } from "~/reminders/next";
 import { istToday, readingFor } from "~/rivers/feed";
 import { useRivers } from "~/rivers/useRivers";
 import { phoneZone } from "~/sitting/useSitting";
@@ -59,6 +59,8 @@ export default function SnanScreen() {
     return () => sub.remove();
   }, []);
 
+  const occasion = useNextOccasion(water && place ? { water, place, timeZone: phoneZone(), lang, now } : null);
+
   // setupComplete gates this screen, so the water and the place are always set here.
   if (!water || !place) return null;
   const ghat = getGhat(water);
@@ -68,7 +70,6 @@ export default function SnanScreen() {
   const { reading, offline } = readingFor(feed, cached, water, istToday(now));
   const words = readingWords(reading, { river, city: ghat.city[lang] }, lang, offline);
   const km = greatCircleKm([place.lat, place.lon], GAUGE_BY_SLUG[water].ghat);
-  const occasion = nextOccasion({ water, place, timeZone: phoneZone(), lang, now });
   const title = headline(lang, now.getHours()).replace("{river}", river);
   const hi = lang === "hi";
 

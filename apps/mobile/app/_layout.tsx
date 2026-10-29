@@ -4,6 +4,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { useColorScheme } from "react-native";
+import { useReminderSchedule } from "~/reminders/schedule";
 import { useHydrated } from "~/store/hydrated";
 import { setupComplete, useProfile } from "~/store/profile";
 import { FONT_FILES } from "~/theme/fonts";
@@ -37,6 +38,8 @@ function Root() {
   const k = useTokens();
   // Until the place, the water, the sheet and the sankalp are in, every open lands on first open.
   const ready = useProfile(setupComplete);
+  // Every open plans the reminders again, so the phone always holds the nearest sixty.
+  useReminderSchedule();
   const base = scheme === "dark" ? DarkTheme : DefaultTheme;
   const theme = {
     ...base,
@@ -51,6 +54,7 @@ function Root() {
           <Stack.Screen name="(tabs)" />
           {/* The sitting owns the screen: no tab bar, and only the cross leaves it. */}
           <Stack.Screen name="sitting" options={{ presentation: "fullScreenModal", gestureEnabled: false, animation: "fade" }} />
+          <Stack.Screen name="after-snan" options={{ gestureEnabled: false }} />
           <Stack.Screen name="settings" />
           <Stack.Screen name="edit" />
         </Stack.Protected>

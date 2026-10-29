@@ -19,6 +19,7 @@ import { useSitting } from "~/sitting/useSitting";
 import { shareToday } from "~/share/share";
 import { useDevice } from "~/store/device";
 import { useProfile } from "~/store/profile";
+import { useSettings } from "~/store/settings";
 import { useTokens } from "~/theme/tokens";
 
 /* The sitting: five parts, three minutes, over the whole screen with no tab
@@ -72,7 +73,9 @@ function Sitting({
 
   const exit = () => {
     leave();
-    if (router.canGoBack()) router.back();
+    // After the first mark, the reminders are offered once, on their own screen.
+    if (entry && !useSettings.getState().remindersAsked) router.replace("/after-snan");
+    else if (router.canGoBack()) router.back();
     else router.replace("/");
   };
 

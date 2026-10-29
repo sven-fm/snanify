@@ -13,7 +13,8 @@ export type PatraEntry = {
   morningNo: number;
   /** The tithi's name in both editions, so either language prints its own. */
   tithi: Record<Lang, string>;
-  occasion: string | null;
+  /** The day's occasion for this water in both editions, when the day is one. */
+  occasion: Record<Lang, string> | null;
   reading: AppWater["reading"];
   imageUri: string | null;
   shared: boolean;
@@ -25,7 +26,8 @@ export type MarkInput = {
   water: GhatId;
   /** The tithi's name in both editions, so either language prints its own. */
   tithi: Record<Lang, string>;
-  occasion: string | null;
+  /** The day's occasion for this water in both editions, when the day is one. */
+  occasion: Record<Lang, string> | null;
   reading: AppWater["reading"];
 };
 
