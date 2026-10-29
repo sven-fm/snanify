@@ -4,6 +4,7 @@ import { refFor, sharePatra, shareLine, shareToday } from "~/share/share";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { drawEntryImage } from "~/patra/draw";
 import { DOCS, files } from "~/test/files";
+import { track } from "~/track/track";
 
 jest.mock("react-native-share", () => ({
   __esModule: true,
@@ -15,6 +16,7 @@ jest.mock("react-native-share", () => ({
   },
 }));
 jest.mock("~/patra/draw", () => ({ ...jest.requireActual("~/patra/draw"), drawEntryImage: jest.fn() }));
+jest.mock("~/track/track", () => ({ track: jest.fn() }));
 jest.mock("expo-file-system", () => require("~/test/files").fakeFileSystem());
 
 const share = Share as unknown as { shareSingle: jest.Mock; open: jest.Mock };
@@ -74,18 +76,20 @@ describe("the line", () => {
 describe("sharePatra", () => {
   it("sends the image and the line to WhatsApp when it is installed, and marks the day shared", async () => {
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
-    await expect(sharePatra(ENTRY, "the line")).resolves.toBe("completed");
+    await expect(sharePatra(ENTRY, "the line")).resolves.toBe("opened");
     expect(share.shareSingle).toHaveBeenCalledWith(
       expect.objectContaining({ social: "whatsapp", url: KEPT, message: "the line", type: "image/png" }),
     );
     expect(share.open).not.toHaveBeenCalled();
     expect(shared()).toBe(true);
+    // The target opened: that is all either platform reports.
+    expect(track).toHaveBeenCalledWith("share_opened", { water: "ganga-haridwar", morning: 1 });
   });
 
   it("opens the system sheet with the same payload when WhatsApp is absent", async () => {
     (Linking.canOpenURL as jest.Mock).mockResolvedValue(false);
     share.open.mockResolvedValue({ success: true, message: "" });
-    await expect(sharePatra(ENTRY, "the line")).resolves.toBe("completed");
+    await expect(sharePatra(ENTRY, "the line")).resolves.toBe("opened");
     expect(share.shareSingle).not.toHaveBeenCalled();
     expect(share.open).toHaveBeenCalledWith(expect.objectContaining({ url: KEPT, message: "the line", type: "image/png" }));
     expect(shared()).toBe(true);
@@ -94,7 +98,7 @@ describe("sharePatra", () => {
   it("falls back to the system sheet when WhatsApp fails to open", async () => {
     share.shareSingle.mockRejectedValue(new Error("Could not open WhatsApp"));
     share.open.mockResolvedValue({ success: true, message: "" });
-    await expect(sharePatra(ENTRY, "the line")).resolves.toBe("completed");
+    await expect(sharePatra(ENTRY, "the line")).resolves.toBe("opened");
     expect(shared()).toBe(true);
   });
 
@@ -102,6 +106,7 @@ describe("sharePatra", () => {
     share.shareSingle.mockResolvedValue({ success: false, message: "" });
     await expect(sharePatra(ENTRY, "the line")).resolves.toBe("dismissed");
     expect(shared()).toBe(false);
+    expect(track).not.toHaveBeenCalledWith("share_opened", expect.anything());
   });
 
   it("is dismissed on a rejection that is the user's cancel", async () => {
@@ -129,7 +134,7 @@ describe("shareToday", () => {
       return "patras/2026-10-29.png";
     });
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
-    await expect(shareToday({ ...ENTRY, imageUri: null }, "Ganga", "en", "ab12cd34-0000")).resolves.toBe("completed");
+    await expect(shareToday({ ...ENTRY, imageUri: null }, "Ganga", "en", "ab12cd34-0000")).resolves.toBe("opened");
     expect(share.shareSingle.mock.calls[0][0].url).toBe(KEPT);
     expect(share.shareSingle.mock.calls[0][0].message).toContain("r=ab12cd34");
   });
@@ -138,7 +143,7 @@ describe("shareToday", () => {
     usePatras.setState({ entries: [{ ...ENTRY, imageUri: null }] });
     draw.mockRejectedValue(new Error("no surface"));
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
-    await expect(shareToday({ ...ENTRY, imageUri: null }, "Ganga", "en", "ab12cd34")).resolves.toBe("completed");
+    await expect(shareToday({ ...ENTRY, imageUri: null }, "Ganga", "en", "ab12cd34")).resolves.toBe("opened");
     expect(share.shareSingle.mock.calls[0][0].url).toBeUndefined();
   });
 

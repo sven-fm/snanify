@@ -65,7 +65,7 @@ export const EVENT_NAMES = [
   "snan_started",
   "snan_done",
   "share_pressed",
-  "share_completed",
+  "share_opened",
   "second_session",
   "reminders_granted",
   "account_made",

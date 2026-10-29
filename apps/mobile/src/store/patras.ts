@@ -68,6 +68,7 @@ type PatraStore = {
   entries: PatraEntry[];
   mark: (input: MarkInput) => { entry: PatraEntry; isNew: boolean };
   setImage: (day: string, imageUri: string) => void;
+  /** A share target opened with this day's sheet: the shelf says "Sent". The phone cannot see the message itself. */
   markShared: (day: string) => void;
 };
 

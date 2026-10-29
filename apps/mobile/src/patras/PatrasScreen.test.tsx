@@ -23,7 +23,7 @@ jest.mock("~/account/actions", () => ({
 }));
 jest.mock("~/patra/draw", () => ({ ...jest.requireActual("~/patra/draw"), drawInTurn: jest.fn(() => new Promise(() => {})) }));
 jest.mock("expo-file-system", () => require("~/test/files").fakeFileSystem());
-jest.mock("~/share/share", () => ({ shareToday: jest.fn(() => Promise.resolve("completed")) }));
+jest.mock("~/share/share", () => ({ shareToday: jest.fn(() => Promise.resolve("opened")) }));
 
 const reading = { kind: "normal" } as unknown as PatraEntry["reading"];
 const entry = (day: string, shared: boolean, occasion: PatraEntry["occasion"] = null): PatraEntry => ({

@@ -26,7 +26,8 @@ The sources:
   Android ID;
 - the platform, the OS version, the app version, the phone's locale, the edition the app is
   read in (en or hi), the time zone;
-- the install source: the share link's ref, read from the Play Install Referrer on Android;
+- the install source: the share link's ref, read from the Play Install Referrer on Android.
+  The ref is derived from the sharer's device id: its first eight hex characters;
 - the consent answer: granted, denied or not required;
 - first seen and last seen.
 
@@ -38,7 +39,8 @@ only where the law asks it (the EU, the EEA, the UK and Switzerland: `adsAllowed
 `src/lib/meta.ts`).
 
 **2. The events.** Ten names (`EVENT_NAMES` in `src/db/app-schema.ts`): first open,
-location set, setup done, snan started, snan done, share pressed, share completed, second
+location set, setup done, snan started, snan done, share pressed, share opened (a share
+target opened with the sheet; the phone cannot see whether a message was sent), second
 session, reminders granted, account made. Each carries the phone's time and at most a few
 plain properties: the water's slug, the morning number, whether the place came from GPS or
 the city list, which sign-in made the account. Never a name, the sankalp, a coordinate or a

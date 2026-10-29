@@ -11,7 +11,10 @@ import { track } from "~/track/track";
 
 const HOST = "https://www.snanify.com";
 
-/** The first eight hex characters of the device id, the link's `r`. */
+/**
+ * The link's `r`: the first eight hex characters of the sharer's own device
+ * id, so a click and an install can be counted back to the phone that sent it.
+ */
 export function refFor(deviceId: string): string {
   return deviceId.replace(/[^0-9a-f]/gi, "").slice(0, 8).toLowerCase();
 }
@@ -22,7 +25,12 @@ export function shareLine(river: string, lang: Lang, ref: string): string {
   return SHARE[lang].line.replace("{river}", river).replace("{link}", link);
 }
 
-export type ShareResult = "completed" | "dismissed";
+/**
+ * "opened": the share target opened with the sheet (WhatsApp, or a pick from
+ * the system sheet). Neither platform says whether a message was then sent.
+ * "dismissed": the person closed the sheet first.
+ */
+export type ShareResult = "opened" | "dismissed";
 
 /** The user closed the sheet. Both platforms say so in a message, not a code. */
 function isCancel(error: unknown): boolean {
@@ -48,7 +56,7 @@ async function shareOnWeb(line: string): Promise<ShareResult> {
   if (!nav || typeof nav.share !== "function") return "dismissed";
   try {
     await nav.share({ text: line });
-    return "completed";
+    return "opened";
   } catch {
     return "dismissed";
   }
@@ -57,14 +65,14 @@ async function shareOnWeb(line: string): Promise<ShareResult> {
 /**
  * Hand the sheet and the line to WhatsApp where it is installed, else to the
  * system share sheet. With no image the line goes alone, so the press is never
- * dead. A closed sheet is "dismissed"; anything the user finished is "completed",
- * and the entry is then marked shared.
+ * dead. A closed sheet is "dismissed"; a target that opened is "opened", and
+ * the entry is then marked shared.
  */
 export async function sharePatra(entry: PatraEntry, line: string): Promise<ShareResult> {
   const props = { water: entry.water, morning: entry.morningNo };
   track("share_pressed", props);
   const result = await openShare(entry, line);
-  if (result === "completed") track("share_completed", props);
+  if (result === "opened") track("share_opened", props);
   return result;
 }
 
@@ -82,27 +90,28 @@ async function openShare(entry: PatraEntry, line: string): Promise<ShareResult> 
     if (await whatsAppInstalled()) {
       try {
         const r = await Share.shareSingle({ ...options, social: Share.Social.WHATSAPP } as ShareSingleOptions);
-        result = r.success ? "completed" : "dismissed";
+        result = r.success ? "opened" : "dismissed";
       } catch (error) {
         if (isCancel(error)) result = "dismissed";
         else throw error;
       }
     } else {
       const r = await Share.open(options);
-      result = r.success ? "completed" : "dismissed";
+      result = r.success ? "opened" : "dismissed";
     }
   } catch (error) {
     if (isCancel(error)) return "dismissed";
     // WhatsApp refused or failed to open: the system sheet is the way through.
     try {
       const r = await Share.open(options);
-      result = r.success ? "completed" : "dismissed";
+      result = r.success ? "opened" : "dismissed";
     } catch (again) {
       if (isCancel(again)) return "dismissed";
       throw again;
     }
   }
-  if (result === "completed") usePatras.getState().markShared(entry.day);
+  // "Shared" on the shelf means a share target opened with this sheet.
+  if (result === "opened") usePatras.getState().markShared(entry.day);
   return result;
 }
 
