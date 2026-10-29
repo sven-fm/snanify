@@ -58,6 +58,23 @@ off, and what was changed the same day.
   the app sends only the basics, which is the safe default.
 - The account card and the second-session prompt need the app's Clerk key, which is not set.
 
+## Android
+
+The debug build installs and runs on the Android emulator (Medium Phone, API 37). Every
+onboarding screen renders as on iOS: the type, the Devanagari, the ghat photographs, the
+river. The sitting opens and moves through its parts. The emulator itself could not judge
+anything timed: API 37 forces software graphics, and the JavaScript ran minutes behind the
+touches, so the hold, Next and the clock need a real Android phone or an API 35 image with
+GPU graphics. Two things to check there:
+
+- **The first sitting on a new phone works out about 120 days of panchang** (the occasion
+  cache is empty on a fresh install). It takes about 0.3 seconds in Node on a Mac; on a
+  low-end Android in a release build it may hold up the sitting's first seconds. If it does,
+  ship the occasion dates precomputed for the next two years instead of working them out on
+  the phone.
+- **The "find nearby devices" prompt** on first open comes from the developer build's
+  server discovery, not from the app. The store build does not ask for it.
+
 ## Changed today
 
 - **Type on iOS.** Display headlines lost their tops and press labels rode high: an iOS
