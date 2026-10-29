@@ -3,11 +3,12 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { StyleSheet, useColorScheme, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountProvider } from "~/account/auth";
 import { AccountPrompt } from "~/account/prompt";
+import { Launch } from "~/kit/Launch";
 import { useReminderSchedule } from "~/reminders/schedule";
 import { useHydrated } from "~/store/hydrated";
 import { setupComplete, useProfile } from "~/store/profile";
@@ -30,14 +31,24 @@ export default function RootLayout() {
     if (error) throw error;
   }, [error]);
 
+  // The splash gives way once the launch has drawn the same mark in the same place.
+  const [launched, setLaunched] = useState(false);
+  const shown = useCallback(() => {
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
+  const finished = useCallback(() => setLaunched(true), []);
+  // Whatever the launch does, the splash never outstays the first frame by more than this.
   useEffect(() => {
-    if (loaded) SplashScreen.hideAsync();
+    if (!loaded) return;
+    const id = setTimeout(() => SplashScreen.hideAsync().catch(() => {}), 800);
+    return () => clearTimeout(id);
   }, [loaded]);
 
   if (!loaded) return null;
   return (
     <AccountProvider>
       <Root />
+      {launched ? null : <Launch onShown={shown} onDone={finished} />}
     </AccountProvider>
   );
 }
