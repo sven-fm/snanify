@@ -8,7 +8,7 @@ import { SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
 import { WhatsAppGlyph } from "~/kit/WhatsAppGlyph";
-import { drawEntryImage } from "~/patra/draw";
+import { drawEntryImage, sheetUri } from "~/patra/draw";
 import { dayLabel } from "~/patras/group";
 import { sendEntry } from "~/patras/send";
 import { usePatras } from "~/store/patras";
@@ -18,7 +18,7 @@ import { QuietLink } from "~/ui/Onboarding";
 
 /* One kept sheet: the full image, then the person's own sankalp in Eczar under
    it (theirs only, never on the shared image), then Share now. A sheet whose
-   image is not kept yet is drawn on opening. */
+   image is not kept yet, or whose file has gone, is drawn on opening. */
 
 export default function PatraScreen() {
   const k = useTokens();
@@ -31,9 +31,10 @@ export default function PatraScreen() {
   const copy = PATRAS[lang];
   const [failed, setFailed] = useState(false);
 
-  const missingImage = !!entry && !entry.imageUri;
+  const uri = entry ? sheetUri(entry) : null;
+  const missingImage = !!entry && !uri;
   useEffect(() => {
-    if (!entry || entry.imageUri) return;
+    if (!entry || !missingImage) return;
     drawEntryImage(entry).catch((e: unknown) => {
       console.warn("patra: the sheet was not drawn", e);
       setFailed(true);
@@ -55,8 +56,8 @@ export default function PatraScreen() {
           <>
             <Text style={[styles.title, hi && styles.titleDeva, { color: k.ink }]}>{`${dayLabel(entry.day, lang)}, ${river}`}</Text>
             <View style={[styles.sheet, { width: column, height: (column * 4) / 3, borderColor: k.ink, backgroundColor: k.paper3 }]}>
-              {entry.imageUri ? (
-                <Image source={{ uri: entry.imageUri }} style={StyleSheet.absoluteFill} resizeMode="contain" accessibilityIgnoresInvertColors />
+              {uri ? (
+                <Image testID="patra-sheet" source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="contain" accessibilityIgnoresInvertColors />
               ) : (
                 <Text style={[styles.note, hi && styles.deva, styles.drawing, { color: k.ink2 }]}>{failed ? copy.sheet.drawFailed : copy.sheet.preparing}</Text>
               )}

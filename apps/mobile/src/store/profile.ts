@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { LIMITS, type GhatId } from "@/shared/app";
+import { migratePortraitUri, type KeptName } from "~/store/kept";
 
 export type Profile = {
   place: {
@@ -14,7 +15,8 @@ export type Profile = {
   water: GhatId | null;
   prayerId: string | null;
   names: string[];
-  photoUri: string | null;
+  /** The portrait's kept name, relative to the documents folder (src/store/kept.ts), or the web build's blob uri. */
+  photoUri: KeptName | null;
   sankalp: string;
 };
 
@@ -76,6 +78,16 @@ export const useProfile = create<ProfileStore>()(
       update: (patch) => set(cleanPatch(patch)),
       reset: () => set({ ...EMPTY_PROFILE }),
     }),
-    { name: "snanify.profile", version: 1, storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "snanify.profile",
+      version: 2,
+      storage: createJSONStorage(() => AsyncStorage),
+      // Version 1 kept an absolute path, which iOS moves with the app's container.
+      migrate: (persisted, version) => {
+        const state = persisted as Partial<Profile>;
+        if (version < 2) state.photoUri = migratePortraitUri(state.photoUri ?? null);
+        return state as ProfileStore;
+      },
+    },
   ),
 );

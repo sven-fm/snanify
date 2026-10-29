@@ -2,6 +2,7 @@ import { backupNow, deleteBackup, mergeEntries, restore, setTokenSource, syncAcc
 import { File } from "expo-file-system";
 import { drawEntryImage } from "~/patra/draw";
 import { forgetPortrait } from "~/photo/portrait";
+import { DOCS, files } from "~/test/files";
 import { useAccount } from "~/store/account";
 import { useDevice } from "~/store/device";
 import { usePatras, type PatraEntry } from "~/store/patras";
@@ -9,13 +10,7 @@ import { EMPTY_PROFILE, profileOf, useProfile, type Profile } from "~/store/prof
 
 jest.mock("~/patra/draw", () => ({ drawEntryImage: jest.fn(() => Promise.resolve("file:///drawn.png")) }));
 jest.mock("~/photo/portrait", () => ({ forgetPortrait: jest.fn() }));
-jest.mock("expo-file-system", () => ({
-  Paths: { document: { uri: "file:///docs/" } },
-  File: Object.assign(
-    jest.fn((uri: string) => ({ uri, base64: () => Promise.resolve("/9j/AAAA") })),
-    { downloadFileAsync: jest.fn(() => Promise.resolve({ uri: "file:///docs/portrait-restored.jpg" })) },
-  ),
-}));
+jest.mock("expo-file-system", () => require("~/test/files").fakeFileSystem());
 
 const reading = { kind: "normal" } as unknown as PatraEntry["reading"];
 const entry = (day: string, over: Partial<PatraEntry> = {}): PatraEntry => ({
@@ -85,9 +80,11 @@ describe("restore", () => {
     const profile = profileOf(useProfile.getState());
     expect(profile.names).toEqual(["Asha", "Ravi"]);
     expect(profile.water).toBe("yamuna-mathura");
-    expect(profile.photoUri).toBe("file:///docs/portrait-restored.jpg");
+    // Kept by its name in the documents folder, so a moved app container still finds it.
+    expect(profile.photoUri).toMatch(/^portrait-\d+\.jpg$/);
+    expect(files.has(`${DOCS}${profile.photoUri}`)).toBe(true);
     // The downloaded photograph is the one the backup holds: it is not sent back.
-    expect(useAccount.getState().photoSent).toBe("file:///docs/portrait-restored.jpg");
+    expect(useAccount.getState().photoSent).toBe(profile.photoUri);
     expect((drawEntryImage as jest.Mock).mock.calls.map(([e]) => e.day)).toEqual(["2026-10-27", "2026-10-28"]);
   });
 

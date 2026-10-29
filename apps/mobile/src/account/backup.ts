@@ -1,4 +1,4 @@
-import { File, Paths } from "expo-file-system";
+import { File } from "expo-file-system";
 import { Platform } from "react-native";
 import type { BackupBody } from "@/lib/app-backup";
 import { drawEntryImage } from "~/patra/draw";
@@ -6,6 +6,7 @@ import { backupPlace } from "~/place/nearest";
 import { forgetPortrait } from "~/photo/portrait";
 import { useAccount } from "~/store/account";
 import { useDevice } from "~/store/device";
+import { keptFile, portraitName, type KeptName } from "~/store/kept";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { profileOf, useProfile, type Profile } from "~/store/profile";
 import { ORIGIN } from "~/track/track";
@@ -73,12 +74,13 @@ export function mergeEntries(phone: PatraEntry[], remote: PatraEntry[]): PatraEn
   return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
 }
 
-/** The backup's photograph, kept in this phone's documents. Null when it cannot be fetched. */
-async function fetchPhoto(url: string): Promise<string | null> {
+/** The backup's photograph, kept in this phone's documents. Its kept name, or null when it cannot be fetched. */
+async function fetchPhoto(url: string): Promise<KeptName | null> {
   if (Platform.OS === "web") return url;
   try {
-    const kept = await File.downloadFileAsync(url, new File(Paths.document, `portrait-${Date.now()}.jpg`));
-    return kept.uri;
+    const name = portraitName();
+    await File.downloadFileAsync(url, keptFile(name));
+    return name;
   } catch {
     return null;
   }
@@ -147,7 +149,7 @@ async function photoField(photoUri: string | null): Promise<string | null | unde
   // On the web the portrait is a page-held blob; the backup keeps the one it has.
   if (Platform.OS === "web") return undefined;
   try {
-    const data = await new File(photoUri).base64();
+    const data = await keptFile(photoUri).base64();
     return data.length <= MAX_PHOTO_BASE64 ? data : undefined;
   } catch {
     return undefined;

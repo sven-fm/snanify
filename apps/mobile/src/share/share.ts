@@ -2,7 +2,7 @@ import { Linking, Platform } from "react-native";
 import type { ShareSingleOptions } from "react-native-share";
 import type { Lang } from "@/shared/app";
 import { SHARE } from "~/copy/share";
-import { drawEntryImage } from "~/patra/draw";
+import { drawEntryImage, sheetUri } from "~/patra/draw";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { track } from "~/track/track";
 
@@ -71,9 +71,10 @@ export async function sharePatra(entry: PatraEntry, line: string): Promise<Share
 async function openShare(entry: PatraEntry, line: string): Promise<ShareResult> {
   if (Platform.OS === "web") return shareOnWeb(line);
   const Share = require("react-native-share").default as typeof import("react-native-share").default;
+  const url = sheetUri(entry);
   const options = {
     message: line,
-    ...(entry.imageUri ? { url: entry.imageUri, type: "image/png" } : {}),
+    ...(url ? { url, type: "image/png" } : {}),
     failOnCancel: false,
   };
   let result: ShareResult;
@@ -107,11 +108,11 @@ async function openShare(entry: PatraEntry, line: string): Promise<ShareResult> 
 
 /**
  * The mark's Share now. Draws the sheet first if the background draw has not
- * finished; if drawing fails the line goes alone.
+ * finished, or its file has gone; if drawing fails the line goes alone.
  */
 export async function shareToday(entry: PatraEntry, river: string, lang: Lang, deviceId: string): Promise<ShareResult> {
   let current = usePatras.getState().entries.find((e) => e.day === entry.day) ?? entry;
-  if (!current.imageUri) {
+  if (!sheetUri(current)) {
     try {
       await drawEntryImage(current);
       current = usePatras.getState().entries.find((e) => e.day === entry.day) ?? current;

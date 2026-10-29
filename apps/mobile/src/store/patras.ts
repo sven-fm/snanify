@@ -4,6 +4,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import type { GhatId, Lang } from "@/shared/app";
 import type { AppWater } from "@/lib/app-rivers";
 import { localDay } from "~/store/day";
+import { migrateSheetUri, type KeptName } from "~/store/kept";
 
 export type PatraEntry = {
   day: string;
@@ -16,7 +17,8 @@ export type PatraEntry = {
   /** The day's occasion for this water in both editions, when the day is one. */
   occasion: Record<Lang, string> | null;
   reading: AppWater["reading"];
-  imageUri: string | null;
+  /** The sheet's kept name, "patras/<day>.png", relative to the documents folder (src/store/kept.ts). */
+  imageUri: KeptName | null;
   shared: boolean;
   /** The words made that morning, kept with the sheet. Shown to its owner only. */
   sankalp: string;
@@ -83,6 +85,18 @@ export const usePatras = create<PatraStore>()(
       markShared: (day) =>
         set({ entries: get().entries.map((e) => (e.day === day ? { ...e, shared: true } : e)) }),
     }),
-    { name: "snanify.patras", version: 1, storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "snanify.patras",
+      version: 2,
+      storage: createJSONStorage(() => AsyncStorage),
+      // Version 1 kept absolute paths, which iOS moves with the app's container.
+      migrate: (persisted, version) => {
+        const state = persisted as { entries?: PatraEntry[] };
+        if (version < 2 && Array.isArray(state.entries)) {
+          state.entries = state.entries.map((e) => ({ ...e, imageUri: migrateSheetUri(e.imageUri) }));
+        }
+        return state as PatraStore;
+      },
+    },
   ),
 );

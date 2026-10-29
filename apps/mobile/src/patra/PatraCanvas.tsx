@@ -5,6 +5,7 @@ import type { PatraModel } from "~/patra/model";
 import { PATRA_H, PATRA_W, SHEET } from "~/patra/layout";
 import { drawPatra } from "~/patra/paint";
 import { GHAT_PLATES, PATRA_FONTS } from "~/patra/sources";
+import { keptUri } from "~/store/kept";
 
 /* The Sankalp Patra on screen: the memento drawn at 1080 by 1920 into a
    picture and scaled to `width`, by the painter that writes the PNG, so the
@@ -17,7 +18,7 @@ import { GHAT_PLATES, PATRA_FONTS } from "~/patra/sources";
 export function PatraCanvas({ model, width }: { model: PatraModel; width: number }) {
   const fonts = useFonts(PATRA_FONTS);
   const plate = useImage(GHAT_PLATES[model.ghatPlate]);
-  const portrait = useImage(model.photoUri);
+  const portrait = useImage(keptUri(model.photoUri));
   const scale = width / PATRA_W;
 
   const picture = useMemo(

@@ -3,6 +3,7 @@ import Share from "react-native-share";
 import { refFor, sharePatra, shareLine, shareToday } from "~/share/share";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { drawEntryImage } from "~/patra/draw";
+import { DOCS, files } from "~/test/files";
 
 jest.mock("react-native-share", () => ({
   __esModule: true,
@@ -13,7 +14,8 @@ jest.mock("react-native-share", () => ({
     isPackageInstalled: jest.fn(),
   },
 }));
-jest.mock("~/patra/draw", () => ({ drawEntryImage: jest.fn() }));
+jest.mock("~/patra/draw", () => ({ ...jest.requireActual("~/patra/draw"), drawEntryImage: jest.fn() }));
+jest.mock("expo-file-system", () => require("~/test/files").fakeFileSystem());
 
 const share = Share as unknown as { shareSingle: jest.Mock; open: jest.Mock };
 const draw = drawEntryImage as jest.MockedFunction<typeof drawEntryImage>;
@@ -27,15 +29,20 @@ const ENTRY: PatraEntry = {
   tithi: { en: "Dwitiya", hi: "द्वितीया" },
   occasion: null,
   reading: { kind: "normal", cumecs: 1000, forDate: "2026-10-29" } as PatraEntry["reading"],
-  imageUri: "file:///documents/patras/2026-10-29.png",
+  imageUri: "patras/2026-10-29.png",
   shared: false,
   sankalp: "",
 };
+
+/** Where the entry's kept name resolves in this test's documents folder. */
+const KEPT = `${DOCS}patras/2026-10-29.png`;
 
 const shared = () => usePatras.getState().entries[0].shared;
 
 beforeEach(() => {
   jest.clearAllMocks();
+  files.clear();
+  files.add(`${DOCS}patras/2026-10-29.png`);
   usePatras.setState({ entries: [{ ...ENTRY }] });
   jest.spyOn(Linking, "canOpenURL").mockResolvedValue(true);
   jest.spyOn(console, "warn").mockImplementation(() => {});
@@ -69,7 +76,7 @@ describe("sharePatra", () => {
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
     await expect(sharePatra(ENTRY, "the line")).resolves.toBe("completed");
     expect(share.shareSingle).toHaveBeenCalledWith(
-      expect.objectContaining({ social: "whatsapp", url: ENTRY.imageUri, message: "the line", type: "image/png" }),
+      expect.objectContaining({ social: "whatsapp", url: KEPT, message: "the line", type: "image/png" }),
     );
     expect(share.open).not.toHaveBeenCalled();
     expect(shared()).toBe(true);
@@ -80,7 +87,7 @@ describe("sharePatra", () => {
     share.open.mockResolvedValue({ success: true, message: "" });
     await expect(sharePatra(ENTRY, "the line")).resolves.toBe("completed");
     expect(share.shareSingle).not.toHaveBeenCalled();
-    expect(share.open).toHaveBeenCalledWith(expect.objectContaining({ url: ENTRY.imageUri, message: "the line", type: "image/png" }));
+    expect(share.open).toHaveBeenCalledWith(expect.objectContaining({ url: KEPT, message: "the line", type: "image/png" }));
     expect(shared()).toBe(true);
   });
 
@@ -117,12 +124,13 @@ describe("shareToday", () => {
   it("draws the sheet when it is not kept yet, then shares it", async () => {
     usePatras.setState({ entries: [{ ...ENTRY, imageUri: null }] });
     draw.mockImplementation(async (e) => {
-      usePatras.getState().setImage(e.day, "file:///drawn.png");
-      return "file:///drawn.png";
+      files.add(KEPT);
+      usePatras.getState().setImage(e.day, "patras/2026-10-29.png");
+      return "patras/2026-10-29.png";
     });
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
     await expect(shareToday({ ...ENTRY, imageUri: null }, "Ganga", "en", "ab12cd34-0000")).resolves.toBe("completed");
-    expect(share.shareSingle.mock.calls[0][0].url).toBe("file:///drawn.png");
+    expect(share.shareSingle.mock.calls[0][0].url).toBe(KEPT);
     expect(share.shareSingle.mock.calls[0][0].message).toContain("r=ab12cd34");
   });
 
@@ -132,6 +140,19 @@ describe("shareToday", () => {
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
     await expect(shareToday({ ...ENTRY, imageUri: null }, "Ganga", "en", "ab12cd34")).resolves.toBe("completed");
     expect(share.shareSingle.mock.calls[0][0].url).toBeUndefined();
+  });
+
+  it("draws again when the kept file has gone, and shares the new one", async () => {
+    files.clear();
+    draw.mockImplementation(async (e) => {
+      files.add(KEPT);
+      usePatras.getState().setImage(e.day, "patras/2026-10-29.png");
+      return "patras/2026-10-29.png";
+    });
+    share.shareSingle.mockResolvedValue({ success: true, message: "" });
+    await shareToday(ENTRY, "Ganga", "en", "ab12cd34");
+    expect(draw).toHaveBeenCalledTimes(1);
+    expect(share.shareSingle.mock.calls[0][0].url).toBe(KEPT);
   });
 
   it("does not draw again when the sheet is kept", async () => {

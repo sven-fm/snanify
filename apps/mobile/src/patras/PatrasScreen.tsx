@@ -1,5 +1,6 @@
 import { router, type Href } from "expo-router";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useEffect, useMemo } from "react";
+import { Image, Platform, Pressable, SectionList, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getGhat } from "@/shared/app";
 import { PATRAS } from "~/copy/patras";
@@ -8,6 +9,7 @@ import { t, useLang, type Lang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";
 import { useAccountActions } from "~/account/actions";
 import { AccountCard } from "~/account/card";
+import { drawInTurn, thumbUri } from "~/patra/draw";
 import { counts, dayLabel, groupByMonth } from "~/patras/group";
 import { sendEntry } from "~/patras/send";
 import { usePatras, type PatraEntry } from "~/store/patras";
@@ -15,9 +17,12 @@ import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
 /* The Patras tab: a dated shelf. The save card (src/account/card.tsx) leads while nobody is signed in,
-   then the three counts, then the months newest first. Each row is the sheet's
-   own picture, the day and the water, the tithi, a marigold tag on an occasion,
-   and the share state: "Sent" in teal, or "Ready to send" with a small Send. */
+   then the three counts, then the months newest first, as sections of a list
+   that mounts only the rows on screen. Each row is the sheet's thumbnail (a
+   216 by 384 PNG kept beside it; the full sheet loads only on its own screen),
+   the day and the water, the tithi, a marigold tag on an occasion, and the
+   share state: "Sent" in teal, or "Ready to send" with a small Send. A row
+   whose thumbnail is missing draws its sheet again, one row at a time. */
 
 const SIDE = 16;
 
@@ -43,11 +48,19 @@ function Stats({ entries }: { entries: PatraEntry[] }) {
   );
 }
 
-function Thumb({ uri }: { uri: string | null }) {
+function Thumb({ entry }: { entry: PatraEntry }) {
   const k = useTokens();
+  const uri = useMemo(() => thumbUri(entry), [entry]);
+  useEffect(() => {
+    // The web build keeps no sheet to draw.
+    if (uri || Platform.OS === "web") return;
+    drawInTurn(entry).catch((e: unknown) => console.warn("patra: a thumbnail was not drawn", entry.day, e));
+    // Drawing keys on the day and the missing file; the entry changes when the image lands.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [entry.day, uri]);
   return (
     <View style={[styles.thumb, { borderColor: k.ink, backgroundColor: k.paper3 }]}>
-      {uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+      {uri ? <Image testID={`thumb-${entry.day}`} source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
     </View>
   );
 }
@@ -67,7 +80,7 @@ function Row({ entry, lang }: { entry: PatraEntry; lang: Lang }) {
         onPress={() => router.push(`/patra/${entry.day}` as Href)}
         style={({ pressed }) => [styles.rowMain, pressed && { backgroundColor: k.paper2 }]}
       >
-        <Thumb uri={entry.imageUri} />
+        <Thumb entry={entry} />
         <View style={styles.rowText}>
           <Text style={[styles.rowTitle, hi && styles.rowTitleDeva, { color: k.ink }]}>{title}</Text>
           <Text style={[styles.rowSub, hi && styles.rowSubDeva, { color: k.ink2 }]}>{entry.tithi[lang]}</Text>
@@ -103,25 +116,30 @@ export default function PatrasScreen() {
   const lang = useLang();
   const insets = useSafeAreaInsets();
   const entries = usePatras((s) => s.entries);
-  const groups = groupByMonth(entries, lang);
+  const sections = useMemo(() => groupByMonth(entries, lang).map((g) => ({ title: g.month, data: g.entries })), [entries, lang]);
   const copy = PATRAS[lang];
   const account = useAccountActions();
 
   return (
     <View style={[styles.screen, { backgroundColor: k.paper }]}>
-      <ScrollView contentContainerStyle={[styles.column, { paddingTop: insets.top + 24, paddingBottom: 24 }]}>
-        <Capitals size={34}>{t(TABS, lang).patras}</Capitals>
-        <AccountCard mornings={entries.length} actions={account} />
-        {entries.length > 0 ? <Stats entries={entries} /> : <Text style={[styles.empty, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.empty}</Text>}
-        {groups.map((g) => (
-          <View key={g.month}>
-            <Text style={[styles.month, lang === "hi" && styles.labelDeva, { color: k.ink2 }]}>{g.month}</Text>
-            {g.entries.map((e) => (
-              <Row key={e.day} entry={e} lang={lang} />
-            ))}
-          </View>
-        ))}
-      </ScrollView>
+      <SectionList
+        sections={sections}
+        keyExtractor={(e) => e.day}
+        stickySectionHeadersEnabled={false}
+        initialNumToRender={8}
+        contentContainerStyle={[styles.column, { paddingTop: insets.top + 24, paddingBottom: 24 }]}
+        ListHeaderComponent={
+          <>
+            <Capitals size={34}>{t(TABS, lang).patras}</Capitals>
+            <AccountCard mornings={entries.length} actions={account} />
+            {entries.length > 0 ? <Stats entries={entries} /> : <Text style={[styles.empty, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.empty}</Text>}
+          </>
+        }
+        renderSectionHeader={({ section }) => (
+          <Text style={[styles.month, lang === "hi" && styles.labelDeva, { color: k.ink2 }]}>{section.title}</Text>
+        )}
+        renderItem={({ item }) => <Row entry={item} lang={lang} />}
+      />
     </View>
   );
 }
@@ -138,7 +156,7 @@ const styles = StyleSheet.create({
   month: { fontFamily: FONTS.textHeavy, fontSize: 13, lineHeight: 18, marginTop: 18, marginBottom: 2 },
   row: { borderBottomWidth: 1.5, paddingBottom: 10 },
   rowMain: { flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 10, minHeight: 44 },
-  thumb: { width: 46, height: 68, borderWidth: 1.5, overflow: "hidden" },
+  thumb: { width: 46, height: 82, borderWidth: 1.5, overflow: "hidden" },
   rowText: { flex: 1 },
   rowTitle: { fontFamily: FONTS.displayBold, fontSize: 18, lineHeight: 21 },
   rowTitleDeva: { lineHeight: 27 },

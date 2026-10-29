@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { migratePortraitUri } from "~/store/kept";
 
 /* What the phone remembers about its account: which one it last backed up to,
    whether that account's backup has come down to this phone yet, the
@@ -54,6 +55,16 @@ export const useAccount = create<AccountStore>()(
       setPhotoSent: (photoSent) => set({ photoSent }),
       seePrompt: () => set({ promptSeen: true }),
     }),
-    { name: "snanify.account", version: 1, storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "snanify.account",
+      version: 2,
+      storage: createJSONStorage(() => AsyncStorage),
+      // photoSent follows the profile's photoUri, a kept name from version 2.
+      migrate: (persisted, version) => {
+        const state = persisted as Partial<AccountStore>;
+        if (version < 2) state.photoSent = migratePortraitUri(state.photoSent ?? null);
+        return state as AccountStore;
+      },
+    },
   ),
 );

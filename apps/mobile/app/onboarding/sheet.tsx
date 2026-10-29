@@ -8,6 +8,7 @@ import { t, useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
 import { cropPortrait } from "~/photo/portrait";
 import { releasePhoto, setupHref, useSetupMode, useSheet } from "~/setup/sheet";
+import { keptUri } from "~/store/kept";
 import { cleanNames } from "~/store/profile";
 import { useTokens } from "~/theme/tokens";
 import { Field, Frame, Label, QuietLink, Small } from "~/ui/Onboarding";
@@ -93,7 +94,7 @@ export default function SheetScreen() {
       <Label>{setup.portrait.label}</Label>
       {photoUri ? (
         <View style={styles.photoRow}>
-          <Image source={{ uri: photoUri }} style={[styles.photo, { borderColor: k.ink }]} />
+          <Image source={{ uri: keptUri(photoUri) ?? undefined }} style={[styles.photo, { borderColor: k.ink }]} />
           <View>
             <QuietLink label={setup.portrait.change} disabled={cutting} onPress={choosePhoto} />
             <QuietLink label={setup.portrait.remove} disabled={cutting} onPress={removePhoto} />
