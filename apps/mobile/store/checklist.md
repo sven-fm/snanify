@@ -5,14 +5,14 @@ The listing words are in `listing.md`, the privacy answers in `privacy.md`.
 
 ## 1. Accounts, as Newconic
 
-- [ ] **Apple Developer Program, as an organisation.** Enrol Newconic at
+- [ ] **Apple Developer Program, as an organisation.** (Applied 2 November 2026.) Enrol Newconic at
       developer.apple.com with its D-U-N-S number **343316278**. Apple checks the legal
       name against D-U-N-S, so enrol under the name it holds. Note the **Team ID**
       (Membership details, ten characters).
-- [ ] **Google Play Console, as an organisation.** Create the developer account for
+- [ ] **Google Play Console, as an organisation.** (Applied 2 November 2026.) Create the developer account for
       Newconic with the same D-U-N-S number **343316278**, and finish Google's identity and
       organisation verification.
-- [ ] **Expo.** Create an Expo account (an organisation named for Snanify or Newconic) for
+- [ ] **Expo.** Create an Expo account (an organisation named Newconic) for
       EAS Build and Submit. Then, in `apps/mobile`: `npx eas login`, `npx eas init` (it
       writes the project id into `app.json`; commit it).
 
