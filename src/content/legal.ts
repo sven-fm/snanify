@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/locales";
+import { operatorLine } from "@/content/operator";
 
 /* ---------------------------------------------------------------------------
    Privacy and terms.
@@ -11,11 +12,10 @@ import type { Lang } from "@/lib/locales";
    src/lib/patra-view.ts makes structurally true. If any of those change, this
    changes in the same commit.
 
-   They still want a lawyer's eye before launch, and two questions in
-   particular are the owner's to answer rather than mine: whether an
-   Indian GST registration is needed for selling a digital service to consumers
-   in India, and which entity's name and address belong at the foot of these
-   pages.
+   They still want a lawyer's eye before launch, and one question in
+   particular is the owner's to answer rather than mine: whether an Indian GST
+   registration is needed for selling a digital service to consumers in India.
+   The company that runs the site is in src/content/operator.ts.
 
    WRITTEN TO BE READ. Short sentences, no defined terms, no "the Company".
    Somebody who wants to know whether we keep their photograph should find that
@@ -32,7 +32,7 @@ const en = {
     title: "What we hold",
     head: { title: "What we {accent}.", accent: "hold" },
     lede: "In short: your email address, what you chose to put on your sheet, and one line for each morning you kept. One button deletes all of it.",
-    updated: "Version 2, October 2026.",
+    updated: "Version 3, November 2026.",
 
     sections: [
       {
@@ -106,6 +106,12 @@ const en = {
           "Write to hello@snanify.com. If you are in the UK or the EU you have the right to a copy of what we hold, to have it corrected, and to have it deleted, and the delete button is the fastest way to the last one.",
         ],
       },
+      {
+        h: "Who runs Snanify",
+        body: [
+          `${operatorLine("en")}. This company is responsible for your data, the controller in the words of the GDPR.`,
+        ],
+      },
     ],
   },
 
@@ -117,7 +123,7 @@ const en = {
     title: "What you are buying",
     head: { title: "What you are {accent}.", accent: "buying" },
     lede: "A pack of mornings. Each one is three minutes with a river's published figure for the day, and the Sankalp Patra it leaves you.",
-    updated: "Version 1, September 2026.",
+    updated: "Version 2, November 2026.",
 
     sections: [
       {
@@ -171,6 +177,10 @@ const en = {
         ],
       },
       {
+        h: "Who runs Snanify",
+        body: [`${operatorLine("en")}.`],
+      },
+      {
         /** The anchor every picture on the site links to (src/content/live/pictures.ts). */
         id: "image-credits",
         h: "Image credits",
@@ -196,7 +206,7 @@ const hi = {
     title: "हम क्या रखते हैं",
     head: { title: "हम क्या {accent}", accent: "रखते हैं" },
     lede: "संक्षेप में: आपका ईमेल, जो आपने अपने पत्र पर रखना चुना, और हर निभाई हुई सुबह के लिए एक पंक्ति। एक बटन यह सब मिटा देता है।",
-    updated: "संस्करण २, अक्टूबर २०२६।",
+    updated: "संस्करण ३, नवंबर २०२६।",
 
     sections: [
       {
@@ -270,6 +280,12 @@ const hi = {
           "hello@snanify.com पर लिखिए। यदि आप ब्रिटेन या यूरोपीय संघ में हैं, तो आपको अधिकार है कि हम जो रखते हैं उसकी प्रति लें, उसे सुधरवाएँ, और मिटवाएँ; मिटाने का सबसे तेज़ रास्ता वही बटन है।",
         ],
       },
+      {
+        h: "Snanify कौन चलाता है",
+        body: [
+          `${operatorLine("hi")}। आपके डेटा की ज़िम्मेदारी इसी कंपनी की है, GDPR के शब्दों में डेटा नियंत्रक।`,
+        ],
+      },
     ],
   },
 
@@ -281,7 +297,7 @@ const hi = {
     title: "आप क्या खरीद रहे हैं",
     head: { title: "आप क्या {accent}", accent: "खरीद रहे हैं" },
     lede: "सुबहों का एक पैक। हर सुबह उस दिन नदी के प्रकाशित अंक के साथ तीन मिनट, और जो संकल्प पत्र वह छोड़ जाती है।",
-    updated: "संस्करण १, सितंबर २०२६।",
+    updated: "संस्करण २, नवंबर २०२६।",
 
     sections: [
       {
@@ -333,6 +349,10 @@ const hi = {
           "ये शर्तें बदलें तो ऊपर का संस्करण और तिथि भी बदलते हैं, और जो सुबहें आप पहले खरीद चुके हैं, वे उन्हीं शर्तों पर रहती हैं जिन पर खरीदी गईं।",
           "इनमें से किसी बात पर hello@snanify.com पर लिखिए।",
         ],
+      },
+      {
+        h: "Snanify कौन चलाता है",
+        body: [`${operatorLine("hi")}।`],
       },
       {
         id: "image-credits",

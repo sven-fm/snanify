@@ -15,6 +15,8 @@
    chosen. The price seal and the packs render it through <Price>.
    --------------------------------------------------------------------------- */
 
+import { operatorLine } from "@/content/operator";
+
 export const en = {
   htmlLang: "en",
   dir: "ltr" as const,
@@ -126,6 +128,7 @@ export const en = {
     ],
     made: "Prayagraj and Berlin",
     rights: "© 2026 Snanify",
+    operator: `Snanify is run by ${operatorLine("en")}.`,
   },
 };
 

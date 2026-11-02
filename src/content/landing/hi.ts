@@ -1,4 +1,5 @@
 import type { LandingCopy } from "./en";
+import { operatorLine } from "@/content/operator";
 
 /** Hindi. Devanagari numerals where a printed panchang would set them, and
     Latin digits wherever a figure must stay checkable against the model's own
@@ -100,5 +101,6 @@ export const hi = {
     ],
     made: "प्रयागराज और बर्लिन",
     rights: "© 2026 Snanify",
+    operator: `संचालक: ${operatorLine("hi")}`,
   },
 } satisfies LandingCopy;

@@ -93,6 +93,7 @@ export function Footer({ lang, river = true }: { lang: Lang; river?: boolean }) 
           <p>{t.footer.made}</p>
           <p>{t.footer.rights}</p>
         </div>
+        <p className="mt-3 text-xs leading-relaxed text-ink2">{t.footer.operator}</p>
       </div>
     </footer>
   );
