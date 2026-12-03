@@ -6,10 +6,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@400;600;700;800&family=Martel+Sans:wght@400;700;800&display=block" rel="stylesheet">
 <style>
   /* The campaign layer: bazaar print, for ads, the share card and festival
-     posts, and never inside the product (DESIGNSYSTEM.md, Campaigns). Three
+     posts, and never inside the product (DESIGNSYSTEM.md, The campaign layer). Three
      styles, chosen by `style` in the hash and filled by render-campaign.mjs.
-     Colour is flat and full-bleed; capitals are allowed in display lettering,
-     as a signboard or a label is painted; gradients, glows, blurs and soft
+     Colour is flat and full-bleed, from the v3 palette (the calendar adds its
+     print tints: cream, pale gold, a deep maroon); capitals are allowed in
+     display lettering, as a signboard or a label is painted, set without
+     tracking; gradients, glows, blurs and soft
      shadows stay out, as everywhere. Every stripe and scene is SVG. */
   * { margin: 0; box-sizing: border-box; }
   body { width: var(--w); height: var(--h); overflow: hidden; font-family: "Martel Sans", sans-serif; }
@@ -35,13 +37,13 @@
   .wm-i svg { position: absolute; left: 53.6%; bottom: 0.789em; width: 0.237em; height: 0.237em; transform: translateX(-50%); }
   .lock { display: inline-flex; align-items: center; gap: 0.5em; }
   .lock > svg { width: 1.25em; height: 1.25em; flex: none; }
-  .matchbox { background: #efe2c2; color: #141210; }
+  .matchbox { background: #f2ead9; color: #141210; }
   .matchbox .mark { font-size: 44px; }
   .matchbox .label { margin-top: 36px; background: #f2c230; border: 9px solid #141210; padding: 16px; }
   .matchbox .inner { border: 4px solid #c8251d; padding: 34px 28px 38px; text-align: center; }
-  .matchbox .brand { font-weight: 800; font-size: 28px; letter-spacing: 0.22em; text-transform: uppercase; color: #c8251d; }
+  .matchbox .brand { font-weight: 800; font-size: 30px; text-transform: uppercase; color: #c8251d; }
   .matchbox .emblem { display: block; margin: 18px auto 10px; width: 400px; height: 300px; }
-  .matchbox .name { font-weight: 800; font-size: 132px; line-height: 0.92; text-transform: uppercase; letter-spacing: 0.01em; }
+  .matchbox .name { font-weight: 800; font-size: 132px; line-height: 0.92; text-transform: uppercase; letter-spacing: -0.01em; }
   .matchbox .tagline { margin-top: 18px; font-weight: 700; font-size: 32px; }
   .matchbox .hook { margin-top: 44px; font-weight: 700; font-size: 66px; line-height: 1.04; }
   .matchbox .row { display: flex; gap: 22px; align-items: stretch; margin-top: 36px; }
@@ -84,7 +86,7 @@
   .signboard .line { font-weight: 700; font-size: 60px; margin-top: 14px; }
   .signboard .panel { background: #141210; color: #f2c230; padding: 34px 36px; margin-top: 44px; }
   .signboard .panel .hook { font-weight: 700; font-size: 70px; line-height: 1.02; }
-  .signboard .panel .sub { font-size: 32px; line-height: 1.5; margin-top: 14px; color: #f6e7b0; }
+  .signboard .panel .sub { font-size: 32px; line-height: 1.5; margin-top: 14px; color: #f2ead9; }
   .signboard .row { display: flex; align-items: center; gap: 34px; margin-top: 40px; }
   .signboard .seal { width: 250px; height: 250px; border-radius: 50%; background: #c8251d; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; flex: none; }
   .signboard .seal .big2 { font-weight: 800; font-size: 96px; line-height: 0.95; }
@@ -148,9 +150,9 @@
     return `<svg class="stripes ${cls}" viewBox="0 0 ${p.w} 56" preserveAspectRatio="none" width="${p.w}" height="56">${polys.join("")}</svg>`;
   }
 
-  /* The calendar's painted scene: a ghat at dawn. Saffron sky, the sun
-     setting into peacock water, steps on the left with a lit diya, and
-     marigold on the water. Flat colour only. */
+  /* The calendar's painted scene: a ghat at dawn. A marigold sky, the
+     sindoor sun setting into the teal river, light on the water, the ghat's
+     steps on the left. Flat colour only. */
   function scene() {
     const ripples = [];
     for (let i = 0; i < 9; i++) {
@@ -158,20 +160,15 @@
       const x = 260 + ((i * 97) % 300);
       ripples.push(`<rect x="${x}" y="${y.toFixed(1)}" width="${60 + i * 26}" height="${3 + i * 0.6}" fill="#f6e3b4" opacity="0.8"/>`);
     }
-    const petals = [[420, 400], [610, 452], [520, 520], [760, 560], [330, 590]]
-      .map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="6.5" fill="${i === 2 ? "#d9481f" : "#f0b648"}" transform="rotate(${i * 37} ${x} ${y})"/>`).join("");
     return `<svg class="scene" viewBox="0 0 960 680" preserveAspectRatio="xMidYMid slice">
-      <rect width="960" height="680" fill="#f0b648"/>
-      <circle cx="600" cy="300" r="128" fill="#d9481f"/>
+      <rect width="960" height="680" fill="#f2c230"/>
+      <circle cx="600" cy="300" r="128" fill="#c8251d"/>
       <circle cx="600" cy="300" r="160" fill="none" stroke="#7a1a14" stroke-width="4" stroke-dasharray="4 12"/>
       <rect y="300" width="960" height="380" fill="#1d5a6a"/>
-      <rect x="520" y="320" width="160" height="5" fill="#f0b648"/><rect x="540" y="340" width="120" height="5" fill="#f0b648"/><rect x="560" y="362" width="80" height="5" fill="#f0b648"/>
+      <rect x="520" y="320" width="160" height="5" fill="#f2c230"/><rect x="540" y="340" width="120" height="5" fill="#f2c230"/><rect x="560" y="362" width="80" height="5" fill="#f2c230"/>
       ${ripples.join("")}
       <polygon points="0,250 150,250 150,330 220,330 220,410 290,410 290,500 360,500 360,680 0,680" fill="#4a0f0b"/>
       <rect x="0" y="240" width="160" height="10" fill="#e3962b"/>
-      <path d="M190 312 C198 296 202 290 205 280 C208 290 212 296 220 312 Z" fill="#f6e3b4"/>
-      <path d="M178 314 H232 L224 330 H186 Z" fill="#e3962b"/>
-      ${petals}
     </svg>`;
   }
 
