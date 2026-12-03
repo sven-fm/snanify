@@ -6,8 +6,9 @@ same press, and knows in the first second they are in the right place. The colou
 pieces repeat from the ad through the landing, the snan, the Sankalp Patra in the family's
 WhatsApp, and the next morning's email.
 
-This is v3, built on the branch `design-v3` from the spec in
-`docs/superpowers/specs/2026-10-17-design-system-v3-design.md` (17 October 2026). The
+This is v3, built from the spec in
+`docs/superpowers/specs/2026-10-17-design-system-v3-design.md` (17 October 2026) and live on
+`main` since 18 October 2026. The
 approved mockups are in `docs/design/v3-mockups/`; the `.html` files animate and their
 buttons press. Where a mockup and this document disagree, this document wins. The tokens
 and utilities live in `src/app/globals.css`; the hex values for renderers with no stylesheet

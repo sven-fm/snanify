@@ -18,13 +18,12 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
    `https://www.snanify.com/` (or the domain by DNS), submit its sitemap, remove the old
    non-www sitemap; submit the top ten URLs by hand. Win five to ten real referring
    domains. Re-check coverage on 9 and 23 October 2026.
-3. **Design system v3, your eyes on it. P1.** Built on `design-v3`; read
-   `DESIGNSYSTEM.md` for what it is. On your phone, on the preview or on production once
-   merged, by day and by night, in both editions: the landing (the fold inside the
+3. **Design system v3, your eyes on it. P1.** Live on production since 18 October, with
+   the first round of your feedback merged the same day; read `DESIGNSYSTEM.md` for what it
+   is. On your phone, on production, by day and by night, in both editions: the landing (the fold inside the
    Instagram browser), `/snan`, `/begin`, setup, a real sitting on a test account, the
    Patra image and `/p/[id]`, `/account`, the reference pages, a reminder email, the link
-   card, the icons. The preview shares the production
-   database, so sit only with a test account.
+   card, the icons. Production writes real rows, so sit only with a test account.
    - *The Hindi drafts, for your pass.* Every v3 Hindi line is a draft. In particular: the
      plain river sentences ("इस समय के हिसाब से…" may read as "right now"; perhaps "साल के इस
      समय के हिसाब से"); the price seal "11 / सुबहें / ₹501 में"; the masthead's "शुरू" (cut
@@ -51,11 +50,13 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
 4. **Share now on a real phone. P1.** On an iPhone and an Android phone with WhatsApp, share
    from the mark (no device build exists yet) and check that the line arrives with the
    image. If WhatsApp on iOS drops the text, record it here.
-5. **The apps into the stores, your steps. P1.** Newconic's Apple and Google accounts
-   (D-U-N-S 343316278), an Expo account, the app's own Clerk application, the three app
-   migrations on production, the link variables on Vercel, the device checks, then
-   TestFlight and Play's internal track. In order in `apps/mobile/store/checklist.md`.
-   One blocker before submission: the app section of `/privacy`.
+5. **The apps into the stores, your steps. P1.** Newconic's Apple and Google accounts are
+   approved, the App Store Connect key is in `eas.json` and the three app migrations ran on
+   production (3 December). Left, in order in `apps/mobile/store/checklist.md`: the Expo
+   project (`eas init`), the app's own Clerk application, the link variables on Vercel,
+   the device checks, then TestFlight and Play's internal track. One blocker before
+   submission: the app section of `/privacy`, Task 20 of
+   `docs/superpowers/plans/2026-10-28-free-apps.md`, which waits for your go.
 
 ## Waiting for your go
 
@@ -71,8 +72,9 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
    `npm run seo:similarity` at or below 0.5 on every pair (twelve pairs are above it
    today; Brampton and Mississauga at 0.78). Then, once more than sixty of the seventy
    routes are indexed, the next twenty cities, each with its content first.
-3. **Small things. P3.** A webhook e2e test in Stripe test mode; `sameAs` once a social
-   profile exists.
+3. **Small things. P3.** A webhook e2e test in Stripe test mode; `sameAs` on the
+   Organization now that the Facebook Page exists (`src/components/StructuredData.tsx`
+   still says no profile is verified).
 
 ## After launch, argued from data
 
@@ -83,6 +85,33 @@ folios and the email the day before; a third locale chosen from the zone data in
 ---
 
 ## Done
+
+### 28 October to 3 December 2026
+
+- **The free iOS and Android apps**, merged on 3 December from `apps`, to the spec and plan
+  in `docs/superpowers/`: the Expo app in `apps/mobile` on the shared boundary
+  `src/shared/app.ts`, the `app` schema (migrations 0003 to 0005, run on production), the
+  three routes under `/api/app/v1`, the smart link `/a` and the two `.well-known` files.
+  The new-user review of 29 October (`docs/apps/2026-10-29-new-user-review.md`) answered
+  the same week: a welcome before the city, the live sheet beside the names, reminders asked
+  before the first snan, a Snan tab that knows today.
+- Newconic's Apple and Google developer accounts approved; iOS submits with the App Store
+  Connect API key (3 December).
+- Newconic Ventures UG named as the operator in the footer, `/privacy` and `/terms`
+  (2 November).
+- `DESIGNSYSTEM.md`, `CLAUDE.md`, `ARCHITECTURE.md`, `brand/` and the Design System
+  artifact brought into line with the v3 code (3 December).
+
+### 18 and 19 October 2026
+
+- The owner's first round of feedback on v3, merged as `v3-feedback-1`: top-ups show the
+  packs alone, `/account` for someone with mornings in hand, one sheet on the owner's
+  Patra page with the sankalp under it, the setup autosave, the reference pages, a link card
+  for every major page, deletion through `/sign-out`.
+- The portable brand kit in `brand/`: tokens and logos generated from the app's sources,
+  the brand book, a test holding the README's palette table to `palette.ts`.
+- The Facebook Page in PLAIN, its thirty-day calendar, the LinkedIn launch video, and the
+  walkthrough live in a phone on `/snan`.
 
 ### 17 and 18 October 2026
 

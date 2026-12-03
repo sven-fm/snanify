@@ -136,7 +136,8 @@ surface, not a tier.
 
 **Routes.** Marketing: `/`, `/snan`, `/rivers`, `/rivers/[river]`, `/live`, `/muhurat`,
 `/muhurat/[occasion]`, `/panchang`, `/panchang/[city]`, `/panchang/shraddha`, `/kumbh`, `/faq`, `/about`, `/privacy`, `/terms`. Product: `/begin`,
-`/setup`, `/today`, `/p/[id]`, `/account`, `/sign-in`, `/specimen`. Folded routes (`/ethics`,
+`/setup`, `/today`, `/p/[id]`, `/account`, `/sign-in`, `/specimen`, `/reminders/off`. The
+app's smart link: `/a`. Folded routes (`/ethics`,
 `/how-it-works`, `/patra`, `/verify`) are 308ed in `src/proxy.ts`.
 
 ## The apps
@@ -181,8 +182,9 @@ npm test         # vitest, offline
 npx playwright test   # needs the dev server
 ```
 
-CI runs lint, types and unit tests on every push. `.env.local` comes from `vercel env pull`;
-it holds the production database today, so a local sitting writes real rows.
+CI runs lint, types and unit tests on every push to `main` and on pull requests.
+`.env.local` comes from `vercel env pull`; it holds the production database today, so a
+local sitting writes real rows.
 
 ### Two locales
 
