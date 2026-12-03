@@ -1,0 +1,19 @@
+# EAS Build uploads only what the app needs: apps/mobile, and the website's src
+# that it reads through the @/ alias (src/shared/app.ts and what it imports).
+# This file replaces .gitignore for EAS, so it starts by ignoring everything.
+/*
+!/apps
+!/src
+!/package.json
+!/tsconfig.json
+
+/apps/*
+!/apps/mobile
+/apps/mobile/node_modules
+/apps/mobile/ios
+/apps/mobile/android
+/apps/mobile/.expo
+/apps/mobile/dist
+
+.DS_Store
+.env*
