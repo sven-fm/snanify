@@ -28,7 +28,8 @@
       "ios": {
         "ascApiKeyPath": "/Users/sven/dev/AuthKey_AA9W66RNP6.p8",
         "ascApiKeyId": "AA9W66RNP6",
-        "ascApiKeyIssuerId": "78d0bf88-df50-46e9-9522-a38f849051ce"
+        "ascApiKeyIssuerId": "78d0bf88-df50-46e9-9522-a38f849051ce",
+        "ascAppId": "6842399246"
       }
     }
   }
