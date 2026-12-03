@@ -114,21 +114,25 @@ and Android Studio with an emulator image installed. The rest need real phones.
 - [ ] **Sign in with Apple token revocation.** Apple asks that deleting an account revokes
       its Sign in with Apple token. Check in Clerk's Apple connection that deleting the user
       revokes it; if Clerk does not, it needs a task.
-- [ ] **The web deletion page Google asks for.** Google also wants a web link where a person
-      can ask for deletion without the app. It belongs with the `/privacy` app section in
-      Task 20 of `docs/superpowers/plans/2026-10-28-free-apps.md`, and its URL then goes into Data safety.
-- [ ] **The privacy policy's app section.** `/privacy` must describe the app's data
-      (`privacy.md` is the source) before either store sees the policy URL. That page
-      waits for the website phase (Task 20) and your go.
+- [x] **The web deletion page Google asks for.** `https://www.snanify.com/privacy#app-delete`
+      (3 December 2026): deletion without the app, by email from the account's address, done
+      within a month. That URL goes into Data safety.
+- [x] **The privacy policy's app section.** `/privacy#app`, `#app-account` and `#app-delete`,
+      in both locales (3 December 2026), written from `privacy.md`.
 
 ## 7. Submit
 
-- [ ] App Store Connect: create the app (`com.snanify.app`, name and the rest from
-      `listing.md`), fill App Privacy from `privacy.md`, answer the age rating (4+) and
-      export compliance (HTTPS only: `ITSAppUsesNonExemptEncryption` is false in the
-      build). Add screenshots: 6.9 inch iPhone at least, in English and Hindi.
-- [ ] `npx eas build --profile production --platform ios`, then `npx eas submit -p ios`
-      into **TestFlight**. Test there first, internal testers.
+- [x] App Store Connect, filled through the API on 3 December 2026 (`asc/push.mjs`): the
+      listing in en-US, en-GB, en-CA, en-AU and hi, the twenty screenshots, the categories,
+      the age rating (4+), free, every territory but mainland China, the copyright, the
+      content rights, the review notes, build 7 attached.
+- [ ] **App Privacy**, in App Store Connect (Apple keeps it out of the API): answer it from
+      `privacy.md`, then Publish.
+- [ ] **App Review contact**: first and last name, phone and email, on the 1.0 page under
+      App Review Information. Then submit for review (or ask Claude to, with
+      `asc/submit.mjs`).
+- [x] `npx eas build --profile production --platform ios`, then `npx eas submit -p ios`
+      into **TestFlight**. (Build 7, 3 December 2026.) Test there first, internal testers.
 - [ ] Play Console: create the app, fill the store listing from `listing.md` and Data safety
       from `privacy.md`, the content rating questionnaire, the target audience (adults).
       Phone screenshots and a 1024 x 500 feature graphic.

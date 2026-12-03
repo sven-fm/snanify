@@ -32,7 +32,7 @@ const en = {
     title: "What we hold",
     head: { title: "What we {accent}.", accent: "hold" },
     lede: "In short: your email address, what you chose to put on your sheet, and one line for each morning you kept. One button deletes all of it.",
-    updated: "Version 3, November 2026.",
+    updated: "Version 4, December 2026.",
 
     sections: [
       {
@@ -98,6 +98,41 @@ const en = {
           "There is a button on your account page. It removes your photograph and your rendered sheets from storage, then your account and every row attached to it, then your sign-in.",
           "Links to your Sankalp Patras stop working, including ones you have already sent. That is the trade, and it is worth knowing before you press it.",
           "Some of it lives on in backups for a short period before those expire, and payment records stay with Stripe for as long as the law requires them to.",
+        ],
+      },
+      {
+        id: "app",
+        h: "In the Snanify app",
+        body: [
+          "The app works without an account. On first open it makes a random number for the install, the app's own device id. It never reads the phone's advertising identifier.",
+          "With that number the app sends the platform, the system and app versions, the phone's language, the edition you read (English or Hindi), your time zone, and the share link that brought the install, when one did.",
+          "It reports ten moments: the first open, the place set, the setup done, a snan started, a snan done, a share pressed, a share opened, a second visit, reminders allowed and an account made. Each carries its time and at most the water, the morning number and how the place was chosen.",
+          "Our server reads your country from each request. Your IP address, region, city and phone model are kept as well, except in the EU, the EEA, the UK and Switzerland, where the app asks first and keeps them only after your yes.",
+          "Your names, your sankalp and your photograph stay on the phone until you make an account. Your GPS fix, the Patra images, the reminders and your settings always stay on the phone.",
+        ],
+      },
+      {
+        id: "app-account",
+        h: "An account in the app, if you make one",
+        body: [
+          "The account is optional. You sign in with Apple, Google or a code sent by email, through Clerk. Clerk holds your email address, your name when Apple or Google passes it on, and an account number.",
+          "The account backs up your sheet so a new phone can draw it again: the place (a GPS place rounded to about 11 km, or the city you chose), the water, the prayer, up to five names, the sankalp, one line for each Patra (the day, the water, the morning number, the tithi, the river reading, that morning's sankalp, whether you shared it), and your photograph, once, at an address nobody can guess.",
+          "From then on the install's number and its moments are joined to the account.",
+        ],
+        rows: [
+          { k: "Vercel", v: "Hosting, and the photograph's storage." },
+          { k: "Neon", v: "The database: the install records, the moments and the backups." },
+          { k: "Clerk", v: "Sign-in: your email address, your name if Apple or Google passes it on, the account number." },
+          { k: "Apple, Google", v: "Only their own sign-in, when you choose it." },
+        ],
+      },
+      {
+        id: "app-delete",
+        h: "Deleting your app account",
+        body: [
+          "In the app: Settings, Your account, Delete my account. One press removes the backup, the photograph and the account, then your sign-in at Clerk. The install's record and its moments stay, joined to no account, and everything on your phone stays on your phone.",
+          "Without the app: write to hello@snanify.com from the email address on the account and ask us to delete it. We delete the same things within a month and write back when it is done.",
+          "Removing the app from your phone removes everything it kept there.",
         ],
       },
       {
@@ -206,7 +241,7 @@ const hi = {
     title: "हम क्या रखते हैं",
     head: { title: "हम क्या {accent}", accent: "रखते हैं" },
     lede: "संक्षेप में: आपका ईमेल, जो आपने अपने पत्र पर रखना चुना, और हर निभाई हुई सुबह के लिए एक पंक्ति। एक बटन यह सब मिटा देता है।",
-    updated: "संस्करण ३, नवंबर २०२६।",
+    updated: "संस्करण ४, दिसंबर २०२६।",
 
     sections: [
       {
@@ -272,6 +307,41 @@ const hi = {
           "आपके खाते के पृष्ठ पर एक बटन है। वह पहले आपका चित्र और बने हुए पत्र भंडार से हटाता है, फिर आपका खाता और उससे जुड़ी हर पंक्ति, फिर आपका प्रवेश।",
           "आपके संकल्प पत्रों की कड़ियाँ काम करना बंद कर देती हैं, वे भी जो आपने पहले भेजी हैं। यही सौदा है, और दबाने से पहले यह जान लेना ठीक है।",
           "कुछ अंश थोड़े समय तक बैकअप में रहते हैं और फिर समाप्त हो जाते हैं, और भुगतान के अभिलेख Stripe के पास उतने समय रहते हैं जितना कानून कहता है।",
+        ],
+      },
+      {
+        id: "app",
+        h: "Snanify ऐप में",
+        body: [
+          "ऐप बिना खाते के चलता है। पहली बार खुलते ही वह इस इंस्टॉल के लिए एक यादृच्छिक संख्या बनाता है, ऐप की अपनी डिवाइस-संख्या। फ़ोन का विज्ञापन-पहचानकर्ता वह कभी नहीं पढ़ता।",
+          "उस संख्या के साथ ऐप भेजता है: प्लैटफ़ॉर्म, सिस्टम और ऐप का संस्करण, फ़ोन की भाषा, आप कौन-सा संस्करण पढ़ते हैं (हिंदी या अंग्रेज़ी), आपका समय-क्षेत्र, और वह साझा कड़ी जिससे इंस्टॉल आया, यदि आया।",
+          "वह दस क्षण बताता है: पहली बार खुलना, स्थान चुनना, तैयारी पूरी होना, स्नान शुरू होना, स्नान पूरा होना, साझा बटन दबाना, साझा खुलना, दूसरी बार आना, रिमाइंडर की अनुमति, और खाता बनना। हर क्षण के साथ उसका समय जाता है, और अधिक से अधिक जल, सुबह की संख्या, और स्थान कैसे चुना गया।",
+          "हमारा सर्वर हर अनुरोध से आपका देश पढ़ता है। आपका IP पता, प्रदेश, शहर और फ़ोन का मॉडल भी रखे जाते हैं, सिवाय यूरोपीय संघ, ईईए, ब्रिटेन और स्विट्ज़रलैंड के, जहाँ ऐप पहले पूछता है और आपकी हाँ के बाद ही उन्हें रखता है।",
+          "खाता बनने तक आपके नाम, आपका संकल्प और आपका चित्र फ़ोन पर रहते हैं। आपका GPS स्थान, पत्रों के चित्र, रिमाइंडर और आपकी सेटिंग सदा फ़ोन पर रहते हैं।",
+        ],
+      },
+      {
+        id: "app-account",
+        h: "ऐप में खाता, यदि आप बनाएँ",
+        body: [
+          "खाता आपकी इच्छा पर है। आप Apple, Google या ईमेल से आए कोड से, Clerk के माध्यम से, प्रवेश करते हैं। Clerk आपका ईमेल पता रखता है, आपका नाम जब Apple या Google उसे आगे दें, और एक खाता-संख्या।",
+          "खाता आपके पत्र का बैकअप रखता है, ताकि नया फ़ोन उसे फिर से बना सके: स्थान (GPS स्थान लगभग 11 कि.मी. तक गोल किया हुआ, या आपका चुना शहर), जल, प्रार्थना, पाँच तक नाम, संकल्प, हर पत्र की एक पंक्ति (दिन, जल, सुबह की संख्या, तिथि, नदी का अंक, उस सुबह का संकल्प, और क्या आपने उसे साझा किया), और आपका चित्र, एक बार, ऐसे पते पर जिसका अनुमान कोई नहीं लगा सकता।",
+          "उसके बाद से इंस्टॉल की संख्या और उसके क्षण खाते से जुड़ जाते हैं।",
+        ],
+        rows: [
+          { k: "Vercel", v: "होस्टिंग, और चित्र का भंडारण।" },
+          { k: "Neon", v: "आँकड़ा-कोष: इंस्टॉल के अभिलेख, क्षण और बैकअप।" },
+          { k: "Clerk", v: "प्रवेश: आपका ईमेल पता, आपका नाम यदि Apple या Google उसे आगे दें, और खाता-संख्या।" },
+          { k: "Apple, Google", v: "केवल उनका अपना प्रवेश, जब आप उसे चुनें।" },
+        ],
+      },
+      {
+        id: "app-delete",
+        h: "ऐप का खाता मिटाना",
+        body: [
+          "ऐप में: सेटिंग्स, आपका खाता, मेरा खाता हटाइए। एक बार दबाने से बैकअप, चित्र और खाता हट जाते हैं, फिर Clerk पर आपका प्रवेश। इंस्टॉल का अभिलेख और उसके क्षण रहते हैं, किसी खाते से जुड़े बिना, और आपके फ़ोन पर जो है वह आपके फ़ोन पर रहता है।",
+          "ऐप के बिना: खाते वाले ईमेल पते से hello@snanify.com पर लिखिए और मिटाने को कहिए। हम एक महीने के भीतर वही सब मिटाते हैं और काम होने पर उत्तर देते हैं।",
+          "फ़ोन से ऐप हटाने पर वह सब हट जाता है जो ऐप ने वहाँ रखा था।",
         ],
       },
       {

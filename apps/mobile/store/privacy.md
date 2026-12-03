@@ -129,9 +129,8 @@ Location derived from it.
 **Does your app collect or share any of the required user data types?** Yes.
 **Is all of the user data collected by your app encrypted in transit?** Yes (HTTPS only).
 **Do you provide a way for users to request that their data is deleted?** Yes. In the app:
-Settings, Your account, Delete my account. Google also asks for a web link where a person
-can ask for deletion without the app; that page belongs with the `/privacy` app section in
-Task 20, and its URL goes into this answer then.
+Settings, Your account, Delete my account. Without the app: `https://www.snanify.com/privacy#app-delete`, which asks for
+deletion by email from the account's address.
 
 **Shared with third parties:** none. Vercel, Neon and Clerk are service providers, which
 Google's form does not count as sharing.
@@ -166,4 +165,3 @@ calendar, contacts, web browsing, crash logs, the advertising ID.
   (`backupPlace` in `apps/mobile/src/place/nearest.ts`). Sending it any finer makes it
   Precise Location in both forms.
 - **A crash reporter** (Sentry or the like) adds Crash Data and Performance Data.
-- **The web deletion page** ships with Task 20: its URL goes into Google's deletion answer.
