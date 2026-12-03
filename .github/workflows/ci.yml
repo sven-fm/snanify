@@ -2,8 +2,8 @@ name: CI
 
 # Lint, types and the unit tests on every push to main and every pull request. The e2e
 # specs need a running server and the provider keys, so they stay a local
-# step for now; see plan.md. The app (apps/mobile) has its own job: its own
-# install, its typed routes written without a dev server, its types and its tests.
+# step for now; see plan.md. The app (apps/mobile) has its own job: the root's
+# install and its own, its typed routes written without a dev server, its types and its tests.
 on:
   push:
     branches: [main]
@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -31,12 +31,18 @@ jobs:
       run:
         working-directory: apps/mobile
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: apps/mobile/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            apps/mobile/package-lock.json
+      # The app types its wire against the site's own modules (the backup body, the event
+      # names), and tsc follows them into the site's imports, so the root installs too.
+      - run: npm ci
+        working-directory: .
       - run: npm ci
       - run: npm run typed-routes
       - run: npx tsc --noEmit
