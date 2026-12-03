@@ -5,13 +5,17 @@ The listing words are in `listing.md`, the privacy answers in `privacy.md`.
 
 ## 1. Accounts, as Newconic
 
-- [ ] **Apple Developer Program, as an organisation.** (Applied 2 November 2026.) Enrol Newconic at
+- [x] **Apple Developer Program, as an organisation.** (Approved by 3 December 2026.) Enrol Newconic at
       developer.apple.com with its D-U-N-S number **343316278**. Apple checks the legal
       name against D-U-N-S, so enrol under the name it holds. Note the **Team ID**
       (Membership details, ten characters).
-- [ ] **Google Play Console, as an organisation.** (Applied 2 November 2026.) Create the developer account for
+- [x] **Google Play Console, as an organisation.** (Approved by 3 December 2026.) Create the developer account for
       Newconic with the same D-U-N-S number **343316278**, and finish Google's identity and
       organisation verification.
+- [x] **App Store Connect API key.** Admin key `AA9W66RNP6`, issuer
+      `78d0bf88-df50-46e9-9522-a38f849051ce`, file at `/Users/sven/dev/AuthKey_AA9W66RNP6.p8`
+      (outside the repo; Apple lets you download it once, so keep a copy in the password
+      manager). `eas.json` submits iOS builds with it.
 - [ ] **Expo.** Create an Expo account (an organisation named Newconic) for
       EAS Build and Submit. Then, in `apps/mobile`: `npx eas login`, `npx eas init` (it
       writes the project id into `app.json`; commit it).
@@ -41,7 +45,7 @@ The app signs in through a **second Clerk application**, never the website's.
 
 ## 3. The database
 
-- [ ] Run the three app migrations on production: `0003_calm_kitty_pryde.sql` (the `app`
+- [x] (Done 3 December 2026.) Run the three app migrations on production: `0003_calm_kitty_pryde.sql` (the `app`
       schema and its tables), `0004_colossal_the_leader.sql` (the event ids, the
       nullable model) and `0005_polite_juggernaut.sql` (the indexes on events by device
       and devices by account, and the unused email column dropped), in `src/db/migrations`. From the repo root, with
