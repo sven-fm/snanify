@@ -57,6 +57,7 @@ src/
     Landing.tsx  Logo.tsx  Specimen.tsx  SankalpPatra.tsx  ClerkThemed.tsx
     kit/                       the v3 kit: Seal, Band, Label, Gauge, River, Phone (the one
                                phone frame around every specimen)
+    marks/                     Bindu, the one mark kept
     snan/Sitting.tsx           the three minutes
     live/                      the six at a glance, a river's full entry, the credits link
     patra/                     owner and guest views of a sheet, the share button
@@ -137,7 +138,9 @@ stranger.
 `apps/mobile` is an Expo app with its own `package.json`, outside the Next build. Metro and
 Jest resolve `@/` to the website's `src/`, and the app may import only what
 `src/shared/app.ts` re-exports: pure TypeScript, held there by
-`tests/unit/app-boundary.test.ts`. Everything a person makes (the profile, the Patras, their
+`tests/unit/app-boundary.test.ts`. The app's colours come from `src/lib/palette.ts` the same
+way (`apps/mobile/src/theme/tokens.ts`); its fonts are Eczar and Martel Sans from
+`@expo-google-fonts` (`apps/mobile/src/theme/fonts.ts`). Everything a person makes (the profile, the Patras, their
 images, the reminders) lives on the phone in AsyncStorage and the app's documents.
 
 **The `app` schema** (`src/db/app-schema.ts`; migrations 0003 and 0004) keeps the app's rows

@@ -61,7 +61,9 @@ content (nine by sixteen) below the status bar, so the island covers nothing.
 ## Colour
 
 One palette, one job per colour. The site, `src/lib/patra-image.ts`, `src/lib/site-card.ts`,
-`src/lib/email.ts` and every template in `ads/src/` use these values and no others.
+`src/lib/email.ts` and the app (`apps/mobile/src/theme/tokens.ts`) use these values and no
+others. The ad templates in `ads/src/` build on the same values; the calendar art adds its own
+print tints (cream, pale gold, a deep maroon) and the PLAIN chat mock its messenger's colours.
 `tests/unit/palette.test.ts` fails when `globals.css` and `palette.ts` drift.
 
 | Token | Day | Night | Job |
@@ -76,12 +78,15 @@ One palette, one job per colour. The site, `src/lib/patra-image.ts`, `src/lib/si
 | `--haldi` | `#e3962b` | `#f0a83c` | Warm fills that are neither light nor money. Rare |
 | `--teal` | `#1d5a6a` | `#5c9aa5` | **The river.** The waves, the gauge's deep end |
 | `--maroon` | `#7a1a14` | `#a8352b` | Festival days only, and the calendar-art ads |
-| `--rule` | `#c3b697` | `#35302a` | Hairlines in data tables only |
-| `--rule-strong` | `#141210` | `#ece3cf` | The form field's 2px rule |
+| `--rule` | `#c3b697` | `#35302a` | Hairlines where columns line up, the 2px rule under a form field, the faint bindu |
+| `--rule-strong` | `#141210` | `#ece3cf` | The ink frame of a control: the radio and checkbox, the menu and language toggles and their panels, the masthead and double rules, `.boxed` |
 | `--wall` | `#141210` | `#000000` | The side walls of the press |
 
 Two named aliases keep type right on the faces that do not change at night:
 `--on-marigold: #141210` (ink on marigold, both editions) and `--on-sindoor: #ffffff`.
+`--rule-strong`, `--on-marigold` and `--on-sindoor` live in `globals.css` only; `palette.ts`
+has no key for them (`brand/tokens.json` carries the two `on` colours under `onColour`).
+`--grain` is the paper grain's opacity, 0.05 by day and 0.07 by night.
 
 Tailwind: `bg-paper` `bg-paper2` `bg-paper3` `text-ink` `text-ink2` `text-sindoor`
 `bg-sindoor` `bg-marigold` `text-teal` `border-rule` `border-rulestrong`.
@@ -107,18 +112,27 @@ dim inks in `STILLNESS_INK`. The owner's printed copy of the Patra comes out on 
 ## Type
 
 Two families that carry **Devanagari and Latin natively**, so both editions speak in one
-voice. No others.
+voice. No others on a page.
 
-- **Eczar** (Vaibhav Singh, Indian Type Foundry) for display.
-- **Martel Sans** for text, buttons and tabular data.
+- **Eczar** (Vaibhav Singh, Indian Type Foundry) for display. The site loads 400, 600, 700
+  and 800.
+- **Martel Sans** for text, buttons and tabular data. The site loads 400, 600 and 700.
+- **Noto Serif Devanagari** 400 and 600, only for Hindi on the drawn images (the Patra, the
+  link cards), so conjuncts stack. The email is set in Georgia.
+
+`TYPE` in `src/lib/palette.ts` writes the roles out for what has no stylesheet;
+`tests/unit/brand.test.ts` holds the wordmark, the label and the press to `globals.css`.
 
 | Role | Setting |
 | --- | --- |
-| The display headline (h1), one per screen | Eczar 800, **uppercase**, `line-height 0.95`, `letter-spacing -0.01em`, the river's name in sindoor. Hindi has no case: Eczar 800 at `line-height 1.22`, the river in sindoor |
-| Section headings (h2, h3) | Sentence case, Eczar 700 (`H2`, `H3` in `src/components/site/Reference.tsx`) |
+| The display headline (h1), one per screen | Eczar 800, **uppercase**, `line-height 0.95`, `letter-spacing -0.01em`, the river's name in sindoor; 2.125rem, 2.25rem from 380px, 2.85rem at `sm`, 3.4rem at `lg`. Hindi has no case: Eczar 800 at `line-height 1.22`, 2rem, 2.5rem, 3rem, the river in sindoor |
+| Section headings (h2, h3) | Sentence case, Eczar 700 (`H2`, `H3` in `src/components/site/Reference.tsx`): h2 1.75rem, 2.25rem at `sm`, leading 1.15; h3 1.25rem, leading 1.3 |
+| `.display` | Eczar 600, `line-height 1.06`, `-0.005em`; 1.3 and no tracking in Devanagari; 700 at night, because light ink on dark paper spreads less |
 | Body | Martel Sans 400, 15px on the landing, 16px for long reading |
-| Buttons | Martel Sans 700, sentence case |
-| Small labels | Martel Sans 700, sentence case, never letter-spaced (`.label`) |
+| Buttons | Martel Sans 700, 1rem, `line-height 1.3`, sentence case |
+| Small labels | Martel Sans 700, 0.8125rem (0.875rem in Devanagari), `line-height 1.4`, sentence case, never letter-spaced (`.label`) |
+| The band | Martel Sans 800, 0.9375rem, `line-height 1.3`, never under 14px |
+| The gauge's words | The state in Eczar 800 at 1.625rem; the plain sentence 0.875rem; Thin, Usual, In spate 0.6875rem; the figure row 0.75rem, tabular |
 | The Patra's header | "Sankalp Patra" in Eczar 700, sindoor, sentence case |
 
 **Tracked capitals stay retired.** The one display headline a screen has is set in **tight**
@@ -164,8 +178,10 @@ state, usually ink to paper or ink to sindoor.
 
 ### The seal
 
-A round sindoor stamp, marigold Eczar 800 lettering, a dashed marigold ring inset 6px,
-turned between -8° and +10°, drawn as SVG. Never smaller than 66px. Two uses only:
+A round sindoor stamp, marigold Eczar 800 lettering, a dashed marigold ring inset 6px
+(2px stroke, dashes 4 and 3), drawn as SVG, 78px unless told otherwise. The price seal turns
+-8°, the morning badge +10°. Never smaller than 66px. On the Patra image and sheet the badge
+also carries a hard ink offset, 5% of its width. Two uses only:
 
 - **The price seal**, "11 for €11" in the reader's currency through `<Price>`, on the landing
   and `/begin`.
@@ -192,7 +208,8 @@ How the river is running, without numbers. A strip in the five gauge fills, widt
 1 : 2 : 4 : 2 : 1 (the bands' cut points at the 10th, 30th, 70th and 90th percentile). A
 dashed ink line at the middle marks "usual"; a sindoor dot ringed in ink marks today, at the
 morning's percentile. Under it, "Thin", "Usual", "In spate". Above it, the state word and one
-plain sentence. A quiet feed draws no dot and claims nothing about today. Used everywhere a
+plain sentence. With `pulse`, a sindoor ring swells from the dot wherever the dot is today's
+current figure (see Motion). A quiet feed draws no dot and claims nothing about today. Used everywhere a
 river figure appears: the landing reading, the snan's reading, the Patra, its page, `/live`,
 `/rivers/[river]`, the reminder email. The model is `gaugeModel` in `src/lib/gauge.ts`; the
 words are `flowContent` in `src/content/flow.ts`.
@@ -225,15 +242,17 @@ flow.
 ### The bindu and the retired marks
 
 The **bindu** (`Bindu` in `src/components/marks`) is the one mark kept: the logo's sun, the
-dot of the wordmark's `ı`, the selected radio, the current step (`Steps`), the live status
-dot (`StatusBadge`, sindoor only when `live` is true). `Tilak`, `Kumkum`, `Mauli`, `Diya` and
-its `flicker`, and `Petals` are retired: the capitals headline does the tilak's job; space
-and the river do the dividers' job. `tests/unit/palette.test.ts` keeps the names out of
+dot of the wordmark's `ı`, the current step (`Steps` and the step line on `/begin`), the live
+status dot (`StatusBadge`, sindoor only when `live` is true, the `--rule` faint dot otherwise).
+The selected radio is the ruled square that fills with sindoor (Forms, below). `Tilak`,
+`Kumkum`, `Mauli`, `Diya` and its `flicker`, and `Petals` are retired: the capitals headline
+does the tilak's job; space and the river do the dividers' job. `tests/unit/palette.test.ts` keeps the names out of
 `src`.
 
 **Space is the default divider.** Rules remain only where columns must line up (the muhurat
-timings, the panchang, a city's calendar: `border-b border-rule` on `--paper-2`), and under a
-form field (2px). Nowhere else.
+timings, the panchang, a city's calendar: `border-b border-rule` on `--paper-2`), under a
+form field (2px), and as the `--rule-strong` frame of a small control (the menu, the language
+switch, the theme toggle, the city search). Nowhere else.
 
 ## The logo and the wordmark
 
@@ -463,8 +482,8 @@ portrait, no badge.
 ### Ads
 
 Every template in `ads/src/` (`plain.html`, `loud.html`, `campaign.html`, `post.html`,
-`cover.html`, with their words in `copy.mjs`) uses the palette above and the v3 mark and
-wordmark. PLAIN is the current direction; the matchbox, signboard and calendar-art sets stay
+`cover.html`, and `page.html` for the Facebook Page, with their words in `copy.mjs`) builds on
+the palette above and the v3 mark and wordmark. PLAIN is the current direction; the matchbox, signboard and calendar-art sets stay
 for festivals. The signboard and plain yellow is marigold `#f2c230`, the red is sindoor
 `#c8251d`, the matchbox black is `#141210`, the calendar gold is haldi `#e3962b` on maroon
 `#7a1a14`, and the calendar water is teal `#1d5a6a`. See `ads/README.md`.
@@ -487,14 +506,27 @@ Nine motions, named, and nothing else. Transform and opacity only. All stop unde
 | Name | What | Where |
 | --- | --- | --- |
 | `sink` | The press translates to its walls' depth in 70ms on `:active` and the walls collapse; it rises back in 120ms (`--sink-down`, `--sink-up`) | Every press and choice |
-| `pull` | A stepped entrance, `steps(6, end)`, as a sheet is pulled from the press (`ink-in` is the older name) | A part of the snan, the Patra |
-| `settle` | 240ms on `cubic-bezier(0.2, 0.8, 0.3, 1)` for a state change; `settle-panel` opens a `<details>` | Menus, the language switch, folds, the theme |
-| `flow` | Each wave line drifts sideways by one period at its own pace (`.flow-line`); the sun's path shimmers (`.flow-glint`) | The strip, the full river |
-| `breathe` | The waves' vertical scale, 4s up and 6s down, at the river's own amplitude (`.breathe-waves`), scrubbed by the sitting's clock | The breath only |
-| `stamp` | The seal lands from scale 1.15 and -14° to its rest in 180ms, stepped (`.stamp`) | The morning badge at the mark |
-| `pulse` | A sindoor ring swells from the gauge's dot and fades, once every 1.6s (`.pulse-ring`); the dot itself stays put | Every gauge whose dot is today's current figure: the sitting's reading, the landing, `/live`, `/rivers/[river]`. A quiet feed draws no dot, so nothing pulses |
+| `pull` | A stepped entrance: opacity 0 to 1 and a 6px rise in 0.45s, `steps(6, end)`, as a sheet is pulled from the press (`.pull`; its keyframes are `ink-in`, and the `.ink-in` utility is the older name) | A part of the snan, the specimen, the Patra page, the guest's Patra |
+| `settle` | 240ms on `cubic-bezier(0.2, 0.8, 0.3, 1)` for a state change (`.settle`); `settle-panel` opens a `<details>` with a 6px drop | Menus, the language switch, folds, the controls that wait for the hero to scroll off |
+| `flow` | Each wave line drifts sideways by one period, linear, at its own pace (`.flow-line`, `--drift` per line, 9s by default); the sun's path dashes shimmer, opacity 0.7 to 1 and a pixel sideways, over 3 to 5s, alternating (`.flow-glint`) | The strip, the full river |
+| `breathe` | The waves' vertical scale over a 10s cycle, 4s up and 6s down on `cubic-bezier(0.45, 0, 0.55, 1)`, from `--breathe-low` to `--breathe-high` (0.9 to 1.1 for a thin river, 0.7 to 1.3 in spate) (`.breathe-waves`), scrubbed by the sitting's clock | The breath only |
+| `stamp` | The seal lands from opacity 0, scale 1.15 and -14° to its rest in 180ms, `steps(3, end)` (`.stamp`) | The morning badge at the mark |
+| `pulse` | A sindoor ring swells from the gauge's dot to 2.1 times its size and fades from 0.55, over the first 70% of a 1.6s loop on `cubic-bezier(0.2, 0.8, 0.3, 1)` (`.pulse-ring`); the dot itself stays put | Every gauge whose dot is today's current figure (`<Gauge pulse />`): the sitting's reading, the landing, `/live`, `/rivers/[river]`. The `/snan` walkthrough draws the same ring on its own reading. The Patra's gauge stays still. A quiet feed draws no dot, so nothing pulses |
 | `count` | A countdown numeral's opacity, scrubbed by the sitting's clock (`src/lib/countdown.ts`): a breath number fades away across its second, a stillness number cross-fades into the next. No timer of its own. Under reduced motion the plain numbers stand at full ink | The breath, the stillness |
 | `swipe` | The launch video's cut: screens slide sideways as one track, eased in and out over 0.8s, each held 3.4s, the caption above riding with its screen; inside each screen the sitting's own motion plays in miniature. One clock in a script, run only while on screen (`snan/Walkthrough.tsx`). Under reduced motion it stands still and steps on a tap | The walkthrough on `/snan` |
+
+**Outside the nine**, the plumbing that carries them, each also stopped under reduced motion:
+
+| What | How | Where |
+| --- | --- | --- |
+| `sheet-in` | One plain fade, 0.5s ease-out | The sitting's sheet laid over the page |
+| `reveal` | A numeral or picture sets itself: opacity in 0.42s `steps(6, end)` and an 8px rise on the settle curve, staggered 70ms by `--i` | Under an `InView` on the reference pages |
+| `grow` | A bar grows from its baseline, `scaleY` 0 to 1 in 0.7s on the settle curve, staggered 45ms | The eleven bars on a river's entry |
+| The theme fade | 200ms ease on background, colour, border, fill and stroke while `html.theming` is set | `ThemeToggle` |
+| Form marks and fields | 120ms ease-out: the radio and checkbox square scales in, the field's rule turns sindoor | Setup, the city finder, every form |
+
+`.rise`, `.sway` and `.quiver` are still defined in `globals.css` and used nowhere; they are
+not motions of the system.
 
 `flicker`, the petal drift, the old `impress` plate and the old flowing bands are retired.
 Only numerals, bars and pictures reveal on scroll (`.reveal`, `.grow`, `.ink-picture-lazy`
@@ -596,7 +628,7 @@ in Eczar, the ghat in ink-2, space between, nothing boxed.
 
 | Thing | Value |
 | --- | --- |
-| Page container | `max-w-6xl px-5` (`Section`) |
+| Page container | `max-w-6xl px-5`, `sm:px-8` (`Section`) |
 | Section spacing | `py-16`, `sm:py-24` |
 | The landing, `/snan`, the sitting, setup, `/begin` | `max-w-md`, centred |
 | Long reading (`/faq`, `/about`, legal) | `max-w-[38rem]`, `leading-[1.75]` |
@@ -613,8 +645,11 @@ press) and `quiet` (the ink-underlined link), `MASTHEAD_PRESS` (the masthead's B
 44px), `StatusBadge`, `Price`, `TaxNote`, `CurrencyLine`, `PriceText`. Inside a form, submit
 with `SubmitButton`; `CTA` is a skin for a link.
 
-**`@/components/kit`** (`src/components/kit/`): `Seal` and `morningWords`, `Band`, `Label`,
-`Gauge`, `RiverHorizon`, `RiverStrip`.
+**`@/components/kit`** (`src/components/kit/`): `Seal` (`kind` `price` or `morning`, `size`,
+`stamp`) and `morningWords`, `Band` (`bleed`), `Label` (`kicker`, `title`, `price`), `Gauge`
+(`percentile`, `band`, `figure`, `heading`, `pulse`), `RiverHorizon` (`height`, `sun`,
+`night`, `breathe`), `RiverStrip`, and `Phone` with `PHONE_STATUS_OVER` and
+`PHONE_GEOMETRY`.
 
 **`@/components/marks`**: `Bindu`.
 
@@ -623,10 +658,51 @@ with `SubmitButton`; `CTA` is a skin for a link.
 **`src/components/site/`**: `Header` (on the strip; defaults to `primaryNav(lang)` and
 `ctaHref(lang)`, `hideCta` where the page has its own press), `Footer` (the full river above
 it), `Steps`, `LangSwitch`, `HeaderCta`, `FestivalNow`, `PastHero`, and `Reference.tsx`
-(`Capitals`, `RefHead`, `RefClose`, `Festival`, `H2`, `H3`, `QUIET`, `TABLE_GROUND`).
+(`Capitals`, `RefHead`, `RefClose`, `Festival`, `RowLink`, `H2`, `H3`, `W700`, `QUIET`,
+`QUIET_ROW`, `TABLE_GROUND`).
 
 **Prices are stamped by a sync `<head>` script.** Render one with `<Price>` (or `PriceText`,
 `CurrencyLine`), never by reading the currency in a component.
+
+## The app
+
+`apps/mobile`, the free iOS and Android app, is this design system made native
+(`docs/superpowers/specs/2026-10-28-free-apps-design.md`). It follows the phone's own scheme,
+day or night.
+
+**Colour.** `apps/mobile/src/theme/tokens.ts` builds both schemes from `PALETTE`,
+`GAUGE_FILLS` and `NIGHT_RIVER`, imported from `src/lib/palette.ts` through
+`src/shared/app.ts`: the same twelve tokens, `onMarigold` (the day ink in both schemes), the
+five gauge fills and the night river. `useTokens()` picks the scheme.
+`apps/mobile/src/theme/tokens.test.ts` checks the day paper, the night ink and the marigold.
+Two places still write a hex of their own: white on sindoor (`#ffffff`, in `kit/Press.tsx`,
+`kit/Toggle.tsx` and `sitting/Hold.tsx`) and `app.json` (the splash and adaptive icon on
+paper `#f2ead9`, the night splash on `#12110e`, the notification accent marigold `#f2c230`).
+
+**Type.** `apps/mobile/src/theme/fonts.ts` loads Eczar 700 and 800 and Martel Sans 400, 700 and
+800 from `@expo-google-fonts`. `Capitals` is the headline (Eczar 800, 34pt by default, tight
+capitals at line height 0.95 and -0.01em; Hindi at 1.22, no case). The app's `Text` adds the
+web's half-leading on iOS, so Eczar and Martel Sans sit where they sit on the site.
+
+**The kit** (`apps/mobile/src/kit/`): `Press` (`primary`, `share`, `choice`; walls of 6 and 3
+one-point steps drawn as offset views, because a native shadow blurs; 56pt and 44pt tall;
+sinks in 70ms, rises in 120ms, a light haptic tick), `Seal` (the morning badge, +10°, 78pt by
+default, never under 66), `Gauge` (with the pulse, paused while its screen is behind), `River`
+(`flow`, the glint and `breathe`, at the same swell per band as the site), `Capitals`, `Text`,
+`Toggle` (a square switch: ink knob on paper, white knob on sindoor), `Chevron` (the square
+30pt chevron at the end of a row that opens), `WhatsAppGlyph`, `Arrive` and `Launch`.
+
+**Motion.** The nine, made native with Reanimated, plus the app's own launch:
+
+| Name | In the app |
+| --- | --- |
+| `dip` | The launch (`kit/Launch.tsx`): the splash's mark takes its snan. After 140ms the sun goes under the horizon in 420ms and comes up in 480ms while the three water lines ripple; 220ms later the paper lifts off in 260ms on the settle curve. Once per cold start; under reduced motion it lifts at once |
+| `pull` | `Arrive`: a block arrives in 240ms, six steps, from 8pt down, 55ms after the one above it (at most six beats). The Patra at the mark comes up longer: 360ms, six steps, from 24pt |
+| `stamp` | 180ms, four steps, from scale 1.15 and -14° to the badge's +10° |
+| `pulse`, `flow`, `breathe`, `count`, `sink` | As on the site |
+
+The Rivers tab's live dot blinks, opacity 1 to 0.25 and back over 1.6s, while a feed is
+live and the tab is in front: the one motion the app has outside the table.
 
 ## Known traps, carried over
 

@@ -19,7 +19,7 @@ const JOBS = {
   haldi: "Warm fills that are neither light nor money. Rare",
   teal: "The river. The waves, the gauge's deep end",
   maroon: "Festival days only, and the calendar-art ads",
-  rule: "Hairlines in data tables only",
+  rule: "Hairlines where columns line up, the 2px rule under a form field, the faint bindu",
   wall: "The side walls of the press",
 };
 

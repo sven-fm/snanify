@@ -5,6 +5,10 @@ This page summarises [`DESIGNSYSTEM.md`](../DESIGNSYSTEM.md), which is canonical
 the two disagree, DESIGNSYSTEM.md wins. The tokens, the logos and the brand book are
 generated from the app's own sources.
 
+For Claude decks and designs, the same system lives as a Design System artifact,
+[Snanify](https://claude.ai/artifact/KFBca7vdRjEVgZkzCq2ZqQ): rebuild it from this folder and
+DESIGNSYSTEM.md whenever either changes.
+
 **Snanify** is a digital snan. At an hour the panchang names, a person sits for three
 minutes with a sacred river in India as it runs this morning, makes their own sankalp, and
 sends the family a Sankalp Patra with their names on it. For Indians and the Hindu diaspora,
@@ -104,13 +108,15 @@ of the site; ads use the day column.
 | Haldi | `#e3962b` | `#f0a83c` | Warm fills, rare. The calendar-art gold |
 | **Teal** | `#1d5a6a` | `#5c9aa5` | **The river.** The waves, the gauge's deep end |
 | Maroon | `#7a1a14` | `#a8352b` | Festival days and the calendar-art ads only |
-| Rule | `#c3b697` | `#35302a` | Hairlines in data tables only |
+| Rule | `#c3b697` | `#35302a` | Hairlines where columns line up, the rule under a form field |
 | Wall | `#141210` | `#000000` | The side walls of the press |
 
 - Type on marigold is ink `#141210`, day and night. Type on sindoor is white `#ffffff`.
 - **Marigold never sets text on paper** (about 1.5:1). Ink sits on marigold.
 - The gauge's five fills, thin to in spate, and the night river's colours are in
   [`tokens.json`](tokens.json).
+- The iOS and Android app reads these same values from `src/lib/palette.ts`, day and night,
+  following the phone's own scheme.
 
 ## Type
 
