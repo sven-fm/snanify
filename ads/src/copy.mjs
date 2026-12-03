@@ -265,3 +265,98 @@ export const LOUD_TEXT = {
     description: "कार्तिक स्नान, 27 अक्टूबर से 24 नवंबर",
   },
 };
+
+/* V3, the fourth Kartik set (19 October 2026), cut from the sitting recorded
+   on 19 October in the v3 design. The video plays the real app full width
+   under one caption per part, in the order the morning runs: the start
+   screen, the reading, the breath, the sankalp held, the stillness, the
+   mark, the Patra. The carousel walks the same morning one card per swipe. */
+export const V3 = {
+  en: {
+    kicker: "Kartik snan, 27 Oct to 24 Nov",
+    captions: [
+      "Ganga snan.\nFrom home.",
+      "Today's Ganga.",
+      "Breathe with it.",
+      "Hold your sankalp.",
+      "Be still.",
+      "3 minutes. Done.",
+      "Send it to the family.",
+    ],
+    cards: [
+      { screen: "start", t: "Ganga snan.\nFrom home.", sub: "3 minutes on your phone." },
+      { screen: "reading", n: 1, t: "See today's Ganga." },
+      { screen: "breath", n: 2, t: "Breathe with it." },
+      { screen: "hold", n: 3, t: "Hold your sankalp." },
+      { screen: "mark", t: "3 minutes. Done." },
+      { screen: "patra", t: "Send it to the family." },
+    ],
+    headlines: [
+      "Ganga snan from home",
+      "Today's flow at Har Ki Pauri",
+      "Breathe with the river",
+      "Your own sankalp",
+      "3 minutes, every morning",
+      "Your family's names on it",
+      "{offerhead}",
+    ],
+  },
+  hi: {
+    kicker: "कार्तिक स्नान, 27 अक्टूबर से 24 नवंबर",
+    captions: [
+      "घर से गंगा स्नान।",
+      "आज की गंगा।",
+      "नदी के साथ साँस।",
+      "अपना संकल्प कीजिए।",
+      "शांत बैठिए।",
+      "3 मिनट। स्नान पूरा।",
+      "परिवार को भेजिए।",
+    ],
+    cards: [
+      { screen: "start", t: "घर से गंगा स्नान।", sub: "फ़ोन पर 3 मिनट।" },
+      { screen: "reading", n: 1, t: "आज की गंगा देखिए।" },
+      { screen: "breath", n: 2, t: "नदी के साथ साँस लीजिए।" },
+      { screen: "hold", n: 3, t: "अपना संकल्प कीजिए।" },
+      { screen: "mark", t: "3 मिनट। स्नान पूरा।" },
+      { screen: "patra", t: "परिवार को भेजिए।" },
+    ],
+    headlines: [
+      "घर से गंगा स्नान",
+      "हर की पौड़ी पर आज का प्रवाह",
+      "नदी के साथ साँस",
+      "आपका अपना संकल्प",
+      "हर सुबह 3 मिनट",
+      "परिवार के नाम, एक पत्र पर",
+      "{offerhead}",
+    ],
+  },
+};
+
+/* The headline form of the offer, for a carousel card or Ads Manager. */
+export const OFFER_HEAD = {
+  diaspora: { en: "Eleven mornings for eleven", hi: "ग्यारह सुबहें, ग्यारह में" },
+  india: { en: "Eleven mornings for ₹501", hi: "ग्यारह सुबहें ₹501 में" },
+};
+
+/* The words in Ads Manager for V3. The price and Kartik's real start date
+   carry the urgency; {offer} takes the market's line from OFFER. */
+export const V3_TEXT = {
+  en: {
+    primary: [
+      "Kartik starts 27 October. Do your Ganga snan from home, every morning: see today's river, breathe with it, make your sankalp. 3 minutes on your phone. Then send the family a Sankalp Patra with their names on it. {offer} Start now.",
+      "Ganga snan from home. 3 minutes on your phone. Then send it to the family. {offer}",
+      "Your Ganga, this morning. 3 minutes with the river, wherever you live. Start now.",
+    ],
+    headlines: ["Ganga snan from home", "Kartik starts 27 October", "{offerhead}", "3 minutes. Then send it home."],
+    description: "Kartik snan, 27 Oct to 24 Nov",
+  },
+  hi: {
+    primary: [
+      "कार्तिक 27 अक्टूबर से है। हर सुबह घर से गंगा स्नान: आज की नदी देखिए, उसके साथ साँस लीजिए, अपना संकल्प कीजिए। फ़ोन पर 3 मिनट। फिर परिवार को उनके नामों वाला संकल्प पत्र भेजिए। {offer} अभी शुरू कीजिए।",
+      "घर से गंगा स्नान। फ़ोन पर 3 मिनट। फिर परिवार को भेजिए। {offer}",
+      "आपकी गंगा, आज सुबह। नदी के साथ 3 मिनट, आप जहाँ भी हों। अभी शुरू कीजिए।",
+    ],
+    headlines: ["घर से गंगा स्नान", "कार्तिक 27 अक्टूबर से", "{offerhead}", "3 मिनट। फिर घर भेजिए।"],
+    description: "कार्तिक स्नान, 27 अक्टूबर से 24 नवंबर",
+  },
+};

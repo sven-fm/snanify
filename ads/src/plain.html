@@ -43,6 +43,9 @@
   .phone { position: relative; width: var(--phone); aspect-ratio: 1080 / 2020; background: var(--k); border-radius: 60px; padding: 22px; }
   .phone .screen { width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #f2ead9; }
   .phone .screen img { width: 100%; display: block; }
+  /* V3: the phone takes the height of the screen it shows. */
+  .phone.fit { aspect-ratio: auto; }
+  .phone.fit .screen { height: auto; }
 
   /* send: the sheet arriving in a family chat. A chat drawn plainly: no
      app's logo, no invented replies. */
@@ -82,6 +85,22 @@
   .vend .ph img { width: 100%; display: block; }
   .vend .big { font-size: 118px; }
   [lang="hi"] .vend .big { font-size: 104px; }
+
+
+  /* V3 carousel: one part of the morning per card, the caption above the
+     real screen in a phone that runs off the card's foot. */
+  .card .head { position: absolute; left: 64px; right: 64px; top: 60px; display: flex; gap: 28px; align-items: flex-start; }
+  .card .n { flex: none; width: 104px; height: 104px; border-radius: 50%; background: var(--r); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 800; }
+  .card .big { font-size: 92px; }
+  [lang="hi"] .card .big { font-size: 80px; }
+  .card .sub { font-size: 42px; margin-top: 14px; }
+  .card .ph { position: absolute; left: 150px; width: 780px; top: var(--pt); bottom: -30px; border: 18px solid var(--k); border-radius: 52px; overflow: hidden; background: #f2ead9; }
+  .card .ph img { width: 100%; display: block; margin-top: var(--off); }
+  .card .mk { position: absolute; right: 64px; bottom: 40px; }
+  .cardoffer .col { padding: 64px; }
+  .cardoffer .big { font-size: 128px; }
+  [lang="hi"] .cardoffer .big { font-size: 104px; }
+  .cardoffer .kick { font-weight: 800; font-size: 40px; color: var(--r); margin-top: 40px; }
 </style>
 </head>
 <body>
@@ -112,7 +131,7 @@
   const WM = (color, ink = "#141210") => `<span class="lock" style="color:${color}">${MARK(ink)}<span class="wm">Snan<span class="wm-i">\u0131<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#c8251d"/></svg></span>fy</span></span>`;
   const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
   /* The river's name in red, wherever the line says it. */
-  const red = (t) => esc(t).replace(/(Ganga|गंगा)/, '<span class="r">$1</span>');
+  const red = (t) => esc(t).replace(/(Ganga|गंगा)/, '<span class="r">$1</span>').replace(/\n/g, "<br>");
   const mark = `<div class="mark">${WM("#141210")}</div>`;
   const foot = `<div class="offer d">${esc(p.offer)}</div><div class="cta d"><span class="go caps">${esc(p.cta)} →</span><span class="url">snanify.com</span></div>`;
   const root = document.getElementById("root");
@@ -127,7 +146,7 @@
           <div class="big d caps r" style="margin-top:14px">${esc(p.b)}</div>
           <div class="sub">${esc(p.sub)}</div>
         </div>
-        <div class="phone"><div class="screen"><img src="${p.screen}"></div></div>
+        <div class="phone${p.fit ? " fit" : ""}"><div class="screen"><img src="${p.screen}"></div></div>
       </div>
       <div class="grow"></div>
       ${foot}
@@ -157,6 +176,21 @@
       </svg>
       <div class="kick d caps">${esc(p.k)}</div>
       <div class="vcap d caps"><span>${red(p.t)}</span></div>`;
+  } else if (p.style === "card") {
+    document.body.className = "card";
+    set("--pt", (p.sub ? 420 : 380) + "px");
+    set("--off", -Math.round(p.off * 744 / 1206) + "px");
+    root.innerHTML = `<div class="head">${p.n ? `<span class="n d">${p.n}</span>` : ""}<div><div class="big d caps">${red(p.t)}</div>${p.sub ? `<div class="sub">${esc(p.sub)}</div>` : ""}</div></div>
+      <div class="ph"><img src="${p.screen}"></div>`;
+  } else if (p.style === "cardoffer") {
+    document.body.className = "cardoffer";
+    root.innerHTML = `<div class="col">${mark}
+      <div class="kick d caps">${esc(p.k)}</div>
+      <div class="big d caps" style="margin-top:20px">${red(p.a)}</div>
+      <div class="sub">${esc(p.sub)}</div>
+      <div class="grow"></div>
+      <div class="cta d"><span class="go caps">${esc(p.cta)} →</span><span class="url">snanify.com</span></div>
+    </div>`;
   } else if (p.style === "end") {
     document.body.className = "vend";
     root.innerHTML = `<div class="col" style="padding-bottom:0">${mark}

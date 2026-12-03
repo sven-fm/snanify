@@ -62,7 +62,9 @@ _*.tmp.config.ts
 
 # ads: the raw phone recording the video ads are cut from (270 MB, over GitHub's limit)
 /ads/in/*.mp4
+/ads/in/*.mov
 .superpowers/
+/ads/in/frames-v3/
 
 # ads/launch: the stills for checking and the sound before it is muxed
 /ads/launch/stills/

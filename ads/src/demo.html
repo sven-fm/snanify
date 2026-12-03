@@ -1,0 +1,277 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700;800&family=Martel+Sans:wght@400;700;800&display=block" rel="stylesheet">
+<style>
+  /* V3 video: a product demo of one morning, cut from the sitting recorded on
+     19 October. The real app sits in a card with a hard ink edge on the
+     campaign yellow; a slow camera pushes in on what matters in each part,
+     each caption rises in and travels with its card, the cards swipe from
+     one part to the next over a full second, five bars track the parts of
+     the sitting, and the end card rises in. Paced like the launch video:
+     eased motion only (no springs, no tilts), each part held long enough to
+     read, and the app's own counters (the breath, the stillness) run in
+     real seconds. Every moving thing is a pure function of time, set by
+     frame(t); render-demo.mjs steps it at 30 fps. The camera never leaves a
+     part's safe region (`lo` to `hi`), which keeps the browser, the app's
+     top bar and anything personal out of frame. */
+  * { margin: 0; box-sizing: border-box; }
+  :root { --y: #f2c230; --k: #141210; --r: #c8251d; --paper: #f2ead9; }
+  html, body { width: var(--w); height: var(--h); overflow: hidden; background: var(--y); color: var(--k); font-family: "Martel Sans", sans-serif; }
+  .d { font-family: "Eczar", serif; font-synthesis: none; }
+  .caps { text-transform: uppercase; }
+  [lang="hi"] .caps { text-transform: none; }
+  .r { color: var(--r); }
+  .abs { position: absolute; }
+
+  .kick { left: 64px; right: 64px; font-weight: 800; color: var(--r); }
+  .cap { left: 64px; right: 64px; font-weight: 800; line-height: 0.95; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-content: flex-end; column-gap: 0.26em; }
+  [lang="hi"] .cap { line-height: 1.22; letter-spacing: 0; }
+  .cap .w { display: inline-block; transform-origin: 50% 90%; will-change: transform; }
+  .cap .br { flex-basis: 100%; height: 0; }
+
+  .bars { left: 64px; right: 64px; display: flex; gap: 12px; }
+  .bars i { flex: 1; height: 12px; background: rgba(20, 18, 16, 0.18); position: relative; overflow: hidden; }
+  .bars i b { position: absolute; inset: 0; background: var(--k); transform-origin: 0 50%; }
+
+  /* The card: square, a hard ink edge and a solid ink offset, the press's
+     wall, never a soft shadow. */
+  .card { overflow: hidden; background: var(--paper); border: 10px solid var(--k); box-shadow: 18px 18px 0 var(--k); will-change: transform; }
+  .card .cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .card .cam img { display: block; width: 1206px; }
+  .card .mask { position: absolute; background: var(--paper); }
+  .tap { width: 120px; height: 120px; margin: -60px 0 0 -60px; pointer-events: none; }
+
+  .end { inset: 0; }
+  .end .mk { left: 64px; font-size: 44px; }
+  .wm { font-family: "Eczar", serif; font-weight: 800; letter-spacing: -0.015em; line-height: 1; font-synthesis: none; display: inline-block; }
+  .wm-i { position: relative; display: inline-block; }
+  .wm-i svg { position: absolute; left: 53.6%; bottom: 0.789em; width: 0.237em; height: 0.237em; transform: translateX(-50%); }
+  .lock { display: inline-flex; align-items: center; gap: 0.5em; }
+  .lock > svg { width: 1.25em; height: 1.25em; flex: none; }
+  .cta { left: 64px; right: 64px; background: var(--r); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 28px 36px; box-shadow: 14px 14px 0 var(--k); }
+  .cta .go { font-weight: 800; font-size: 76px; line-height: 1; white-space: nowrap; }
+  [lang="hi"] .cta .go { font-size: 60px; line-height: 1.3; }
+  .cta .url { font-weight: 700; font-size: 36px; }
+  .sub { left: 64px; right: 64px; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const p = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+  document.documentElement.lang = p.lang;
+  const W = p.w, H = p.h, tall = H > 1500;
+  const s = document.body.style;
+  s.setProperty("--w", W + "px");
+  s.setProperty("--h", H + "px");
+  const root = document.getElementById("root");
+  const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  /* Layout. 9:16 keeps Meta's Reels chrome clear: nothing that matters above
+     250 or in the bottom band; 4:5 is the Feed. */
+  const L = tall
+    ? { kickTop: 236, kickSize: 34, capTop: 282, capH: 226, capSize: 104, barsTop: 548, cardX: 64, cardY: 590, cardW: 934, cardH: 1150 }
+    : { kickTop: 34, kickSize: 30, capTop: 76, capH: 186, capSize: 86, barsTop: 288, cardX: 64, cardY: 322, cardW: 934, cardH: 960 };
+  const inner = { w: L.cardW - 20, h: L.cardH - 20 };
+
+  /* Easing. */
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const io = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const out = (k) => 1 - Math.pow(1 - k, 3);
+  const inn = (k) => k * k * k;
+
+  /* The timeline: each part's start, its length and its frames. */
+  const WHIP = 1.0;
+  let t0 = 0;
+  const parts = p.parts.map((q) => { const r = { ...q, t0 }; t0 += q.len; return r; });
+  const END_AT = t0;
+  window.DURATION = END_AT + p.endLen;
+
+  /* Captions, a span per line so each line can rise in on its own. */
+  function capHTML(t) {
+    const red = (w) => (/^(Ganga|गंगा)/.test(w) ? `<span class="r">${esc(w)}</span>` : esc(w));
+    return t.split("\n").map((line) => `<span class="w">${line.split(" ").map(red).join(" ")}</span>`)
+      .join('<span class="br"></span>');
+  }
+  const bars = `<div class="bars abs" style="top:${L.barsTop}px">${"<i><b></b></i>".repeat(5)}</div>`;
+  root.innerHTML = `
+    <div class="kick d caps abs" style="top:${L.kickTop}px;font-size:${L.kickSize}px">${esc(p.kicker)}</div>
+    ${parts.map((q, i) => `<div class="cap d caps abs" data-i="${i}" style="top:${L.capTop}px;height:${L.capH}px;font-size:${p.lang === "hi" ? L.capSize * 0.86 : L.capSize}px">${capHTML(q.caption)}</div>`).join("")}
+    ${bars}
+    ${[0, 1].map((k) => `<div class="card abs" data-k="${k}" style="left:${L.cardX}px;top:${L.cardY}px;width:${L.cardW}px;height:${L.cardH}px"><div class="cam"><img></div>${'<div class="mask"></div>'}</div>`).join("")}
+    <svg class="tap abs" viewBox="0 0 120 120"><circle cx="60" cy="60" r="20" fill="#141210"/><circle class="ring" cx="60" cy="60" r="30" fill="none" stroke="#141210" stroke-width="6"/></svg>
+    <div class="end abs"></div>`;
+  const caps = [...root.querySelectorAll(".cap")];
+  const cards = [...root.querySelectorAll(".card")];
+  const barEls = [...root.querySelectorAll(".bars b")];
+  const tap = root.querySelector(".tap");
+  const ring = tap.querySelector(".ring");
+  const kick = root.querySelector(".kick");
+  const barsEl = root.querySelector(".bars");
+
+  /* The end card. */
+  const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="mk"><circle cx="24" cy="24" r="20"/></clipPath></defs><circle cx="24" cy="24" r="21.6" fill="#f2ead9" stroke="#141210" stroke-width="2.4"/><g clip-path="url(#mk)"><path d="M15.4 24.6A8.6 8.6 0 0 1 32.6 24.6Z" fill="#c8251d"/><rect y="24.6" width="48" height="1.4" fill="#141210"/><g fill="#1d5a6a"><rect x="8" y="29" width="32" height="1.8"/><rect x="5" y="33.4" width="38" height="2"/><rect x="2" y="38" width="44" height="2.2"/></g></g></svg>`;
+  const WM = `<span class="lock">${MARK}<span class="wm">Snan<span class="wm-i">ı<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#c8251d"/></svg></span>fy</span></span>`;
+  const E = tall
+    ? { mk: 236, capTop: 320, capH: 360, capSize: 116, sub: 700, subSize: 44, cta: 800, sheetX: 214, sheetY: 1010, sheetW: 652, sheetH: 1000 }
+    : { mk: 40, capTop: 120, capH: 340, capSize: 104, sub: 476, subSize: 40, cta: 1150, sheetX: 600, sheetY: 600, sheetW: 420, sheetH: 640 };
+  const end = root.querySelector(".end");
+  end.innerHTML = `
+    <div class="mk abs" style="top:${E.mk}px">${WM}</div>
+    <div class="cap d caps abs endcap" style="top:${E.capTop}px;height:${E.capH}px;font-size:${p.lang === "hi" ? E.capSize * 0.86 : E.capSize}px">${capHTML(p.offer)}</div>
+    <div class="sub abs" style="top:${E.sub}px;font-size:${E.subSize}px">${esc(p.endSub)}</div>
+    <div class="card abs sheet" style="left:${E.sheetX}px;top:${E.sheetY}px;width:${E.sheetW}px;height:${E.sheetH}px;transform-origin:50% 100%"><div class="cam"><img src="${p.sheet}" style="width:${E.sheetW - 20}px;margin-top:-${Math.round(270 * (E.sheetW - 20) / 1206)}px"></div></div>
+    <div class="cta abs d" style="top:${E.cta}px"><span class="go caps">${esc(p.cta)} →</span><span class="url">snanify.com</span></div>`;
+  const endCap = end.querySelector(".endcap");
+  const endSub = end.querySelector(".sub");
+  const endMk = end.querySelector(".mk");
+  const endCta = end.querySelector(".cta");
+  const endSheet = end.querySelector(".sheet");
+
+  /* Lines rise in one after another from `at`, eased, the launch video's rise. */
+  function rise(el, at, t, stagger = 0.22, dur = 0.8, dist = 26) {
+    el.querySelectorAll(".w").forEach((w, i) => {
+      const k = io(clamp((t - at - i * stagger) / dur));
+      w.style.opacity = k.toFixed(3);
+      w.style.transform = `translateY(${((1 - k) * dist).toFixed(2)}px)`;
+    });
+  }
+  const settle = (el) => el.querySelectorAll(".w").forEach((w) => { w.style.opacity = 1; w.style.transform = "none"; });
+
+  /* The camera over one part at local time u (0..1 through the part): the
+     view's centre and zoom go from `from` to `to`, then are held inside the
+     part's safe region. Returns the transform for the 1206-wide screen. */
+  function camera(q, u) {
+    const k = io(clamp(u));
+    let z = lerp(q.from.z, q.to.z, k);
+    const cx = lerp(q.from.x, q.to.x, k), cy = lerp(q.from.y, q.to.y, k);
+    const base = inner.w / 1206;
+    /* The view in screen pixels, grown in zoom until it fits the region. */
+    const room = q.hi - q.lo;
+    z = Math.max(z, (inner.h / (base)) / room);
+    const vw = 1206 / z, vh = inner.h / (base * z);
+    const x = clamp(q.ax ?? cx - vw / 2, 0, 1206 - vw);
+    const y = clamp(cy - vh / 2, q.lo, q.hi - vh);
+    const sc = base * z;
+    return { sc, x, y, tf: `translate(${(-x * sc).toFixed(2)}px, ${(-y * sc).toFixed(2)}px) scale(${sc.toFixed(4)})` };
+  }
+
+  function frameSrc(q, local) {
+    const n = clamp(Math.floor(local * 30), 0, q.frames - 1);
+    return `${q.dir}/${String(n + 1).padStart(4, "0")}.jpg`;
+  }
+
+  async function setCard(card, q, t) {
+    const local = t - q.t0;
+    const c = camera(q, local / q.len);
+    const cam = card.querySelector(".cam");
+    const img = cam.querySelector("img");
+    const src = frameSrc(q, local);
+    if (img.getAttribute("src") !== src) { img.setAttribute("src", src); await img.decode().catch(() => {}); }
+    cam.style.transform = c.tf;
+    const m = card.querySelector(".mask");
+    if (q.mask) {
+      const [mx, my, mw, mh] = q.mask;
+      Object.assign(m.style, { display: "block", left: (mx - c.x) * c.sc + "px", top: (my - c.y) * c.sc + "px", width: mw * c.sc + "px", height: mh * c.sc + "px" });
+    } else m.style.display = "none";
+    return c;
+  }
+
+  window.frame = async (t) => {
+    /* Which part is on screen, and whether the next one is whipping in. */
+    let i = parts.findIndex((q) => t < q.t0 + q.len);
+    const ending = i < 0;
+    if (ending) i = parts.length - 1;
+    const q = parts[i];
+    const nextAt = q.t0 + q.len;
+    const w = ending ? 1 : clamp((t - (nextAt - WHIP)) / WHIP);
+    const nxt = ending ? null : parts[i + 1];
+
+    /* Cards: one track, the current card and the next slide together over
+       a full second; the first one rises in. */
+    const sw = io(w), span = W + 80;
+    const enter = i === 0 ? io(clamp(t / 0.9)) : 1;
+    const c0 = await setCard(cards[0], q, t);
+    /* The last card sinks out of the frame for the end card, as the launch
+       video's phone does, rather than sliding off to nothing. */
+    const sink = ending || !nxt ? sw : 0;
+    cards[0].style.transform = sink
+      ? `translate(0px, ${(sink * (H + 100)).toFixed(2)}px)`
+      : `translate(${(-sw * span).toFixed(2)}px, ${((1 - enter) * 300).toFixed(2)}px)`;
+    cards[0].style.display = "block";
+    if (nxt && w > 0) {
+      await setCard(cards[1], nxt, Math.max(t, nxt.t0));
+      cards[1].style.display = "block";
+      cards[1].style.transform = `translate(${((1 - sw) * span).toFixed(2)}px, 0)`;
+    } else cards[1].style.display = "none";
+
+    /* Captions travel with their cards and fade as they leave the middle,
+       the launch video's way; the first rises in line by line. */
+    caps.forEach((el, j) => {
+      const d = j === i ? (nxt ? -sw : -sw * 0.4) : nxt && j === i + 1 ? 1 - sw : null;
+      if (d === null) { el.style.display = "none"; return; }
+      el.style.display = "flex";
+      if (j === 0 && i === 0) rise(el, 0.3, t); else settle(el);
+      el.style.opacity = clamp(1 - Math.abs(d) * 2.4).toFixed(3);
+      el.style.transform = `translateX(${(d * 260).toFixed(2)}px)`;
+    });
+
+    /* Five bars, the five parts of the sitting: each fills during its part. */
+    barEls.forEach((b, j) => {
+      const part = parts.find((r) => r.bar === j);
+      const k = part ? clamp((t - part.t0) / part.len) : 0;
+      b.style.transform = `scaleX(${k.toFixed(4)})`;
+      b.style.background = k >= 1 ? "#141210" : "#c8251d";
+    });
+
+    /* The thumb on the sankalp: down, held, the ring breathing. */
+    if (q.tap && w < 0.2) {
+      const local = t - q.t0;
+      const [tx, ty] = q.tap;
+      tap.style.display = "block";
+      tap.style.left = L.cardX + 10 + (tx - c0.x) * c0.sc + "px";
+      tap.style.top = L.cardY + 10 + (ty - c0.y) * c0.sc + "px";
+      const down = io(clamp((local - 0.2) / 0.6));
+      tap.style.transform = `scale(${(0.8 + 0.2 * down).toFixed(3)})`;
+      tap.style.opacity = (down * (1 - clamp(w * 5))).toFixed(3);
+      const pulse = (Math.max(0, local - 0.4) % 1.6) / 1.6;
+      ring.setAttribute("r", (24 + 22 * io(pulse)).toFixed(1));
+      ring.setAttribute("opacity", (0.8 * (1 - pulse)).toFixed(2));
+    } else tap.style.display = "none";
+
+    /* The end card: everything above it leaves, the offer rises in line by
+       line, the Patra rises, Start now settles last. All eased. */
+    const e = t - END_AT;
+    const show = e >= 0;
+    end.style.display = show ? "block" : "none";
+    kick.style.opacity = show ? 0 : 1;
+    barsEl.style.opacity = show ? 0 : 1;
+    if (show) {
+      cards.forEach((c) => (c.style.display = "none"));
+      caps.forEach((c) => (c.style.display = "none"));
+      const m = io(clamp(e / 0.8));
+      endMk.style.opacity = m.toFixed(3);
+      endMk.style.transform = `translateY(${((1 - m) * 26).toFixed(2)}px)`;
+      rise(endCap, 0.2, e);
+      const sb = io(clamp((e - 0.9) / 0.8));
+      endSub.style.opacity = sb.toFixed(3);
+      endSub.style.transform = `translateY(${((1 - sb) * 26).toFixed(2)}px)`;
+      const r = io(clamp((e - 0.5) / 1.2));
+      endSheet.style.transform = `translateY(${((1 - r) * 700).toFixed(1)}px) rotate(${((tall ? -3 : 4) * r).toFixed(2)}deg)`;
+      const b = io(clamp((e - 1.2) / 0.8));
+      endCta.style.opacity = b.toFixed(3);
+      endCta.style.transform = `translateY(${((1 - b) * 40).toFixed(1)}px)`;
+    }
+  };
+
+  document.fonts.ready.then(async () => {
+    await window.frame(0);
+    document.body.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>

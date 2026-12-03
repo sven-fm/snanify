@@ -188,3 +188,47 @@ Headlines: घर से डिजिटल गंगा स्नान; 3 म�
 
 Description: कार्तिक स्नान, 27 अक्टूबर से 24 नवंबर. India: "ग्यारह सुबहें ₹501 में।" in 2. A native reader checks the Hindi.
 
+
+## V3, the fourth Kartik set (19 October 2026)
+
+Rebuilt from a sitting recorded on 19 October in the v3 design (`in/sitting-v3.mov`, kept out of
+git). The video is a product demo: the real app in a card with a hard ink edge on the campaign
+yellow, a camera that moves to what matters in each part, one caption per part springing in
+word by word, whips between parts, five bars for the five parts of the sitting, a thumb on the
+sankalp hold, and an end card that stamps the offer. Every crop stays inside the app: no browser,
+no site nav, no close buttons, nothing personal (the share sheet with real contacts, 58 to 69 s,
+is never used; the start screen's distance line is painted out; the Patra's city line stays
+below the frame).
+
+| File | What |
+| --- | --- |
+| `upload/v3-kartik-{en,hi}-{diaspora,india}-{916,45}.mp4` | 17.8 s demo, 9:16 for Stories and Reels, 4:5 for Feeds |
+| `upload/v3-static-home-en-{diaspora,india}-{45,916}.png` | "Digital Ganga snan. From home." with the v3 start screen |
+| `upload/v3-card-en-{1..6}.png`, `v3-card-en-diaspora-7.png` | The carousel: one part of the morning per swipe, then the offer |
+
+Re-render: `node ads/src/render-v3.mjs` (stills), `node ads/src/render-demo.mjs [en|hi] [diaspora|india] [916|45]`
+(videos, through `demo.html`; frames are cut once into `in/frames-v3/`). Words: `V3`, `V3_TEXT`,
+`OFFER_HEAD` in `src/copy.mjs`.
+
+Ads Manager copy (English; India swaps in "Eleven mornings for ₹501"):
+
+1. Kartik starts 27 October. Do your Ganga snan from home, every morning: see today's river, breathe with it, make your sankalp. 3 minutes on your phone. Then send the family a Sankalp Patra with their names on it. Eleven mornings for eleven. Start now.
+2. Ganga snan from home. 3 minutes on your phone. Then send it to the family. Eleven mornings for eleven.
+3. Your Ganga, this morning. 3 minutes with the river, wherever you live. Start now.
+
+Headlines: Ganga snan from home; Kartik starts 27 October; Eleven mornings for eleven; 3 minutes. Then send it home.; Start your snan now.
+Carousel primary text: "Swipe through one morning. Your Ganga snan from home: …". Hindi in `V3_TEXT.hi`.
+
+The two Diaspora video ads from 17 October broke with "Image Not Found (#2446386)", a dead image
+reference that no media swap cleared. They stay off; "Video v3, Kartik" and "Video v3, Kartik,
+Hindi" replace them, built as copies of the clean India videos.
+
+### V3 video, calmer (19 October 2026, evening)
+
+The demo video recut at the launch video's pace: each part plays in real time (the breath counts
+and the stillness's seconds fall at true speed; only the sankalp ink runs at 2x), cards swipe over
+a full second with eased motion, captions travel with their cards, no springs or tilts, and the
+launch video's synthesised tanpura sits under it with a bell as the offer lands. 23.6 s.
+Files: `upload/v4-kartik-{en,hi}-{diaspora,india}-{916,45}.mp4`. Every video ad's Right column
+group carries the market's static (`upload/v3-static-home-*-45.png`), since that placement takes
+images only.
