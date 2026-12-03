@@ -216,10 +216,10 @@ Copies of approved work, so a reference travels with the kit.
 | `examples/landing-en-390.png`, `landing-hi-390.png` | The landing above the fold at 390 wide: headline, band, seal, press |
 | `examples/patra.png` | A Sankalp Patra: names, the river, the gauge, the times, the morning badge |
 | `examples/link-card-en.png` | The link card a shared URL unfurls into |
-| `examples/ad-plain-45.png` | PLAIN, the current ad direction: solid marigold, one idea, one red press |
-| `examples/ad-matchbox-45.png` | Matchbox print: the price story |
-| `examples/ad-signboard-45.png` | Signboard print: a scroll-stopper |
-| `examples/ad-calendar-45.png` | Calendar art: Kartik and festival days |
+| `examples/ad-plain-45.png` | PLAIN, the current ad direction: solid marigold, one idea, one red press, the v3 start screen in the phone (`ads/upload/v3-static-home-en-diaspora-45.png`) |
+| `examples/ad-matchbox-45.png` | Matchbox print: the price story (`ads/out/campaign-matchbox-en-diaspora-45.png`) |
+| `examples/ad-signboard-45.png` | Signboard print: a scroll-stopper (`ads/out/campaign-signboard-en-diaspora-45.png`) |
+| `examples/ad-calendar-45.png` | Calendar art: Kartik and festival days, the sindoor sun over teal water (`ads/out/campaign-calendar-en-diaspora-45.png`) |
 
 The ads are the 4:5 feed cut; the 9:16 cuts and the Hindi and India editions are in
 `ads/out/`.
