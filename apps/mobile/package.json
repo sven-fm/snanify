@@ -63,7 +63,9 @@
     "web": "expo start --web",
     "test": "jest",
     "typecheck": "node scripts/typed-routes.js && tsc --noEmit",
-    "typed-routes": "node scripts/typed-routes.js"
+    "typed-routes": "node scripts/typed-routes.js",
+    "testflight": "npx eas-cli@latest build -p ios --profile production --auto-submit",
+    "testflight:upload": "bash scripts/testflight-upload.sh"
   },
   "private": true,
   "overrides": {
