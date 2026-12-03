@@ -6,7 +6,7 @@ import {
   type SkParagraph,
   type SkTypefaceFontProvider,
 } from "@shopify/react-native-skia";
-import { GAUGE_FILLS, gaugeModel } from "@/shared/app";
+import { GAUGE_FILLS, gaugeModel, PALETTE } from "@/shared/app";
 import type { PatraModel } from "~/patra/model";
 import { layoutPatra, SHEET, type Measure, type Op, type SealOp, type TextOp, type TextStyle } from "~/patra/layout";
 
@@ -90,12 +90,25 @@ function coverDraw(canvas: SkCanvas, image: SkImage, x: number, y: number, w: nu
 }
 
 /** Black and white with a touch of contrast, for the pinned print (the website's #patra-print). */
-const PRINT_MATRIX = (() => {
-  const k = 1.1;
-  const t = -0.05;
-  const row = [0.2126 * k, 0.7152 * k, 0.0722 * k, 0, t];
-  return [...row, ...row, ...row, 0, 0, 0, 1, 0];
-})();
+/**
+ * The pinned print as the site prints its river pictures (`.ink-picture` on
+ * the plate): a duotone from day ink in the shadows to the cream of paper-2 in
+ * the lights, on the luminance with a touch of contrast (slope 1.1, -0.05).
+ */
+export const PRINT_MATRIX = duotoneMatrix(PALETTE.day.ink, PALETTE.day.paper2);
+
+/** A 4x5 colour matrix that maps luminance onto the line from `dark` to `light`. */
+export function duotoneMatrix(dark: string, light: string, slope = 1.1, lift = -0.05): number[] {
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lo = rgb(dark);
+  const hi = rgb(light);
+  const luma = [0.2126, 0.7152, 0.0722];
+  const rows = lo.flatMap((d, c) => {
+    const span = hi[c] - d;
+    return [...luma.map((w) => Number((w * slope * span).toFixed(5))), 0, Number((d + lift * span).toFixed(5))];
+  });
+  return [...rows, 0, 0, 0, 1, 0];
+}
 
 function drawText(canvas: SkCanvas, fonts: SkTypefaceFontProvider, op: TextOp) {
   if (!op.text) return;

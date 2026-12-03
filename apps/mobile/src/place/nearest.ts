@@ -1,5 +1,6 @@
 import { CITIES, greatCircleKm, type City, type Lang } from "@/shared/app";
 import { ONBOARDING } from "~/copy/onboarding";
+import { cityLabel } from "~/place/search";
 import type { Profile } from "~/store/profile";
 
 /** Within this, a fix takes the listed city's name. Beyond it, the fix is "Your location". */
@@ -52,11 +53,6 @@ export function chosenCity(place: Place, city: City): boolean {
   return place?.citySlug === city.slug;
 }
 
-/** Whether the chosen place needs its own line, because the list on screen does not show it. */
-export function placeLine(place: Place, shown: readonly City[]): boolean {
-  return place !== null && !shown.some((city) => chosenCity(place, city));
-}
-
 /**
  * The place's name in the language the app speaks now. A listed city is named
  * from the list; a far fix is "your location"; only a city the list has lost
@@ -67,4 +63,14 @@ export function placeLabel(place: NonNullable<Place>, lang: Lang): string {
   if (city) return city.name[lang];
   if (place.source === "gps") return ONBOARDING[lang].place.yourLocation;
   return place.label;
+}
+
+/**
+ * The chosen place as the search field holds it once picked: a listed city as
+ * its result row reads, a far fix as "Your location". The field is the one
+ * place a choice shows.
+ */
+export function placeFieldText(place: NonNullable<Place>, lang: Lang): string {
+  const city = place.citySlug ? CITIES.find((c) => c.slug === place.citySlug) : undefined;
+  return city ? cityLabel(city, lang) : placeLabel(place, lang);
 }

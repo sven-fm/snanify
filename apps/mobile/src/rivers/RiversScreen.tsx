@@ -129,7 +129,7 @@ export default function RiversScreen() {
         <Raised label={`${mine.g.river[lang]}, ${mine.words.state}`} onPress={() => open(mine.slug)}>
           <View style={styles.mineTop}>
             <Text style={[styles.key, hi && styles.keyDeva, { color: k.ink2 }]}>{copy.yours}</Text>
-            <Text style={[styles.key, { color: k.ink2 }]}>›</Text>
+            <Chevron />
           </View>
           <Capitals size={26} accent={mine.g.river[lang]}>
             {mine.g.river[lang]}
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   raisedRoot: { marginRight: WALLS, marginBottom: WALLS, position: "relative" },
   wall: { position: "absolute" },
   raised: { borderWidth: 2, paddingHorizontal: 12, paddingTop: 10, paddingBottom: 14 },
-  mineTop: { flexDirection: "row", justifyContent: "space-between" },
+  mineTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   key: { fontFamily: FONTS.textBold, fontSize: 12, lineHeight: 17 },
   keyDeva: { lineHeight: 21 },
   mineState: { fontFamily: FONTS.displayBold, fontSize: 18, lineHeight: 22, marginTop: 6, marginBottom: 10 },

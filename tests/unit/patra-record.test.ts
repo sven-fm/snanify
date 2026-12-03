@@ -33,6 +33,7 @@ function modelled(over: Record<string, unknown> = {}): WaterState {
       deltaPct: 12,
       normal: { p10: 20, median: 82.4712, p90: 300 },
       series: [],
+      month: [],
       ...(over.discharge as object),
     },
     sky: { kind: "observed", sunrise: "2026-09-08T06:20", sunset: "2026-09-08T18:44" },

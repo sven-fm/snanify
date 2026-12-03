@@ -5,11 +5,12 @@ import type { Lang } from "@/shared/app";
 
 type WelcomeCopy = {
   title: string;
-  /** What the three minutes are, one line each. */
+  /** What the three minutes are, one short line each. */
   lines: [string, string, string];
   /** On the seal, two short words. */
   seal: string;
-  free: string;
+  /** Beside the seal, one short line each. */
+  free: [string, string, string];
   proof: {
     snans: { n: string; label: string };
     patras: { n: string; label: string };
@@ -35,14 +36,14 @@ export function showProof(dev: boolean = __DEV__): boolean {
 
 export const WELCOME = {
   en: {
-    title: "Your river. From home.",
+    title: "Your river.\nFrom home.",
     lines: [
-      "Three minutes each morning with a sacred river, wherever you live.",
-      "Today's flow, one breath, your sankalp, a minute of stillness.",
-      "Your Sankalp Patra goes to the family on WhatsApp.",
+      "Three minutes each morning.",
+      "Your river, your breath, your sankalp.",
+      "Your Sankalp Patra to the family.",
     ],
     seal: "Free forever",
-    free: "Free, for good. No subscription. No payment.",
+    free: ["Free for good.", "No subscription.", "No payment."],
     proof: {
       snans: { n: "2.5 crore", label: "snans" },
       patras: { n: "18 lakh", label: "Sankalp Patras shared" },
@@ -52,14 +53,14 @@ export const WELCOME = {
     begin: "Begin",
   },
   hi: {
-    title: "आपकी नदी। घर से।",
+    title: "आपकी नदी।\nघर से।",
     lines: [
-      "हर सुबह तीन मिनट, किसी पवित्र नदी के साथ, आप जहाँ भी रहें।",
-      "आज की धार, एक श्वास, आपका संकल्प, एक मिनट का मौन।",
-      "आपका संकल्प पत्र WhatsApp पर परिवार तक जाता है।",
+      "हर सुबह तीन मिनट।",
+      "आपकी नदी, आपकी श्वास, आपका संकल्प।",
+      "आपका संकल्प पत्र, परिवार तक।",
     ],
     seal: "हमेशा मुफ़्त",
-    free: "हमेशा के लिए मुफ़्त। कोई सदस्यता नहीं। कोई भुगतान नहीं।",
+    free: ["हमेशा के लिए मुफ़्त।", "कोई सदस्यता नहीं।", "कोई भुगतान नहीं।"],
     proof: {
       snans: { n: "2.5 करोड़", label: "स्नान" },
       patras: { n: "18 लाख", label: "संकल्प पत्र भेजे गए" },

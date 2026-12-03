@@ -12,8 +12,8 @@ import { Frame } from "~/ui/Onboarding";
 
 /* The consent question: shown once, after the first snan's reminder screen,
    where the intake says the law asks it. Until it is answered the device record
-   goes out as "denied". The two answers are two presses of the same size and
-   style, so refusing weighs as much as allowing. */
+   goes out as "denied". Allow is the sindoor press; the basics answer is a
+   press of the same size and the same reach, on paper. */
 
 /** Whether the question is due: the intake asked for it and the person has not answered. */
 export function consentDue(): boolean {
@@ -49,7 +49,7 @@ export function ConsentScreen() {
             <Press label={copy.allow} onPress={() => answer("granted")} />
           </View>
           <View style={styles.press}>
-            <Press label={copy.needed} onPress={() => answer("denied")} />
+            <Press variant="choice" label={copy.needed} onPress={() => answer("denied")} />
           </View>
         </View>
       }

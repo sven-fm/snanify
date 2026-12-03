@@ -27,7 +27,16 @@ type OnboardingCopy = {
     /** Under the chosen place when it came from the phone's location. */
     fromLocation: string;
   };
-  sheet: { title: string; hint: string; addPhoto: string; photoFailed: string };
+  sheet: {
+    title: string;
+    hint: string;
+    /** In the first name field, empty: the person's own name goes first. */
+    yourName: string;
+    /** In every name field after it. */
+    name: string;
+    addPhoto: string;
+    photoFailed: string;
+  };
   sankalp: { title: string; writeOwn: string; begin: string };
 };
 
@@ -38,12 +47,12 @@ export const ONBOARDING = {
     stepOf: "Step {n} of {total}: {step}",
     place: {
       title: "Where do you live?",
-      hint: "Your sunrise and muhurat times come from here.",
+      hint: "The big city nearest you sets your sunrise and muhurat times.",
       label: "Your city",
-      placeholder: "Type your city",
+      placeholder: "Nearest big city",
       useLocation: "Use my location",
       locating: "Finding your location",
-      typeInstead: "Type your city here.",
+      typeInstead: "Type the big city nearest you.",
       nearest: "Try the nearest big city.",
       yourLocation: "Your location",
       fromLocation: "From your location",
@@ -51,6 +60,8 @@ export const ONBOARDING = {
     sheet: {
       title: "Your Sankalp Patra",
       hint: "After each snan this sheet goes to your family. Your names go on it.",
+      yourName: "Your name",
+      name: "Name",
       addPhoto: "Add a photograph",
       photoFailed: "Try another photograph.",
     },
@@ -62,12 +73,12 @@ export const ONBOARDING = {
     stepOf: "{total} में से चरण {n}: {step}",
     place: {
       title: "आप कहाँ रहते हैं?",
-      hint: "सूर्योदय और मुहूर्त का समय इसी जगह से आता है।",
+      hint: "आपके पास का बड़ा शहर आपके सूर्योदय और मुहूर्त का समय तय करता है।",
       label: "आपका शहर",
-      placeholder: "अपना शहर लिखिए",
+      placeholder: "पास का बड़ा शहर",
       useLocation: "मेरी लोकेशन इस्तेमाल कीजिए",
       locating: "आपकी लोकेशन ढूँढ रहे हैं",
-      typeInstead: "अपना शहर यहाँ लिखिए।",
+      typeInstead: "पास का बड़ा शहर यहाँ लिखिए।",
       nearest: "पास का कोई बड़ा शहर लिखिए।",
       yourLocation: "आपका स्थान",
       fromLocation: "आपकी लोकेशन से",
@@ -75,6 +86,8 @@ export const ONBOARDING = {
     sheet: {
       title: "आपका संकल्प पत्र",
       hint: "हर स्नान के बाद यह पत्र आपके परिवार तक जाता है। इस पर आपके नाम आते हैं।",
+      yourName: "आपका नाम",
+      name: "नाम",
       addPhoto: "फ़ोटो जोड़िए",
       photoFailed: "कोई दूसरी फ़ोटो चुनिए।",
     },

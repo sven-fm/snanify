@@ -74,17 +74,16 @@ export default function SheetScreen() {
         ) : null}
         <View style={styles.namesCol}>
           <Label>{setup.names.label}</Label>
-          <Small>{setup.names.hint}</Small>
           {names.map((name, i) => (
             <Field
               key={i}
               value={name}
               onChangeText={(v) => setName(i, v)}
-              placeholder={setup.names.placeholder}
+              placeholder={i === 0 ? copy.sheet.yourName : copy.sheet.name}
               maxLength={LIMITS.nameChars}
               autoCapitalize="words"
               autoCorrect={false}
-              accessibilityLabel={`${setup.names.placeholder} ${i + 1}`}
+              accessibilityLabel={i === 0 ? copy.sheet.yourName : `${copy.sheet.name} ${i + 1}`}
             />
           ))}
           {names.length < LIMITS.maxNames ? (

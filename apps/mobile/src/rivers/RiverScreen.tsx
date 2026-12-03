@@ -131,6 +131,10 @@ export default function RiverScreen() {
           </View>
           {reading.kind === "modelled" ? (
             <View style={styles.spark}>
+              {/* A feed kept from before the month arrived holds eleven days: the label waits for the month. */}
+              {reading.series.length >= MONTH_DAYS ? (
+                <Text style={[styles.sparkLabel, hi && styles.keyDeva, { color: k.ink2 }]}>{copy.river.lastMonth}</Text>
+              ) : null}
               <Spark series={reading.series} />
             </View>
           ) : null}
@@ -167,6 +171,9 @@ export default function RiverScreen() {
   );
 }
 
+/** A series this long reads as the last month. */
+const MONTH_DAYS = 28;
+
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   scroll: { flexGrow: 1 },
@@ -179,6 +186,7 @@ const styles = StyleSheet.create({
   stateDeva: { lineHeight: 34 },
   gauge: { marginTop: 10 },
   spark: { marginTop: 14 },
+  sparkLabel: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17, marginBottom: 4 },
   grid: { flexDirection: "row", flexWrap: "wrap", borderTopWidth: 1.5, marginTop: 14 },
   cell: { width: "50%", paddingVertical: 8, paddingRight: 8, borderBottomWidth: 1.5 },
   cellKey: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17 },

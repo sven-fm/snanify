@@ -36,7 +36,13 @@ export default function WelcomeScreen() {
 
       <Arrive index={1} style={styles.free}>
         <Seal text={copy.seal} size={74} />
-        <Text style={[styles.freeText, hi && styles.freeDeva, { color: k.ink }]}>{copy.free}</Text>
+        <View style={styles.freeLines}>
+          {copy.free.map((line) => (
+            <Text key={line} style={[styles.freeText, hi && styles.freeDeva, { color: k.ink }]}>
+              {line}
+            </Text>
+          ))}
+        </View>
       </Arrive>
 
       {proof ? (
@@ -63,7 +69,8 @@ const styles = StyleSheet.create({
   lineText: { flex: 1, fontFamily: FONTS.text, fontSize: 16, lineHeight: 23 },
   lineDeva: { lineHeight: 28 },
   free: { flexDirection: "row", alignItems: "center", gap: 16, marginTop: 8 },
-  freeText: { flex: 1, fontFamily: FONTS.textBold, fontSize: 16, lineHeight: 22 },
+  freeLines: { flex: 1 },
+  freeText: { fontFamily: FONTS.textBold, fontSize: 16, lineHeight: 22 },
   freeDeva: { lineHeight: 27 },
   stats: { flexDirection: "row", borderWidth: 1.5, marginTop: 20 },
   stat: { flex: 1, paddingVertical: 10, paddingHorizontal: 12 },

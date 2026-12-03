@@ -23,6 +23,7 @@ export type AppWater = {
         stale: boolean;
         percentile: number;
         band: FlowBand;
+        /** The last thirty days, oldest first. */
         series: { date: string; cumecs: number }[];
       }
     | { kind: "normal"; cumecs: number; forDate: string };
@@ -49,7 +50,7 @@ export function appRivers(snapshot: LiveSnapshot): AppRivers {
               stale: d.stale,
               percentile: d.percentile.value,
               band: d.percentile.band,
-              series: d.series.map((s) => ({ date: s.date, cumecs: s.cumecs })),
+              series: d.month.map((s) => ({ date: s.date, cumecs: s.cumecs })),
             }
           : { kind: "normal", cumecs: d.cumecs, forDate: d.forDate },
       sunrise: state.sky.sunrise ?? null,

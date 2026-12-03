@@ -9,6 +9,7 @@ import { TABS } from "~/i18n/copy";
 import { t, useLang, type Lang } from "~/i18n/lang";
 import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
+import { SettingsCog } from "~/ui/SettingsCog";
 import { useAccountActions } from "~/account/actions";
 import { AccountCard } from "~/account/card";
 import { Thumb } from "~/patra/Thumb";
@@ -115,7 +116,12 @@ export default function PatrasScreen() {
         contentContainerStyle={[styles.column, { paddingTop: insets.top + 24, paddingBottom: 24 }]}
         ListHeaderComponent={
           <>
-            <Capitals size={34}>{t(TABS, lang).patras}</Capitals>
+            <View style={styles.head}>
+              <View style={styles.headTitle}>
+                <Capitals size={34}>{t(TABS, lang).patras}</Capitals>
+              </View>
+              <SettingsCog />
+            </View>
             <Arrive index={0}>
               <AccountCard mornings={entries.length} actions={account} />
             </Arrive>
@@ -138,6 +144,8 @@ export default function PatrasScreen() {
 }
 
 const styles = StyleSheet.create({
+  head: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  headTitle: { flex: 1, minWidth: 0 },
   screen: { flex: 1 },
   column: { paddingHorizontal: SIDE, width: "100%", maxWidth: 448, alignSelf: "center" },
   stats: { flexDirection: "row", borderWidth: 2, marginTop: 14 },

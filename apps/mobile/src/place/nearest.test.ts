@@ -1,5 +1,5 @@
 import { CITIES, greatCircleKm } from "@/shared/app";
-import { chosenCity, nearestCity, placeFromCity, placeFromGps, placeLabel, placeLine } from "~/place/nearest";
+import { chosenCity, nearestCity, placeFromCity, placeFromGps, placeFieldText, placeLabel } from "~/place/nearest";
 
 describe("nearestCity", () => {
   it("finds Toronto from its own centre", () => {
@@ -37,7 +37,6 @@ describe("chosenCity", () => {
   it("counts a GPS fix near a listed city as that city chosen", () => {
     const place = placeFromGps(43.7012, -79.4163);
     expect(chosenCity(place, toronto)).toBe(true);
-    expect(placeLine(place, [toronto])).toBe(false);
   });
 
   it("chooses the city picked from the search", () => {
@@ -45,10 +44,10 @@ describe("chosenCity", () => {
     if (mississauga) expect(chosenCity(placeFromCity(toronto, "en"), mississauga)).toBe(false);
   });
 
-  it("keeps the chosen place as its own line when the list does not show it", () => {
-    expect(placeLine(placeFromGps(43.7012, -79.4163), [])).toBe(true);
-    expect(placeLine(placeFromGps(64.1466, -21.9426), [toronto])).toBe(true);
-    expect(placeLine(null, [toronto])).toBe(false);
+  it("puts the chosen place in the field as the result row reads it", () => {
+    expect(placeFieldText(placeFromCity(toronto, "en"), "en")).toMatch(/^Toronto, /);
+    expect(placeFieldText(placeFromGps(43.7012, -79.4163), "en")).toMatch(/^Toronto, /);
+    expect(placeFieldText(placeFromGps(64.1466, -21.9426), "en")).toBe("Your location");
   });
 });
 

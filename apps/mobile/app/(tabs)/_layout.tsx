@@ -1,5 +1,7 @@
 import { Tabs, type BottomTabBarProps } from "expo-router/js-tabs";
+import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { Text } from "~/kit/Text";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { PALETTE } from "@/shared/app";
@@ -8,11 +10,18 @@ import { t, useLang } from "~/i18n/lang";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
-// Nav C: the bar stays day ink in both schemes, so its colours are fixed.
+/* Nav C: the bar stays day ink in both schemes, so its colours are fixed. The
+   tab in hand sits on a marigold block, a press face with day ink on it, and the
+   block settles across to the next tab (240ms on the settle curve). The bar
+   sits low: its foot is the home indicator's own inset. */
 const BAR = PALETTE.day.ink;
 const IDLE = PALETTE.night.ink2;
-const ON = PALETTE.day.marigold;
+const BLOCK = PALETTE.day.marigold;
+const ON_BLOCK = PALETTE.day.ink;
 const PRESSED = PALETTE.day.ink2;
+const SETTLE = Easing.bezier(0.2, 0.8, 0.3, 1);
+/** The block's inset from its tab's edges. */
+const INSET = 4;
 
 function Icon({ name, color }: { name: TabKey; color: string }) {
   const line = { stroke: color, strokeWidth: 2, fill: "none" } as const;
@@ -45,33 +54,47 @@ function Icon({ name, color }: { name: TabKey; color: string }) {
 function NavC({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
   const lang = useLang();
   const k = useTokens();
+  const still = useReducedMotion();
+  const [width, setWidth] = useState(0);
+  const tab = width / Math.max(state.routes.length, 1);
+  const x = useSharedValue(0);
+
+  useEffect(() => {
+    const to = state.index * tab;
+    x.value = still || width === 0 ? to : withTiming(to, { duration: 240, easing: SETTLE });
+  }, [state.index, tab, width, still, x]);
+
+  const block = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
   return (
     <View
       accessibilityRole="tablist"
-      style={[styles.bar, { height: 76 + insets.bottom, paddingBottom: 18 + insets.bottom, borderTopColor: k.ink2 }]}
+      style={[styles.bar, { paddingBottom: Math.max(insets.bottom - 10, 6), borderTopColor: k.ink2 }]}
     >
-      {state.routes.map((route, i) => {
-        const key = route.name as TabKey;
-        const focused = state.index === i;
-        const color = focused ? ON : IDLE;
-        const onPress = () => {
-          const event = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-          if (!focused && !event.defaultPrevented) navigateToTab(route.key);
-        };
-        return (
-          <Pressable
-            key={route.key}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: focused }}
-            onPress={onPress}
-            style={({ pressed }) => [styles.tab, pressed && { backgroundColor: PRESSED }]}
-          >
-            <Icon name={key} color={color} />
-            <Text style={[styles.label, { color }]}>{t(TABS, lang)[key]}</Text>
-          </Pressable>
-        );
-      })}
+      <View style={styles.row} onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))}>
+        {width > 0 ? <Animated.View pointerEvents="none" style={[styles.block, { width: tab - 2 * INSET }, block]} /> : null}
+        {state.routes.map((route, i) => {
+          const key = route.name as TabKey;
+          const focused = state.index === i;
+          const color = focused ? ON_BLOCK : IDLE;
+          const onPress = () => {
+            const event = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+            if (!focused && !event.defaultPrevented) navigateToTab(route.key);
+          };
+          return (
+            <Pressable
+              key={route.key}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: focused }}
+              onPress={onPress}
+              style={({ pressed }) => [styles.tab, pressed && !focused && { backgroundColor: PRESSED }]}
+            >
+              <Icon name={key} color={color} />
+              <Text style={[styles.label, { color }]}>{t(TABS, lang)[key]}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -88,13 +111,9 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  bar: {
-    flexDirection: "row",
-    backgroundColor: BAR,
-    borderTopWidth: 1,
-    paddingTop: 8,
-    paddingHorizontal: 6,
-  },
-  tab: { flex: 1, alignItems: "center", gap: 3, minHeight: 44 },
-  label: { fontFamily: FONTS.textBold, fontSize: 10.5, lineHeight: 16 },
+  bar: { backgroundColor: BAR, borderTopWidth: 1, paddingTop: 6, paddingHorizontal: 6 },
+  row: { flexDirection: "row" },
+  block: { position: "absolute", top: 0, bottom: 0, left: INSET, backgroundColor: BLOCK },
+  tab: { flex: 1, alignItems: "center", justifyContent: "center", gap: 2, minHeight: 52, paddingVertical: 4 },
+  label: { fontFamily: FONTS.textBold, fontSize: 11, lineHeight: 16 },
 });

@@ -193,6 +193,8 @@ export type Discharge =
       readonly normal: SeasonalNormal;
       /** Up to eleven days ending at `modelledFor`, oldest first. */
       readonly series: readonly DailyValue[];
+      /** Up to thirty days ending at `modelledFor`, oldest first: the app's "last month". */
+      readonly month: readonly DailyValue[];
     }
   | {
       readonly kind: "normal";
@@ -569,7 +571,7 @@ function floodUrl(): string {
     latitude: joined((g) => g.cell[0]),
     longitude: joined((g) => g.cell[1]),
     daily: "river_discharge",
-    past_days: "10",
+    past_days: "30",
     forecast_days: "1",
     timezone: "Asia/Kolkata",
   });
@@ -690,6 +692,7 @@ function dischargeFrom(slug: WaterSlug, reading: FloodReading, today: string): D
     deltaPct,
     normal: normalFrom(k),
     series: series.slice(-11),
+    month: series.slice(-30),
   };
 }
 

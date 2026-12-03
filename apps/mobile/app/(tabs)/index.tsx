@@ -2,8 +2,8 @@ import { router, useFocusEffect, useIsFocused, type Href } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { AppState, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
+import { SettingsCog } from "~/ui/SettingsCog";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Circle, Path } from "react-native-svg";
 import { GAUGE_BY_SLUG, getGhat, greatCircleKm } from "@/shared/app";
 import { PATRAS } from "~/copy/patras";
 import { distanceLine, headline, morningWords, readingWords, SNAN } from "~/copy/snan";
@@ -37,21 +37,6 @@ import { QuietLink } from "~/ui/Onboarding";
    is a link. The river at the foot runs only while this tab is on screen. */
 
 const FOOT = 150;
-
-function Gear({ color }: { color: string }) {
-  const teeth = Array.from({ length: 8 }, (_, i) => {
-    const a = (i * Math.PI) / 4;
-    const p = (r: number) => `${(12 + r * Math.cos(a)).toFixed(2)} ${(12 + r * Math.sin(a)).toFixed(2)}`;
-    return `M${p(7.2)}L${p(10.4)}`;
-  }).join("");
-  return (
-    <Svg width={24} height={24} viewBox="0 0 24 24">
-      <Path d={teeth} stroke={color} strokeWidth={3} fill="none" />
-      <Circle cx={12} cy={12} r={6} stroke={color} strokeWidth={2} fill="none" />
-      <Circle cx={12} cy={12} r={2.2} fill={color} />
-    </Svg>
-  );
-}
 
 export default function SnanScreen() {
   const k = useTokens();
@@ -100,14 +85,7 @@ export default function SnanScreen() {
     <View style={[styles.screen, { backgroundColor: k.paper }]}>
       <ScrollView contentContainerStyle={[styles.column, { paddingTop: insets.top + 8 }]}>
         <View style={styles.top}>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={copy.settings}
-            onPress={() => router.push("/settings")}
-            style={({ pressed }) => [styles.gear, pressed && { backgroundColor: k.paper2 }]}
-          >
-            <Gear color={k.ink} />
-          </Pressable>
+          <SettingsCog />
         </View>
 
         <Arrive index={0}>
@@ -191,7 +169,6 @@ const styles = StyleSheet.create({
   // The bottom clears the sun, which stands above the river's horizon.
   column: { flexGrow: 1, paddingHorizontal: 16, paddingBottom: 32, width: "100%", maxWidth: 448, alignSelf: "center" },
   top: { flexDirection: "row", justifyContent: "flex-end" },
-  gear: { width: 44, height: 44, alignItems: "center", justifyContent: "center", marginRight: -10 },
   small: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20 },
   deva: { lineHeight: 24 },
   state: { fontFamily: FONTS.displayBold, fontSize: 22, lineHeight: 28, marginTop: 20 },

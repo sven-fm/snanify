@@ -34,6 +34,8 @@ type RiversCopy = {
     sit: string;
     /** The spark's label for its end, where the series stops. */
     today: string;
+    /** Over the spark, once it holds a month of days. */
+    lastMonth: string;
   };
 };
 
@@ -57,6 +59,7 @@ export const RIVERS_COPY = {
       caution: "Before you choose this water",
       sit: "Sit with the {river}",
       today: "today",
+      lastMonth: "Last month",
     },
   },
   hi: {
@@ -78,6 +81,7 @@ export const RIVERS_COPY = {
       caution: "यह जल चुनने से पहले",
       sit: "{river} के साथ बैठिए",
       today: "आज",
+      lastMonth: "पिछला महीना",
     },
   },
 } satisfies Record<Lang, RiversCopy>;

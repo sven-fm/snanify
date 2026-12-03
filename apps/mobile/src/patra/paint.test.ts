@@ -4,7 +4,7 @@
 import { ImageFormat, Skia, type SkTypefaceFontProvider } from "@shopify/react-native-skia";
 import { extent, layoutPatra, MARGIN, PATRA_H, PATRA_W, type Op, type TextOp } from "~/patra/layout";
 import { patraModel, type PatraModel } from "~/patra/model";
-import { drawPatra, FAMILY, skiaMeasure } from "~/patra/paint";
+import { drawPatra, duotoneMatrix, FAMILY, PRINT_MATRIX, skiaMeasure } from "~/patra/paint";
 import type { PatraEntry } from "~/store/patras";
 import { EMPTY_PROFILE, type Profile } from "~/store/profile";
 
@@ -154,5 +154,23 @@ describe("the Patra drawn on CanvasKit", () => {
         writeFileSync(path.join(out, `${name}.png`), png);
       }
     }
+  });
+});
+
+describe("the pinned print's duotone", () => {
+  const apply = (m: number[], [r, g, b]: number[]) =>
+    [0, 1, 2].map((c) => Math.min(1, Math.max(0, m[c * 5] * r + m[c * 5 + 1] * g + m[c * 5 + 2] * b + m[c * 5 + 4])));
+  const hex = (rgb: number[]) => "#" + rgb.map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+
+  it("prints like the site's river pictures: shadows in day ink, lights in cream paper-2", () => {
+    const m = duotoneMatrix("#141210", "#eae0c9", 1, 0);
+    expect(hex(apply(m, [0, 0, 0]))).toBe("#141210");
+    expect(hex(apply(m, [1, 1, 1]))).toBe("#eae0c9");
+  });
+
+  it("is the matrix the print uses, with its touch of contrast", () => {
+    const mid = apply(PRINT_MATRIX, [0.5, 0.5, 0.5]);
+    // A warm mid-tone: red above blue, as cream over ink is.
+    expect(mid[0]).toBeGreaterThan(mid[2]);
   });
 });

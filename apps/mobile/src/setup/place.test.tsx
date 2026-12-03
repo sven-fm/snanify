@@ -17,26 +17,33 @@ beforeEach(() => {
 });
 
 describe("the place step", () => {
-  it("shows a fix near a listed city as a plain chosen line, named in the language spoken now", async () => {
+  it("shows a fix near a listed city in the field, named in the language spoken now", async () => {
     await render(<PlaceScreen />);
     await flush();
-    expect(screen.getByText("Toronto")).toBeTruthy();
+    expect(screen.getByLabelText("Your city").props.value).toMatch(/^Toronto, /);
     expect(screen.getByText("From your location")).toBeTruthy();
-    // A line, not a press that does nothing.
-    expect(screen.queryByRole("button", { name: "Toronto" })).toBeNull();
+    // The field is the choice: no list under it.
+    expect(screen.queryByRole("button", { name: /^Toronto, / })).toBeNull();
   });
 
-  it("shows one Toronto row, chosen, when the search lists the city the fix took its name from", async () => {
+  it("fills the field and closes the list when a city is picked", async () => {
+    useProfile.setState({ ...EMPTY_PROFILE });
+    await render(<PlaceScreen />);
+    await flush();
+    await fireEvent.changeText(screen.getByLabelText("Your city"), "Toron");
+    await fireEvent.press(screen.getByRole("button", { name: /^Toronto, / }));
+    expect(useProfile.getState().place).toMatchObject({ source: "city", citySlug: "toronto" });
+    expect(screen.getByLabelText("Your city").props.value).toMatch(/^Toronto, /);
+    expect(screen.queryByRole("button", { name: /^Toronto, / })).toBeNull();
+  });
+
+  it("keeps a fix's own coordinates when its city is picked again, and clears the place on new typing", async () => {
     await render(<PlaceScreen />);
     await flush();
     await fireEvent.changeText(screen.getByLabelText("Your city"), "Toronto");
-    const rows = screen.getAllByText(/^Toronto/);
-    expect(rows).toHaveLength(1);
-    const row = screen.getByRole("button", { name: /^Toronto, / });
-    expect(row.props.accessibilityState).toMatchObject({ selected: true });
-    expect(screen.queryByText("From your location")).toBeNull();
-    // Pressing the city it already is keeps the fix's own coordinates.
-    await fireEvent.press(row);
+    expect(useProfile.getState().place).toBeNull();
+    await act(async () => useProfile.setState({ place: placeFromGps(43.7012, -79.4163, "hi") }));
+    await fireEvent.press(screen.getByRole("button", { name: /^Toronto, / }));
     expect(useProfile.getState().place).toMatchObject({ source: "gps", lat: 43.7, lon: -79.42 });
   });
 });

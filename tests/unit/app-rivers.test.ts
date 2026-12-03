@@ -19,7 +19,8 @@ function water(slug: string, modelled: boolean): WaterState {
           trend: "rising",
           deltaPct: 4,
           normal,
-          series: [
+          series: [{ date: "2026-10-27", cumecs: 812 }],
+          month: [
             { date: "2026-10-26", cumecs: 790 },
             { date: "2026-10-27", cumecs: 812 },
           ],
@@ -64,7 +65,7 @@ describe("appRivers", () => {
     expect(out.generatedAt).toBe(snapshot.generatedAt);
   });
 
-  it("carries a modelled reading with its percentile, band and series", () => {
+  it("carries a modelled reading with its percentile, band and the month as its series", () => {
     const r = out.waters[0].reading;
     expect(r).toMatchObject({ kind: "modelled", percentile: 86, band: "full", cumecs: 812, stale: false });
     if (r.kind === "modelled") expect(r.series).toHaveLength(2);

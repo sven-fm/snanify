@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
-import { LIMB_ORDER, STILLNESS_INK, partNumber, progress, type Lang, type Phase, type SittingState } from "@/shared/app";
+import { LIMB_ORDER, SITTING, STILLNESS_INK, partNumber, progress, type Lang, type Phase, type SittingState } from "@/shared/app";
 import { sittingCopy } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { FONTS } from "~/theme/fonts";
@@ -14,6 +14,29 @@ import { useTokens } from "~/theme/tokens";
    parts that may be left early, and `pull`, the stepped entrance of a part. In
    the stillness they take its own dim tones, because the day's ink vanishes on
    the dark ground. */
+
+/** The clock's beat: a timed part's segment glides one beat ahead, in step with it. */
+const BEAT_MS = 1000;
+
+/** One segment's ink. A timed part glides at its own steady pace toward the next
+ *  beat, so the bar runs smooth between the one-second ticks; a jump (Next, a new
+ *  part) lands at once; the hold follows the thumb with the same glide. */
+function Fill({ fill, perBeat, color }: { fill: number; perBeat: number; color: string }) {
+  const still = useReducedMotion();
+  const width = useSharedValue(fill);
+  useEffect(() => {
+    if (still || fill >= 1) {
+      width.value = fill;
+      return;
+    }
+    const target = perBeat > 0 ? Math.min(1, fill + perBeat) : fill;
+    // A segment that went back (a new sitting, a hold let go early) starts from where it now is.
+    if (fill < width.value - perBeat - 0.001) width.value = fill;
+    width.value = withTiming(target, { duration: BEAT_MS, easing: Easing.linear });
+  }, [fill, perBeat, still, width]);
+  const style = useAnimatedStyle(() => ({ width: `${(width.value * 100).toFixed(2)}%` as `${number}%` }));
+  return <Animated.View style={[{ height: "100%", backgroundColor: color }, style]} />;
+}
 
 /** Five segments for the five parts, filling left to right. The hold fills with the thumb. */
 export function StoryBar({ state, dark }: { state: SittingState; dark: boolean }) {
@@ -32,8 +55,10 @@ export function StoryBar({ state, dark }: { state: SittingState; dark: boolean }
     >
       {LIMB_ORDER.map((limb, i) => (
         <View key={limb} style={[styles.segment, { backgroundColor: dark ? STILLNESS_INK.track : k.rule }]}>
-          <View
-            style={{ height: "100%", width: `${(fills[i] * 100).toFixed(1)}%`, backgroundColor: dark ? STILLNESS_INK.dim : k.ink }}
+          <Fill
+            fill={fills[i]}
+            perBeat={limb !== "hold" && i === n - 1 ? 1 / SITTING[limb] : 0}
+            color={dark ? STILLNESS_INK.dim : k.ink}
           />
         </View>
       ))}
