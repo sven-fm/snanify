@@ -740,7 +740,7 @@ html[data-js] [data-in] .grow {
 }
 .dark .plate .ink-picture,
 .dark .plate .ink-picture-lazy {
-  background-color: #16130f;
+  background-color: #16130f; /* PLATE_INK */
 }
 
 /* A photograph printed as ink: the picture is an alpha mask over the ink

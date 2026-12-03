@@ -102,7 +102,8 @@ Tailwind: `bg-paper` `bg-paper2` `bg-paper3` `text-ink` `text-ink2` `text-sindoo
 **The night river** (the stillness): waves `#16404a`, an ember sun `#4a1410`, a dull gold
 path `#5a4a1c` (`NIGHT_RIVER`). The stillness's ground is `#0b0a08` (`STILLNESS`), with its
 dim inks in `STILLNESS_INK`. The owner's printed copy of the Patra comes out on `#faf6ea`
-(`PRINT_PAPER`).
+(`PRINT_PAPER`). A photograph's plate at night is the day's `#eae0c9` with the picture in
+`#16130f` (`PLATE_INK`), so it stays a positive.
 
 - **Marigold never sets running text on paper** (about 1.5:1). Ink sits on marigold.
 - The night edition is the `.dark` class on `<html>`, set by the theme script and
@@ -635,7 +636,8 @@ in Eczar, the ghat in ink-2, space between, nothing boxed.
 | Long reading (`/faq`, `/about`, legal) | `max-w-[38rem]`, `leading-[1.75]` |
 
 Blocks: `.tint` (`--paper-2`, reference data); `.plate` (photographs: the tint by day, the
-day's paper by night, so a masked ink picture stays a positive); `.grain` (the fixed paper
+day's paper-2 `#eae0c9` by night, the picture in `#16130f`, so a masked ink picture stays a
+positive); `.grain` (the fixed paper
 grain, multiply by day, screen by night).
 
 ## Components

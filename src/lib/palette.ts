@@ -72,6 +72,10 @@ export const STILLNESS_INK = {
   edge: "#3a3530",
 } as const;
 
+/** The night plate: a photograph is printed on the day's paper-2 after dark,
+    in this ink, so the masked picture stays a positive (globals.css, .plate). */
+export const PLATE_INK = "#16130f";
+
 /** The lighter paper the owner's printed copy of the Patra comes out on. */
 export const PRINT_PAPER = "#faf6ea";
 

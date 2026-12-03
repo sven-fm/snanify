@@ -5,7 +5,7 @@
    the kit cannot drift from the app.
    --------------------------------------------------------------------------- */
 
-import { GAUGE_FILLS, NIGHT_RIVER, PALETTE, PRINT_PAPER, STILLNESS, STILLNESS_INK, TYPE } from "../src/lib/palette.ts";
+import { GAUGE_FILLS, NIGHT_RIVER, PALETTE, PLATE_INK, PRINT_PAPER, STILLNESS, STILLNESS_INK, TYPE } from "../src/lib/palette.ts";
 
 /** What each colour is for, in the words of DESIGNSYSTEM.md. */
 const JOBS = {
@@ -48,6 +48,7 @@ export function brandTokens() {
     },
     nightRiver: { ...NIGHT_RIVER },
     stillness: { ground: STILLNESS, ...STILLNESS_INK },
+    plate: { night: { ground: PALETTE.day.paper2, ink: PLATE_INK } },
     printPaper: PRINT_PAPER,
     type: TYPE,
   };
