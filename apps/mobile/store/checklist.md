@@ -126,11 +126,10 @@ and Android Studio with an emulator image installed. The rest need real phones.
       listing in en-US, en-GB, en-CA, en-AU and hi, the twenty screenshots, the categories,
       the age rating (4+), free, every territory but mainland China, the copyright, the
       content rights, the review notes, build 7 attached.
-- [ ] **App Privacy**, in App Store Connect (Apple keeps it out of the API): answer it from
-      `privacy.md`, then Publish.
-- [ ] **App Review contact**: first and last name, phone and email, on the 1.0 page under
-      App Review Information. Then submit for review (or ask Claude to, with
-      `asc/submit.mjs`).
+- [x] **App Privacy**, in App Store Connect (Apple keeps it out of the API): answered from
+      `privacy.md` and published, 3 December 2026.
+- [x] **App Review contact** set, and 1.0 (build 7) **submitted for review** on 3 December
+      2026 with `asc/submit.mjs`: Waiting for Review.
 - [x] `npx eas build --profile production --platform ios`, then `npx eas submit -p ios`
       into **TestFlight**. (Build 7, 3 December 2026.) Test there first, internal testers.
 - [ ] Play Console: create the app, fill the store listing from `listing.md` and Data safety
