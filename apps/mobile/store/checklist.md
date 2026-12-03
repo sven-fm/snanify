@@ -116,7 +116,7 @@ and Android Studio with an emulator image installed. The rest need real phones.
       revokes it; if Clerk does not, it needs a task.
 - [ ] **The web deletion page Google asks for.** Google also wants a web link where a person
       can ask for deletion without the app. It belongs with the `/privacy` app section in
-      Task 20 (below), and its URL then goes into Data safety.
+      Task 20 of `docs/superpowers/plans/2026-10-28-free-apps.md`, and its URL then goes into Data safety.
 - [ ] **The privacy policy's app section.** `/privacy` must describe the app's data
       (`privacy.md` is the source) before either store sees the policy URL. That page
       waits for the website phase (Task 20) and your go.

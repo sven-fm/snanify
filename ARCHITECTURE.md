@@ -21,11 +21,11 @@ How Snanify is put together, as it stands. `CLAUDE.md` holds the spec and the ru
 | Clock | GitHub Actions, hourly | Vercel Hobby allows one cron a day; the reminder needs one an hour |
 | Astronomy | `astronomy-engine` | Offline, deterministic moon and sun. No API, no key |
 | Images | `@resvg/resvg-js`, `harfbuzzjs`, `sharp` | The Sankalp Patra and every link card are SVG with every glyph shaped to outlines by HarfBuzz, rasterised by resvg; sharp presses portraits (a centred crop) and shrinks the specimen. The renderers have no stylesheet: colours come from `src/lib/palette.ts`, which a test holds to `globals.css` |
-| Analytics | `@vercel/analytics` | Cookieless; nine funnel events, no personal data in a property |
+| Analytics | `@vercel/analytics` | Cookieless; ten funnel events, no personal data in a property |
 | Ads measurement | Meta Pixel + Conversions API | `src/lib/meta.ts`: from the first visit outside the EU, EEA, UK and Switzerland; inside them only after a yes to the cookie notice (`src/lib/consent.ts`, `ConsentBanner`, the choice on `/privacy`), which appears only there and only once a pixel ID is set. PageView per route, ViewContent / InitiateCheckout / CompleteRegistration from `track()`, Purchase from the Stripe webhook (`src/lib/meta-capi.ts`), hashed, keyed by the session. Inert without `NEXT_PUBLIC_META_PIXEL_ID` and `META_CAPI_TOKEN`; `META_TEST_EVENT_CODE` for Events Manager's test tab |
 | Abuse | Vercel BotID, `src/lib/limiter.ts` | The Pay and setup forms check for a script; the two routes that draw a sheet are rate-limited per instance. The setup beacon skips BotID (a beacon carries no headers) and stands on the session and a same-origin check instead |
 | Alerts | `src/lib/alert.ts` over Resend | A failure that costs somebody something mails the owner from its catch block |
-| Tests | Vitest, Playwright | About 490 unit tests offline (pglite for the ledger; golden hashes pin the v2 Patra and the link cards); four e2e specs against the dev server: the fold, the smoke pass at 360, 390 and 430, the presses, and the Patra printing to one A4 and one Letter page |
+| Tests | Vitest, Playwright | About 550 unit tests offline (pglite for the ledger; golden hashes pin the v2 Patra and the link cards); four e2e specs against the dev server: the fold, the smoke pass at 360, 390 and 430, the presses, and the Patra printing to one A4 and one Letter page |
 | Hosting | Vercel | Push to `main` deploys production; other branches get previews |
 | Phone app | Expo and Expo Router, React Native, Skia, EAS Build | `apps/mobile`, free on iOS and Android. It reads the site's pure modules through `src/shared/app.ts`, signs in through its own Clerk application, and writes to the `app` schema through three routes. See "The apps" below |
 
@@ -36,14 +36,18 @@ src/
   app/
     [lang]/                    one route tree, two locales, every page in both
       page.tsx                 /            ISR every 30 minutes, the live card
-      snan/ rivers/ live/ muhurat/ panchang/ kumbh/ faq/ privacy/ terms/
+      snan/                    ISR every 30 minutes, the walkthrough on today's figure
+      rivers/ live/ muhurat/ panchang/ kumbh/ about/ faq/ privacy/ terms/
                                static, prerendered per locale
-      begin/                   the pack picker: sign in first, set up second, pay third
+      begin/                   the pack picker: sign in first, set up second, pay third;
+                               go/ opens Checkout after sign-in, done/ waits for the webhook
       p/[id]/                  the Sankalp Patra page, its image, its OG card
       p/specimen/              a dev-only owner page on a fixture, for the print check; 404 in production
       specimen/                the specimen sheet as WebP, with the signed-in person's own names
+      a/                       the smart link into the app (src/lib/smart-link.ts)
+      reminders/off/           the page behind the reminder email's one-tap way out
       (app)/                   the pages that need Clerk in the browser:
-        setup/ today/ account/ sign-in/ sign-up/ sign-out/ begin/done/
+        setup/ today/ account/ sign-in/ sign-up/ sign-out/
         setup/autosave/        the beacon that saves what is unsaved when the tab closes
       layout.tsx               root layout, per-locale metadata, theme colour
     opengraph-image/[lang]/[[...page]]/  every major page's link card, the homepage's included (src/lib/page-cards.ts)
@@ -51,6 +55,7 @@ src/
       stripe/webhook/          the only place credits are bought
       cron/reminders/          the hourly tick, bearer secret
       reminders/off/           one-tap unsubscribe, signed
+      app/v1/                  rivers, events, backup: the app's three routes
     sitemap.ts  robots.ts  manifest.ts  globals.css
   proxy.ts                     the URL scheme, the currency cookie, Clerk's middleware
   components/
@@ -76,10 +81,16 @@ src/
     site-card.ts  page-cards.ts
     portrait.ts  blob.ts  email.ts  reminders.ts  unsubscribe.ts  specimen.ts
     autosave.ts  save-sheet.ts  same-origin.ts
-    riverdata.ts  sky.ts  occasions.ts  track.ts
-  db/                          schema.ts, index.ts, migrations/
+    riverdata.ts  sky.ts  occasions.ts  track.ts  sitting-machine.ts  indexable.ts
+    meta.ts  meta-capi.ts  consent.ts  limiter.ts  alert.ts
+    smart-link.ts  app-rivers.ts  app-events.ts  app-backup.ts
+  shared/app.ts                the one door from apps/mobile into this code
+  db/                          schema.ts, app-schema.ts, index.ts, migrations/
 tests/  unit/  e2e/
-scripts/                       stripe-catalogue, grant, drive, deliver-webhook
+scripts/                       stripe-catalogue, grant, drive, deliver-webhook, hydration-probe,
+                               indexnow, seo-check, similarity, icons, app-icons, email-art,
+                               brand-export, brand-tokens, brand-book
+apps/mobile/                   the Expo app, its own package.json (see "The apps")
 ```
 
 ## The URL scheme
@@ -143,7 +154,7 @@ way (`apps/mobile/src/theme/tokens.ts`); its fonts are Eczar and Martel Sans fro
 `@expo-google-fonts` (`apps/mobile/src/theme/fonts.ts`). Everything a person makes (the profile, the Patras, their
 images, the reminders) lives on the phone in AsyncStorage and the app's documents.
 
-**The `app` schema** (`src/db/app-schema.ts`; migrations 0003 and 0004) keeps the app's rows
+**The `app` schema** (`src/db/app-schema.ts`; migrations 0003 to 0005) keeps the app's rows
 apart from the website's, with no reference between the two. `devices` is one row per
 install, keyed by a UUID the phone mints, with the IP, region, city and model left null under
 a refused consent. `events` is what a device did, unique on the phone's own event id so a
@@ -239,8 +250,9 @@ signed one-tap unsubscribe.
 
 ## Rendering
 
-Marketing pages are prerendered per locale (`generateStaticParams`). The landing page is
-ISR every thirty minutes for the live card. The product pages render per request. Prices
+Marketing pages are prerendered per locale (`generateStaticParams`). The landing and `/snan`
+are ISR every thirty minutes, for the live card and the walkthrough's figure; the layout and
+the muhurat pages regenerate daily, so the dates roll without a deploy. The product pages render per request. Prices
 and the theme are stamped by two sync `<head>` scripts before first paint: every currency
 is in the markup and CSS shows one, keyed off `data-cur` on `<html>`.
 

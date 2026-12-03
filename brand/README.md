@@ -188,8 +188,8 @@ same yellow, the same river and the same press.
 The bans and the two rules hold in both.
 
 **For a Meta ad**, on top of everything above: no sentence tells the reader who they are
-(religion, origin), nothing is engagement bait, the only urgency is a real date (Kartik
-starts 27 October), and Advantage+ creative enhancements stay off so Meta's generated words
+(religion, origin), nothing is engagement bait, the only urgency is a real date (the start
+of a festival such as Kartik Snan), and Advantage+ creative enhancements stay off so Meta's generated words
 never run. The current campaign, its copy and its renderers are in
 [`ads/README.md`](../ads/README.md).
 

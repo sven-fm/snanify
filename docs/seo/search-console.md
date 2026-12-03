@@ -128,13 +128,13 @@ the same day; Search Console's Queries report is where the need shows up.
 
 Legacy "International Targeting" is retired, and country targeting would be
 actively wrong here. This product is for **Indians everywhere**, so the
-hreflang tags are bare language codes (`ta`, `bn`, `gu`) and never
-language-region pairs (`ta-IN`). A `ta-IN` tag would tell Google the Tamil
-edition is for readers in India, and exclude the Tamil reader in Singapore,
-Toronto or Colombo who is a large part of the point.
+hreflang tags are bare language codes (`en`, `hi`) and never language-region
+pairs (`hi-IN`). A `hi-IN` tag would tell Google the Hindi edition is for
+readers in India, and exclude the Hindi reader in Singapore, Toronto or Dubai
+who is a large part of the point.
 
 The one exception is Open Graph's `locale`, which does want a region
-(`ta_IN`). That field is Facebook's, not Google's, and it does not affect
+(`hi_IN`). That field is Facebook's, not Google's, and it does not affect
 search.
 
 ## 4. Watch these reports, in this order
@@ -170,20 +170,18 @@ any of these is violated. `src/lib/seo.ts` enforces all four structurally.
    of `localeUrl`.
 
 `x-default` points at the English edition: the fallback for a reader whose
-language is not in the set, and the only edition in which the whole site
-exists.
+language is not in the set.
 
 
 ---
 
-## Before launch
+## Open
 
-- [ ] Replace the placeholder hero figures (`1,20,000+`, `48 countries`) and
-      the placeholder gauge reading in the badge. See the note in
-      `src/content/landing/en.ts`; they are the owner's decision to keep for
-      now, but they must be real before this is submitted for indexing.
 - [ ] Export a raster logo to `/logo-512.png`. Google's logo rich result
-      ignores SVG, which is what `organization()` currently points at.
-- [ ] Confirm `www.snanify.com` is the canonical host and the apex 301s to it.
-- [ ] Name a panchang source, or keep the "provisional" labels. `/faq#how`
-      publicly commits to the stricter rule.
+      ignores SVG, which is what `organization()` in
+      `src/components/StructuredData.tsx` currently points at.
+
+Done since launch: the placeholder hero figures are gone; `www.snanify.com` is
+the canonical host and the apex redirects into it in one hop (`npm run
+seo:check` fails otherwise); the panchang names Drik Panchang as its check
+(`docs/panchang-check.md`) and labels an unchecked occasion day provisional.
