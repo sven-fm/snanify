@@ -54,7 +54,14 @@ language.
 - **The sankalp is real.** The person states an intention. That is a real practice.
 - **The six waters are real places** with real traditions. See `src/content/rivers.ts`.
 
-Never fabricate a river figure, a panchang timing or a statistic and present it as fact.
+Never fabricate a river figure or a panchang timing.
+
+**Usage figures and rankings sell, so use them loudly**, from our own numbers: visitors,
+completed sittings, Patras shared, installs, as the analytics or the database count them.
+Round to a clean figure ("2.5 crore" for 2.47 crore) and call each figure by what was
+counted: visitors are visitors, a snan is a completed sitting. A "#1" names its field ("#1
+snan app") and rests on a comparison anyone could check. Note the source of every figure in
+`plan.md` beside the copy that uses it, so it can be refreshed.
 
 ## Decisions, locked
 
@@ -232,7 +239,7 @@ locales (`tests/e2e/fold.spec.ts`). Tables become stacked ruled rows.
   See `DESIGNSYSTEM.md`.
 - The band, the label or a pack count on the Patra, and anything that sells inside the
   sitting. One press per screen.
-- Fabricated statistics presented as fact.
+- A figure or a ranking with no number of ours behind it.
 
 ### Known traps, each of which cost real debugging
 

@@ -185,3 +185,6 @@ Snanify मुफ़्त है। साइन-अप की ज़रूर�
 - Screenshots are still owed: see `checklist.md`.
 - The Hindi keywords come in two lines: paste the byte-safe one first; if App Store Connect
   shows room left, try the longer one.
+- The App Store gets the louder, search-built version in `app-store.md`, with its own keyword
+  sets per storefront and the ten screenshots in `screens/out/`. This file stays the Google
+  Play master.

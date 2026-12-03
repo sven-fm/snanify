@@ -1,0 +1,418 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@700;800&family=Martel+Sans:wght@400;700;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#f2c230}
+.abs{position:absolute}
+.ground{position:absolute;inset:0}
+.e{font-family:Eczar,serif;font-weight:800;font-synthesis:none}
+.m{font-family:'Martel Sans',sans-serif}
+.cap{position:absolute;left:80px;right:80px;top:150px;line-height:.98;letter-spacing:-.02em;font-size:128px;white-space:nowrap}
+[data-script=deva] .cap{line-height:1.22;letter-spacing:0}
+.cap div,.hookline{white-space:nowrap}
+#hook{position:absolute;left:80px;right:80px;top:250px;font-size:176px;line-height:.96;letter-spacing:-.02em;color:#141210}
+[data-script=deva] #hook{line-height:1.25;letter-spacing:0}
+#hook span.w{display:inline-block;transform-origin:50% 60%}
+#phone{position:absolute;left:230px;top:600px;width:620px;height:1260px;border:20px solid #141210;border-radius:78px;background:#141210;box-shadow:24px 24px 0 #141210}
+#screen{position:absolute;inset:0;border-radius:58px;overflow:hidden;background:#f2ead9}
+.sc{position:absolute;inset:0;overflow:hidden}
+.foot{position:absolute;left:0;right:0;bottom:0}
+#patraBig{position:absolute;left:110px;top:520px;transform-origin:0 0}
+.patra{width:860px;background:#f2ead9;border:8px solid #141210;box-shadow:22px 22px 0 #141210;padding:48px 52px 40px;position:relative;color:#141210}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.pt{font-size:40px;color:#c8251d}
+.pd{font-size:25px}
+.pg{display:block;width:100%;height:210px;object-fit:cover;margin:26px 0 30px}
+.pn{font-size:76px;line-height:.98;text-transform:uppercase}
+[data-script=deva] .pn{font-size:66px;line-height:1.22}
+.pa{font-size:32px;margin-top:18px}
+.pp{font-size:30px;margin-top:14px}
+.ps{font-size:60px;margin-top:20px;line-height:1}
+.prow{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.pf{text-align:right;font-size:25px;line-height:1.35}
+.priver{margin:22px -52px 0}
+.pfoot{font-size:24px;margin-top:22px}
+.chat{background:#ece5d4}
+.chead{position:absolute;left:0;right:0;top:0;height:128px;background:#1d5a6a;color:#f2ead9;display:flex;align-items:center;gap:18px;padding:22px 24px 0}
+.av{width:68px;height:68px;flex:none}
+.clist{position:absolute;left:0;right:0;top:128px;bottom:100px;overflow:hidden}
+.cin{position:absolute;left:0;right:0;top:0;padding:26px 20px}
+.bub{position:relative;border-radius:10px;padding:12px;margin-bottom:20px;transform-origin:0 100%}
+.out{background:#d9fdd3;width:364px;margin-left:auto;transform-origin:100% 100%}
+.inb{background:#fffdf8;max-width:440px;padding:12px 20px 14px}
+.who{font-size:23px;font-weight:800;line-height:1.2}
+.txt{font-size:29px;line-height:1.3;color:#141210}
+.tm{font-size:19px;color:#7d776b;text-align:right;line-height:1}
+.react{position:absolute;left:14px;bottom:-26px;background:#fffdf8;border:3px solid #ece5d4;border-radius:22px;padding:4px 14px;font-size:24px;line-height:1.3;transform-origin:30% 50%}
+.cbar{position:absolute;left:0;right:0;bottom:0;height:100px;background:#ece5d4;display:flex;align-items:center;gap:14px;padding:0 18px 12px}
+.field{flex:1;height:66px;background:#fffdf8;border-radius:33px;display:flex;align-items:center;padding:0 28px;font-size:26px;color:#9a9385}
+.mic{width:66px;height:66px;flex:none}
+#end{position:absolute;inset:0}
+#stripes{position:absolute;left:0;right:0;height:72px;background:repeating-linear-gradient(-45deg,#c8251d 0 46px,#f2c230 46px 92px)}
+</style></head>
+<body>
+<div class="ground" id="g0"></div><div class="ground" id="g1"></div>
+<div id="stripes"></div>
+<div id="hookRiver" class="abs" style="left:0;bottom:0;width:1080px"></div>
+<div id="hook" class="e"></div>
+<div id="caps"></div>
+<div id="phone"><div id="screen">
+  <div class="sc" id="sc1" style="background:#f2ead9"></div>
+  <div class="sc" id="sc2" style="background:#141210"></div>
+  <div class="sc" id="sc3" style="background:#f2ead9"></div>
+  <div class="sc" id="sc4" style="background:#12110e"></div>
+  <div class="sc" id="sc5" style="background:#f2ead9"></div>
+  <div class="sc chat" id="sc6"></div>
+</div></div>
+<div id="patraBig"></div>
+<div id="end"></div>
+<script>
+const P = JSON.parse(decodeURIComponent(location.hash.slice(1) || "{}"));
+const L = P.lang || "en";
+document.body.dataset.script = L === "hi" ? "deva" : "latn";
+document.documentElement.lang = L;
+const C = { ink: "#141210", paper: "#f2ead9", paper2: "#eae0c9", sindoor: "#c8251d", marigold: "#f2c230", teal: "#1d5a6a", tealLight: "#5c9aa5", night: "#12110e" };
+const GHAT = "../../apps/mobile/assets/ghats/ganga-haridwar.webp";
+const LOCKUP = "../../brand/logo/lockup-on-marigold.svg";
+
+/* Today's figures: the feed for 3 December 2026 (apps/mobile/store/screens/feed.json) and the
+   tithi from src/lib/sky.ts at 06:12 in New York. */
+const W = {
+  en: {
+    hook: ["YOUR *GANGA*", "SNAN.", "FROM HOME."],
+    caps: [
+      ["THE REAL *GANGA*,", "TODAY."],
+      ["BREATHE WITH", "THE *RIVER*."],
+      ["YOUR *SANKALP*,", "YOUR WORDS."],
+      ["ONE MINUTE", "OF *STILLNESS*."],
+      ["A *SANKALP PATRA*,", "EVERY MORNING."],
+      ["SHOW THE *FAMILY*", "YOUR MORNING."],
+      ["SANKALP PATRA", "FOR *EVERYONE*."],
+    ],
+    ganga: "Ganga", ghat: "Har Ki Pauri, Haridwar", state: "In spate.", rank: "90th percentile since 1997",
+    in: "IN", out: "OUT",
+    sankalp: "For Maa's health, and for Rohan's first year away from home.",
+    hold: "Hold until the ink fills",
+    still: "Be still with the river.",
+    register: ["Thu 3 Dec, Ganga, in spate", "Wed 2 Dec, Ganga, in spate", "Tue 1 Dec, Ganga, in spate", "Mon 30 Nov, Ganga, full"],
+    title: "Sankalp Patra", date: "3 December 2026 · Krishna Dashami",
+    names: ["Anjali Sharma", "Vikram Sharma", "Kamla Devi"],
+    at: `at the <span style="color:${C.sindoor}">Ganga</span>, Har Ki Pauri, Haridwar`,
+    foot: "06:12 in New York · 16:42 IST · 11,650 km away",
+    morning: ["7th", "morning"],
+    group: "Sharma family", members: "Maa, Vikram, Priya, You", initial: "S",
+    mine: "My 7th morning with the Ganga 🙏", message: "Message",
+    replies: [["Maa", "Jai Gange Maa 🙏", C.sindoor], ["Vikram", "Beautiful. All our names ❤️", C.teal], ["Priya · Toronto", "Send me the app! Sitting tomorrow 🙏", "#8a5a00"]],
+    seal: ["FREE", "app"],
+    proof: ["200,000+ snans on snanify.com.", "Now on iPhone and Android."],
+  },
+  hi: {
+    hook: ["आपका *गंगा*", "स्नान।", "घर से।"],
+    caps: [
+      ["असली *गंगा*,", "आज।"],
+      ["*नदी* के साथ", "साँस।"],
+      ["आपका *संकल्प*,", "आपके शब्द।"],
+      ["एक मिनट का", "*मौन*।"],
+      ["हर सुबह, एक", "*संकल्प पत्र*।"],
+      ["अपनी सुबह", "*परिवार* को दिखाइए।"],
+      ["संकल्प पत्र,", "*सबके* लिए।"],
+    ],
+    ganga: "गंगा", ghat: "हर की पौड़ी, हरिद्वार", state: "उफान पर।", rank: "1997 से 90वाँ प्रतिशतक",
+    in: "साँस लें", out: "छोड़ें",
+    sankalp: "माँ के स्वास्थ्य के लिए, और घर से दूर रोहन के पहले साल के लिए।",
+    hold: "स्याही भरने तक दबाए रखिए",
+    still: "नदी के साथ शांत रहिए।",
+    register: ["गुरु 3 दिस., गंगा, उफान पर", "बुध 2 दिस., गंगा, उफान पर", "मंगल 1 दिस., गंगा, उफान पर", "सोम 30 नव., गंगा, भरी"],
+    title: "संकल्प पत्र", date: "3 दिसंबर 2026 · कृष्ण दशमी",
+    names: ["अंजलि शर्मा", "विक्रम शर्मा", "कमला देवी"],
+    at: `<span style="color:${C.sindoor}">गंगा</span> के तट पर, हर की पौड़ी, हरिद्वार`,
+    foot: "न्यूयॉर्क में 06:12 · 16:42 IST · 11,650 कि.मी. दूर",
+    morning: ["7वीं", "सुबह"],
+    group: "शर्मा परिवार", members: "माँ, विक्रम, प्रिया, आप", initial: "श",
+    mine: "गंगा के साथ मेरी 7वीं सुबह 🙏", message: "संदेश",
+    replies: [["माँ", "जय गंगा मैया 🙏", C.sindoor], ["विक्रम", "बहुत सुंदर। हम सबके नाम ❤️", C.teal], ["प्रिया · टोरंटो", "मुझे भी ऐप भेजो! कल से मैं भी 🙏", "#8a5a00"]],
+    seal: ["मुफ़्त", "ऐप"],
+    proof: ["snanify.com पर 2 लाख+ स्नान।", "अब iPhone और Android पर।"],
+  },
+}[L];
+
+/* The clock. Each scene: [start, end, ground]. */
+const S = [[0, 3.0, "marigold"], [3.0, 6.4, "teal"], [6.4, 9.8, "ink"], [9.8, 13.0, "marigold"], [13.0, 15.0, "night"],
+  [15.0, 19.2, "sindoor"], [19.2, 22.6, "teal"], [22.6, 25.0, "marigold"]];
+const TOTAL = 25.0;
+const INK_ON = { marigold: [C.ink, C.sindoor], teal: [C.paper, C.marigold], ink: [C.paper, C.marigold], night: [C.paper, C.marigold], sindoor: [C.paper, C.marigold] };
+const T_STAMP = 17.6, T_SEAL = 23.6;
+
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const f2 = (n) => n.toFixed(2);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const accent = (s, col) => esc(s).replace(/\*([^*]+)\*/g, `<span style="color:${col}">$1</span>`);
+const $ = (id) => document.getElementById(id);
+
+/** The river: the sun on the horizon, wave lines, the marigold path of light. Flat. */
+function river(w, h, { phase = 0, amp = 12, sunX = 0.78, sunY = 0, sunR = 64, water = C.ink, line = C.tealLight, sun = C.sindoor, glint = C.marigold, horizon = C.paper, sky = "none", hy = 100, rows = 11, stroke = 4 } = {}) {
+  let p = "";
+  for (let i = 0; i < rows; i++) {
+    const y = hy + 24 + i * ((h - hy - 24) / rows), a = amp * (0.5 + i / rows);
+    let d = `M0 ${f2(y)}`;
+    for (let x = 0; x <= w; x += 24) d += ` L${x} ${f2(y + Math.sin((x / w) * Math.PI * 6 + i * 0.9 + phase) * a)}`;
+    p += `<path d="${d}" fill="none" stroke="${line}" stroke-width="${stroke}"/>`;
+  }
+  let g = "";
+  for (let i = 0; i < 10; i++) {
+    const y = hy + 18 + i * ((h - hy - 34) / 10), cx = w * sunX - i * (w * 0.035) + Math.sin(phase * 0.8 + i * 1.7) * 5;
+    const spread = 16 + i * 20, len = 20 + i * 6;
+    for (let k = -1; k <= 1; k++) g += `<rect x="${f2(cx + k * spread - len / 2)}" y="${f2(y)}" width="${f2(len)}" height="${f2(6 + i * 0.8)}" fill="${glint}"/>`;
+  }
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block">
+  <rect width="${w}" height="${hy}" fill="${sky}"/><circle cx="${f2(w * sunX)}" cy="${f2(hy + sunY)}" r="${sunR}" fill="${sun}"/>
+  <rect y="${hy}" width="${w}" height="${h - hy}" fill="${water}"/>${p}${g}<rect y="${hy - 3}" width="${w}" height="6" fill="${horizon}"/></svg>`;
+}
+
+function gauge(pct, width, k = 1) {
+  const bands = ["#f7f0e2", "#e5dcc0", "#c9d8d6", "#7fa3a9", "#1d5a6a"];
+  const d = 84 * k, bw = 6 * k;
+  return `<div class="gauge" style="position:relative;width:${width}px;height:${f2(96 * k)}px">
+   <div style="position:absolute;left:0;right:0;top:${f2(14 * k)}px;display:flex;height:${f2(60 * k)}px;border:${f2(bw)}px solid ${C.ink}">${bands.map((b, i) => `<div style="flex:${[10, 20, 40, 20, 10][i]};background:${b}"></div>`).join("")}</div>
+   <div style="position:absolute;left:50%;top:0;width:${f2(bw)}px;height:${f2(88 * k)}px;background:${C.ink}"></div>
+   <svg class="dot" style="position:absolute;left:calc(${pct}% - ${f2(d / 2)}px);top:${f2(2 * k)}px" width="${f2(d)}" height="${f2(d)}"><circle cx="${f2(d / 2)}" cy="${f2(d / 2)}" r="${f2(d / 2 - 5 * k)}" fill="${C.sindoor}" stroke="${C.ink}" stroke-width="${f2(7 * k)}"/></svg></div>`;
+}
+
+function seal(size, { bg, edge, stitch, rotate = 0, cls = "", style = "" }, lines) {
+  return `<svg class="seal ${cls}" width="${size}" height="${size}" viewBox="0 0 1000 1000" style="transform:rotate(${rotate}deg);${style}">
+    <circle cx="500" cy="500" r="480" fill="${bg}" stroke="${edge}" stroke-width="22"/>
+    <circle cx="500" cy="500" r="408" fill="none" stroke="${stitch}" stroke-width="12" stroke-dasharray="40 28"/>
+    ${lines.map(([text, px, fill]) => `<text x="500" y="500" text-anchor="middle" font-family="Eczar" font-weight="800" font-size="${px}" fill="${fill}">${esc(text)}</text>`).join("")}</svg>`;
+}
+
+const press = (label, { bg = C.sindoor, fg = C.paper } = {}) => `<div style="display:flex;justify-content:space-between;align-items:center;background:${bg};color:${fg};border:5px solid ${C.ink};box-shadow:12px 12px 0 ${C.ink};padding:26px 30px;font:800 32px/1 'Martel Sans'"><span>${esc(label)}</span><span>→</span></div>`;
+
+function patraHTML(id) {
+  return `<div class="patra" id="${id}">
+   <div class="ph"><span class="pt e">${esc(W.title)}</span><span class="pd m">${esc(W.date)}</span></div>
+   <img class="pg" src="${GHAT}">
+   <div class="pn e">${W.names.map(esc).join("<br>")}</div>
+   <div class="pa m">${W.at}</div>
+   <div class="pp m">गङ्गे च यमुने चैव गोदावरि सरस्वति।</div>
+   <div class="ps e">${esc(W.state)}</div>
+   <div class="prow">${gauge(90, 400, 0.8)}<div class="pf m">269 m³/s<br>${esc(W.rank)}</div></div>
+   <div class="priver">${river(860, 230, { phase: 0.4, amp: 9, water: C.teal, line: C.tealLight, horizon: C.ink, hy: 84, sunR: 56, rows: 9 })}</div>
+   <div class="pfoot m">${esc(W.foot)}</div>
+   ${seal(270, { bg: C.sindoor, edge: C.ink, stitch: C.marigold, rotate: -12, cls: "morning", style: "position:absolute;right:-56px;top:96px" }, [[W.morning[0], 330, C.marigold], [W.morning[1], 170, C.marigold]])}
+  </div>`;
+}
+
+/* Build. */
+const wordsOf = (line, col) => line.split(" ").map((w) => `<span class="w">${accent(w, col)}</span>`).join(" ");
+$("hook").innerHTML = W.hook.map((l) => `<div class="hookline">${wordsOf(l, C.sindoor)}</div>`).join("");
+$("caps").innerHTML = W.caps.map((c, i) => { const [fg, ac] = INK_ON[S[i + 1][2]]; return `<div class="cap e" id="cap${i}" style="color:${fg}">${c.map((l) => `<div>${accent(l, ac)}</div>`).join("")}</div>`; }).join("");
+
+$("sc1").innerHTML = `<div style="padding:64px 44px 0">
+  <div class="e" style="font-size:84px;line-height:1;color:${C.sindoor}">${esc(W.ganga)}</div>
+  <div class="m" style="font-size:28px;margin-top:10px;color:${C.ink}">${esc(W.ghat)}</div>
+  <img src="${GHAT}" style="display:block;width:100%;height:190px;object-fit:cover;margin:30px 0 34px">
+  <div class="e" style="font-size:96px;line-height:1;color:${C.ink}">${esc(W.state)}</div>
+  <div style="margin-top:26px">${gauge(50, 492, 1)}</div>
+  <div class="e" style="font-size:76px;line-height:1;margin-top:34px;color:${C.ink}"><span id="flow">0</span> m³/s</div>
+  <div class="m" style="font-size:26px;margin-top:10px;color:${C.ink}">${esc(W.rank)}</div></div>
+  <div class="foot" id="r1"></div>`;
+$("sc2").innerHTML = `<svg class="abs" style="left:0;top:120px" width="580" height="580" viewBox="0 0 580 580"><circle id="ring" cx="290" cy="290" r="150" fill="none" stroke="${C.marigold}" stroke-width="12"/></svg>
+  <div class="e abs" id="bw" style="left:0;right:0;top:350px;text-align:center;font-size:${L === "hi" ? 70 : 104}px;line-height:1;color:${C.paper}"></div>
+  <div class="foot" id="r2"></div>`;
+$("sc3").innerHTML = `<div class="e" style="padding:120px 48px 0;font-size:${L === "hi" ? 52 : 60}px;line-height:${L === "hi" ? 1.4 : 1.12};color:${C.ink}">${esc(W.sankalp)}</div>
+  <div class="abs" style="left:46px;right:46px;top:660px;height:130px;border:6px solid ${C.ink};box-shadow:12px 12px 0 ${C.ink};background:${C.paper}">
+   <div id="ink" class="abs" style="inset:0;background:${C.ink};transform-origin:0 50%;transform:scaleX(0)"></div>
+   <div class="m abs" style="inset:0;display:flex;align-items:center;justify-content:center;font-size:${L === "hi" ? 27 : 30}px;font-weight:800;color:${C.ink}">${esc(W.hold)}</div>
+   <div class="m abs" id="inkLabel" style="inset:0;display:flex;align-items:center;justify-content:center;font-size:${L === "hi" ? 27 : 30}px;font-weight:800;color:${C.paper};clip-path:inset(0 100% 0 0)">${esc(W.hold)}</div>
+   <svg id="thumb" class="abs" style="left:392px;top:46px" width="120" height="120"><circle cx="60" cy="60" r="50" fill="${C.marigold}" stroke="${C.ink}" stroke-width="7"/></svg></div>
+  <div class="foot" id="r3"></div>`;
+$("sc4").innerHTML = `<div class="e abs" id="count" style="left:0;right:0;top:330px;text-align:center;font-size:250px;line-height:1;color:#3d382f">60</div>
+  <div class="m abs" style="left:0;right:0;top:640px;text-align:center;font-size:30px;color:#5d5547">${esc(W.still)}</div>
+  <div class="foot" id="r4"></div>`;
+$("sc5").innerHTML = `<div style="padding:150px 44px 0">${W.register.map((r, i) => `<div class="e" ${i === 0 ? 'id="reg0"' : ""} style="font-size:${L === "hi" ? 32 : 34}px;line-height:1.2;white-space:nowrap;padding:22px 0;border-bottom:4px solid ${C.ink};color:${i ? "#8a8170" : C.ink}${i === 0 ? ";clip-path:inset(0 100% 0 0)" : ""}">${esc(r)}</div>`).join("")}</div>
+  <div class="abs" style="left:44px;right:44px;bottom:90px">${press(L === "hi" ? "अभी साझा कीजिए" : "Share now", { bg: C.marigold, fg: C.ink })}</div>`;
+const mic = `<svg class="mic" viewBox="0 0 66 66"><circle cx="33" cy="33" r="33" fill="${C.teal}"/><rect x="27" y="16" width="12" height="22" rx="6" fill="${C.paper}"/><path d="M21 32a12 12 0 0 0 24 0M33 44v7" stroke="${C.paper}" stroke-width="4" fill="none"/></svg>`;
+$("sc6").innerHTML = `<div class="chead"><span class="m" style="font-size:44px;line-height:1">‹</span>
+   <svg class="av" viewBox="0 0 68 68"><circle cx="34" cy="34" r="34" fill="${C.marigold}"/><text x="34" y="46" text-anchor="middle" font-family="Eczar" font-weight="800" font-size="34" fill="${C.ink}">${W.initial}</text></svg>
+   <div><div class="m" style="font-size:30px;font-weight:800;line-height:1.2">${esc(W.group)}</div><div class="m" style="font-size:21px;line-height:1.3;opacity:.85">${esc(W.members)}</div></div></div>
+  <div class="clist"><div class="cin" id="cin">
+   <div class="bub out m" id="bOut"><div id="slot" style="width:340px;height:10px;overflow:hidden;position:relative"></div>
+     <div class="txt" style="margin-top:10px">${esc(W.mine)}</div><div class="tm">6:15 <span style="color:#53bdeb">✓✓</span></div>
+     <div class="react" id="react">❤️🙏 3</div></div>
+   <div style="height:22px"></div>
+   ${W.replies.map(([who, txt, col], i) => `<div class="bub inb m" id="bIn${i}" style="width:fit-content"><div class="who" style="color:${col}">${esc(who)}</div><div class="txt">${esc(txt)}</div><div class="tm">6:${16 + i * 2}</div></div>`).join("")}
+  </div></div>
+  <div class="cbar"><div class="field m">${esc(W.message)}</div>${mic}</div>`;
+
+$("patraBig").innerHTML = patraHTML("pBig");
+$("end").innerHTML = `<img id="lockup" src="${LOCKUP}" class="abs" style="left:240px;top:560px;width:600px">
+  ${seal(470, { bg: C.sindoor, edge: C.ink, stitch: C.marigold, rotate: -8, cls: "free", style: "position:absolute;left:305px;top:920px" }, [[W.seal[0], 300, C.marigold], [W.seal[1], 170, C.paper]])}
+  <div id="proof" class="m abs" style="left:60px;right:60px;top:1500px;text-align:center;color:${C.ink}">
+   <div style="font-size:${L === "hi" ? 46 : 48}px;font-weight:800;line-height:1.3">${esc(W.proof[0])}</div>
+   <div style="font-size:36px;font-weight:700;line-height:1.4;margin-top:8px">${esc(W.proof[1])}</div></div>`;
+
+/* Fit once the fonts are in: captions and the hook to the column, seal lines inside the stitches. */
+async function setup() {
+  await document.fonts.load("800 100px Eczar", "AZ अआ"); await document.fonts.load("400 30px 'Martel Sans'", "Az अआ");
+  await document.fonts.load("800 30px 'Martel Sans'", "Az अआ"); await document.fonts.load("700 30px 'Martel Sans'", "Az अआ");
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
+  const fit = (box, max) => { let px = parseFloat(getComputedStyle(box).fontSize); while ([...box.children].some((c) => c.scrollWidth > max) && px > 40) box.style.fontSize = (px -= 2) + "px"; };
+  for (const c of document.querySelectorAll(".cap")) fit(c, 920);
+  fit($("hook"), 920);
+  for (const svg of document.querySelectorAll("svg.seal")) {
+    const texts = [...svg.querySelectorAll("text")];
+    for (const t of texts) { let px = +t.getAttribute("font-size"); while (t.getComputedTextLength() > 600 && px > 40) t.setAttribute("font-size", (px -= 4)); }
+    const sizes = texts.map((t) => +t.getAttribute("font-size") * (L === "hi" ? 0.95 : 0.72));
+    const gap = 40, total = sizes.reduce((a, b) => a + b, 0) + gap * (texts.length - 1);
+    let y = 500 - total / 2;
+    texts.forEach((t, i) => { y += sizes[i]; t.setAttribute("y", f2(y)); y += gap; });
+  }
+  // The thumbnail in the chat: the same sheet, scaled into the bubble.
+  const big = $("pBig");
+  const s = 340 / big.offsetWidth;
+  $("slot").style.height = f2(big.offsetHeight * s) + "px";
+  $("slot").innerHTML = `<div style="transform:scale(${f2(s * 1000 / 1000)});transform-origin:0 0;position:absolute;left:0;top:0">${patraHTML("pThumb")}</div>`;
+  $("pThumb").style.boxShadow = "none";
+  window.THUMB_S = s;
+  document.body.dataset.ready = 1;
+}
+
+function set(el, tf, op = 1) { el.style.transform = tf; el.style.opacity = op; }
+let slotRect = null;
+
+window.frame = function (t) {
+  const idx = S.findIndex(([a, b]) => t >= a && t < b);
+  const i = idx === -1 ? S.length - 1 : idx;
+  const col = (n) => C[S[n][2]];
+  const [, R, B, K, Q, M, H, E] = S.map((s) => s[0]); // each scene's start: reading, breath, sankalp, quiet, mark, chat (home), end
+  // Ground: the new colour swipes over the old with a hard diagonal edge.
+  $("g0").style.background = col(Math.max(0, i - 1));
+  $("g1").style.background = col(i);
+  const wipe = i === 0 ? 1 : eio(seg(t, S[i][0], S[i][0] + 0.6));
+  $("g1").style.clipPath = `polygon(${f2((1 - wipe) * 118)}% 0, 100% 0, 100% 100%, ${f2((1 - wipe) * 118 - 18)}% 100%)`;
+
+  // Stripes: on the hook and on the end card.
+  const top = t < E;
+  const stripeIn = top ? 1 - eio(seg(t, R - 0.3, R + 0.2)) : eo(seg(t, E + 0.1, E + 0.6));
+  const st = $("stripes");
+  st.style.top = top ? "0" : "auto"; st.style.bottom = top ? "auto" : "0";
+  st.style.transform = `translateY(${f2((top ? -1 : 1) * (1 - stripeIn) * 80)}px)`;
+
+  // The hook: each word stamped, the river rising with the sun.
+  document.querySelectorAll("#hook .w").forEach((w, k) => { const x = seg(t, 0.15 + k * 0.17, 0.4 + k * 0.17); set(w, `scale(${f2(lerp(1.6, 1, eo(x)))})`, f2(cl(x * 3))); });
+  const hookOut = eio(seg(t, R - 0.2, R + 0.35));
+  $("hook").style.transform = `translateY(${f2(-560 * hookOut)}px)`;
+  $("hook").style.display = t > R + 0.5 ? "none" : "block";
+  if (t < R + 0.5) {
+    const rise = eo(seg(t, 0.3, 1.3)), sun = eo(seg(t, 0.8, 2.3));
+    $("hookRiver").innerHTML = river(1080, 760, { phase: t * 1.1, amp: 16, sunY: lerp(140, 0, sun), sunR: 92, hy: 150 });
+    $("hookRiver").style.transform = `translateY(${f2(760 * (1 - rise) + 820 * hookOut)}px)`;
+  } else $("hookRiver").innerHTML = "";
+
+  // Captions: up from below, out the top.
+  W.caps.forEach((_, k) => {
+    const [a, b] = S[k + 1], el = $("cap" + k);
+    if (t < a - 0.1 || t > b + 0.5) { el.style.opacity = 0; return; }
+    const inn = eo(seg(t, a + 0.15, a + 0.8)), out = k === W.caps.length - 1 ? 0 : eio(seg(t, b - 0.1, b + 0.35));
+    set(el, `translateY(${f2(110 * (1 - inn) - 140 * out)}px)`, f2(seg(t, a + 0.15, a + 0.5) * (1 - out)));
+  });
+
+  // The phone: up at the reading, down for the sheet, up for the chat, away at the end.
+  const up = back(seg(t, R, R + 0.85)), sink = eio(seg(t, M + 1.2, M + 2.0)), rise = back(seg(t, H, H + 0.8)), away = eio(seg(t, E, E + 0.6));
+  $("phone").style.transform = `translateY(${f2(1500 * (1 - up) + 1400 * (sink - rise) + 1400 * away)}px)`;
+
+  // Screens slide over one another at each scene.
+  for (let k = 1; k <= 6; k++) {
+    const a = S[k][0], x = 1 - eo(seg(t, a, a + 0.6));
+    $("sc" + k).style.transform = `translateX(${f2(k === 1 ? 0 : x * 100)}%)`;
+    $("sc" + k).style.visibility = k === 1 || t >= a ? "visible" : "hidden";
+  }
+  // The reading: the dot runs up the gauge, the figure counts.
+  const g = eo(seg(t, R + 0.7, R + 2.2));
+  $("sc1").querySelector(".dot").style.left = `calc(${f2(lerp(50, 90, g))}% - 42px)`;
+  $("flow").textContent = Math.round(269 * eo(seg(t, R + 0.6, R + 2.2)));
+  if (t > R - 0.2 && t < B + 0.8) $("r1").innerHTML = river(580, 300, { phase: t * 1.1, amp: 10 });
+  // The breath: the river rises, then falls for longer.
+  if (t > B - 0.2 && t < K + 0.8) {
+    const inh = eio(seg(t, B + 0.4, B + 1.7)), exh = eio(seg(t, B + 1.7, B + 3.2)), k = inh - exh;
+    $("ring").setAttribute("r", f2(150 + 110 * k));
+    $("bw").textContent = t < B + 1.7 ? W.in : W.out;
+    $("bw").style.transform = `scale(${f2(0.9 + 0.2 * k)})`;
+    $("r2").innerHTML = river(580, 320, { phase: t * 0.9, amp: 6 + 22 * k, horizon: C.paper });
+  }
+  // The sankalp: the thumb lands and the ink fills.
+  if (t > K - 0.2 && t < Q + 0.8) {
+    const land = back(seg(t, K + 0.6, K + 0.9)), fill = seg(t, K + 0.85, K + 2.75);
+    set($("thumb"), `scale(${f2(lerp(1.5, 1, land))})`, f2(seg(t, K + 0.6, K + 0.7)));
+    $("thumb").style.transformOrigin = "60px 60px";
+    $("ink").style.transform = `scaleX(${f2(fill)})`;
+    $("inkLabel").style.clipPath = `inset(0 ${f2((1 - fill) * 100)}% 0 0)`;
+    $("r3").innerHTML = river(580, 260, { phase: t * 1.0, amp: 9 });
+  }
+  // The stillness.
+  if (t > Q - 0.2 && t < M + 0.8) {
+    $("count").textContent = 60 - Math.floor(Math.max(0, t - Q - 0.4));
+    $("r4").innerHTML = river(580, 300, { phase: t * 0.5, amp: 7, water: C.night, line: "#2a3c40", sun: "#5a1c16", glint: "#4d3f14", horizon: "#3d382f" });
+  }
+  // The mark: the line writes itself.
+  $("reg0").style.clipPath = `inset(0 ${f2((1 - eio(seg(t, M + 0.35, M + 1.05))) * 100)}% 0 0)`;
+
+  // The sheet: pulled up out of the phone, stamped, then into the chat.
+  const big = $("patraBig");
+  if (!slotRect) { // where the thumbnail sits when the phone is at rest
+    const ph = $("phone"), keep = ph.style.transform; ph.style.transform = "none";
+    const sc6 = $("sc6"), k6 = sc6.style.transform; sc6.style.transform = "none";
+    const r = $("slot").getBoundingClientRect(); slotRect = { x: r.left, y: r.top };
+    ph.style.transform = keep; sc6.style.transform = k6;
+  }
+  const pull = back(seg(t, M + 1.25, M + 2.15)), fly = eio(seg(t, H + 0.2, H + 1.1)), landed = H + 1.1;
+  if (t < M + 1.25 || t >= landed) big.style.visibility = "hidden";
+  else {
+    big.style.visibility = "visible";
+    const s0 = 0.55, x0 = 110 + (860 * (1 - s0)) / 2, y0 = 1300;
+    let x = lerp(x0, 110, pull), y = lerp(y0, 520, pull), s = lerp(s0, 1, pull), rot = lerp(5, -1.5, pull);
+    const knock = seg(t, T_STAMP + 0.12, T_STAMP + 0.5);
+    y += knock > 0 && knock < 1 ? Math.sin(knock * Math.PI * 3) * 10 * (1 - knock) : 0;
+    x = lerp(x, slotRect.x, fly); y = lerp(y, slotRect.y, fly); s = lerp(s, window.THUMB_S, fly); rot = lerp(rot, 0, fly);
+    big.style.left = "0px"; big.style.top = "0px";
+    big.style.transform = `translate(${f2(x)}px, ${f2(y)}px) rotate(${f2(rot)}deg) scale(${f2(s)})`;
+    $("pBig").style.boxShadow = `${f2(22 * (1 - fly))}px ${f2(22 * (1 - fly))}px 0 ${C.ink}`;
+  }
+  for (const sel of ["#pBig .morning", "#pThumb .morning"]) {
+    const m = document.querySelector(sel); if (!m) continue;
+    const x = seg(t, T_STAMP, T_STAMP + 0.18);
+    m.style.transformOrigin = "50% 50%";
+    set(m, `rotate(${f2(lerp(-40, -12, eo(x)))}deg) scale(${f2(lerp(2.6, 1, eo(x)))})`, f2(cl(x * 4)));
+  }
+
+  // The chat: the bubble, the sheet in it, the heart, the family's replies.
+  $("slot").style.visibility = t >= landed ? "visible" : "hidden";
+  const bo = back(seg(t, H + 0.5, H + 0.85));
+  set($("bOut"), `scale(${f2(lerp(0.85, 1, bo))})`, f2(seg(t, H + 0.5, H + 0.65)));
+  const rc = back(seg(t, H + 1.4, H + 1.7));
+  set($("react"), `scale(${f2(rc)})`, f2(seg(t, H + 1.4, H + 1.48)));
+  W.replies.forEach((_, k) => { const a = H + 1.8 + k * 0.6, x = back(seg(t, a, a + 0.35)); set($("bIn" + k), `scale(${f2(lerp(0.4, 1, x))})`, f2(seg(t, a, a + 0.12))); });
+  if (!window.SCROLL) { const cin = $("cin"), list = cin.parentElement; window.SCROLL = Math.max(0, cin.scrollHeight - list.clientHeight + 10); }
+  $("cin").style.transform = `translateY(${f2(-window.SCROLL * (eio(seg(t, H + 2.25, H + 2.6)) * 0.5 + eio(seg(t, H + 2.85, H + 3.2)) * 0.5))}px)`;
+
+  // The end card.
+  const lk = eo(seg(t, E + 0.4, E + 0.95));
+  set($("lockup"), `translateY(${f2(60 * (1 - lk))}px)`, f2(seg(t, E + 0.4, E + 0.7)));
+  const fs = seg(t, T_SEAL, T_SEAL + 0.18), free = document.querySelector("svg.free");
+  set(free, `rotate(${f2(lerp(-40, -8, eo(fs)))}deg) scale(${f2(lerp(2.4, 1, eo(fs)))})`, f2(cl(fs * 4)));
+  const pr = eo(seg(t, E + 1.2, E + 1.7));
+  set($("proof"), `translateY(${f2(50 * (1 - pr))}px)`, f2(seg(t, E + 1.2, E + 1.5)));
+  $("end").style.visibility = t > E ? "visible" : "hidden";
+};
+window.TOTAL = TOTAL; window.STAMPS = [T_STAMP, T_SEAL];
+setup();
+</script>
+</body></html>

@@ -58,6 +58,12 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
    submission: the app section of `/privacy`, Task 20 of
    `docs/superpowers/plans/2026-10-28-free-apps.md`, which waits for your go.
 
+## Figures in use
+
+| Figure | Where | Source |
+| --- | --- | --- |
+| 200,000+ snans on snanify.com (2 लाख+ स्नान) | App Store: screenshot 1, promotional text, description opening, both languages (`apps/mobile/store/`) | The owner, 3 December 2026: completed sittings on the website. Back it with the `sittings` count before submission and refresh it at each listing update |
+
 ## Waiting for your go
 
 1. **The hydration flake. P2.** React error 418 on 13 of 72 loads in the ten minutes
