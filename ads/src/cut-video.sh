@@ -5,7 +5,7 @@
 # hook, the reading, the breath and the held sankalp. The recording plays
 # inside a phone outline under the caption, cut clean of the status bar and
 # Safari's toolbar; then the Patra in the same phone; then the end card.
-# Screen geometry (868 x 1330 at 106, 590) is shared with card.html.
+# Screen geometry (868 x 1330 at 106, 590) is shared with plain.html (render-cards.mjs).
 set -euo pipefail
 IN=$1 LANG_=$2 MARKET=$3 T1=$4 T2=$5 T3=$6 T4=$7 PATRA_IMG=${8:-ads/out/patra-916-$2.png}
 OUT=ads/out

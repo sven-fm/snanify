@@ -4,7 +4,32 @@ The campaign, the copy and the creative for the first Meta ads. Written under th
 `CLAUDE.md`: nothing claims a rite happened, nothing promises an outcome. Under Meta's own rules:
 no sentence tells the reader who they are (religion, origin), and nothing is engagement bait.
 
-## The files
+## The templates today
+
+Every template builds on the v3 palette (`src/lib/palette.ts`), Eczar and Martel Sans, and the
+v3 mark and wordmark (DESIGNSYSTEM.md, "Ads" and "The campaign layer"). Capitals run large and
+stacked, never tracked. The bindu is the one mark: no petals, diyas, tilak or mauli. The
+calendar art keeps its print tints (cream, pale gold, a deep maroon) and the PLAIN chat mock its
+messenger's colours; everything else is a palette value.
+
+| Template | Renderer | What it makes |
+| --- | --- | --- |
+| `src/plain.html` | `render-plain.mjs`, `render-cards.mjs`, `render-v3.mjs` | PLAIN statics, the video's captions and end cards, the V3 stills and carousel. The current direction |
+| `src/demo.html` | `render-demo.mjs` | The V3 product-demo video |
+| `src/campaign.html` | `render-campaign.mjs` | Matchbox, signboard and calendar art, for festivals |
+| `src/loud.html` | `render-loud.mjs`, `render-statics.mjs` | The LOUD set and the first statics. Kept for the record |
+| `src/post.html` | `render-post.mjs <post.json> <out.png>` | One daily Facebook post, set like a page of the almanac |
+| `src/cover.html` | `render-cover.mjs` | The Facebook Page cover and its proof |
+| `src/page.html` | `render-page.mjs` | The Facebook Page's cover and standing posts in PLAIN |
+| `launch/launch.html` | `launch/render.mjs` | The LinkedIn launch video |
+
+The sections below are the record of each set as it ran, oldest first. Their images in `out/`
+and `upload/` are kept as they were made, and some show the earlier design: the matchbox,
+signboard and calendar images were re-rendered in v3 on 3 December 2026; the LOUD images and
+the first statics were not, so they still show the diyas, the petals and the tracked capitals
+their template has since dropped.
+
+## The first set (Kartik 2026, history)
 
 | File | What |
 | --- | --- |
@@ -13,8 +38,8 @@ no sentence tells the reader who they are (religion, origin), and nothing is eng
 | `out/video-kartik-{en,hi}-{diaspora,india}.mp4` | The 9:16 video, cut from a real sitting recorded on an iPhone (13 October, so the app inside the phone is the earlier design): the recording plays in a phone on the loud signboard, five captions in black capitals with a red offset, then the end card (GANGA SNAN, the price burst, Start now, the owner's Patra rising in a phone). `upload/kartik-*-v2.mp4` is the same file; `upload/kartik-*-45.mp4` the 4:5 cut, `crop=1080:1350:0:285` |
 | `launch/out/snanify-launch-45.mp4` | The LinkedIn launch video, 4:5, 18.6 s: the title, then five screens of the snan drawn from the kit and simplified to read at feed size (the reading, the breath, the sankalp, the stillness, the Patra) swipe through a phone standing in the river, each under its caption, then "Do your own snan." and the press. A synthesised tanpura and one bell under it. `node ads/launch/render.mjs` (`--stills` for one frame per screen); the captions and timing are in `launch/render.mjs`, the screens in `launch/launch.html` |
 | `out/patra-*.png` | The specimen Patra, today's real figure, the Sharma family, 06:12 in New York |
-| `src/*` | Everything that made them: `render-patra.ts`, `render-statics.mjs` and `render-cards.mjs` (both through `loud.html`), `render-loud.mjs`, `render-campaign.mjs`, `campaign.html`, `cut-video.sh`, `copy.mjs` |
-| `out/campaign-{matchbox,signboard,calendar}-{en,hi}-{diaspora,india}-{45,916}.png` | The campaign layer in bazaar print (DESIGNSYSTEM.md, Campaigns): matchbox and signboard for the price story and scroll-stopping ads, calendar art for Kartik and the festival posts |
+| `src/*` | Everything that made them: `render-patra.ts`, `render-statics.mjs` (through `loud.html`), `render-cards.mjs` (through `plain.html` since PLAIN; `loud.html` at first), `render-loud.mjs`, `render-campaign.mjs`, `campaign.html`, `cut-video.sh`, `copy.mjs` |
+| `out/campaign-{matchbox,signboard,calendar}-{en,hi}-{diaspora,india}-{45,916}.png` | The campaign layer in bazaar print (DESIGNSYSTEM.md, "The campaign layer"): matchbox and signboard for the price story and scroll-stopping ads, calendar art for Kartik and the festival posts. Re-rendered in v3 on 3 December 2026: the calendar's sun in sindoor over teal water, no petals, no diya, the matchbox's SANKALP BRAND untracked |
 
 Re-render after a copy change: `node ads/src/render-statics.mjs && node ads/src/render-cards.mjs`, then
 the videos: `ads/src/cut-video.sh ads/in/sitting.mp4 <en|hi> <diaspora|india> 0 3.2 7 31 ads/in/patra-sven-ganga.png`
@@ -24,7 +49,7 @@ The campaign layer: `node ads/src/render-campaign.mjs` (or with one style: `matc
 new `calendar` entry with its own dates.
 `render-patra.ts` needs the repo briefly as an ES module (harfbuzzjs uses top-level await).
 
-## The structure
+### The structure
 
 **Campaign** "Snanify, Kartik 2026". Objective Sales, website, dataset 1070899835939869.
 Budgets on the ad sets, so India cannot take the diaspora's money. Advantage+ creative
@@ -48,12 +73,12 @@ whichever performs. The India ads carry the ₹501 creative and copy. Every ad: 
 enhancement off, and Meta's suggested event (it reads "Oct 27" from the copy) unticked. It re-ticks
 itself after any creative change: check it again after an edit.
 
-The draft is unpublished. Two things block publishing: a verified phone number on the ad account,
+At the time of writing the draft was unpublished. Two things blocked publishing: a verified phone number on the ad account,
 and advertiser verification for Singapore (or drop Singapore from the diaspora set).
 
-## The copy
+### The copy
 
-### English, diaspora
+#### English, diaspora
 
 Primary text (Meta rotates up to five):
 
@@ -67,11 +92,11 @@ Headlines: Eleven mornings for eleven · Send the Ganga home · Kartik with the 
 
 Description: Kartik snan, 27 Oct to 24 Nov
 
-### English, India
+#### English, India
 
 The same, with "Eleven mornings for ₹501." in 1 and 4, and 3 left out (the distance is the diaspora's).
 
-### Hindi
+#### Hindi
 
 Primary text:
 
@@ -85,13 +110,13 @@ Description: कार्तिक स्नान, 27 अक्टूबर स
 
 India: "ग्यारह सुबहें ₹501 में।" in 1 and 3. A native reader checks the Hindi before it runs.
 
-## What to watch
+### What to watch
 
 - Week one: cost per completed setup, and the drop from `begin_view` to `setup_done` in Vercel Analytics.
 - India: checkout starts against purchases. A wide gap means Indian cards refusing an international charge; pause the ad set rather than raise it.
 - After 7 days: the ad with the higher click-through keeps its place; the other is swapped for `static-kartik`.
 
-## LOUD, the second Kartik set (15 October 2026)
+## LOUD, the second Kartik set (15 October 2026, history)
 
 The campaign layer turned all the way up, to stop a thumb: type that fills the frame, hard offsets
 (a press slipping, never a soft shadow), starburst price seals, tilted labels, a diagonal sash. Same
@@ -99,9 +124,9 @@ two rules, same Meta rules; the only urgency is Kartik's real start date.
 
 | File | What |
 | --- | --- |
-| `out/loud-signboard-{en,hi}-{diaspora,india}-{45,916}.png` | Truck art: hazard stripes round all four edges, GANGA SNAN in stacked capitals with hard offsets, a starburst price seal, a tilted black band, Start now, SNAN OK PLEASE between two diyas. The 9:16 carries the offer large |
+| `out/loud-signboard-{en,hi}-{diaspora,india}-{45,916}.png` | Truck art: hazard stripes round all four edges, GANGA SNAN in stacked capitals with hard offsets, a starburst price seal, a tilted black band, Start now, SNAN OK PLEASE between two diyas (the template has since dropped the diyas). The 9:16 carries the offer large |
 | `out/loud-matchbox-…` | Full-bleed red: SEND THE GANGA HOME, the label tilted with a hard black offset and a "No. 11", a starburst price stamp, the box's brown side carrying Start now |
-| `out/loud-calendar-…` | Kartik calendar art: the painted ghat with the sun turned up, a gold sash "Starts 27 October", KARTIK SNAN with a gold offset, Start now on a cream bar |
+| `out/loud-calendar-…` | Kartik calendar art (as rendered then, with petals on the water and a diya on the steps): the painted ghat with the sun turned up, a gold sash "Starts 27 October", KARTIK SNAN with a gold offset, Start now on a cream bar |
 
 Re-render: `node ads/src/render-loud.mjs` (or one style: `signboard`, `matchbox`, `calendar`). Words:
 `LOUD` (images) and `LOUD_TEXT` (Ads Manager) in `src/copy.mjs`; `{offer}` takes the market's line
@@ -139,7 +164,7 @@ for Feed and 9:16 for Stories and Reels, English and Hindi as separate ads as be
 action "Sign up" or "See details", landing on `/` (it now says Start your snan now).
 
 
-## The daily posts, 17 October to 15 November 2026
+## The daily posts, from 17 October 2026
 
 `ads/social/`: thirty Facebook posts, one a day, in the campaign print (B1 calendar art, B2
 matchbox, B4 signboard), half of them moving. `calendar.mjs` holds every word and card;
@@ -148,7 +173,7 @@ into `posts/<date>/video.mp4` (30 fps, 4:5, with `poster.png`) or `card.png`, be
 `post.txt`, the post as it goes up. `check.mjs` holds the words to the copy rules;
 `make-doc.mjs` writes `docs/meta/facebook-calendar.md`, which the daily task publishes from.
 
-## PLAIN, the third Kartik set (17 October 2026)
+## PLAIN, the third Kartik set (17 October 2026, history)
 
 "Dumb is trump": a thumb that is not stopping to think gets the whole idea in three seconds. Do
 a digital Ganga snan from home, then send it to the family. One idea per ad, solid yellow, black
@@ -189,7 +214,7 @@ Headlines: घर से डिजिटल गंगा स्नान; 3 म�
 Description: कार्तिक स्नान, 27 अक्टूबर से 24 नवंबर. India: "ग्यारह सुबहें ₹501 में।" in 2. A native reader checks the Hindi.
 
 
-## V3, the fourth Kartik set (19 October 2026)
+## V3, the fourth Kartik set (19 October 2026, history)
 
 Rebuilt from a sitting recorded on 19 October in the v3 design (`in/sitting-v3.mov`, kept out of
 git). The video is a product demo: the real app in a card with a hard ink edge on the campaign
