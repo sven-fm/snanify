@@ -263,6 +263,7 @@ locales (`tests/e2e/fold.spec.ts`). Tables become stacked ruled rows.
 | --- | --- |
 | `ARCHITECTURE.md` | Stack, routing, data flow, deployment |
 | `brand/` | The portable brand kit: one README, `tokens.json` and the logo files from `npm run brand`, approved examples |
+| [Snanify design system](https://claude.ai/artifact/KFBca7vdRjEVgZkzCq2ZqQ) | The same system as a Claude Design System artifact, for decks and designs; rebuilt from `brand/` and `DESIGNSYSTEM.md` when they change |
 | `DESIGNSYSTEM.md` | Design system v3: the palette, type, the kit (press, seal, band, label, gauge, river), the logo, every surface, the nine motions, voice, mobile first, the campaign layer, the app made native |
 | `docs/superpowers/specs/2026-10-17-design-system-v3-design.md` | The v3 spec, with the owner's choices and the designer's calls |
 | `docs/design/v3-mockups/` | The approved v3 mockups and the surface checks |

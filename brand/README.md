@@ -5,6 +5,10 @@ This page summarises [`DESIGNSYSTEM.md`](../DESIGNSYSTEM.md), which is canonical
 the two disagree, DESIGNSYSTEM.md wins. The tokens, the logos and the brand book are
 generated from the app's own sources.
 
+For Claude decks and designs, the same system lives as a Design System artifact,
+[Snanify](https://claude.ai/artifact/KFBca7vdRjEVgZkzCq2ZqQ): rebuild it from this folder and
+DESIGNSYSTEM.md whenever either changes.
+
 **Snanify** is a digital snan. At an hour the panchang names, a person sits for three
 minutes with a sacred river in India as it runs this morning, makes their own sankalp, and
 sends the family a Sankalp Patra with their names on it. For Indians and the Hindu diaspora,
