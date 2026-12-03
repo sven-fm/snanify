@@ -1,0 +1,83 @@
+import type { Lang } from "@/shared/app";
+import type { SetupStep } from "~/setup/sheet";
+
+/* First open: the place, the water, the sheet, the sankalp. One press a screen.
+   Where the website's setup (src/content/setup.ts) already has the line, the
+   screens read it from setupContent; this file holds only what the app adds. */
+
+type OnboardingCopy = {
+  next: string;
+  /** The step line at the top, one short word a step, in the order the screens come. */
+  steps: Record<SetupStep, string>;
+  /** The step line read aloud: "Step 2 of 4: Water". */
+  stepOf: string;
+  place: {
+    title: string;
+    hint: string;
+    label: string;
+    placeholder: string;
+    useLocation: string;
+    locating: string;
+    /** After a refusal or a failed fix: the field takes over. */
+    typeInstead: string;
+    /** A query with no listed city. */
+    nearest: string;
+    /** The label for a fix far from every listed city. */
+    yourLocation: string;
+    /** Under the chosen place when it came from the phone's location. */
+    fromLocation: string;
+  };
+  sheet: { title: string; hint: string; addPhoto: string; photoFailed: string };
+  sankalp: { title: string; writeOwn: string; begin: string };
+};
+
+export const ONBOARDING = {
+  en: {
+    next: "Next",
+    steps: { place: "City", water: "Water", sheet: "Patra", sankalp: "Sankalp" },
+    stepOf: "Step {n} of {total}: {step}",
+    place: {
+      title: "Where do you live?",
+      hint: "Your sunrise and muhurat times come from here.",
+      label: "Your city",
+      placeholder: "Type your city",
+      useLocation: "Use my location",
+      locating: "Finding your location",
+      typeInstead: "Type your city here.",
+      nearest: "Try the nearest big city.",
+      yourLocation: "Your location",
+      fromLocation: "From your location",
+    },
+    sheet: {
+      title: "Your Sankalp Patra",
+      hint: "After each snan this sheet goes to your family. Your names go on it.",
+      addPhoto: "Add a photograph",
+      photoFailed: "Try another photograph.",
+    },
+    sankalp: { title: "Your sankalp", writeOwn: "Or write your own", begin: "Begin" },
+  },
+  hi: {
+    next: "आगे",
+    steps: { place: "शहर", water: "जल", sheet: "पत्र", sankalp: "संकल्प" },
+    stepOf: "{total} में से चरण {n}: {step}",
+    place: {
+      title: "आप कहाँ रहते हैं?",
+      hint: "सूर्योदय और मुहूर्त का समय इसी जगह से आता है।",
+      label: "आपका शहर",
+      placeholder: "अपना शहर लिखिए",
+      useLocation: "मेरी लोकेशन इस्तेमाल कीजिए",
+      locating: "आपकी लोकेशन ढूँढ रहे हैं",
+      typeInstead: "अपना शहर यहाँ लिखिए।",
+      nearest: "पास का कोई बड़ा शहर लिखिए।",
+      yourLocation: "आपका स्थान",
+      fromLocation: "आपकी लोकेशन से",
+    },
+    sheet: {
+      title: "आपका संकल्प पत्र",
+      hint: "हर स्नान के बाद यह पत्र आपके परिवार तक जाता है। इस पर आपके नाम आते हैं।",
+      addPhoto: "फ़ोटो जोड़िए",
+      photoFailed: "कोई दूसरी फ़ोटो चुनिए।",
+    },
+    sankalp: { title: "आपका संकल्प", writeOwn: "या अपने शब्दों में लिखिए", begin: "शुरू कीजिए" },
+  },
+} satisfies Record<Lang, OnboardingCopy>;

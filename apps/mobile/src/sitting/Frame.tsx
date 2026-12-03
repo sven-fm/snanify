@@ -1,0 +1,152 @@
+import { useEffect, useRef, type ReactNode } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "~/kit/Text";
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import Svg, { Path } from "react-native-svg";
+import { LIMB_ORDER, STILLNESS_INK, partNumber, progress, type Lang, type Phase, type SittingState } from "@/shared/app";
+import { sittingCopy } from "~/copy/snan";
+import { useLang } from "~/i18n/lang";
+import { FONTS } from "~/theme/fonts";
+import { useTokens } from "~/theme/tokens";
+
+/* What every part of the sitting shares: the story bar across the top with the
+   part's name under it, the small cross in the corner, Next at the foot of the
+   parts that may be left early, and `pull`, the stepped entrance of a part. In
+   the stillness they take its own dim tones, because the day's ink vanishes on
+   the dark ground. */
+
+/** Five segments for the five parts, filling left to right. The hold fills with the thumb. */
+export function StoryBar({ state, dark }: { state: SittingState; dark: boolean }) {
+  const k = useTokens();
+  const lang = useLang();
+  const fills = progress(state);
+  const n = partNumber(state.phase);
+  const label = sittingCopy(lang).partOf.replace("{n}", String(n)).replace("{total}", String(LIMB_ORDER.length));
+  return (
+    <View
+      accessible
+      accessibilityRole="progressbar"
+      accessibilityLabel={label}
+      accessibilityValue={{ min: 0, max: LIMB_ORDER.length, now: n }}
+      style={styles.bar}
+    >
+      {LIMB_ORDER.map((limb, i) => (
+        <View key={limb} style={[styles.segment, { backgroundColor: dark ? STILLNESS_INK.track : k.rule }]}>
+          <View
+            style={{ height: "100%", width: `${(fills[i] * 100).toFixed(1)}%`, backgroundColor: dark ? STILLNESS_INK.dim : k.ink }}
+          />
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** The heading over each part, in the small voice. */
+export function partLabel(phase: Phase, lang: Lang): string {
+  const t = sittingCopy(lang);
+  switch (phase) {
+    case "reading":
+      return t.reading.label;
+    case "breath":
+      return t.breath.label;
+    case "hold":
+      return t.vow.label;
+    case "stillness":
+      return t.stillness.label;
+    default:
+      return t.mark.label;
+  }
+}
+
+/** The small square cross that leaves the sitting. */
+export function Cross({ onPress, dark }: { onPress: () => void; dark: boolean }) {
+  const k = useTokens();
+  const lang = useLang();
+  const label = sittingCopy(lang).leave;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.cross,
+        { borderColor: dark ? STILLNESS_INK.edge : k.ink },
+        pressed && { backgroundColor: dark ? STILLNESS_INK.edge : k.ink },
+      ]}
+    >
+      {({ pressed }) => (
+        <Svg width={16} height={16} viewBox="0 0 20 20">
+          <Path
+            d="M4 4 L16 16 M16 4 L4 16"
+            stroke={dark ? (pressed ? STILLNESS_INK.line : STILLNESS_INK.dim) : pressed ? k.paper : k.ink}
+            strokeWidth={1.8}
+          />
+        </Svg>
+      )}
+    </Pressable>
+  );
+}
+
+/** Next, quiet, at the foot where the thumb is. It moves on as the thumb lands: the sitting
+ *  redraws every second, and a touch that spans a redraw could lose its release. */
+export function NextLink({ onPress, dark }: { onPress: () => void; dark: boolean }) {
+  const k = useTokens();
+  const lang = useLang();
+  const label = sittingCopy(lang).next;
+  // A touch moves on at press-in; a press that arrives without one (VoiceOver) moves on at press.
+  const landed = useRef(false);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPressIn={() => {
+        landed.current = true;
+        onPress();
+      }}
+      onPress={() => {
+        if (!landed.current) onPress();
+        landed.current = false;
+      }}
+      hitSlop={8}
+      style={({ pressed }) => [
+        styles.next,
+        pressed && { backgroundColor: dark ? STILLNESS_INK.edge : k.paper2 },
+      ]}
+    >
+      <Text style={[styles.nextText, { color: dark ? STILLNESS_INK.dim : k.sindoor }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
+/** `pull`: a part arrives in six steps, as a sheet pulled from the press. */
+export function Pull({ children }: { children: ReactNode }) {
+  const still = useReducedMotion();
+  const t = useSharedValue(still ? 1 : 0);
+  useEffect(() => {
+    if (still) return;
+    t.value = withTiming(1, { duration: 240, easing: Easing.steps(6, true) });
+  }, [still, t]);
+  const style = useAnimatedStyle(() => ({ opacity: t.value, transform: [{ translateY: (1 - t.value) * 8 }] }));
+  return <Animated.View style={style}>{children}</Animated.View>;
+}
+
+/** The part's name in the small voice. */
+export function PartName({ phase, dark }: { phase: Phase; dark: boolean }) {
+  const k = useTokens();
+  const lang = useLang();
+  return (
+    <Text style={[styles.name, lang === "hi" && styles.nameDeva, { color: dark ? STILLNESS_INK.dim : k.ink2 }]}>
+      {partLabel(phase, lang)}
+    </Text>
+  );
+}
+
+const styles = StyleSheet.create({
+  bar: { flexDirection: "row", gap: 6 },
+  segment: { flex: 1, height: 3 },
+  cross: { width: 44, height: 44, borderWidth: 1.5, alignItems: "center", justifyContent: "center", flexShrink: 0 },
+  next: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8, alignSelf: "flex-end" },
+  nextText: { fontFamily: FONTS.textBold, fontSize: 16, lineHeight: 22 },
+  name: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20, marginTop: 12 },
+  nameDeva: { lineHeight: 24 },
+});

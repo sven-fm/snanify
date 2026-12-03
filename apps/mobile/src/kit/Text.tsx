@@ -1,0 +1,58 @@
+import { Children, createContext, isValidElement, useContext, type ComponentProps } from "react";
+import { Platform, StyleSheet, Text as RNText, type StyleProp, type TextStyle } from "react-native";
+import { FONTS } from "~/theme/fonts";
+
+/* The app's Text. On iOS a line whose lineHeight differs from the font's own
+   height sits on the bottom of its line box; the web centres it. Eczar and
+   Martel Sans carry tall vertical metrics (for Devanagari), so with the tight
+   leading the design sets, Latin type rode high on iOS and Eczar's capitals
+   were clipped at the top. This moves each line down by half the difference,
+   which is the web's half-leading, and gives the space back below so the
+   layout keeps its height. A span inside another Text is left alone. */
+
+/** hhea ascent + descent over the em, read from the font files. */
+const NATURAL: Record<string, number> = {
+  [FONTS.display]: (1143 + 634) / 1000,
+  [FONTS.displayBold]: (1143 + 634) / 1000,
+  [FONTS.text]: (1150 + 674) / 1000,
+  [FONTS.textBold]: (1150 + 674) / 1000,
+  [FONTS.textHeavy]: (1150 + 674) / 1000,
+};
+
+const Nested = createContext(false);
+
+/** The shift for one line on iOS: positive moves the line down. Exported for the test. */
+export function leadingShift(fontFamily: unknown, fontSize: unknown, lineHeight: unknown): number {
+  if (typeof fontFamily !== "string" || typeof fontSize !== "number" || typeof lineHeight !== "number") return 0;
+  const natural = NATURAL[fontFamily];
+  if (!natural) return 0;
+  return Math.round(((natural * fontSize - lineHeight) / 2) * 100) / 100;
+}
+
+/** The static style with the iOS half-leading added; elsewhere the style as given.
+ *  For a Text that is not the app's own, such as Reanimated's Animated.Text. */
+export function withLeading<S extends StyleProp<TextStyle>>(style: S): S | [S, TextStyle] {
+  if (Platform.OS !== "ios") return style;
+  const flat: TextStyle = StyleSheet.flatten(style as StyleProp<TextStyle>) ?? {};
+  const shift = leadingShift(flat.fontFamily, flat.fontSize, flat.lineHeight);
+  // The side's own value, falling back through the shorthands it inherits from.
+  const side = (...keys: unknown[]) => Number(keys.find((v) => typeof v === "number")) || 0;
+  if (shift > 0) {
+    return [style, { paddingTop: side(flat.paddingTop, flat.paddingVertical, flat.padding) + shift, marginBottom: side(flat.marginBottom, flat.marginVertical, flat.margin) - shift }];
+  }
+  if (shift < 0) {
+    return [style, { paddingBottom: side(flat.paddingBottom, flat.paddingVertical, flat.padding) - shift, marginTop: side(flat.marginTop, flat.marginVertical, flat.margin) + shift }];
+  }
+  return style;
+}
+
+export function Text({ style, children, ...rest }: ComponentProps<typeof RNText>) {
+  const nested = useContext(Nested);
+  // Only a Text holding another element needs to tell it that it is a span.
+  const spans = Children.toArray(children).some(isValidElement);
+  return (
+    <RNText style={nested ? style : withLeading(style)} {...rest}>
+      {spans ? <Nested.Provider value>{children}</Nested.Provider> : children}
+    </RNText>
+  );
+}

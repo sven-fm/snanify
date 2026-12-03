@@ -1,0 +1,5 @@
+{
+  "CFBundleDisplayName": "Snanify",
+  "NSLocationWhenInUseUsageDescription": "Snanify uses your approximate location to set your local times, your reminders and the distance to your river.",
+  "NSPhotoLibraryUsageDescription": "Choose a photograph for your Sankalp Patra. It stays on your phone, and in your backup once you make an account."
+}

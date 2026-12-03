@@ -1,0 +1,139 @@
+import * as Haptics from "expo-haptics";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { AppState } from "react-native";
+import { INITIAL, readTithi, step, type GhatId, type Lang, type SittingState } from "@/shared/app";
+import type { AppWater } from "@/lib/app-rivers";
+import { backupNow } from "~/account/backup";
+import { drawEntryImage } from "~/patra/draw";
+import { occasionToday } from "~/reminders/plan";
+import { tithiNames } from "~/sitting/tithi";
+import { usePatras, type PatraEntry } from "~/store/patras";
+import { useProfile } from "~/store/profile";
+import { flush, track } from "~/track/track";
+
+/* The sitting's clock on the phone. Every change of state goes through the
+   shared machine's `step()`; this hook only feeds it one-second ticks, the
+   thumb, Next and the cross.
+
+   THE CLOCK STOPS WHILE THE APP IS AWAY. A locked phone or a call pauses the
+   sitting where it stood; it resumes on return and never restarts.
+
+   THE HOLD COUNTS FROM THE THUMB. A press restarts the one-second clock, so the
+   eleven seconds start when the thumb lands, not at the clock's next beat.
+
+   THE MORNING IS RECORDED AS THE MARK BEGINS, once, in the phone's zone at that
+   moment: one Patra a day, any number of sittings. The cross leaves before the
+   mark and records nothing. */
+
+const TICK_MS = 1000;
+
+/** The water and its reading for this sitting. */
+export type SittingToday = { water: GhatId; reading: AppWater["reading"] };
+
+/** The phone's own zone, read at the moment it is needed. */
+export function phoneZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+}
+
+/** One test for "the app is in front", for the first value and every change. */
+const isActive = (s: string | null | undefined) => s === "active";
+
+const START: SittingState = step(INITIAL, { type: "start" });
+
+export function useSitting(today: SittingToday): {
+  state: SittingState;
+  /** The day's Patra entry, once the mark has begun. */
+  entry: PatraEntry | null;
+  next(): void;
+  holdStart(): void;
+  holdEnd(): void;
+  leave(): void;
+} {
+  const [state, dispatch] = useReducer(step, START);
+  const [entry, setEntry] = useState<PatraEntry | null>(null);
+  const [left, setLeft] = useState(false);
+  const [active, setActive] = useState(isActive(AppState.currentState));
+  /** Bumped by each press of the thumb, so the clock restarts with it. */
+  const [beat, setBeat] = useReducer((n: number) => n + 1, 0);
+  const holding = useRef(false);
+  const recorded = useRef(false);
+  const todayRef = useRef(today);
+  todayRef.current = today;
+  /** The day's occasion, worked out as the sitting opens. The mark only reads it. */
+  const occasion = useRef<Record<Lang, string> | null>(null);
+
+  const started = useRef(false);
+
+  // The sitting opened. The ref guards the double effect of StrictMode, so one sitting counts once.
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    track("snan_started", { water: todayRef.current.water });
+  }, []);
+
+  const running = !left && active && state.phase !== "ready" && state.phase !== "done";
+
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (s) => setActive(isActive(s)));
+    return () => sub.remove();
+  }, []);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => dispatch({ type: "tick", delta: 1, holding: holding.current }), TICK_MS);
+    return () => clearInterval(id);
+  }, [running, beat]);
+
+  // After the first frame: a new day in India works out its dates, and the reading draws first.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      occasion.current = occasionToday(todayRef.current.water, new Date(), phoneZone());
+    }, 0);
+    return () => clearTimeout(id);
+  }, []);
+
+  useEffect(() => {
+    if (state.phase !== "mark" || recorded.current || left) return;
+    recorded.current = true;
+    const at = new Date();
+    const { water, reading } = todayRef.current;
+    const zone = phoneZone();
+    const made = usePatras.getState().mark({
+      at,
+      timeZone: zone,
+      water,
+      tithi: tithiNames(readTithi(at)),
+      occasion: occasion.current,
+      reading,
+      sankalp: useProfile.getState().sankalp,
+    });
+    setEntry(made.entry);
+    track("snan_done", { water, morning: made.entry.morningNo });
+    flush().catch((e: unknown) => console.warn("track: not sent", e));
+    // The sitting never waits for the sheet: a failure is logged and leaves imageUri null.
+    if (made.isNew) drawEntryImage(made.entry).catch((error: unknown) => console.warn("patra: the sheet was not drawn", error));
+    // A signed-in phone saves the new entry to its account; signed out, this returns at once.
+    if (made.isNew) backupNow().catch((e: unknown) => console.warn("account: the backup is still on the phone", e));
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+  }, [state.phase, left]);
+
+  const next = useCallback(() => dispatch({ type: "next" }), []);
+
+  const holdStart = useCallback(() => {
+    if (holding.current) return;
+    holding.current = true;
+    setBeat();
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+  }, []);
+
+  const holdEnd = useCallback(() => {
+    holding.current = false;
+  }, []);
+
+  const leave = useCallback(() => {
+    holding.current = false;
+    setLeft(true);
+  }, []);
+
+  return { state, entry, next, holdStart, holdEnd, leave };
+}
