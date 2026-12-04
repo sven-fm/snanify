@@ -90,9 +90,11 @@ const PRODUCT = new Set([
 ]);
 /** The v3 voice is bold about what is true and silent about the rest (spec 7.2):
     no rite at the ghat, no merit, no stand-in presence, no figure "at the ghat",
-    no statistics about other people. */
+    no statistics about other people. "Punya snan" and "punya kaal" are names
+    (the bath, the window) and pass: the owner's direction of 4 December 2026.
+    Punya as something earned still stops. */
 const OFF_LIMITS =
-  /holy (dip|water)|punya(?! kaal)|on your behalf|as good as being there|measured at the ghat|passes the ghat|most people/i;
+  /holy (dip|water)|punya(?!\s+(kaal|snans?)\b)|on your behalf|as good as being there|measured at the ghat|passes the ghat|most people/i;
 
 /** Refunds are the terms' business (/terms, read by @/content/legal) and
     nobody else's: the owner's direction of 18 October 2026. */
@@ -249,13 +251,15 @@ describe("the copy rules", () => {
     expect(slips).toEqual([]);
   });
 
-  it("lets the panchang's punya kaal through and stops a bare punya claim", () => {
+  it("lets punya kaal and punya snan through and stops a punya claim", () => {
     const check = (text: string): Slip[] => {
       const out: Slip[] = [];
       walkStrings(text, "probe", out);
       return out.filter((x) => x.rule.startsWith("off limits"));
     };
     expect(check("The observed window is a punya kaal derived from it.")).toEqual([]);
+    expect(check("The best punya snan, panchang and muhurat app worldwide.")).toEqual([]);
+    expect(check("200,000+ punya snans on snanify.com.")).toEqual([]);
     expect(check("Each morning earns you punya.")).toHaveLength(1);
     expect(check("The observed window is a punya kaal, and the snan earns punya.")).toHaveLength(1);
   });

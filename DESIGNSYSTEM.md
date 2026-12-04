@@ -564,14 +564,15 @@ and simple, with reverence kept**.
 | --- | --- |
 | "The Ganga, as it runs this morning." | Anything a priest or a person does for them |
 | "Your Ganga snan. From home." | A dip, a bath, a ritual performed at the ghat |
-| "Your family's names, at the river." | Punya, blessings, sins, karma, the soul |
+| "Your family's names, at the river." | Punya earned, blessings, sins, karma, the soul |
 | "Three minutes. Every morning." | "As good as being there", "holy water" |
 | "Fuller than usual for this time of year." | "Live" footage, "measured at the ghat" |
 | "Eleven mornings for eleven." | Statistics about other users ("most people…") |
 
 `OFF_LIMITS` in `tests/unit/copy-guard.test.ts` fails the build on the worst of the right
 column. "Punya kaal" is the panchang's name for a time window, a timing and a claim of
-nothing, and it stays. In rupees eleven mornings cost ₹501, so the "eleven for eleven" line
+nothing, and it stays. "Punya snan" is the name of the bath and stays too (the owner, 4
+December 2026); punya as something the snan earns stays off limits. In rupees eleven mornings cost ₹501, so the "eleven for eleven" line
 becomes "Eleven mornings for ₹501." through `CurrencyLine`.
 
 ### The river in plain words

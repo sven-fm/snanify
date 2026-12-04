@@ -11,7 +11,7 @@
    1. Nothing claims that a rite was performed. Nobody stands at a ghat, nobody
       recites a name, nothing is recorded and nothing is proved to have
       happened, because none of it does.
-   2. Nothing promises an outcome. No punya, no dosha, no sins washed, no tier
+   2. Nothing promises an outcome. No punya earned, no dosha, no sins washed, no tier
       that works better than a cheaper tier.
 
    See the header of src/content/landing/en.ts for the figures and the price

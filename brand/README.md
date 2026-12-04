@@ -70,7 +70,7 @@ Beyond those, **sell the thing**: proud, plain, active. The full version is in
 | --- | --- |
 | "The Ganga, as it runs this morning." | Anything a priest or a person does for them |
 | "Your Ganga snan. From home." | A dip, a bath, a ritual performed at the ghat |
-| "Your family's names, at the river." | Punya, blessings, sins, karma, the soul |
+| "Your family's names, at the river." | Punya earned, blessings, sins, karma, the soul |
 | "Three minutes. Every morning." | "As good as being there", "holy water" |
 | "Eleven mornings for eleven." | "Live" footage, "measured at the ghat", statistics about other users |
 
