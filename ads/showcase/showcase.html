@@ -71,6 +71,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;position:relative;backgroun
 <script>
 const P = JSON.parse(decodeURIComponent(location.hash.slice(1) || "{}"));
 const L = P.lang || "en";
+/* The frame: 1080 wide for the ads, 886 for the App Store preview (P.w). Everything centred moves by DX. */
+const WIDTH = P.w || 1080, DX = (WIDTH - 1080) / 2, PS = Math.min(1, (WIDTH - 130) / 882);
+document.documentElement.style.width = document.body.style.width = WIDTH + "px";
+document.getElementById("hookRiver").style.width = WIDTH + "px";
+document.getElementById("phone").style.left = 230 + DX + "px";
 document.body.dataset.script = L === "hi" ? "deva" : "latn";
 document.documentElement.lang = L;
 const C = { ink: "#141210", paper: "#f2ead9", paper2: "#eae0c9", sindoor: "#c8251d", marigold: "#f2c230", teal: "#1d5a6a", tealLight: "#5c9aa5", night: "#12110e" };
@@ -252,8 +257,8 @@ $("sc6").innerHTML = `<div class="chead"><span class="m" style="font-size:44px;l
   <div class="cbar"><div class="field m">${esc(W.message)}</div>${mic}</div>`;
 
 $("patraBig").innerHTML = patraHTML("pBig");
-$("end").innerHTML = `<img id="lockup" src="${LOCKUP}" class="abs" style="left:240px;top:560px;width:600px">
-  ${seal(470, { bg: C.sindoor, edge: C.ink, stitch: C.marigold, rotate: -8, cls: "free", style: "position:absolute;left:305px;top:920px" }, [[W.seal[0], 300, C.marigold], [W.seal[1], 170, C.paper]])}
+$("end").innerHTML = `<img id="lockup" src="${LOCKUP}" class="abs" style="left:${240 + DX}px;top:560px;width:600px">
+  ${seal(470, { bg: C.sindoor, edge: C.ink, stitch: C.marigold, rotate: -8, cls: "free", style: `position:absolute;left:${305 + DX}px;top:920px` }, [[W.seal[0], 300, C.marigold], [W.seal[1], 170, C.paper]])}
   <div id="proof" class="m abs" style="left:60px;right:60px;top:1500px;text-align:center;color:${C.ink}">
    <div style="font-size:${L === "hi" ? 46 : 48}px;font-weight:800;line-height:1.3">${esc(W.proof[0])}</div>
    <div style="font-size:36px;font-weight:700;line-height:1.4;margin-top:8px">${esc(W.proof[1])}</div></div>`;
@@ -265,8 +270,8 @@ async function setup() {
   await document.fonts.ready;
   await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
   const fit = (box, max) => { let px = parseFloat(getComputedStyle(box).fontSize); while ([...box.children].some((c) => c.scrollWidth > max) && px > 40) box.style.fontSize = (px -= 2) + "px"; };
-  for (const c of document.querySelectorAll(".cap")) fit(c, 920);
-  fit($("hook"), 920);
+  for (const c of document.querySelectorAll(".cap")) fit(c, WIDTH - 160);
+  fit($("hook"), WIDTH - 160);
   for (const svg of document.querySelectorAll("svg.seal")) {
     const texts = [...svg.querySelectorAll("text")];
     for (const t of texts) { let px = +t.getAttribute("font-size"); while (t.getComputedTextLength() > 600 && px > 40) t.setAttribute("font-size", (px -= 4)); }
@@ -313,7 +318,7 @@ window.frame = function (t) {
   $("hook").style.display = t > R + 0.5 ? "none" : "block";
   if (t < R + 0.5) {
     const rise = eo(seg(t, 0.3, 1.3)), sun = eo(seg(t, 0.8, 2.3));
-    $("hookRiver").innerHTML = river(1080, 760, { phase: t * 1.1, amp: 16, sunY: lerp(140, 0, sun), sunR: 92, hy: 150 });
+    $("hookRiver").innerHTML = river(WIDTH, 760, { phase: t * 1.1, amp: 16, sunY: lerp(140, 0, sun), sunR: 92, hy: 150 });
     $("hookRiver").style.transform = `translateY(${f2(760 * (1 - rise) + 820 * hookOut)}px)`;
   } else $("hookRiver").innerHTML = "";
 
@@ -377,8 +382,8 @@ window.frame = function (t) {
   if (t < M + 1.25 || t >= landed) big.style.visibility = "hidden";
   else {
     big.style.visibility = "visible";
-    const s0 = 0.55, x0 = 110 + (860 * (1 - s0)) / 2, y0 = 1300;
-    let x = lerp(x0, 110, pull), y = lerp(y0, 520, pull), s = lerp(s0, 1, pull), rot = lerp(5, -1.5, pull);
+    const s0 = 0.55 * PS, xEnd = WIDTH === 1080 ? 110 : (WIDTH - 882 * PS) / 2, x0 = xEnd + (860 * (PS - s0)) / 2, y0 = 1300;
+    let x = lerp(x0, xEnd, pull), y = lerp(y0, 520, pull), s = lerp(s0, PS, pull), rot = lerp(5, -1.5, pull);
     const knock = seg(t, T_STAMP + 0.12, T_STAMP + 0.5);
     y += knock > 0 && knock < 1 ? Math.sin(knock * Math.PI * 3) * 10 * (1 - knock) : 0;
     x = lerp(x, slotRect.x, fly); y = lerp(y, slotRect.y, fly); s = lerp(s, window.THUMB_S, fly); rot = lerp(rot, 0, fly);
