@@ -3,7 +3,15 @@ import { useSettings, type ThemeChoice } from "~/store/settings";
 
 /* The person's day or night, handed to React Native itself, so every
    useColorScheme reader, the status bar, the keyboard and the system sheets
-   follow it, and the phone's own scheme comes back with "auto". */
+   follow it, and the phone's own scheme comes back with "auto".
+
+   ON ANDROID React Native sets AppCompat's night mode: "dark" is
+   MODE_NIGHT_YES, "light" MODE_NIGHT_NO, "auto" MODE_NIGHT_FOLLOW_SYSTEM. The
+   activity handles uiMode itself (app.json's generated configChanges), so it
+   stays alive and React Native sends the new scheme to useColorScheme from
+   onConfigurationChanged. The status bar follows through expo-status-bar's
+   "auto". The navigation bar's icons are set once, as the activity starts,
+   from the scheme of that moment; keeping them in step takes native code. */
 
 export type SchemeOverride = "light" | "dark" | "auto";
 

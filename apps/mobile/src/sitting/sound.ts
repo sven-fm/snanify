@@ -7,7 +7,19 @@ import { useSettings } from "~/store/settings";
 
    THE PHONE'S OWN SWITCHES WIN. The session is ambient: the silent switch
    on iOS (and silent or vibrate on Android) silences the bell, and it plays
-   over whatever else is playing, never pausing it.
+   over whatever else is playing, never pausing it. On Android "mixWithOthers"
+   asks for no audio focus at all, so the person's music plays on at its own
+   volume; `playsInSilentMode: false` makes expo-audio read the ringer mode at
+   each play and hold the bell while it is silent or vibrate. The bell plays
+   at media volume.
+
+   THE SESSION IS SET BEFORE THE FIRST STRIKE. A play that reached the phone
+   before the mode would take the default session, which pauses other audio
+   and rings through silent, so every ring waits for the mode.
+
+   LOADED AS THE SITTING OPENS, RELEASED AS IT CLOSES. Each player holds a
+   native player and a media session on Android; `releaseSound` hands both
+   back, and the next sitting loads them again.
 
    THE BELL NEVER STOPS THE SITTING. Every call here swallows its own failure:
    a build without the native module, the web, a test, a file that will not
@@ -18,13 +30,21 @@ export type Tone = "bell" | "soft";
 /** The soft tone sits under the bell. */
 const VOLUME: Record<Tone, number> = { bell: 1, soft: 0.55 };
 
-type Player = { volume: number; play(): void; seekTo(seconds: number): Promise<void> };
+type Player = { volume: number; play(): void; seekTo(seconds: number): Promise<void>; release?(): void };
 type Audio = {
   createAudioPlayer(source: number): Player;
   setAudioModeAsync(mode: Record<string, unknown>): Promise<void>;
 };
 
-let players: Partial<Record<Tone, Player>> | null = null;
+type Loaded = {
+  players: Partial<Record<Tone, Player>>;
+  /** Settles once the session is set, either way. */
+  mode: Promise<void>;
+  /** Tones that have rung since loading: a fresh player already stands at its start. */
+  rung: Set<Tone>;
+};
+
+let loaded: Loaded | null = null;
 
 function audio(): Audio | null {
   try {
@@ -35,18 +55,26 @@ function audio(): Audio | null {
   }
 }
 
+/** The session every sound here plays in. Exported for the test. */
+export const AUDIO_MODE = {
+  playsInSilentMode: false,
+  interruptionMode: "mixWithOthers",
+  shouldPlayInBackground: false,
+  allowsRecording: false,
+} as const;
+
 /** Loads both sounds once and sets the session. Safe to call again. */
 export function prepareSound(): void {
-  if (players) return;
-  players = {};
+  if (loaded) return;
+  const players: Loaded["players"] = {};
+  loaded = { players, mode: Promise.resolve(), rung: new Set() };
   const a = audio();
   if (!a) return;
-  a.setAudioModeAsync({
-    playsInSilentMode: false,
-    interruptionMode: "mixWithOthers",
-    shouldPlayInBackground: false,
-    allowsRecording: false,
-  }).catch(() => {});
+  try {
+    loaded.mode = a.setAudioModeAsync({ ...AUDIO_MODE }).catch(() => {});
+  } catch {
+    // The session stays as the phone has it; the players below may still load.
+  }
   const sources: Record<Tone, number> = {
     bell: require("../../assets/sounds/bell.m4a") as number,
     soft: require("../../assets/sounds/soft.m4a") as number,
@@ -62,24 +90,47 @@ export function prepareSound(): void {
   }
 }
 
+/** Hands both players back to the phone. The next `prepareSound` or `ring` loads them again. */
+export function releaseSound(): void {
+  const was = loaded;
+  loaded = null;
+  if (!was) return;
+  for (const p of Object.values(was.players)) {
+    try {
+      p?.release?.();
+    } catch {
+      // Already gone.
+    }
+  }
+}
+
 /** Rings one tone from its start, unless the person has turned the sound off. */
 export function ring(tone: Tone): void {
   if (!useSettings.getState().sound) return;
   prepareSound();
-  const p = players?.[tone];
-  if (!p) return;
+  const now = loaded;
+  const p = now?.players[tone];
+  if (!now || !p) return;
+  const fresh = !now.rung.has(tone);
+  now.rung.add(tone);
   const play = () => {
+    // Released while waiting: the sitting has closed.
+    if (loaded !== now) return;
     try {
       p.play();
     } catch {
       // Silent, and the sitting goes on.
     }
   };
-  try {
-    p.seekTo(0).then(play, play);
-  } catch {
-    play();
-  }
+  const fromStart = () => {
+    if (fresh || loaded !== now) return play();
+    try {
+      p.seekTo(0).then(play, play);
+    } catch {
+      play();
+    }
+  };
+  now.mode.then(fromStart, fromStart);
 }
 
 /** One sound at a moment of the sitting, `after` milliseconds from it. */
@@ -105,5 +156,5 @@ export function cuesFor(from: Phase, to: Phase): Cue[] {
 
 /** For tests: forget the loaded players. */
 export function resetSoundForTests(): void {
-  players = null;
+  loaded = null;
 }

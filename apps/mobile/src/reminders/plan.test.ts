@@ -221,3 +221,26 @@ describe("the evening before a day the person keeps", () => {
     expect(evenings(open).length).toBeGreaterThan(room);
   });
 });
+
+describe("on a phone east of India", () => {
+  const SYDNEY = { lat: -33.87, lon: 151.21 };
+  const SYD = "Australia/Sydney";
+  const sydClock = (at: Date) =>
+    new Intl.DateTimeFormat("en-GB", { timeZone: SYD, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
+  const all = planReminders({ settings: ALL_ON, place: SYDNEY, timeZone: SYD, water: "ganga-haridwar", lang: "en", now: NOW });
+
+  it("rings every evening at 19:30 on the Sydney clock, the day before its morning", () => {
+    const eve = evenings(all);
+    expect(eve.length).toBeGreaterThan(0);
+    for (const r of eve) {
+      expect(sydClock(r.at)).toBe("19:30");
+      const day = r.id.slice(-10);
+      expect(localDay(r.at, SYD)).toBe(new Date(Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8) - 1, 12)).toISOString().slice(0, 10));
+    }
+  });
+
+  it("rings every morning before the Sydney sunrise, and holds at most sixty", () => {
+    expect(all.length).toBeLessThanOrEqual(MAX_REMINDERS);
+    for (const r of mornings(all)) expect(Number(sydClock(r.at).slice(0, 2))).toBeLessThan(7);
+  });
+});

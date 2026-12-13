@@ -6,7 +6,7 @@ import type { AppWater } from "@/lib/app-rivers";
 import { backupNow } from "~/account/backup";
 import { drawEntryImage } from "~/patra/draw";
 import { occasionToday } from "~/reminders/plan";
-import { cuesFor, prepareSound, ring } from "~/sitting/sound";
+import { cuesFor, prepareSound, releaseSound, ring } from "~/sitting/sound";
 import { tithiNames } from "~/sitting/tithi";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { useProfile } from "~/store/profile";
@@ -88,6 +88,7 @@ export function useSitting(today: SittingToday): {
     return () => {
       timers.forEach(clearTimeout);
       timers.length = 0;
+      releaseSound();
     };
   }, []);
 

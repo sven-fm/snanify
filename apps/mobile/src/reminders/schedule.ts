@@ -13,7 +13,22 @@ import { trackOnce } from "~/track/track";
 /* The reminders on the phone: local notifications from expo-notifications,
    each one a single date. Every run cancels everything and schedules the plan
    again, on every open and on every change, so the nearest sixty are always
-   the ones the phone holds. A browser schedules nothing. */
+   the ones the phone holds. A browser schedules nothing.
+
+   ON ANDROID. The "reminders" channel is made (or renamed into the person's
+   language) at the head of every run, before a single date is set. Its
+   importance is DEFAULT: a sound and a line in the shade, and no banner over
+   the screen at five in the morning. The icon's marigold comes from the
+   expo-notifications plugin colour in app.json.
+
+   expo-notifications keeps each date in its own store and sets it again after
+   a restart or an update of the app (RECEIVE_BOOT_COMPLETED, in its manifest).
+   A date fires to the minute when the phone allows exact alarms; otherwise
+   Android delivers it within about an hour. Android 12 and 13 allow them to an
+   app that declares SCHEDULE_EXACT_ALARM; Android 14 and later leave it to
+   the person, under "Alarms and reminders", so the app asks there once, right
+   after the phone allows reminders. Sixty dates sit far under AlarmManager's
+   own limit of 500 per app. */
 
 const CHANNEL = "reminders";
 /** Read at each call: a browser has no local notifications to hold. */
@@ -56,8 +71,28 @@ export async function remindersAllowed(): Promise<boolean> {
 export async function askForReminders(): Promise<boolean> {
   if (!native()) return false;
   const granted = (await Notifications.requestPermissionsAsync()).granted;
-  if (granted) trackOnce("reminders_granted");
+  if (granted) {
+    trackOnce("reminders_granted");
+    await askForExactTiming();
+  }
   return granted;
+}
+
+/**
+ * On Android, once: the system's "Alarms and reminders" page, so a reminder
+ * fires on the minute of the muhurat. Asks only where the person can still
+ * switch it on (the app declares SCHEDULE_EXACT_ALARM and the phone has it
+ * off); resolves when they come back. Any failure keeps the approximate time.
+ */
+export async function askForExactTiming(): Promise<void> {
+  if (Platform.OS !== "android") return;
+  try {
+    const now = await Notifications.getExactAlarmPermissionsAsync();
+    if (now.granted || !now.canAskAgain) return;
+    await Notifications.requestExactAlarmPermissionsAsync();
+  } catch (e: unknown) {
+    console.warn("reminders: exact timing stays with the phone", e);
+  }
 }
 
 /** Plan from what the stores hold now and schedule it, when the phone allows reminders. */

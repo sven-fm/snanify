@@ -1,4 +1,5 @@
 import { useKeepAwake } from "expo-keep-awake";
+import { StatusBar } from "expo-status-bar";
 import { router, useIsFocused, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
@@ -94,6 +95,8 @@ function Sitting({
 
   return (
     <View style={[styles.screen, { backgroundColor: still ? STILLNESS : k.paper }]}>
+      {/* Near black in Day too: the clock and the battery turn light with it. */}
+      <StatusBar style={still ? "light" : "auto"} />
       <View style={[styles.column, { paddingTop: insets.top + 12 }]}>
         <View style={styles.top}>
           <View style={styles.bar}>
