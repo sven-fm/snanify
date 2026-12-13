@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
@@ -6,6 +6,15 @@ import { useTokens } from "~/theme/tokens";
 /* One choice of a few, on one ruled row: square cells in an ink frame, the
    chosen one filled sindoor with white on it, as the chosen press is. Settings
    uses it where three stacked presses would push the rest off the screen. */
+
+/** iOS: one line, shrunk to fit. On Android a centred label is sized to its measured one-line
+ *  width, and Devanagari draws a hair wider and wraps its last word out of sight ("फ़ोन की"
+ *  for "फ़ोन की भाषा"). There the label spans the cell, centred, at its own size, and may
+ *  take a second line. */
+const FIT =
+  Platform.OS === "android"
+    ? ({ numberOfLines: 2, style: { alignSelf: "stretch", textAlign: "center" } } as const)
+    : ({ numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.75, style: null } as const);
 
 export function Segments<T extends string | null>({
   options,
@@ -37,7 +46,7 @@ export function Segments<T extends string | null>({
               { backgroundColor: chosen ? k.sindoor : pressed ? k.paper2 : k.paper },
             ]}
           >
-            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={[styles.text, { color: chosen ? "#ffffff" : k.ink }]}>
+            <Text {...FIT} style={[styles.text, FIT.style, { color: chosen ? "#ffffff" : k.ink }]}>
               {o.label}
             </Text>
           </Pressable>

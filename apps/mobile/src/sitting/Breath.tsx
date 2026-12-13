@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+import { touch } from "~/kit/touch";
 import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text, withLeading } from "~/kit/Text";
@@ -85,8 +86,8 @@ export function Breath({ into }: { into: number }) {
 
   // Once per second: the clock moves `into` a whole second at a time, so a re-render never ticks twice.
   useEffect(() => {
-    const touch = breathTouch(into);
-    if (touch) Haptics.impactAsync(touch).catch(() => {});
+    const tick = breathTouch(into);
+    if (tick) touch(tick);
   }, [into]);
 
   useEffect(() => {

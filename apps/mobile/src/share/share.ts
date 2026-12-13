@@ -1,3 +1,4 @@
+import { Directory, File, Paths } from "expo-file-system";
 import { Linking, Platform } from "react-native";
 import type { ShareSingleOptions } from "react-native-share";
 import { nthMorning, ordinal, type Lang } from "@/shared/app";
@@ -101,12 +102,34 @@ async function openShare(entry: PatraEntry, line: string): Promise<ShareResult> 
   return result;
 }
 
+/**
+ * Android only: the image as a file react-native-share can hand on. Its FileProvider
+ * names the cache folder and Download, and the Patras keep in the documents folder,
+ * so there the file found no URI and the sheet never opened. A copy in the cache
+ * goes instead; iOS shares any file as it is. Any failure keeps the original.
+ */
+function shareable(url: string): string {
+  if (Platform.OS !== "android" || url.startsWith(Paths.cache.uri)) return url;
+  try {
+    const from = new File(url);
+    const folder = new Directory(Paths.cache, "share");
+    folder.create({ intermediates: true, idempotent: true });
+    const to = new File(folder, from.name);
+    if (to.exists) to.delete();
+    from.copy(to);
+    return to.uri;
+  } catch (e: unknown) {
+    console.warn("share: the image stays where it is", e);
+    return url;
+  }
+}
+
 /** An image file and a line to WhatsApp where it is installed, else to the system sheet; the line alone when there is no file. */
 async function sendImage(url: string | null, line: string): Promise<ShareResult> {
   const Share = require("react-native-share").default as typeof import("react-native-share").default;
   const options = {
     message: line,
-    ...(url ? { url, type: "image/png" } : {}),
+    ...(url ? { url: shareable(url), type: "image/png" } : {}),
     failOnCancel: false,
   };
   let result: ShareResult;

@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+import { touch, touchDone } from "~/kit/touch";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { AppState } from "react-native";
 import { INITIAL, readTithi, step, type GhatId, type Lang, type SittingState } from "@/shared/app";
@@ -124,7 +125,7 @@ export function useSitting(today: SittingToday): {
     }
     // The ink has filled: the thumb feels the sankalp land, firmer than the press that began it.
     if (from === "hold" && to === "stillness") {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+      touch(Haptics.ImpactFeedbackStyle.Heavy);
     }
   }, [state.phase, left]);
 
@@ -133,7 +134,7 @@ export function useSitting(today: SittingToday): {
   // One tick for each second the thumb has held, firmer as the ink fills.
   useEffect(() => {
     if (state.phase !== "hold" || state.held <= 0 || left) return;
-    Haptics.impactAsync(holdTouch(state.held)).catch(() => {});
+    touch(holdTouch(state.held));
   }, [state.phase, state.held, left]);
 
   // The river stops with the clock and comes back with it.
@@ -184,7 +185,7 @@ export function useSitting(today: SittingToday): {
     if (made.isNew) drawEntryImage(made.entry).catch((error: unknown) => console.warn("patra: the sheet was not drawn", error));
     // A signed-in phone saves the new entry to its account; signed out, this returns at once.
     if (made.isNew) backupNow().catch((e: unknown) => console.warn("account: the backup is still on the phone", e));
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    touchDone();
   }, [state.phase, left]);
 
   const next = useCallback(() => dispatch({ type: "next" }), []);
@@ -193,7 +194,7 @@ export function useSitting(today: SittingToday): {
     if (holding.current) return;
     holding.current = true;
     setBeat();
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    touch(Haptics.ImpactFeedbackStyle.Light);
   }, []);
 
   const holdEnd = useCallback(() => {

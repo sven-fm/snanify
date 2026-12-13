@@ -1,4 +1,5 @@
 import { useKeepAwake } from "expo-keep-awake";
+import { NavigationBar } from "expo-navigation-bar";
 import { StatusBar } from "expo-status-bar";
 import { router, useIsFocused, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
@@ -97,6 +98,8 @@ function Sitting({
     <View style={[styles.screen, { backgroundColor: still ? STILLNESS : k.paper }]}>
       {/* Near black in Day too: the clock and the battery turn light with it. */}
       <StatusBar style={still ? "light" : "auto"} />
+      {/* Android's three buttons too: their bar goes dark with them. */}
+      <NavigationBar style={still ? "light" : "auto"} />
       <View style={[styles.column, { paddingTop: insets.top + 12 }]}>
         <View style={styles.top}>
           <View style={styles.bar}>

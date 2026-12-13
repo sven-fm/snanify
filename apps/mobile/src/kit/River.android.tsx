@@ -1,4 +1,4 @@
-import { Canvas, Group, Path, Rect, Skia, type SkPath } from "@shopify/react-native-skia";
+import { Canvas, PaintStyle, Picture, Skia, type SkPath } from "@shopify/react-native-skia";
 import { useEffect, useMemo, useState } from "react";
 import { StyleSheet, View, type LayoutChangeEvent } from "react-native";
 import {
@@ -8,7 +8,7 @@ import {
   useSharedValue,
   type SharedValue,
 } from "react-native-reanimated";
-import { sunPath, waveRows, type FlowBand } from "@/shared/app";
+import { STILLNESS, sunPath, waveRows, type FlowBand } from "@/shared/app";
 import { HORIZON, SUN_X, SWELL, Sun, W, r2 } from "~/kit/riverParts";
 import { useTokens } from "~/theme/tokens";
 
@@ -17,11 +17,19 @@ import { useTokens } from "~/theme/tokens";
    animation; on Android that is some forty layers composited every frame. Here
    one frame clock runs on the UI thread, every wave and dash reads its place
    from it, and the GPU draws the water in a single pass. The JS thread does
-   nothing after the first frame. The geometry, the paces and the swell are the
+   nothing after the first frame. Each frame is one worklet that records the
+   whole water as a single picture: a node per line and dash cost a value and a
+   prop update each, some seventy a frame, and missed the 120 Hz screens' 8 ms.
+   The canvas is opaque and paints its own ground, which puts it on a
+   SurfaceView: no texture copied into the window each frame.
+   The geometry, the paces and the swell are the
    same: each line slides left by one period over its own drift and round again,
    each dash shimmers 0.7 to 1 with a small sway, and the water's height follows
    the breath at the band's own amplitude. The sun stays an SVG, because it
    stands above the river's top and a canvas draws only inside its own box. */
+
+/** The river's clock steps at most this often, in ms: sixty a second, a little early. */
+const STEP_MS = 15;
 
 type Line = { path: SkPath; shift: number; drift: number; stroke: number; opacity: number };
 type Dash = { x: number; y: number; w: number; h: number; ms: number; delay: number; sway: number };
@@ -37,18 +45,6 @@ function linePath(points: string, scale: number): SkPath {
   return builder.detach();
 }
 
-function Wave({ line, clock, colour }: { line: Line; clock: SharedValue<number>; colour: string }) {
-  const transform = useDerivedValue(() => {
-    const p = (clock.value / (line.drift * 1000)) % 1;
-    return [{ translateX: -line.shift * p }];
-  });
-  return (
-    <Group transform={transform}>
-      <Path path={line.path} style="stroke" strokeWidth={line.stroke} color={colour} opacity={line.opacity} />
-    </Group>
-  );
-}
-
 /** The dash's phase, 0 to 1 and back, eased at both turns; 0 until its delay has passed. */
 function shimmer(t: number, ms: number, delay: number): number {
   "worklet";
@@ -56,19 +52,6 @@ function shimmer(t: number, ms: number, delay: number): number {
   const x = ((t - delay) / ms) % 2;
   const tri = x < 1 ? x : 2 - x;
   return 0.5 - 0.5 * Math.cos(Math.PI * tri);
-}
-
-function Glint({ dash, clock, colour, still }: { dash: Dash; clock: SharedValue<number>; colour: string; still: boolean }) {
-  const opacity = useDerivedValue(() => (still ? 1 : 0.7 + 0.3 * shimmer(clock.value, dash.ms, dash.delay)));
-  const transform = useDerivedValue(() => {
-    const p = still ? 0.5 : shimmer(clock.value, dash.ms, dash.delay);
-    return [{ translateX: still ? 0 : -dash.sway + 2 * dash.sway * p }];
-  });
-  return (
-    <Group transform={transform} opacity={opacity}>
-      <Rect x={dash.x} y={dash.y} width={dash.w} height={dash.h} color={colour} />
-    </Group>
-  );
 }
 
 export function River({
@@ -124,7 +107,10 @@ export function River({
 
   // One clock for the whole river, in ms, ticking on the UI thread while the river is on screen.
   const clock = useSharedValue(0);
+  // At most sixty steps a second. The waves drift over seconds, so 120 Hz looks the same,
+  // and on a 120 Hz screen every other frame then costs nothing: scrolling keeps the budget.
   const frame = useFrameCallback((f) => {
+    if (f.timeSinceFirstFrame - clock.value < STEP_MS) return;
     clock.value = f.timeSinceFirstFrame;
   }, false);
   useEffect(() => {
@@ -133,7 +119,51 @@ export function River({
   }, [still, width, frame]);
 
   const swell = SWELL[band ?? "usual"];
-  const breath = useDerivedValue(() => [{ scaleY: breathe ? 1 - swell + 2 * swell * breathe.value : 1 }]);
+
+  // The canvas is opaque, so it paints the ground it lies on: the stillness's near black, else the paper.
+  const ground = night ? STILLNESS : k.paper;
+
+  // Two paints, made once per colour and reused by every frame's recording.
+  const paints = useMemo(() => {
+    const wave = Skia.Paint();
+    wave.setStyle(PaintStyle.Stroke);
+    wave.setAntiAlias(true);
+    wave.setColor(Skia.Color(colour.waves));
+    const glint = Skia.Paint();
+    glint.setColor(Skia.Color(colour.path));
+    return { wave, glint, ground: Skia.Color(ground) };
+  }, [colour.waves, colour.path, ground]);
+
+  // The whole water, recorded on the UI thread each frame as one picture.
+  const picture = useDerivedValue(() => {
+    const t = clock.value;
+    const recorder = Skia.PictureRecorder();
+    const canvas = recorder.beginRecording(Skia.XYWHRect(0, 0, width, waterH));
+    canvas.drawColor(paints.ground);
+    canvas.save();
+    canvas.scale(1, breathe ? 1 - swell + 2 * swell * breathe.value : 1);
+    const wave = paints.wave;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const p = (t / (line.drift * 1000)) % 1;
+      wave.setStrokeWidth(line.stroke);
+      wave.setAlphaf(line.opacity);
+      canvas.save();
+      canvas.translate(-line.shift * p, 0);
+      canvas.drawPath(line.path, wave);
+      canvas.restore();
+    }
+    const glint = paints.glint;
+    for (let i = 0; i < dashes.length; i++) {
+      const d = dashes[i];
+      const p = still ? 0.5 : shimmer(t, d.ms, d.delay);
+      glint.setAlphaf(still ? 1 : 0.7 + 0.3 * p);
+      const dx = still ? 0 : -d.sway + 2 * d.sway * p;
+      canvas.drawRect(Skia.XYWHRect(d.x + dx, d.y, d.w, d.h), glint);
+    }
+    canvas.restore();
+    return recorder.finishRecordingAsPicture();
+  }, [lines, dashes, paints, width, waterH, swell, still, breathe]);
 
   return (
     <View
@@ -146,15 +176,8 @@ export function River({
       <Sun fill={colour.sun} />
       <View style={[styles.abs, styles.horizon, { top: HORIZON, borderTopColor: colour.horizon }]} />
       {width > 0 ? (
-        <Canvas style={[styles.abs, { left: 0, top: waterTop, width, height: waterH }]}>
-          <Group transform={breath}>
-            {lines.map((line, i) => (
-              <Wave key={i} line={line} clock={clock} colour={colour.waves} />
-            ))}
-            {dashes.map((dash, i) => (
-              <Glint key={i} dash={dash} clock={clock} colour={colour.path} still={still} />
-            ))}
-          </Group>
+        <Canvas opaque style={[styles.abs, { left: 0, top: waterTop, width, height: waterH }]}>
+          <Picture picture={picture} />
         </Canvas>
       ) : null}
     </View>

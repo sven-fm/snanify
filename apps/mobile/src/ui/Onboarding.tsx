@@ -124,7 +124,9 @@ export function Frame({
   return (
     <KeyboardAvoidingView
       style={[styles.screen, { backgroundColor: k.paper }]}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      // Both phones pad: Android 15 and later draw edge to edge and no longer shrink
+      // the window for the keyboard, which left Next under it on the names step.
+      behavior="padding"
     >
       <ScrollView
         style={typing ? styles.fill : styles.fit}

@@ -1,4 +1,5 @@
 import * as Haptics from "expo-haptics";
+import { touch } from "~/kit/touch";
 import { useEffect, type ReactNode } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
@@ -101,7 +102,7 @@ export function Press({
       onPressIn={() => {
         if (held) nudgeTo(1, SINK_DOWN);
         else move(1, SINK_DOWN);
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+        touch(Haptics.ImpactFeedbackStyle.Light);
       }}
       onPressOut={() => {
         nudgeTo(0, SINK_UP);

@@ -1,10 +1,11 @@
 import { useFonts } from "expo-font";
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, usePathname } from "expo-router";
+import { NavigationBar } from "expo-navigation-bar";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import { useCallback, useEffect, useState } from "react";
-import { StyleSheet, useColorScheme, View } from "react-native";
+import { Platform, StyleSheet, useColorScheme, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AccountProvider } from "~/account/auth";
 import { AccountPrompt } from "~/account/prompt";
@@ -73,6 +74,7 @@ function Root() {
   // Until the place, the water, the sheet and the sankalp are in, every open lands on first open.
   const ready = useProfile(setupComplete);
   const insets = useSafeAreaInsets();
+  const path = usePathname();
   // Every open plans the reminders again, so the phone always holds the nearest sixty.
   useReminderSchedule();
   // A tapped reminder lands on the Snan tab.
@@ -92,6 +94,8 @@ function Root() {
   return (
     <ThemeProvider value={theme}>
       <StatusBar style="auto" />
+      {/* Android's three buttons follow the scheme; the sitting turns them light over the stillness. */}
+      <NavigationBar style="auto" />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={ready}>
           <Stack.Screen name="(tabs)" />
@@ -114,12 +118,19 @@ function Root() {
       </Stack>
       {/* Paper behind the clock: scrolled content passes under it rather than through it. The
           sitting is a native full-screen modal and draws above this. */}
-      <View pointerEvents="none" style={[styles.shade, { height: insets.top, backgroundColor: k.paper }]} />
+      {/* On Android a full-screen modal is a screen in this stack, under the shade, so the shade
+          steps aside for the two that own the screen: in Day it laid paper over the stillness's clock. */}
+      {Platform.OS === "android" && MODALS.has(path) ? null : (
+        <View pointerEvents="none" style={[styles.shade, { height: insets.top, backgroundColor: k.paper }]} />
+      )}
       {/* The second visit offers the account once, over a tab. */}
       {ready ? <AccountPrompt /> : null}
     </ThemeProvider>
   );
 }
+
+/** The screens shown as full-screen modals: the sitting, and the screen after it. */
+const MODALS = new Set(["/sitting", "/after-snan"]);
 
 const styles = StyleSheet.create({
   shade: { position: "absolute", top: 0, left: 0, right: 0 },

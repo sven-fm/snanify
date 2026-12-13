@@ -1,6 +1,6 @@
 import { Tabs, type BottomTabBarProps } from "expo-router/js-tabs";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Platform, Pressable, StyleSheet, View } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { Text } from "~/kit/Text";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
@@ -51,6 +51,11 @@ function Icon({ name, color }: { name: TabKey; color: string }) {
   );
 }
 
+/** How far the labels sit into the bottom inset. The iPhone's home indicator is a thin line, so
+ *  they sink 10 into it; Android's three-button bar is a solid 48 dp band over the app, and
+ *  10 there cut the labels in half, so on Android they clear it. */
+const SINK = Platform.OS === "android" ? 0 : 10;
+
 function NavC({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
   const lang = useLang();
   const k = useTokens();
@@ -69,7 +74,7 @@ function NavC({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
   return (
     <View
       accessibilityRole="tablist"
-      style={[styles.bar, { paddingBottom: Math.max(insets.bottom - 10, 6), borderTopColor: k.ink2 }]}
+      style={[styles.bar, { paddingBottom: Math.max(insets.bottom - SINK, 6), borderTopColor: k.ink2 }]}
     >
       <View style={styles.row} onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))}>
         {width > 0 ? <Animated.View pointerEvents="none" style={[styles.block, { width: tab - 2 * INSET }, block]} /> : null}
