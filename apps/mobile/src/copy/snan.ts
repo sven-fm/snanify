@@ -26,6 +26,11 @@ type SnanCopy = {
   share: string;
   settings: {
     title: string;
+    /** The appearance block: its label and three choices, the first following the phone. */
+    appearance: string;
+    followPhoneScheme: string;
+    day: string;
+    night: string;
     language: string;
     followPhone: string;
     sheet: string;
@@ -55,6 +60,10 @@ export const SNAN = {
     share: "Share now",
     settings: {
       title: "Settings",
+      appearance: "Appearance",
+      followPhoneScheme: "Follow the phone",
+      day: "Day",
+      night: "Night",
       language: "Language",
       followPhone: "Follow the phone",
       sheet: "Your sheet",
@@ -82,6 +91,10 @@ export const SNAN = {
     share: "अभी साझा कीजिए",
     settings: {
       title: "सेटिंग्स",
+      appearance: "दिखावट",
+      followPhoneScheme: "फ़ोन के अनुसार",
+      day: "दिन",
+      night: "रात",
       language: "भाषा",
       followPhone: "फ़ोन की भाषा",
       sheet: "आपका पत्र",

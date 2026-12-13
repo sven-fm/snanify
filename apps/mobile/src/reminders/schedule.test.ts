@@ -19,6 +19,7 @@ const reminders: Reminder[] = Array.from({ length: 70 }, (_, i) => ({
   id: `daily-${i}`,
   at: new Date(Date.UTC(2026, 10, 1 + i, 10)),
   kind: "daily",
+  when: "morning",
   title: "Brahma muhurat begins",
   body: "Your Ganga snan. Three minutes, from home.",
 }));

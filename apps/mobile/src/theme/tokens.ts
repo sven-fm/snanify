@@ -36,7 +36,7 @@ export function tokens(scheme: Scheme): Tokens {
 const LIGHT = tokens("light");
 const DARK = tokens("dark");
 
-/** The tokens for the phone's own scheme. */
+/** The tokens for the app's scheme: the phone's own, or day or night as chosen in Settings. */
 export function useTokens(): Tokens {
   return useColorScheme() === "dark" ? DARK : LIGHT;
 }

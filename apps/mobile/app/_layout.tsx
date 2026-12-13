@@ -14,6 +14,7 @@ import { useReminderTaps } from "~/reminders/opened";
 import { useReminderSchedule } from "~/reminders/schedule";
 import { useHydrated } from "~/store/hydrated";
 import { setupComplete, useProfile } from "~/store/profile";
+import { followThemeChoice } from "~/theme/appearance";
 import { FONT_FILES } from "~/theme/fonts";
 import { useTrackLifecycle } from "~/track/lifecycle";
 import { useTokens } from "~/theme/tokens";
@@ -22,6 +23,9 @@ export { ErrorBoundary } from "expo-router";
 
 // The splash holds until the two fonts are in, so nothing draws in a fallback face.
 SplashScreen.preventAutoHideAsync();
+// Day or night, as the person chose it, lands as the settings are read: the first screen
+// waits for that same read, so it draws in the chosen scheme.
+followThemeChoice();
 
 export default function RootLayout() {
   const [fontsLoaded, error] = useFonts(FONT_FILES);
@@ -99,6 +103,7 @@ function Root() {
           <Stack.Screen name="settings" />
           <Stack.Screen name="delete-account" />
           <Stack.Screen name="upcoming" />
+          <Stack.Screen name="panchang" />
           <Stack.Screen name="river/[slug]" />
           <Stack.Screen name="patra/[day]" />
           <Stack.Screen name="edit" />

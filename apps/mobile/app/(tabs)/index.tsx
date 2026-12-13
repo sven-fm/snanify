@@ -28,6 +28,7 @@ import { useProfile } from "~/store/profile";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 import { NextCard } from "~/ui/NextCard";
+import { TodayCard } from "~/panchang/TodayCard";
 import { QuietLink } from "~/ui/Onboarding";
 
 /* The Snan tab: the morning's ready screen. The river and its state, the next
@@ -106,6 +107,10 @@ export default function SnanScreen() {
           <Text style={[styles.small, hi && styles.deva, { color: k.ink2, marginTop: 8 }]}>{words.figure}</Text>
         </Arrive>
 
+        <Arrive index={2}>
+          <TodayCard place={place} timeZone={zone} now={now} />
+        </Arrive>
+
         {today ? (
           <Arrive index={2}>
             <Pressable
@@ -179,7 +184,8 @@ const styles = StyleSheet.create({
   morning: { fontFamily: FONTS.displayBold, fontSize: 20, lineHeight: 25 },
   morningDeva: { lineHeight: 31 },
   chevron: { fontFamily: FONTS.textHeavy, fontSize: 20, lineHeight: 24, paddingHorizontal: 4 },
-  spacer: { flexGrow: 1, minHeight: 24 },
+  // 12, not 24: the panchang card above takes the room, and the Begin press stays above the fold at 390 x 844.
+  spacer: { flexGrow: 1, minHeight: 12 },
   press: { marginRight: 6, marginBottom: 6 },
   foot: { height: FOOT },
 });

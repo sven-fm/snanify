@@ -1,6 +1,7 @@
-import { cityDay, getGhat, type City, type GhatId, type Lang, type Occasion } from "@/shared/app";
+import { cityDay, getGhat, readTithi, type City, type GhatId, type Lang, type Occasion } from "@/shared/app";
 import { datedOccasions, type DatedOccasion } from "~/reminders/dates";
 import { fill, REMINDERS } from "~/copy/reminders";
+import { tithiNames } from "~/sitting/tithi";
 import { localDay } from "~/store/day";
 import type { ReminderSettings } from "~/store/settings";
 
@@ -11,16 +12,34 @@ import type { ReminderSettings } from "~/store/settings";
    the site's own resolver (src/lib/occasions.ts), computed at the person's
    water and checked against Drik Panchang.
 
-   ONE A DAY. An occasion replaces that day's daily reminder. When two
+   ONE A MORNING. An occasion replaces that day's daily reminder. When two
    occasions share a day, the person's river comes first, then the great
-   festivals, then the moon, then Ekadashi.
+   festivals, then the moon, then Ekadashi. The daily reminder names the day's
+   tithi with its paksha, read at that day's sunrise over the person's place
+   (the udaya tithi, which names the whole civil day).
 
-   AT MOST SIXTY. iOS keeps 64 pending local notifications; the nearest sixty
-   are scheduled and the plan is made again on every open. */
+   ONE AN EVENING. At 19:30 on the person's clock, the evening before an
+   occasion morning, one reminder names tomorrow's day and its Brahma muhurat.
+   It is the same occasion the morning names, so two occasions on one day
+   still make one evening. An evening already past is dropped.
+
+   AT MOST SIXTY. iOS keeps 64 pending local notifications, and the plan is
+   made again on every open. The budget is spent in this order: first the
+   mornings (daily and occasion), nearest first, up to sixty; then the
+   evenings, nearest first, in whatever room the mornings leave. A tight
+   budget therefore drops evenings before it drops a single morning. */
 
 export type ReminderKind = "daily" | "river" | "moon" | "ekadashi" | "festival";
 
-export type Reminder = { id: string; at: Date; kind: ReminderKind; title: string; body: string };
+export type Reminder = {
+  id: string;
+  at: Date;
+  kind: ReminderKind;
+  /** A morning reminder, or the evening before an occasion. */
+  when: "morning" | "evening";
+  title: string;
+  body: string;
+};
 
 export type Place = { lat: number; lon: number };
 
@@ -36,6 +55,15 @@ export type PlanInput = {
 
 export const MAX_REMINDERS = 60;
 const DEFAULT_DAYS = 30;
+/** The evening-before reminder, on the person's own clock. */
+export const EVENING = { hour: 19, minute: 30 };
+
+const LOCALE: Record<Lang, string> = { en: "en-IN", hi: "hi-IN" };
+
+/** "05:41" on the person's clock. */
+export function sayTime(at: Date, zone: string, lang: Lang): string {
+  return new Intl.DateTimeFormat(LOCALE[lang], { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
+}
 
 /* --- the person's clock -------------------------------------------------- */
 
@@ -75,8 +103,8 @@ export function addDays(day: string, n: number): string {
   return new Date(Date.UTC(y, m - 1, d + n, 12)).toISOString().slice(0, 10);
 }
 
-/** The person's Brahma muhurat on a local day, from the shared `cityDay` at their own coordinates. */
-export function brahmaOn(place: Place, zone: string, day: string): { start: Date; end: Date } | null {
+/** The person's sunrise and Brahma muhurat on a local day, from the shared `cityDay` at their own coordinates. */
+function skyOn(place: Place, zone: string, day: string): { sunrise: Date; brahma: { start: Date; end: Date } } | null {
   const here: City = {
     slug: "here",
     name: { en: "", hi: "" },
@@ -87,7 +115,17 @@ export function brahmaOn(place: Place, zone: string, day: string): { start: Date
     lon: place.lon,
   };
   const d = cityDay(here, atLocal(day, 12, 0, zone));
-  return d && d.date === day ? d.brahma : null;
+  return d && d.date === day ? { sunrise: d.sunrise, brahma: d.brahma } : null;
+}
+
+/** The person's Brahma muhurat on a local day, from the shared `cityDay` at their own coordinates. */
+export function brahmaOn(place: Place, zone: string, day: string): { start: Date; end: Date } | null {
+  return skyOn(place, zone, day)?.brahma ?? null;
+}
+
+/** The tithi with its paksha that names a local day: the one at its sunrise, or at `fallback` where the sun does not rise. */
+export function tithiOf(sunrise: Date | null, fallback: Date, lang: Lang): string {
+  return tithiNames(readTithi(sunrise ?? fallback))[lang];
 }
 
 /* --- the occasions ------------------------------------------------------- */
@@ -152,21 +190,36 @@ export function planReminders(input: PlanInput): Reminder[] {
   const river = getGhat(water)?.river[lang] ?? "";
   const occasions = occasionDays(water, now, days, settings);
   const today = localDay(now, timeZone);
-  const out: Reminder[] = [];
+  const mornings: Reminder[] = [];
+  const evenings: Reminder[] = [];
 
   for (let i = 0; i < days; i += 1) {
     const day = addDays(today, i);
-    const brahma = brahmaOn(place, timeZone, day);
+    const sky = skyOn(place, timeZone, day);
+    const brahma = sky?.brahma ?? null;
     const occasion = occasions.get(day);
     if (occasion && brahma) {
       const span = occasion.resolved.kind === "span";
-      out.push({
+      const name = occasion.occasion.name[lang];
+      mornings.push({
         id: `${occasion.kind}-${day}`,
         at: brahma.start,
         kind: occasion.kind,
-        title: fill(span ? copy.spanTitle : copy.dayTitle, { occasion: occasion.occasion.name[lang] }),
+        when: "morning",
+        title: fill(span ? copy.spanTitle : copy.dayTitle, { occasion: name }),
         body: fill(copy.occasionBody, { river }),
       });
+      // The evening before, on the person's clock; the first day of the plan has its evening behind it.
+      if (i > 0) {
+        evenings.push({
+          id: `evening-${occasion.kind}-${day}`,
+          at: atLocal(addDays(day, -1), EVENING.hour, EVENING.minute, timeZone),
+          kind: occasion.kind,
+          when: "evening",
+          title: fill(span ? copy.eveningSpanTitle : copy.eveningTitle, { occasion: name }),
+          body: fill(copy.eveningBody, { time: sayTime(brahma.start, timeZone, lang), river }),
+        });
+      }
       continue;
     }
     if (!settings.daily) continue;
@@ -174,19 +227,22 @@ export function planReminders(input: PlanInput): Reminder[] {
     /* Where the sun does not rise, there is no Brahma muhurat to name; that day has no daily reminder. */
     const at = fixed ? atLocal(day, fixed.hour, fixed.minute, timeZone) : brahma?.start;
     if (!at) continue;
-    out.push({
+    mornings.push({
       id: `daily-${day}`,
       at,
       kind: "daily",
+      when: "morning",
       title: fixed ? copy.fixedTitle : copy.brahmaTitle,
-      body: fill(copy.dailyBody, { river }),
+      body: fill(copy.dailyBody, { tithi: tithiOf(sky?.sunrise ?? null, at, lang), river }),
     });
   }
 
-  return out
-    .filter((r) => r.at.getTime() > now.getTime())
-    .sort((a, b) => a.at.getTime() - b.at.getTime())
-    .slice(0, MAX_REMINDERS);
+  const future = (rs: Reminder[]) => rs.filter((r) => r.at.getTime() > now.getTime()).sort((a, b) => a.at.getTime() - b.at.getTime());
+  /* The budget: mornings first, then evenings in the room left. */
+  const kept = future(mornings).slice(0, MAX_REMINDERS);
+  const room = MAX_REMINDERS - kept.length;
+  const extra = room > 0 ? future(evenings).slice(0, room) : [];
+  return [...kept, ...extra].sort((a, b) => a.at.getTime() - b.at.getTime());
 }
 
 /** The occasion this water keeps on the person's local today, in both editions, or null. */

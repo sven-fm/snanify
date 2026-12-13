@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getGhat, zonePlace } from "@/shared/app";
 import { fill } from "~/copy/reminders";
 import { MUHURAT } from "~/copy/muhurat";
+import { PANCHANG } from "~/copy/panchang";
 import { TABS } from "~/i18n/copy";
 import { t, useLang } from "~/i18n/lang";
 import { Arrive } from "~/kit/Arrive";
@@ -119,6 +120,7 @@ export default function MuhuratScreen() {
       <ScrollView contentContainerStyle={[styles.column, { paddingTop: insets.top + 24, paddingBottom: 24 }]}>
         <Capitals size={36}>{t(TABS, lang).muhurat}</Capitals>
         <Text style={[styles.intro, hi && styles.subDeva, { color: k.ink2 }]}>{fill(copy.intro, { city: zonePlace(zone) })}</Text>
+        <Link label={PANCHANG[lang].link} onPress={() => router.push("/panchang")} />
 
         {occasion ? (
           <Arrive index={0}>

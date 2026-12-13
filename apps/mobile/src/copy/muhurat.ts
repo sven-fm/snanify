@@ -2,7 +2,8 @@ import type { Lang } from "@/shared/app";
 
 /* The Muhurat tab and its list of coming days. `{city}` is the person's place,
    `{time}` a time on their clock, `{day}` a date, `{from}` and `{to}` the two
-   ends of a window. Five switches decide every reminder the app sends. */
+   ends of a window. Five switches decide every reminder the app sends: each
+   morning, and the evening before a day the person keeps. */
 
 type MuhuratCopy = {
   intro: string;
@@ -40,7 +41,7 @@ type MuhuratCopy = {
 
 export const MUHURAT = {
   en: {
-    intro: "We remind you. {city} times, IST beside them.",
+    intro: "We remind you in the morning, and the evening before a day you keep. {city} times, IST beside them.",
     remind: "Remind me",
     daily: {
       title: "Every morning",
@@ -70,7 +71,7 @@ export const MUHURAT = {
     },
   },
   hi: {
-    intro: "हम याद दिलाते हैं। समय {city} के, साथ में IST।",
+    intro: "हम सुबह याद दिलाते हैं, और आपके चुने पर्व से एक शाम पहले भी। समय {city} के, साथ में IST।",
     remind: "मुझे याद दिलाइए",
     daily: {
       title: "हर सुबह",

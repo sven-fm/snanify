@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { GhatId, Lang } from "@/shared/app";
 import { fill, REMINDERS } from "~/copy/reminders";
 import { datedOccasions } from "~/reminders/dates";
-import { brahmaOn, byWeight, listsWater } from "~/reminders/plan";
+import { brahmaOn, byWeight, listsWater, sayTime } from "~/reminders/plan";
 import { localDay } from "~/store/day";
 
 /** The next occasion for a water, as the Snan tab's card and the Muhurat card show it. */
@@ -25,10 +25,8 @@ export function sayDay(day: string, lang: Lang): string {
   );
 }
 
-/** "05:41" on the person's clock. */
-export function sayTime(at: Date, zone: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
-}
+/** "05:41" on the person's clock. It lives with the plan, which names times in its reminders. */
+export { sayTime };
 
 /**
  * The next day this water keeps, from today on, with the person's Brahma

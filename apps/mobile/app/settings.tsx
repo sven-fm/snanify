@@ -8,11 +8,11 @@ import { SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";
 import { Press } from "~/kit/Press";
-import { useSettings } from "~/store/settings";
+import { useSettings, type ThemeChoice } from "~/store/settings";
 import { useTokens } from "~/theme/tokens";
 import { Label, QuietLink } from "~/ui/Onboarding";
 
-/* Settings, from the gear on the Snan tab: the language, the sheet, the
+/* Settings, from the gear on the Snan tab: day or night, the language, the sheet, the
    reminders, the account while someone is signed in, and the privacy page. */
 
 const PRIVACY: Record<Lang, string> = {
@@ -27,6 +27,14 @@ export default function SettingsScreen() {
   const copy = SNAN[lang].settings;
   const chosen = useSettings((s) => s.lang);
   const setLang = useSettings((s) => s.setLang);
+  const theme = useSettings((s) => s.theme);
+  const setTheme = useSettings((s) => s.setTheme);
+
+  const themes: { value: ThemeChoice; label: string }[] = [
+    { value: null, label: copy.followPhoneScheme },
+    { value: "light", label: copy.day },
+    { value: "dark", label: copy.night },
+  ];
 
   const options: { value: Lang | null; label: string }[] = [
     { value: null, label: copy.followPhone },
@@ -41,6 +49,19 @@ export default function SettingsScreen() {
     >
       <QuietLink label={`‹ ${copy.back}`} onPress={() => router.back()} />
       <Capitals size={32}>{copy.title}</Capitals>
+
+      <Label>{copy.appearance}</Label>
+      <View style={styles.choices}>
+        {themes.map((o) => (
+          <Press
+            key={String(o.value)}
+            variant="choice"
+            chosen={theme === o.value}
+            label={o.label}
+            onPress={() => setTheme(o.value)}
+          />
+        ))}
+      </View>
 
       <Label>{copy.language}</Label>
       <View style={styles.choices}>

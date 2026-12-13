@@ -2,8 +2,9 @@ import type { Lang } from "@/shared/app";
 
 /* The reminders: what each local notification says, the next-occasion card's
    window line, and the screen after the first snan. `{river}` is the person's
-   water, `{occasion}` the occasion's own name, `{time}` a time on the
-   person's clock, `{from}` and `{to}` the two ends of a window. A reminder
+   water, `{occasion}` the occasion's own name, `{tithi}` the day's tithi with
+   its paksha, `{time}` a time on the person's clock, `{from}` and `{to}` the
+   two ends of a window. Every notification line fits a lock screen. A reminder
    names the hour and the day; it promises nothing and reports nothing done. */
 
 type RemindersCopy = {
@@ -14,12 +15,19 @@ type RemindersCopy = {
     brahmaTitle: string;
     /** The daily reminder at a time the person picked. */
     fixedTitle: string;
+    /** The daily body, with that day's tithi. */
     dailyBody: string;
     /** An occasion that is one day. */
     dayTitle: string;
     /** The first day of an occasion that runs for days. */
     spanTitle: string;
     occasionBody: string;
+    /** The evening before an occasion that is one day. */
+    eveningTitle: string;
+    /** The evening before the first day of an occasion that runs for days. */
+    eveningSpanTitle: string;
+    /** Tomorrow's Brahma muhurat on the person's clock. */
+    eveningBody: string;
   };
   /** The next-occasion card's window, "Brahma muhurat 05:41 to 06:27". */
   window: string;
@@ -55,10 +63,13 @@ export const REMINDERS = {
     notify: {
       brahmaTitle: "Brahma muhurat begins",
       fixedTitle: "Your snan",
-      dailyBody: "Your {river} snan. Three minutes, from home.",
+      dailyBody: "{tithi}. Your {river} snan, three minutes from home.",
       dayTitle: "{occasion} today",
       spanTitle: "{occasion} begins today",
       occasionBody: "Brahma muhurat begins. Your {river} snan, three minutes from home.",
+      eveningTitle: "Tomorrow: {occasion}",
+      eveningSpanTitle: "{occasion} begins tomorrow",
+      eveningBody: "Brahma muhurat begins at {time}. Your {river} snan, three minutes from home.",
     },
     window: "Brahma muhurat {from} to {to}",
     afterSnan: {
@@ -87,10 +98,13 @@ export const REMINDERS = {
     notify: {
       brahmaTitle: "ब्रह्म मुहूर्त शुरू हुआ",
       fixedTitle: "आपका स्नान",
-      dailyBody: "आपका {river} स्नान। तीन मिनट, घर से।",
+      dailyBody: "{tithi}। आपका {river} स्नान, घर से तीन मिनट।",
       dayTitle: "आज {occasion}",
       spanTitle: "{occasion} आज से",
       occasionBody: "ब्रह्म मुहूर्त शुरू हुआ। आपका {river} स्नान, घर से तीन मिनट।",
+      eveningTitle: "कल {occasion}",
+      eveningSpanTitle: "{occasion} कल से",
+      eveningBody: "कल ब्रह्म मुहूर्त {time} पर। आपका {river} स्नान, घर से तीन मिनट।",
     },
     window: "ब्रह्म मुहूर्त {from} से {to}",
     afterSnan: {
