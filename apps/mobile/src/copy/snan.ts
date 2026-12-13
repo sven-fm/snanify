@@ -22,6 +22,8 @@ type SnanCopy = {
     inARow: string;
     /** Before today's snan while the run is live: `{nth}` is the ordinal today makes (English a figure, Hindi a word to ten). */
     todayMakes: string;
+    /** Once today is done: `{nth}` is the ordinal tomorrow makes. */
+    tomorrowMakes: string;
     /** Once today is done, within three mornings of a named count: `{nth}` the count's ordinal, `{left}` the mornings to it. */
     nextCount: string;
     nextCountOne: string;
@@ -67,6 +69,7 @@ export const SNAN = {
       shareAgain: "Share again",
       inARow: "{n} mornings in a row.",
       todayMakes: "Today makes {nth}.",
+      tomorrowMakes: "Tomorrow makes {nth}.",
       nextCount: "Your {nth} morning is {left} mornings away.",
       nextCountOne: "Your {nth} morning comes next.",
       week: "Patras on {n} of the last seven days",
@@ -104,6 +107,7 @@ export const SNAN = {
       shareAgain: "फिर से साझा कीजिए",
       inARow: "लगातार {n} सुबह।",
       todayMakes: "आज {nth} होगी।",
+      tomorrowMakes: "कल {nth} होगी।",
       nextCount: "आपकी {nth} सुबह अब {left} सुबह दूर है।",
       nextCountOne: "आपकी {nth} सुबह अगली है।",
       week: "पिछले सात दिनों में {n} दिन पत्र",
@@ -162,6 +166,11 @@ export function inARowLine(run: number, lang: Lang): string {
 /** "Today makes 7." / "आज सातवीं होगी।" English counts with the figure; Hindi with the ordinal word, as the seal does. */
 export function todayMakesLine(n: number, lang: Lang): string {
   return SNAN[lang].tab.todayMakes.replace("{nth}", lang === "hi" ? nthMorning(n, "hi") : String(n));
+}
+
+/** "Tomorrow makes 8." / "कल आठवीं होगी।" The line that stands once today is done. */
+export function tomorrowMakesLine(n: number, lang: Lang): string {
+  return SNAN[lang].tab.tomorrowMakes.replace("{nth}", lang === "hi" ? nthMorning(n, "hi") : String(n));
 }
 
 /** "Your 11th morning is 2 mornings away." or, one morning out, "Your 11th morning comes next." */

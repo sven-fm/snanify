@@ -672,7 +672,17 @@ it), `Steps`, `LangSwitch`, `HeaderCta`, `FestivalNow`, `PastHero`, and `Referen
 
 `apps/mobile`, the free iOS and Android app, is this design system made native
 (`docs/superpowers/specs/2026-10-28-free-apps-design.md`). It follows the phone's own scheme,
-day or night.
+day or night, until the person picks one in Settings (Appearance: follow the phone, day,
+night; `src/theme/appearance.ts` hands the choice to `Appearance.setColorScheme`).
+
+**What 1.1.0 added.** The Snan tab's one press is pinned above the river, with the content
+scrolling over it. `panchang/TodayCard` (the tithi in Eczar, the moon drawn flat from its lit
+fraction) opens `/panchang`: ruled rows, a seven-day stepper of 44pt squares with the chosen
+day on marigold, and a pinned share press. `patras/Week` is seven 22pt squares (a morning
+sat is sindoor, today wears an ink outline) and `patras/Month` the same squares as a month.
+The panchang image (`panchang/card/`, 1080 x 1350) is the day paper always, drawn through
+the Patra's own painter. The sitting has two sounds from `scripts/bell.mjs`: the bell at the
+start, the sankalp and the mark, a softer tone around the stillness; the silent switch wins.
 
 **Colour.** `apps/mobile/src/theme/tokens.ts` builds both schemes from `PALETTE`,
 `GAUGE_FILLS` and `NIGHT_RIVER`, imported from `src/lib/palette.ts` through

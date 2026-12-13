@@ -162,6 +162,9 @@ export default function SnanScreen() {
         </Arrive>
       </ScrollView>
 
+      {/* A rule where the scroll ends, so what passes under the press reads as a page going on. */}
+      <View style={[styles.edge, { backgroundColor: k.rule }]} />
+
       {/* The one press, pinned on the river's horizon so it never leaves the screen. */}
       <Arrive index={3} style={styles.pin}>
         <View style={styles.press}>
@@ -200,6 +203,7 @@ const styles = StyleSheet.create({
   chevron: { fontFamily: FONTS.textHeavy, fontSize: 20, lineHeight: 24, paddingHorizontal: 4 },
   // The pinned block: the column's width, 12 over the press; under its walls, room for the sun over the horizon.
   pin: { width: "100%", maxWidth: 448, alignSelf: "center", paddingHorizontal: 16, paddingTop: 12, paddingBottom: 26 },
+  edge: { height: 1.5, marginHorizontal: 16 },
   press: { marginRight: 6, marginBottom: 6 },
   foot: { height: FOOT },
 });

@@ -162,6 +162,22 @@ In English and Hindi.
 Snanify is here. Your Ganga snan, from home: three minutes with the river, your sankalp, and a Sankalp Patra for the family.
 ```
 
+### What's New, version 1.1.0
+
+```
+Today's panchang, on your first screen: tithi, nakshatra, sunrise, the moon and Brahma muhurat for your own city, with the next seven days.
+
+Send the day's panchang to the family in one press.
+
+Your mornings in a row, your week and your month at a glance.
+
+A temple bell opens your snan, seals your sankalp and closes the three minutes.
+
+Reminders name the day's tithi, and arrive the evening before a day you keep.
+
+Day or night: choose in Settings.
+```
+
 ---
 
 ## Hindi (`hi`)
@@ -232,6 +248,22 @@ long line:
 Snanify मुफ़्त है: न साइन-अप, न विज्ञापन। ऐप खोलने के कुछ ही मिनट बाद आपका पहला स्नान शुरू होता है। आपके नाम, आपका संकल्प और आपकी तस्वीर आपके फ़ोन में रहते हैं। नए फ़ोन पर अपनी सुबहें चाहिए, तो Apple या Google से साइन इन कीजिए।
 
 हिंदी और अंग्रेज़ी में।
+```
+
+### What's New, version 1.1.0
+
+```
+आज का पंचांग, पहली स्क्रीन पर: तिथि, नक्षत्र, सूर्योदय, चंद्रमा और ब्रह्म मुहूर्त, आपके अपने शहर के लिए, अगले सात दिनों के साथ।
+
+दिन का पंचांग एक बार दबाकर परिवार को भेजिए।
+
+लगातार कितनी सुबह, आपका सप्ताह और आपका महीना, एक नज़र में।
+
+मंदिर की घंटी आपके स्नान का आरंभ करती है, संकल्प पर बजती है और तीन मिनट पूरे करती है।
+
+रिमाइंडर दिन की तिथि बताते हैं, और आपके चुने पर्व से एक शाम पहले भी आते हैं।
+
+दिन या रात: सेटिंग्स में चुनिए।
 ```
 
 ### What's New, version 1.0

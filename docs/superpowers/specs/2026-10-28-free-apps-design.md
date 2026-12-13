@@ -182,4 +182,9 @@ Building and testing in the simulators does not wait for them.
   owner holds the audience data: first open, location set, setup done, snan started, snan done,
   share pressed, second session, reminder permission granted, account made, and smart-link clicks
   by referral tag on the server. A hosted analytics tool alongside is the builder's call.
+- **Version 1.1.0 (13 December 2026):** the day's panchang on the phone and as a second daily
+  share, the mornings in a row, the bell, reminders that name the day and arrive the evening
+  before, and day or night by choice in Settings. The plan is
+  `docs/superpowers/plans/2026-12-13-app-daily-return.md`. The Muhurat tab stays settings;
+  the panchang is its own screen.
 - **Identifiers:** `com.snanify.app` on both stores, display name "Snanify".

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { PATRAS } from "~/copy/patras";
-import { inARowLine, SNAN, todayMakesLine } from "~/copy/snan";
+import { inARowLine, SNAN, todayMakesLine, tomorrowMakesLine } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Text } from "~/kit/Text";
 import { weekday, type Chain } from "~/patras/chain";
@@ -12,7 +12,8 @@ import { useTokens } from "~/theme/tokens";
    sindoor; today stands outlined in ink until its snan is done; the other days
    are paper with an ink rule. Beside them one or two short lines: the run from
    two mornings ("6 mornings in a row."), and before today's snan, while the run
-   is live, what today makes ("Today makes 7."). 22pt squares and a 14pt initial
+   is live, what today makes ("Today makes 7."); once today is done, what
+   tomorrow makes ("Tomorrow makes 8."). 22pt squares and a 14pt initial
    (17pt in Hindi) under them: 39pt, 42pt in Hindi; the two lines run to 40pt
    (48pt in Hindi), so the strip stands 44 to 48pt tall. Seven squares at 22
    with 4 between take 178pt; the lines keep the other 168 of the 358 column. */
@@ -28,6 +29,7 @@ export function Week({ chain }: { chain: Chain }) {
   const lines: string[] = [];
   if (chain.run >= 2) lines.push(inARowLine(chain.run, lang));
   if (!chain.todayDone && chain.run >= 1) lines.push(todayMakesLine(chain.run + 1, lang));
+  if (chain.todayDone) lines.push(tomorrowMakesLine(chain.run + 1, lang));
   const done = chain.week.filter((d) => d.done).length;
 
   return (

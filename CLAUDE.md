@@ -150,10 +150,13 @@ app's smart link: `/a`. Folded routes (`/ethics`,
 ## The apps
 
 `apps/mobile` is the free Snanify app for iOS and Android: Expo and Expo Router, bundle id
-and package `com.snanify.app`. The snan, the Sankalp Patra and the muhurat reminders run on
-the phone, with no account and no payment; the mark ends on "Share now", which sends the
-Patra to WhatsApp with a link to `https://www.snanify.com/a`. The spec is
-`docs/superpowers/specs/2026-10-28-free-apps-design.md`. The two rules and every voice rule
+and package `com.snanify.app`. The snan, the Sankalp Patra, the day's panchang and the
+muhurat reminders run on the phone, with no account and no payment; the mark ends on "Share
+now", which sends the Patra to WhatsApp with a link to `https://www.snanify.com/a`, and the
+Panchang screen sends the day's panchang the same way. The spec is
+`docs/superpowers/specs/2026-10-28-free-apps-design.md`; version 1.1.0 (the panchang, the
+mornings in a row, the bell, day and night by choice) is
+`docs/superpowers/plans/2026-12-13-app-daily-return.md`. The two rules and every voice rule
 above hold for every string in the app.
 
 **The shared boundary.** The app imports the website's code through one file,

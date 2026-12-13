@@ -8,13 +8,13 @@ import { SITTING_SOUND } from "~/copy/sitting-sound";
 import { SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";
-import { Press } from "~/kit/Press";
 import { Text } from "~/kit/Text";
 import { Toggle } from "~/kit/Toggle";
 import { useSettings, type ThemeChoice } from "~/store/settings";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 import { Label, QuietLink } from "~/ui/Onboarding";
+import { Segments } from "~/ui/Segments";
 
 /* Settings, from the gear on the Snan tab: day or night, the language, the bell, the sheet, the
    reminders, the account while someone is signed in, and the privacy page. */
@@ -58,30 +58,10 @@ export default function SettingsScreen() {
       <Capitals size={32}>{copy.title}</Capitals>
 
       <Label>{copy.appearance}</Label>
-      <View style={styles.choices}>
-        {themes.map((o) => (
-          <Press
-            key={String(o.value)}
-            variant="choice"
-            chosen={theme === o.value}
-            label={o.label}
-            onPress={() => setTheme(o.value)}
-          />
-        ))}
-      </View>
+      <Segments label={copy.appearance} options={themes} value={theme} onChange={setTheme} />
 
       <Label>{copy.language}</Label>
-      <View style={styles.choices}>
-        {options.map((o) => (
-          <Press
-            key={o.label}
-            variant="choice"
-            chosen={chosen === o.value}
-            label={o.label}
-            onPress={() => setLang(o.value)}
-          />
-        ))}
-      </View>
+      <Segments label={copy.language} options={options} value={chosen} onChange={setLang} />
 
       <Label>{soundCopy.title}</Label>
       <View style={[styles.row, { borderColor: k.rule }]}>
@@ -105,7 +85,6 @@ export default function SettingsScreen() {
 
 const styles = StyleSheet.create({
   column: { paddingHorizontal: 16, gap: 10, width: "100%", maxWidth: 448, alignSelf: "center" },
-  choices: { gap: 12, marginRight: 3 },
   row: {
     flexDirection: "row",
     alignItems: "center",
