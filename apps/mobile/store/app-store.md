@@ -173,6 +173,8 @@ Your mornings in a row, your week and your month at a glance.
 
 A temple bell opens your snan, seals your sankalp and closes the three minutes.
 
+Running water plays under your snan, and your thumb feels every second of the sankalp.
+
 Reminders name the day's tithi, and arrive the evening before a day you keep.
 
 Day or night: choose in Settings.
@@ -260,6 +262,8 @@ Snanify मुफ़्त है: न साइन-अप, न विज्ञ�
 लगातार कितनी सुबह, आपका सप्ताह और आपका महीना, एक नज़र में।
 
 मंदिर की घंटी आपके स्नान का आरंभ करती है, संकल्प पर बजती है और तीन मिनट पूरे करती है।
+
+स्नान के साथ बहते जल की ध्वनि चलती है, और संकल्प का हर सेकंड आपके अंगूठे को महसूस होता है।
 
 रिमाइंडर दिन की तिथि बताते हैं, और आपके चुने पर्व से एक शाम पहले भी आते हैं।
 

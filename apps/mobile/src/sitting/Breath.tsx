@@ -21,13 +21,28 @@ import { useTokens } from "~/theme/tokens";
    Out in teal, and under them the seconds of that half, 4..1 in and 6..1 out,
    each number fading away across its second (`count`). The river's swell
    (`breathe`) reads the same clock: rises over BREATH.in, falls over BREATH.out.
-   The hand feels each turn: a light tick as each rise and each fall begins. */
+   The hand feels the shape of it (`breathTouch`): a tick on each second of the
+   rise, soft and then lighter, a firmer one at the top as the fall begins, and
+   two fading ticks down the fall, so the breath can be kept with closed eyes. */
 
 const CYCLE = BREATH.in + BREATH.out;
 /** True on the second a rise or a fall begins. */
 export function isTurn(into: number): boolean {
   const at = ((into % CYCLE) + CYCLE) % CYCLE;
   return at === 0 || at === BREATH.in;
+}
+
+/**
+ * What the hand feels on the second `into`: the rise ticks every second and
+ * firms, the top is the firmest, the fall ticks every other second and fades.
+ */
+export function breathTouch(into: number): Haptics.ImpactFeedbackStyle | null {
+  const at = ((into % CYCLE) + CYCLE) % CYCLE;
+  if (at < BREATH.in) return at < BREATH.in / 2 ? Haptics.ImpactFeedbackStyle.Soft : Haptics.ImpactFeedbackStyle.Light;
+  const down = at - BREATH.in;
+  if (down === 0) return Haptics.ImpactFeedbackStyle.Medium;
+  if (down % 2 !== 0) return null;
+  return down < BREATH.out / 2 + 1 ? Haptics.ImpactFeedbackStyle.Light : Haptics.ImpactFeedbackStyle.Soft;
 }
 
 const SETTLE = { duration: 240, easing: Easing.bezier(0.2, 0.8, 0.3, 1) };
@@ -68,9 +83,10 @@ export function Breath({ into }: { into: number }) {
   const inOpacity = useSharedValue(rising ? 1 : 0);
   const count = useSharedValue(1);
 
-  // Once per turn: the clock moves `into` a whole second at a time, so a re-render never ticks twice.
+  // Once per second: the clock moves `into` a whole second at a time, so a re-render never ticks twice.
   useEffect(() => {
-    if (isTurn(into)) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    const touch = breathTouch(into);
+    if (touch) Haptics.impactAsync(touch).catch(() => {});
   }, [into]);
 
   useEffect(() => {

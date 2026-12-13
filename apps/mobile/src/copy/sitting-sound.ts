@@ -1,6 +1,6 @@
 import type { Lang } from "@/shared/app";
 
-/* The Sound switch in Settings: the bell that marks the sitting's moments. */
+/* The Sound switch in Settings: the river under the sitting and the bell that marks its moments. */
 
 type SittingSoundCopy = {
   /** The switch's name, and its label for a screen reader. */
@@ -12,10 +12,10 @@ type SittingSoundCopy = {
 export const SITTING_SOUND = {
   en: {
     title: "Sound",
-    line: "A bell at the start, the sankalp and the mark.",
+    line: "The river under your sitting, and a bell at the start, the sankalp and the mark.",
   },
   hi: {
     title: "ध्वनि",
-    line: "स्नान के आरंभ, संकल्प और चिह्न पर घंटी बजती है।",
+    line: "स्नान के साथ नदी की ध्वनि, और आरंभ, संकल्प और चिह्न पर घंटी।",
   },
 } satisfies Record<Lang, SittingSoundCopy>;
