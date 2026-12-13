@@ -1,6 +1,6 @@
 import { Linking, Platform } from "react-native";
 import type { ShareSingleOptions } from "react-native-share";
-import type { Lang } from "@/shared/app";
+import { nthMorning, ordinal, type Lang } from "@/shared/app";
 import { PANCHANG } from "~/copy/panchang";
 import { fill } from "~/copy/reminders";
 import { SHARE } from "~/copy/share";
@@ -27,9 +27,19 @@ export function appLink(lang: Lang, ref: string): string {
   return `${HOST}${lang === "hi" ? "/hi" : ""}/a?r=${ref}`;
 }
 
-/** "I sat with the Ganga this morning and made my sankalp. Sit with your own river: https://..." */
-export function shareLine(river: string, lang: Lang, ref: string): string {
-  return SHARE[lang].line.replace("{river}", river).replace("{link}", appLink(lang, ref));
+/** What the entry adds to the line: its tithi or occasion, and which morning it is. */
+export type ShareDay = { day?: string | null; morning?: number };
+
+/**
+ * "I sat with the Ganga from home this morning, on Ekadashi, and made my
+ * sankalp. My 7th morning. Sit with your own river tomorrow. The app is free:
+ * https://..." The count joins from the second morning, as the seal does.
+ */
+export function shareLine(river: string, lang: Lang, ref: string, of: ShareDay = {}): string {
+  const c = SHARE[lang];
+  const first = (of.day ? c.lineDay.replace("{day}", of.day) : c.line).replace("{river}", river);
+  const count = of.morning && of.morning > 1 ? [c.morning.replace("{nth}", lang === "hi" ? nthMorning(of.morning, "hi") : ordinal(of.morning, "en"))] : [];
+  return [first, ...count, c.invite.replace("{link}", appLink(lang, ref))].join(" ");
 }
 
 /**
@@ -141,7 +151,8 @@ export async function shareToday(entry: PatraEntry, river: string, lang: Lang, d
       console.warn("patra: the sheet was not drawn, sharing the line alone", error);
     }
   }
-  return sharePatra(current, shareLine(river, lang, refFor(deviceId)));
+  const day = current.occasion?.[lang] ?? current.tithi?.[lang] ?? null;
+  return sharePatra(current, shareLine(river, lang, refFor(deviceId), { day, morning: current.morningNo }));
 }
 
 /**

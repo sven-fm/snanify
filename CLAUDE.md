@@ -173,6 +173,11 @@ decision above, stay as they are until the website phase (Task 20 in
 submission is the owner's checklist in `apps/mobile/store/checklist.md`; the listing words
 and the privacy answers sit beside it.
 
+**The iPhone app is the master.** One codebase; Android ships the same commit and adapts
+only where the phone forces it, in a `Platform.OS` branch or a `.android.tsx` twin with its
+reason written in. The rule, the order of work and the list of differences are in
+`apps/mobile/PLATFORMS.md`.
+
 ```bash
 cd apps/mobile
 npx tsc --noEmit && npx jest    # the app's types and tests

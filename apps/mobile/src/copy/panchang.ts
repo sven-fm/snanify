@@ -112,8 +112,8 @@ export const PANCHANG = {
     sendToday: "Send today's panchang",
     sendDay: "Send {weekday}'s panchang",
     sending: "Making the image",
-    shareLine: "{what} for {city}: {tithi}. See your own city's panchang each morning: {link}",
-    shareLineHere: "{what}: {tithi}. See your own city's panchang each morning: {link}",
+    shareLine: "{what} for {city}: {tithi}. See your own city's panchang each morning, free: {link}",
+    shareLineHere: "{what}: {tithi}. See your own city's panchang each morning, free: {link}",
   },
   hi: {
     title: "पंचांग",
@@ -161,7 +161,7 @@ export const PANCHANG = {
     sendToday: "आज का पंचांग भेजिए",
     sendDay: "{weekday} का पंचांग भेजिए",
     sending: "चित्र बन रहा है",
-    shareLine: "{city} के लिए {what}: {tithi}। अपने शहर का पंचांग हर सुबह देखिए: {link}",
-    shareLineHere: "{what}: {tithi}। अपने शहर का पंचांग हर सुबह देखिए: {link}",
+    shareLine: "{city} के लिए {what}: {tithi}। अपने शहर का पंचांग हर सुबह निःशुल्क देखिए: {link}",
+    shareLineHere: "{what}: {tithi}। अपने शहर का पंचांग हर सुबह निःशुल्क देखिए: {link}",
   },
 } satisfies Record<Lang, PanchangCopy>;

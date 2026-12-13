@@ -66,6 +66,15 @@ describe("the line", () => {
     expect(line).toContain("गंगा");
   });
 
+  it("names the day and counts the morning from the second", () => {
+    const line = shareLine("Ganga", "en", "ab12cd34", { day: "Ekadashi", morning: 7 });
+    expect(line).toBe(
+      "I sat with the Ganga from home this morning, on Ekadashi, and made my sankalp. My 7th morning. Sit with your own river tomorrow. The app is free: https://www.snanify.com/a?r=ab12cd34",
+    );
+    expect(shareLine("Ganga", "en", "ab12cd34", { day: "Ekadashi", morning: 1 })).not.toContain("1st");
+    expect(shareLine("गंगा", "hi", "ab12cd34", { day: "एकादशी", morning: 7 })).toContain("यह मेरी सातवीं सुबह है।");
+  });
+
   it("carries no em dash and no middle dot", () => {
     for (const lang of ["en", "hi"] as const) expect(shareLine("Ganga", lang, "ab12cd34")).not.toMatch(/[—·]/);
   });
@@ -192,14 +201,14 @@ const drawCard = renderCardFile as jest.MockedFunction<typeof renderCardFile>;
 describe("the panchang's line", () => {
   it("names the day, the city and the tithi, then the English link", () => {
     expect(panchangLine(CARD, "ab12cd34")).toBe(
-      "Today's panchang for Toronto: Shukla Ekadashi. See your own city's panchang each morning: https://www.snanify.com/a?r=ab12cd34",
+      "Today's panchang for Toronto: Shukla Ekadashi. See your own city's panchang each morning, free: https://www.snanify.com/a?r=ab12cd34",
     );
     expect(panchangLine({ ...CARD, what: "Monday's panchang" }, "ab12cd34")).toMatch(/^Monday's panchang for Toronto: /);
   });
 
   it("reads in Hindi on a Hindi phone, with the link under /hi", () => {
     expect(panchangLine(CARD_HI, "ab12cd34")).toBe(
-      "टोरंटो के लिए आज का पंचांग: शुक्ल एकादशी। अपने शहर का पंचांग हर सुबह देखिए: https://www.snanify.com/hi/a?r=ab12cd34",
+      "टोरंटो के लिए आज का पंचांग: शुक्ल एकादशी। अपने शहर का पंचांग हर सुबह निःशुल्क देखिए: https://www.snanify.com/hi/a?r=ab12cd34",
     );
   });
 
