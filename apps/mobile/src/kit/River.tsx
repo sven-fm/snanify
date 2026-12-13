@@ -10,8 +10,9 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from "react-native-reanimated";
-import Svg, { Path, Polyline } from "react-native-svg";
-import { horizonSun, sunPath, waveRows, type FlowBand } from "@/shared/app";
+import Svg, { Polyline } from "react-native-svg";
+import { sunPath, waveRows, type FlowBand } from "@/shared/app";
+import { HORIZON, SUN_X, SWELL, Sun, W, r2 } from "~/kit/riverParts";
 import { useTokens } from "~/theme/tokens";
 
 /* The full river: a thin ink horizon, the sindoor sun sitting on it and cut by
@@ -22,34 +23,6 @@ import { useTokens } from "~/theme/tokens";
    vertical scale follows it at the band's own amplitude. The geometry is the
    site's (waveRows, sunPath, horizonSun), drawn in a 390 wide box and
    stretched to the width. Every computed coordinate is rounded. */
-
-const W = 390;
-const HORIZON = 6;
-const SUN_X = 0.8;
-const SUN_R = 24;
-
-const r2 = (n: number) => Number(n.toFixed(2));
-
-/** How far the river swells on the breath, as the site's sitting has it: a thin river barely, one in spate most. */
-const SWELL: Record<FlowBand, number> = { slack: 0.1, low: 0.15, usual: 0.2, full: 0.25, spate: 0.3 };
-
-function Sun({ fill }: { fill: string }) {
-  const above = r2(1.35 * SUN_R);
-  const s = horizonSun({ cx: SUN_R, horizonY: above, r: SUN_R });
-  const dy = s.clipBelow - s.cy;
-  const dx = Math.sqrt(s.r * s.r - dy * dy);
-  const d = `M${r2(s.cx - dx)} ${r2(s.clipBelow)}A${s.r} ${s.r} 0 1 1 ${r2(s.cx + dx)} ${r2(s.clipBelow)}Z`;
-  return (
-    <Svg
-      width={2 * SUN_R}
-      height={above}
-      viewBox={`0 0 ${2 * SUN_R} ${above}`}
-      style={[styles.abs, { left: `${SUN_X * 100}%`, marginLeft: -SUN_R, top: r2(HORIZON - above) }]}
-    >
-      <Path d={d} fill={fill} />
-    </Svg>
-  );
-}
 
 /** One wave line, twice the width, sliding left by one period and round again. */
 function Wave({

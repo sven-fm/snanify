@@ -54,8 +54,20 @@ grep -rn "Platform.OS" apps/mobile/src apps/mobile/app; find apps/mobile/src app
 
 | Where | What Android does differently | Why |
 | --- | --- | --- |
+| `src/kit/River.android.tsx` | Draws the water (waves, glints, breath) on one Skia canvas with one frame clock; the sun and the horizon stay as in `River.tsx` | The SVG river is about forty animated views; Android composites each as a layer every frame, and the river runs under every part of the sitting. The geometry and paces are the same, from `riverParts.tsx` and `@/shared/app` |
+| `src/kit/riverParts.tsx` | Nothing: it holds what both rivers share (the box, the sun, the swell) | Rule 2: the shared parts of a twin live in a third file |
+| `src/reminders/schedule.ts` | Creates the "reminders" notification channel before scheduling, at default importance, named in the reader's language | Android 8 and later delivers a notification only through a channel the app has made |
+| `src/reminders/schedule.ts` | `askForExactTiming()`: once, after reminders are allowed, opens the system's "Alarms and reminders" page | Android 12 and later batches inexact alarms by up to an hour; a muhurat reminder needs its minute |
+| `app.json` `android.permissions` | Declares `SCHEDULE_EXACT_ALARM` (never `USE_EXACT_ALARM`) | The permission behind exact timing; Play restricts `USE_EXACT_ALARM` to alarm and calendar apps |
+| `app.json` `android.blockedPermissions` | Strips camera, microphone, precise location, external storage and overlay from the merged manifest | Libraries add them on Android only; the app uses none, and the data safety form and Play review read the manifest |
 | `src/share/share.ts` | Asks the package manager whether WhatsApp is installed | iOS answers through a URL scheme, Android through the package name |
-| `src/kit/River.android.tsx` | Its own drawing of the river | Kept by the Android work; see the file's opening comment |
-| `src/reminders/schedule.ts` | Notification channel and exact-time scheduling | Android delivers reminders through channels and batches inexact alarms |
+| `src/track/lifecycle.ts` | Reads the Install Referrer on first launch | Only Play hands the store campaign to the app; iOS and the web have none |
+| `src/ui/TimePick.tsx` | The system's time dialog, which closes on its own choice, with no Done link | Android's time picker is a modal dialog; iOS shows an inline spinner the person confirms |
+| `src/ui/Onboarding.tsx`, `src/account/prompt.tsx` | Listens to `keyboardDidShow`/`DidHide` and leaves the view to the window's resize | Android sends no `keyboardWill*` events and resizes the window itself under edge to edge |
+| `src/kit/Text.tsx` | Leaves the style as given | The half-leading fix is for iOS, which sets extra line height above the glyphs; Android centres it |
+| `src/account/actions.ts` | Signs in with Apple through the browser (Clerk's OAuth), the same door and words | Sign in with Apple has a native sheet on iOS alone |
+| `locales/en.json`, `locales/hi.json` | Android gets only `app_name`; the display name and usage strings sit under `ios` | Android has no usage strings, and Play's release lint fails on a translated string with no default |
+| `plugins/withNavigationBarFollowsScheme.js` | Sets the navigation bar's icons dark by day and light by night when the scheme changes | Android keeps the bar's icons from launch; iOS has no navigation bar |
+| `app.json` `expo-build-properties` | R8 minify and resource shrink on, the Hermes bundle stored uncompressed | A smaller download, and the bundle maps straight from the APK at launch instead of being inflated first |
 
 Add a row in the commit that adds the difference.
