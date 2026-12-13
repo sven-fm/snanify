@@ -258,12 +258,12 @@ the release's App bundle explorer, Permissions); if a library added it, the answ
 
 ## 5. Release notes ("What's new"), version 1.1.0
 
-The App Store's 1.1.0 What's New in `app-store.md`, word for word: the same facts on both
-stores. Play wraps each language in its tags; paste the whole block into the release's notes.
+The App Store's 1.1.0 What's New in `app-store.md`, cut to Play's 500 characters a language:
+the day-or-night line and "own" in "your own city" stay on the App Store only. Play wraps each language in its tags; paste the whole block into the release's notes.
 
 ```
 <en-US>
-Today's panchang, on your first screen: tithi, nakshatra, sunrise, the moon and Brahma muhurat for your own city, with the next seven days.
+Today's panchang, on your first screen: tithi, nakshatra, sunrise, the moon and Brahma muhurat for your city, with the next seven days.
 
 Send the day's panchang to the family in one press.
 
@@ -271,12 +271,12 @@ Your mornings in a row, your week and your month at a glance.
 
 A temple bell opens your snan, seals your sankalp and closes the three minutes.
 
-Reminders name the day's tithi, and arrive the evening before a day you keep.
+Running water plays under your snan, and your thumb feels every second of the sankalp.
 
-Day or night: choose in Settings.
+Reminders name the day's tithi, and arrive the evening before a day you keep.
 </en-US>
 <hi-IN>
-आज का पंचांग, पहली स्क्रीन पर: तिथि, नक्षत्र, सूर्योदय, चंद्रमा और ब्रह्म मुहूर्त, आपके अपने शहर के लिए, अगले सात दिनों के साथ।
+आज का पंचांग, पहली स्क्रीन पर: तिथि, नक्षत्र, सूर्योदय, चंद्रमा और ब्रह्म मुहूर्त, आपके शहर के लिए, अगले सात दिनों के साथ।
 
 दिन का पंचांग एक बार दबाकर परिवार को भेजिए।
 
@@ -284,13 +284,13 @@ Day or night: choose in Settings.
 
 मंदिर की घंटी आपके स्नान का आरंभ करती है, संकल्प पर बजती है और तीन मिनट पूरे करती है।
 
-रिमाइंडर दिन की तिथि बताते हैं, और आपके चुने पर्व से एक शाम पहले भी आते हैं।
+स्नान के साथ बहते जल की ध्वनि चलती है, और संकल्प का हर सेकंड आपके अंगूठे को महसूस होता है।
 
-दिन या रात: सेटिंग्स में चुनिए।
+रिमाइंडर दिन की तिथि बताते हैं, और आपके चुने पर्व से एक शाम पहले भी आते हैं।
 </hi-IN>
 ```
 
-The en-US text inside its tags is 450 characters, the hi-IN text 430; each is under 500.
+The en-US text inside its tags is 499 characters, the hi-IN text 484; each is under 500.
 
 If Play's first release is 1.1.0 (the first Android build), the notes can stay as they are:
 every line is true of the app the person installs.

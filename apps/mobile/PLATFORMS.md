@@ -67,6 +67,7 @@ grep -rn "Platform.OS" apps/mobile/src apps/mobile/app; find apps/mobile/src app
 | `src/kit/Text.tsx` | Leaves the style as given | The half-leading fix is for iOS, which sets extra line height above the glyphs; Android centres it |
 | `src/account/actions.ts` | Signs in with Apple through the browser (Clerk's OAuth), the same door and words | Sign in with Apple has a native sheet on iOS alone |
 | `locales/en.json`, `locales/hi.json` | Android gets only `app_name`; the display name and usage strings sit under `ios` | Android has no usage strings, and Play's release lint fails on a translated string with no default |
+| `src/sitting/useSitting.ts`, `src/sitting/Breath.tsx` (no branch) | A Soft tick is felt as a Light one, so the sankalp's ticks run Light, Light, Medium | expo-haptics plays Soft and Light as the same 50 ms pulse at 30 of 255 on Android; the pulse is felt, so the shared code stands as it is |
 | `plugins/withNavigationBarFollowsScheme.js` | Sets the navigation bar's icons dark by day and light by night when the scheme changes | Android keeps the bar's icons from launch; iOS has no navigation bar |
 | `app.json` `expo-build-properties` | R8 minify and resource shrink on, the Hermes bundle stored uncompressed | A smaller download, and the bundle maps straight from the APK at launch instead of being inflated first |
 
