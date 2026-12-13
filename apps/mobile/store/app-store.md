@@ -8,7 +8,7 @@ edit here; `asc/verify.mjs` reads back what Apple holds.
 
 The Apple listing at full volume: every indexed field filled, a separate keyword set for each
 English storefront locale, ten screenshots in the campaign layer, in English and Hindi.
-`listing.md` stays the calm master for Google Play; this file is what goes into App Store
+`play.md` holds the Google Play words; this file is what goes into App Store
 Connect.
 
 The two rules hold on every line: nothing claims a rite happened, nothing promises an

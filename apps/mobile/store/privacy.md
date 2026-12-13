@@ -76,6 +76,14 @@ a backup carries it at one), the
 Patra images, the photograph and the names and sankalp until an account exists, the
 reminder schedule, the settings.
 
+**Version 1.1.0 adds nothing that leaves the phone.** The day's panchang is computed on the
+phone (`apps/mobile/src/panchang/`); its image is drawn on the phone and handed to WhatsApp
+or the share sheet (`sharePanchang` in `apps/mobile/src/share/share.ts`), which records no
+event, so only the smart link's ref counts what it brings. The mornings in a row are counted
+from the phone's own Patras. The bell plays sounds bundled in the app, and the Appearance and
+Sound choices are settings on the phone. The event names, the device record and the backup
+are unchanged, so both forms keep their 1.0 answers.
+
 **Who processes it:** Vercel (hosting, Blob), Neon (the database), Clerk (accounts), Apple
 and Google (only for their own sign-in). Each is a processor working for Snanify. Nothing is
 sold, and nothing is shared with an advertiser, a data broker or an ad network. No ad SDK
@@ -126,11 +134,15 @@ Location derived from it.
 
 ## Google Play: Data safety
 
+`play.md` walks Play Console's form question by question from these answers.
+
 **Does your app collect or share any of the required user data types?** Yes.
 **Is all of the user data collected by your app encrypted in transit?** Yes (HTTPS only).
 **Do you provide a way for users to request that their data is deleted?** Yes. In the app:
 Settings, Your account, Delete my account. Without the app: `https://www.snanify.com/privacy#app-delete`, which asks for
-deletion by email from the account's address.
+deletion by email from the account's address. That URL is also the form's **Delete account
+URL**. Deletion is of the whole account; there is no partial deletion to name.
+**Account creation:** OAuth (Google, Apple) and a one-time code sent by email; no password.
 
 **Shared with third parties:** none. Vercel, Neon and Clerk are service providers, which
 Google's form does not count as sharing.
@@ -144,7 +156,7 @@ Google's form does not count as sharing.
 | Photos and videos | Photos | The one photograph, in the backup | Optional | App functionality |
 | App activity | App interactions | The ten events, and the install source | Required | Analytics |
 | App activity | Other user-generated content | Household names, the sankalp, the prayer, the Patra entries, in the backup | Optional | App functionality |
-| App info and performance | Diagnostics | Phone model (with consent), OS version, app version | Required | Analytics |
+| App info and performance | Diagnostics | Phone model (with consent), OS version, app version, locale, time zone | Required | Analytics |
 | Device or other IDs | Device or other IDs | The app's own random device UUID | Required | Analytics, App functionality |
 
 **Not collected:** precise location, financial info, health and fitness, messages, audio, files and docs,

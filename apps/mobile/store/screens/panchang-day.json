@@ -1,0 +1,36 @@
+{
+  "city": {
+    "en": "London",
+    "hi": "लंदन"
+  },
+  "day": "2026-12-03",
+  "zone": "Europe/London",
+  "tithi": {
+    "name": {
+      "en": "Dashami",
+      "hi": "दशमी"
+    },
+    "paksha": "krishna",
+    "until": "17:33"
+  },
+  "nakshatra": {
+    "name": {
+      "en": "Hasta",
+      "hi": "हस्त"
+    },
+    "pada": 1,
+    "boundary": "settled"
+  },
+  "sunrise": "07:46",
+  "sunset": "15:53",
+  "brahma": [
+    "05:39",
+    "06:42"
+  ],
+  "moonrise": "01:40",
+  "moonset": "13:03",
+  "moon": {
+    "phase": "waning-crescent",
+    "lit": 29
+  }
+}

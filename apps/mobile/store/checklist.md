@@ -1,7 +1,8 @@
 # Into the stores: the owner's checklist
 
 Everything the code cannot do for itself. In order: each block needs the one before it.
-The listing words are in `listing.md`, the privacy answers in `privacy.md`.
+The listing words are in `app-store.md` (App Store) and `play.md` (Google Play, with the
+Data safety walk), the privacy answers in `privacy.md`.
 
 ## 1. Accounts, as Newconic
 
@@ -132,15 +133,61 @@ and Android Studio with an emulator image installed. The rest need real phones.
       2026 with `asc/submit.mjs`: Waiting for Review.
 - [x] `npx eas build --profile production --platform ios`, then `npx eas submit -p ios`
       into **TestFlight**. (Build 7, 3 December 2026.) Test there first, internal testers.
-- [ ] Play Console: create the app, fill the store listing from `listing.md` and Data safety
-      from `privacy.md`, the content rating questionnaire, the target audience (adults).
-      Phone screenshots and a 1024 x 500 feature graphic.
-- [ ] `npx eas build --profile production --platform android`. Upload the first AAB by hand
-      to the **internal testing** track (Google requires the first upload in the console);
-      after that, `npx eas submit -p android` sends to internal as a draft (`eas.json`).
-- [ ] Add the Play App Signing fingerprint to `ANDROID_CERT_SHA256` (step 4) and redeploy.
+- [ ] Google Play, version 1.1.0: the eight steps in section 8, in order.
 - [ ] Once each store has a public listing, set on Vercel, Production, and redeploy:
   - `APP_STORE_URL`: `https://apps.apple.com/app/id<the App Store id>`
   - `PLAY_STORE_URL`: `https://play.google.com/store/apps/details?id=com.snanify.app`
   The smart link then sends a phone without the app to its store, and Android passes the
   share's ref on to the Install Referrer.
+
+## 8. Google Play, version 1.1.0
+
+Every word to paste is in `play.md`, every graphic in `play/`. In this order: Play refuses a
+release until the store listing and every App content form are complete.
+
+- [ ] **Create the app**, signed in to Play Console as the Newconic developer account: Home,
+      Create app. Name `Snanify: Ganga Snan & Panchang`, default language English (United
+      States), App, Free, the two declarations ticked (`play.md`, section 1).
+- [ ] **Paste the listing** from `play.md`, section 2: Grow users, Store presence, Main store
+      listing. The en-US name, short and full description; then Add translations, Hindi
+      (hi-IN), and the hi-IN three. Then Store settings (section 3): Lifestyle, the tags, the
+      contact email, the website.
+- [ ] **Upload the graphics** from `apps/mobile/store/play/`: `icon-512.png` as the app icon,
+      `feature-en.png` and `feature-hi.png` as each language's feature graphic, and the eight
+      phone screenshots of each language from `play/screens/en/` and `play/screens/hi/`, in
+      their numbered order. (They redraw with `node apps/mobile/store/screens/play.mjs` and
+      `feature.mjs`.)
+- [ ] **Data safety** (Policy and programs, App content), from `play.md`'s Data safety
+      section: the overview answers, the delete account URL
+      `https://www.snanify.com/privacy#app-delete`, the nine data types as collected and not
+      shared, every other type answered no. Before answering the Advertising ID form, look at
+      the AAB's permissions (step 6) for `AD_ID`.
+- [ ] **Content rating**: the IARC questionnaire with the answers in `play.md` (All Other
+      App Types, no to everything); expect Everyone and PEGI 3.
+- [ ] **Target audience**: 18 and over only, no appeal to children. Then the rest of App
+      content from `play.md`, section 4: privacy policy, app access (everything open without
+      an account), ads (none), news (no), COVID-19 (no), government (no), financial features
+      (none), health (none), advertising ID.
+- [ ] **The first AAB, by hand, to Internal testing.** Google takes an app's first upload only
+      in the console. `cd apps/mobile && npx eas build --profile production --platform android`
+      (EAS keeps the upload key and raises the version code itself). Download the `.aab` from
+      the build page, then Test and release, Testing, Internal testing, Create new release.
+      Accept Play App Signing when asked (Google holds the signing key, EAS the upload key),
+      upload the `.aab`, paste the release notes from `play.md`, section 5, add the testers'
+      list (the owner's Google accounts), and roll it out to internal. Install it on a real
+      Android phone from the testers' link and run section 5's phone checks there.
+- [ ] **A service account for `eas submit`**, so every later build goes up without the
+      console. In Google Cloud (a project for Newconic), create a service account, turn on
+      the Google Play Android Developer API, and download its JSON key. In Play Console,
+      Users and permissions, invite the service account's email with the Release permissions
+      for Snanify. Give the key to EAS, outside the repo: `npx eas credentials -p android`,
+      Google Service Account, upload the JSON. From then on `npx eas submit -p android` sends
+      each build to Internal testing as a draft (`eas.json`).
+- [ ] **The Play App Signing fingerprint on Vercel.** Play Console, Test and release, App
+      integrity, App signing: copy the **app signing key certificate** SHA-256. On Vercel,
+      Production, set `ANDROID_CERT_SHA256` to it and the upload key's SHA-256
+      (`npx eas credentials -p android`), comma separated, and redeploy. Check
+      `https://www.snanify.com/.well-known/assetlinks.json` answers 200 with both, then on the
+      phone with the store's build: `adb shell pm get-app-links com.snanify.app` says
+      `verified`. Add the app signing key's SHA-1 (same page) to the Android OAuth client of the Clerk
+      Google connection (section 2), or Google sign-in fails on the store's build.
