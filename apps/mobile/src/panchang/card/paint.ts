@@ -62,7 +62,7 @@ function drawMark(canvas: SkCanvas, op: Extract<CardOp, { kind: "mark" }>) {
   canvas.restore();
 }
 
-/** The moon as Moon.tsx draws it: the shadow in ink, the lit part in paper, an ink ring, in a 100 box. */
+/** The moon as Moon.tsx draws it by day (the sheet is always day): the shadow in ink, the lit part in paper, an ink ring, in a 100 box. */
 function drawMoon(canvas: SkCanvas, op: Extract<CardOp, { kind: "moon" }>) {
   canvas.save();
   canvas.translate(op.cx - op.d / 2, op.cy - op.d / 2);

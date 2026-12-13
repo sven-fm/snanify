@@ -1,8 +1,11 @@
+import { useColorScheme } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { useTokens } from "~/theme/tokens";
 
-/* The moon's phase, flat: the shadow in ink, the lit part in paper, an ink
-   ring round the disc. Waxing lights the right limb, waning the left, as the
+/* The moon's phase, flat: the lit part in the lighter of ink and paper, the
+   shadow in the darker, an ink ring round the disc. By day the light is paper
+   and the shadow ink; at night the two trade places, so a thin crescent stays
+   a thin bright crescent on a dark disc. Waxing lights the right limb, waning the left, as the
    moon stands from the northern sky. The terminator is half an ellipse whose
    width follows the lit fraction: a crescent's bows toward the lit limb, a
    gibbous moon's away from it. */
@@ -27,12 +30,15 @@ export function litPath(illumination: number, waxing: boolean): string | null {
 
 export function Moon({ illumination, waxing, size = 32 }: { illumination: number; waxing: boolean; size?: number }) {
   const k = useTokens();
+  const night = useColorScheme() === "dark";
+  const light = night ? k.ink : k.paper;
+  const shadow = night ? k.paper : k.ink;
   const full = illumination > 0.99;
   const lit = litPath(illumination, waxing);
   return (
     <Svg width={size} height={size} viewBox="-2 -2 104 104" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Circle cx={C} cy={C} r={R} fill={full ? k.paper : k.ink} />
-      {lit ? <Path d={lit} fill={k.paper} /> : null}
+      <Circle cx={C} cy={C} r={R} fill={full ? light : shadow} />
+      {lit ? <Path d={lit} fill={light} /> : null}
       <Circle cx={C} cy={C} r={R} fill="none" stroke={k.ink} strokeWidth={4} />
     </Svg>
   );
