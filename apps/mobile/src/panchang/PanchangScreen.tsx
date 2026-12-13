@@ -1,21 +1,29 @@
 import { router } from "expo-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { CITIES, getGhat } from "@/shared/app";
 import { PANCHANG } from "~/copy/panchang";
 import { fill } from "~/copy/reminders";
 import { useLang } from "~/i18n/lang";
 import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
+import { Press } from "~/kit/Press";
 import { Text } from "~/kit/Text";
+import { WhatsAppGlyph } from "~/kit/WhatsAppGlyph";
+import { panchangCardModel, weekdayOf } from "~/panchang/card/model";
 import { occasionOn, panchangKept, panchangKey, weekFrom, type DayPanchang } from "~/panchang/facts";
 import { Moon } from "~/panchang/Moon";
 import { clockOn, litWords, nakshatraWords, sayLongDay, stepWords, tithiUntil, tithiWords } from "~/panchang/words";
 import { placeLabel } from "~/place/nearest";
 import { useDeferred } from "~/reminders/deferred";
 import { sayTime } from "~/reminders/next";
+import { istToday, readingFor } from "~/rivers/feed";
+import { useRivers } from "~/rivers/useRivers";
+import { sharePanchang } from "~/share/share";
 import { phoneZone } from "~/sitting/useSitting";
-import { useProfile } from "~/store/profile";
+import { useDevice } from "~/store/device";
+import { useProfile, type Profile } from "~/store/profile";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 import { QuietLink } from "~/ui/Onboarding";
@@ -24,7 +32,9 @@ import { QuietLink } from "~/ui/Onboarding";
    stepper, then ruled rows, every time on the person's own clock. The sky is
    the site's own code (src/lib/sky.ts, src/lib/city-day.ts), read at sunrise.
    A day's reading is worked out after the frame, so the screen draws at once;
-   today's comes from the Snan tab's card, already kept. */
+   today's comes from the Snan tab's card, already kept. The share press is
+   pinned under the rows: it draws the chosen day as an image and sends it
+   with one line, today's with the river's live figure. */
 
 type Row = { key: string; label: string; value: string; sub?: string | null; moon?: DayPanchang["moon"] };
 
@@ -43,6 +53,13 @@ function rowsOf(p: DayPanchang, zone: string, lang: "en" | "hi"): Row[] {
     { key: "moon", label: c.rows.moon, value: c.phases[p.moon.phase], sub: litWords(p, lang), moon: p.moon },
   ];
   return rows;
+}
+
+/** The city's name for the card and its line: a listed city, a place typed by name, or none for a far fix. */
+function cardCity(place: NonNullable<Profile["place"]>, lang: "en" | "hi"): string | null {
+  const city = place.citySlug ? CITIES.find((c) => c.slug === place.citySlug) : undefined;
+  if (city) return city.name[lang];
+  return place.source === "gps" ? null : place.label || null;
 }
 
 function Step({ day, chosen, today, onPress }: { day: string; chosen: boolean; today: boolean; onPress: () => void }) {
@@ -84,57 +101,96 @@ export default function PanchangScreen() {
   const input = place ? { place: { lat: place.lat, lon: place.lon }, timeZone: zone, day } : null;
   const p = useDeferred(input ? panchangKey(input) : null, () => (input ? panchangKept(input) : null));
   const occasion = useDeferred(water ? `${water}|${day}` : null, () => (water ? occasionOn(water, day, now) : null));
+  const { feed, cached } = useRivers();
+  // One draw at a time: the ref holds the press as soon as it fires, the state shows it.
+  const sending = useRef(false);
+  const [busy, setBusy] = useState(false);
 
   if (!place) return null;
   const rows = p && p.day === day ? rowsOf(p, zone, lang) : null;
+  const isToday = day === week[0];
+  const ready = !!p && p.day === day;
+  const sendLabel = busy ? c.sending : isToday ? c.sendToday : fill(c.sendDay, { weekday: weekdayOf(day, lang) });
+
+  const send = () => {
+    if (sending.current || !p || p.day !== day) return;
+    sending.current = true;
+    setBusy(true);
+    const ghat = water ? getGhat(water) : undefined;
+    const river =
+      water && ghat ? { name: ghat.river[lang], city: ghat.city[lang], reading: readingFor(feed, cached, water, istToday(new Date())) } : null;
+    const model = panchangCardModel({ p, zone, lang, today: isToday, city: cardCity(place, lang), occasion: occasion ? occasion[lang] : null, river });
+    sharePanchang(model, useDevice.getState().id)
+      .catch((e: unknown) => console.warn("share: the panchang did not open", e))
+      .finally(() => {
+        sending.current = false;
+        setBusy(false);
+      });
+  };
 
   return (
-    <ScrollView
-      style={{ backgroundColor: k.paper }}
-      contentContainerStyle={[styles.column, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 32 }]}
-    >
-      <QuietLink label={`‹ ${c.back}`} onPress={() => router.back()} />
-      <Capitals size={32}>{c.title}</Capitals>
-      <Text style={[styles.date, hi && styles.dateDeva, { color: k.ink }]}>{sayLongDay(day, lang)}</Text>
-      <Text style={[styles.intro, hi && styles.deva, { color: k.ink2 }]}>{fill(c.intro, { city: placeLabel(place, lang) })}</Text>
+    <View style={[styles.screen, { backgroundColor: k.paper }]}>
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={[styles.column, { paddingTop: insets.top + 12, paddingBottom: 24 }]}
+      >
+        <QuietLink label={`‹ ${c.back}`} onPress={() => router.back()} />
+        <Capitals size={32}>{c.title}</Capitals>
+        <Text style={[styles.date, hi && styles.dateDeva, { color: k.ink }]}>{sayLongDay(day, lang)}</Text>
+        <Text style={[styles.intro, hi && styles.deva, { color: k.ink2 }]}>{fill(c.intro, { city: placeLabel(place, lang) })}</Text>
 
-      <View style={styles.week}>
-        {week.map((d, i) => (
-          <Step key={d} day={d} chosen={d === day} today={i === 0} onPress={() => setDay(d)} />
-        ))}
-      </View>
-
-      {occasion ? (
-        <Arrive index={0} style={[styles.tag, { backgroundColor: k.marigold, borderColor: k.ink }]}>
-          <Text style={[styles.tagKey, hi && styles.tagKeyDeva, { color: k.onMarigold }]}>{c.rows.occasion}</Text>
-          <Text style={[styles.tagName, hi && styles.tagNameDeva, { color: k.onMarigold }]}>{occasion[lang]}</Text>
-        </Arrive>
-      ) : null}
-
-      {rows ? (
-        <Arrive key={day} index={1}>
-          {rows.map((r) => (
-            <View key={r.key} style={[styles.row, { borderBottomColor: k.rule }]}>
-              <Text style={[styles.label, hi && styles.labelDeva, { color: k.ink }]}>{r.label}</Text>
-              <View style={styles.rowText}>
-                <Text style={[styles.value, hi && styles.valueDeva, { color: k.ink }]}>{r.value}</Text>
-                {r.sub ? <Text style={[styles.sub, hi && styles.subDeva, { color: k.ink2 }]}>{r.sub}</Text> : null}
-              </View>
-              {r.moon ? <Moon illumination={r.moon.illumination} waxing={r.moon.waxing} size={40} /> : null}
-            </View>
+        <View style={styles.week}>
+          {week.map((d, i) => (
+            <Step key={d} day={d} chosen={d === day} today={i === 0} onPress={() => setDay(d)} />
           ))}
-          <Text style={[styles.sub, hi && styles.subDeva, { color: k.ink2, marginTop: 10 }]}>
-            {p && p.sunrise ? c.readAtSunrise : c.readAtNoon}
-          </Text>
-        </Arrive>
-      ) : null}
+        </View>
 
-      {/* SHARE SLOT: the day's panchang as an image (workstream F) puts its share press here. Nothing renders here yet. */}
-    </ScrollView>
+        {occasion ? (
+          <Arrive index={0} style={[styles.tag, { backgroundColor: k.marigold, borderColor: k.ink }]}>
+            <Text style={[styles.tagKey, hi && styles.tagKeyDeva, { color: k.onMarigold }]}>{c.rows.occasion}</Text>
+            <Text style={[styles.tagName, hi && styles.tagNameDeva, { color: k.onMarigold }]}>{occasion[lang]}</Text>
+          </Arrive>
+        ) : null}
+
+        {rows ? (
+          <Arrive key={day} index={1}>
+            {rows.map((r) => (
+              <View key={r.key} style={[styles.row, { borderBottomColor: k.rule }]}>
+                <Text style={[styles.label, hi && styles.labelDeva, { color: k.ink }]}>{r.label}</Text>
+                <View style={styles.rowText}>
+                  <Text style={[styles.value, hi && styles.valueDeva, { color: k.ink }]}>{r.value}</Text>
+                  {r.sub ? <Text style={[styles.sub, hi && styles.subDeva, { color: k.ink2 }]}>{r.sub}</Text> : null}
+                </View>
+                {r.moon ? <Moon illumination={r.moon.illumination} waxing={r.moon.waxing} size={40} /> : null}
+              </View>
+            ))}
+            <Text style={[styles.sub, hi && styles.subDeva, { color: k.ink2, marginTop: 10 }]}>
+              {p && p.sunrise ? c.readAtSunrise : c.readAtNoon}
+            </Text>
+          </Arrive>
+        ) : null}
+      </ScrollView>
+      {/* The share press, pinned at the foot so it stays in reach whatever the day's rows. */}
+      <View style={[styles.foot, { paddingBottom: insets.bottom + 12 }]}>
+        <View style={styles.press}>
+          <Press
+            variant="share"
+            label={sendLabel}
+            leadingIcon={<WhatsAppGlyph color={k.onMarigold} />}
+            disabled={busy || !ready}
+            onPress={send}
+          />
+        </View>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  scroll: { flex: 1 },
+  foot: { paddingTop: 12, paddingHorizontal: 16, width: "100%", maxWidth: 448, alignSelf: "center" },
+  press: { marginRight: 6, marginBottom: 6 },
   column: { paddingHorizontal: 16, gap: 10, width: "100%", maxWidth: 448, alignSelf: "center" },
   date: { fontFamily: FONTS.textBold, fontSize: 15, lineHeight: 22 },
   dateDeva: { lineHeight: 26 },

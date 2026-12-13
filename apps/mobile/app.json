@@ -201,7 +201,17 @@
       ],
       "expo-localization",
       "expo-system-ui",
-      "expo-build-properties",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "enableBundleCompression": false,
+            "useLegacyPackaging": false
+          }
+        }
+      ],
       [
         "react-native-share",
         {
@@ -247,7 +257,16 @@
           "enableRemoteNotifications": false
         }
       ],
-      "expo-dev-client"
+      "expo-dev-client",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

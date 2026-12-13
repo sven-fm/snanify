@@ -1,6 +1,8 @@
 import { Linking } from "react-native";
 import Share from "react-native-share";
-import { refFor, sharePatra, shareLine, shareToday } from "~/share/share";
+import { panchangLine, refFor, sharePanchang, sharePatra, shareLine, shareToday } from "~/share/share";
+import type { PanchangCardModel } from "~/panchang/card/model";
+import { renderCardFile } from "~/panchang/card/render";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { drawEntryImage } from "~/patra/draw";
 import { DOCS, files } from "~/test/files";
@@ -17,6 +19,7 @@ jest.mock("react-native-share", () => ({
 }));
 jest.mock("~/patra/draw", () => ({ ...jest.requireActual("~/patra/draw"), drawEntryImage: jest.fn() }));
 jest.mock("~/track/track", () => ({ track: jest.fn() }));
+jest.mock("~/panchang/card/render", () => ({ renderCardFile: jest.fn() }));
 jest.mock("expo-file-system", () => require("~/test/files").fakeFileSystem());
 
 const share = Share as unknown as { shareSingle: jest.Mock; open: jest.Mock };
@@ -164,5 +167,87 @@ describe("shareToday", () => {
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
     await shareToday(ENTRY, "Ganga", "en", "ab12cd34");
     expect(draw).not.toHaveBeenCalled();
+  });
+});
+
+const CARD: PanchangCardModel = {
+  lang: "en",
+  day: "2026-12-13",
+  what: "Today's panchang",
+  date: "Sunday, 13 December 2026",
+  city: "Toronto",
+  tithi: "Shukla Ekadashi",
+  tithiSub: null,
+  moon: { illumination: 0.8, waxing: true },
+  occasion: null,
+  rows: [],
+  river: null,
+  note: "",
+  seed: "0000abcd",
+  site: "snanify.com",
+};
+const CARD_HI: PanchangCardModel = { ...CARD, lang: "hi", what: "आज का पंचांग", city: "टोरंटो", tithi: "शुक्ल एकादशी" };
+const drawCard = renderCardFile as jest.MockedFunction<typeof renderCardFile>;
+
+describe("the panchang's line", () => {
+  it("names the day, the city and the tithi, then the English link", () => {
+    expect(panchangLine(CARD, "ab12cd34")).toBe(
+      "Today's panchang for Toronto: Shukla Ekadashi. See your own city's panchang each morning: https://www.snanify.com/a?r=ab12cd34",
+    );
+    expect(panchangLine({ ...CARD, what: "Monday's panchang" }, "ab12cd34")).toMatch(/^Monday's panchang for Toronto: /);
+  });
+
+  it("reads in Hindi on a Hindi phone, with the link under /hi", () => {
+    expect(panchangLine(CARD_HI, "ab12cd34")).toBe(
+      "टोरंटो के लिए आज का पंचांग: शुक्ल एकादशी। अपने शहर का पंचांग हर सुबह देखिए: https://www.snanify.com/hi/a?r=ab12cd34",
+    );
+  });
+
+  it("carries the day's occasion after the tithi, and reads whole without a city", () => {
+    expect(panchangLine({ ...CARD, occasion: "Kartik Purnima" }, "ab12cd34")).toContain("Toronto: Shukla Ekadashi, Kartik Purnima. ");
+    expect(panchangLine({ ...CARD, city: null }, "ab12cd34")).toMatch(/^Today's panchang: Shukla Ekadashi\. /);
+    expect(panchangLine({ ...CARD_HI, city: null }, "ab12cd34")).toMatch(/^आज का पंचांग: शुक्ल एकादशी। /);
+  });
+
+  it("carries no em dash and no middle dot", () => {
+    for (const card of [CARD, CARD_HI]) expect(panchangLine(card, "ab12cd34")).not.toMatch(/[—·]/);
+  });
+});
+
+describe("sharePanchang", () => {
+  it("draws the card and sends it with the line to WhatsApp, recording nothing", async () => {
+    drawCard.mockResolvedValue("file:///cache/panchang/2026-12-13-en.png");
+    share.shareSingle.mockResolvedValue({ success: true, message: "" });
+    await expect(sharePanchang(CARD, "ab12cd34-0000")).resolves.toBe("opened");
+    expect(drawCard).toHaveBeenCalledWith(CARD);
+    expect(share.shareSingle).toHaveBeenCalledWith(
+      expect.objectContaining({ social: "whatsapp", url: "file:///cache/panchang/2026-12-13-en.png", type: "image/png" }),
+    );
+    expect(share.shareSingle.mock.calls[0][0].message).toContain("r=ab12cd34");
+    expect(track).not.toHaveBeenCalled();
+    // The Patra's shelf is the Patra's: a panchang share marks nothing there.
+    expect(shared()).toBe(false);
+  });
+
+  it("opens the system sheet when WhatsApp is absent", async () => {
+    (Linking.canOpenURL as jest.Mock).mockResolvedValue(false);
+    drawCard.mockResolvedValue("file:///cache/panchang/2026-12-13-en.png");
+    share.open.mockResolvedValue({ success: true, message: "" });
+    await expect(sharePanchang(CARD, "ab12cd34")).resolves.toBe("opened");
+    expect(share.open).toHaveBeenCalledWith(expect.objectContaining({ url: "file:///cache/panchang/2026-12-13-en.png" }));
+  });
+
+  it("sends the line alone when the card cannot be drawn, so the press is never dead", async () => {
+    drawCard.mockRejectedValue(new Error("no surface"));
+    share.shareSingle.mockResolvedValue({ success: true, message: "" });
+    await expect(sharePanchang(CARD, "ab12cd34")).resolves.toBe("opened");
+    expect(share.shareSingle.mock.calls[0][0].url).toBeUndefined();
+    expect(share.shareSingle.mock.calls[0][0].message).toMatch(/^Today's panchang for Toronto/);
+  });
+
+  it("is dismissed when the sheet is closed", async () => {
+    drawCard.mockResolvedValue("file:///cache/panchang/2026-12-13-en.png");
+    share.shareSingle.mockRejectedValue(new Error("User did not share"));
+    await expect(sharePanchang(CARD, "ab12cd34")).resolves.toBe("dismissed");
   });
 });

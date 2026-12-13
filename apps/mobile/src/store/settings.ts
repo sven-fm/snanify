@@ -32,10 +32,13 @@ type SettingsStore = {
   reminders: ReminderSettings;
   /** The after-snan screen has asked for reminders once; it never asks again. */
   remindersAsked: boolean;
+  /** The bell in the sitting. On unless the person turns it off. */
+  sound: boolean;
   setLang: (lang: Lang | null) => void;
   setTheme: (theme: ThemeChoice) => void;
   setReminders: (patch: Partial<ReminderSettings>) => void;
   setRemindersAsked: () => void;
+  setSound: (sound: boolean) => void;
 };
 
 export const useSettings = create<SettingsStore>()(
@@ -45,10 +48,12 @@ export const useSettings = create<SettingsStore>()(
       theme: null,
       reminders: DEFAULT_REMINDERS,
       remindersAsked: false,
+      sound: true,
       setLang: (lang) => set({ lang }),
       setTheme: (theme) => set({ theme }),
       setReminders: (patch) => set({ reminders: { ...get().reminders, ...patch } }),
       setRemindersAsked: () => set({ remindersAsked: true }),
+      setSound: (sound) => set({ sound }),
     }),
     {
       name: "snanify.settings",
@@ -59,7 +64,9 @@ export const useSettings = create<SettingsStore>()(
         const p = (persisted ?? {}) as Partial<SettingsStore>;
         // Anything but day or night, an older phone's missing key included, follows the phone.
         const theme = p.theme === "light" || p.theme === "dark" ? p.theme : null;
-        return { ...current, ...p, theme, reminders: { ...DEFAULT_REMINDERS, ...p.reminders } };
+        // A phone that saved before the bell existed keeps it on.
+        const sound = typeof p.sound === "boolean" ? p.sound : true;
+        return { ...current, ...p, theme, sound, reminders: { ...DEFAULT_REMINDERS, ...p.reminders } };
       },
     },
   ),

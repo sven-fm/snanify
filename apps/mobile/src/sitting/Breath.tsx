@@ -1,3 +1,4 @@
+import * as Haptics from "expo-haptics";
 import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text, withLeading } from "~/kit/Text";
@@ -19,9 +20,16 @@ import { useTokens } from "~/theme/tokens";
 /* The breath, 45s. "Breathe in" and "Breathe out" over the river, in capitals,
    Out in teal, and under them the seconds of that half, 4..1 in and 6..1 out,
    each number fading away across its second (`count`). The river's swell
-   (`breathe`) reads the same clock: rises over BREATH.in, falls over BREATH.out. */
+   (`breathe`) reads the same clock: rises over BREATH.in, falls over BREATH.out.
+   The hand feels each turn: a light tick as each rise and each fall begins. */
 
 const CYCLE = BREATH.in + BREATH.out;
+/** True on the second a rise or a fall begins. */
+export function isTurn(into: number): boolean {
+  const at = ((into % CYCLE) + CYCLE) % CYCLE;
+  return at === 0 || at === BREATH.in;
+}
+
 const SETTLE = { duration: 240, easing: Easing.bezier(0.2, 0.8, 0.3, 1) };
 
 /** The breath's phase at `into` seconds, 0 (out) to 1 (in), eased at both turns. */
@@ -59,6 +67,11 @@ export function Breath({ into }: { into: number }) {
   const { rising, n } = breathCount(into);
   const inOpacity = useSharedValue(rising ? 1 : 0);
   const count = useSharedValue(1);
+
+  // Once per turn: the clock moves `into` a whole second at a time, so a re-render never ticks twice.
+  useEffect(() => {
+    if (isTurn(into)) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+  }, [into]);
 
   useEffect(() => {
     inOpacity.value = withTiming(rising ? 1 : 0, still ? { duration: 0 } : SETTLE);

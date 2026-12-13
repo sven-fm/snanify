@@ -1,7 +1,10 @@
 import { Linking, Platform } from "react-native";
 import type { ShareSingleOptions } from "react-native-share";
 import type { Lang } from "@/shared/app";
+import { PANCHANG } from "~/copy/panchang";
+import { fill } from "~/copy/reminders";
 import { SHARE } from "~/copy/share";
+import type { PanchangCardModel } from "~/panchang/card/model";
 import { drawEntryImage, sheetUri } from "~/patra/draw";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { track } from "~/track/track";
@@ -19,10 +22,14 @@ export function refFor(deviceId: string): string {
   return deviceId.replace(/[^0-9a-f]/gi, "").slice(0, 8).toLowerCase();
 }
 
+/** The app's smart link in the edition, carrying the sharer's ref. */
+export function appLink(lang: Lang, ref: string): string {
+  return `${HOST}${lang === "hi" ? "/hi" : ""}/a?r=${ref}`;
+}
+
 /** "I sat with the Ganga this morning and made my sankalp. Sit with your own river: https://..." */
 export function shareLine(river: string, lang: Lang, ref: string): string {
-  const link = `${HOST}${lang === "hi" ? "/hi" : ""}/a?r=${ref}`;
-  return SHARE[lang].line.replace("{river}", river).replace("{link}", link);
+  return SHARE[lang].line.replace("{river}", river).replace("{link}", appLink(lang, ref));
 }
 
 /**
@@ -78,8 +85,15 @@ export async function sharePatra(entry: PatraEntry, line: string): Promise<Share
 
 async function openShare(entry: PatraEntry, line: string): Promise<ShareResult> {
   if (Platform.OS === "web") return shareOnWeb(line);
+  const result = await sendImage(sheetUri(entry), line);
+  // "Shared" on the shelf means a share target opened with this sheet.
+  if (result === "opened") usePatras.getState().markShared(entry.day);
+  return result;
+}
+
+/** An image file and a line to WhatsApp where it is installed, else to the system sheet; the line alone when there is no file. */
+async function sendImage(url: string | null, line: string): Promise<ShareResult> {
   const Share = require("react-native-share").default as typeof import("react-native-share").default;
-  const url = sheetUri(entry);
   const options = {
     message: line,
     ...(url ? { url, type: "image/png" } : {}),
@@ -110,8 +124,6 @@ async function openShare(entry: PatraEntry, line: string): Promise<ShareResult> 
       throw again;
     }
   }
-  // "Shared" on the shelf means a share target opened with this sheet.
-  if (result === "opened") usePatras.getState().markShared(entry.day);
   return result;
 }
 
@@ -130,4 +142,35 @@ export async function shareToday(entry: PatraEntry, river: string, lang: Lang, d
     }
   }
   return sharePatra(current, shareLine(river, lang, refFor(deviceId)));
+}
+
+/**
+ * The line that travels with the day's panchang: "Today's panchang for
+ * Toronto: Shukla Ekadashi. See your own city's panchang each morning: https://..."
+ * The day's occasion follows the tithi when there is one.
+ */
+export function panchangLine(model: PanchangCardModel, ref: string): string {
+  const c = PANCHANG[model.lang];
+  const tithi = model.occasion ? `${model.tithi}, ${model.occasion}` : model.tithi;
+  const values = { what: model.what, tithi, link: appLink(model.lang, ref), city: model.city ?? "" };
+  return fill(model.city ? c.shareLine : c.shareLineHere, values);
+}
+
+/**
+ * The Panchang screen's share: the day's card drawn to a file, then the
+ * image and its line to WhatsApp or the system sheet, as the Patra goes. If
+ * the image cannot be drawn the line goes alone, so the press is never dead.
+ * It records nothing: the smart link's ref counts what it brings.
+ */
+export async function sharePanchang(model: PanchangCardModel, deviceId: string): Promise<ShareResult> {
+  const line = panchangLine(model, refFor(deviceId));
+  if (Platform.OS === "web") return shareOnWeb(line);
+  let url: string | null = null;
+  try {
+    const { renderCardFile } = require("~/panchang/card/render") as typeof import("~/panchang/card/render");
+    url = await renderCardFile(model);
+  } catch (error) {
+    console.warn("panchang: the card was not drawn, sharing the line alone", error);
+  }
+  return sendImage(url, line);
 }

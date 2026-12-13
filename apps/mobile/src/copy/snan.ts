@@ -18,7 +18,18 @@ type SnanCopy = {
     done: string;
     sitAgain: string;
     shareAgain: string;
+    /** The run beside the week, from two mornings: `{n}` is the count. */
+    inARow: string;
+    /** Before today's snan while the run is live: `{nth}` is the ordinal today makes (English a figure, Hindi a word to ten). */
+    todayMakes: string;
+    /** Once today is done, within three mornings of a named count: `{nth}` the count's ordinal, `{left}` the mornings to it. */
+    nextCount: string;
+    nextCountOne: string;
+    /** The week's spoken label: `{n}` days of the last seven hold a Patra. */
+    week: string;
   };
+  /** At the mark on the 11th, 21st, 40th and 108th morning: `{nth}` is the ordinal. */
+  markCount: string;
   /** After the figure when the phone shows the last figure it kept. */
   asOf: string;
   /** The figure and its rank. The site's line, except that Hindi puts the bare number after the noun. */
@@ -54,7 +65,13 @@ export const SNAN = {
       done: "Your {river} snan is done.",
       sitAgain: "Sit again",
       shareAgain: "Share again",
+      inARow: "{n} mornings in a row.",
+      todayMakes: "Today makes {nth}.",
+      nextCount: "Your {nth} morning is {left} mornings away.",
+      nextCountOne: "Your {nth} morning comes next.",
+      week: "Patras on {n} of the last seven days",
     },
+    markCount: "Your {nth} morning.",
     asOf: "figure for {date}",
     proof: "{flow}, {n} percentile since 1997",
     share: "Share now",
@@ -85,7 +102,13 @@ export const SNAN = {
       done: "आज का {river} स्नान हो गया।",
       sitAgain: "फिर से बैठिए",
       shareAgain: "फिर से साझा कीजिए",
+      inARow: "लगातार {n} सुबह।",
+      todayMakes: "आज {nth} होगी।",
+      nextCount: "आपकी {nth} सुबह अब {left} सुबह दूर है।",
+      nextCountOne: "आपकी {nth} सुबह अगली है।",
+      week: "पिछले सात दिनों में {n} दिन पत्र",
     },
+    markCount: "आपकी {nth} सुबह।",
     asOf: "{date} का आँकड़ा",
     proof: "{flow}, 1997 से प्रतिशतक {n}",
     share: "अभी साझा कीजिए",
@@ -129,6 +152,28 @@ export function distanceLine(km: number, lang: Lang): string {
 /** "7th morning" / "सातवीं सुबह", as on the website's seal. */
 export function morningWords(n: number, lang: Lang): string {
   return lang === "hi" ? `${nthMorning(n, "hi")} सुबह` : `${ordinal(n, "en")} morning`;
+}
+
+/** "6 mornings in a row." / "लगातार 6 सुबह।" */
+export function inARowLine(run: number, lang: Lang): string {
+  return SNAN[lang].tab.inARow.replace("{n}", String(run));
+}
+
+/** "Today makes 7." / "आज सातवीं होगी।" English counts with the figure; Hindi with the ordinal word, as the seal does. */
+export function todayMakesLine(n: number, lang: Lang): string {
+  return SNAN[lang].tab.todayMakes.replace("{nth}", lang === "hi" ? nthMorning(n, "hi") : String(n));
+}
+
+/** "Your 11th morning is 2 mornings away." or, one morning out, "Your 11th morning comes next." */
+export function nextCountLine(next: { at: number; left: number }, lang: Lang): string {
+  const tab = SNAN[lang].tab;
+  const nth = lang === "hi" ? nthMorning(next.at, "hi") : ordinal(next.at, "en");
+  return (next.left === 1 ? tab.nextCountOne : tab.nextCount).replace("{nth}", nth).replace("{left}", String(next.left));
+}
+
+/** "Your 11th morning." / "आपकी 11वीं सुबह।" */
+export function markCountLine(n: number, lang: Lang): string {
+  return SNAN[lang].markCount.replace("{nth}", lang === "hi" ? nthMorning(n, "hi") : ordinal(n, "en"));
 }
 
 /** The headline: "Your {river}, this morning." until noon, then "Your {river}, today." */

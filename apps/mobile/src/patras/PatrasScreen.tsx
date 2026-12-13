@@ -13,23 +13,30 @@ import { SettingsCog } from "~/ui/SettingsCog";
 import { useAccountActions } from "~/account/actions";
 import { AccountCard } from "~/account/card";
 import { Thumb } from "~/patra/Thumb";
+import { chain } from "~/patras/chain";
 import { counts, dayLabel, groupByMonth } from "~/patras/group";
+import { Month } from "~/patras/Month";
 import { sendEntry } from "~/patras/send";
+import { phoneZone } from "~/sitting/useSitting";
+import { localDay } from "~/store/day";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
 /* The Patras tab: a dated shelf. The save card (src/account/card.tsx) leads while nobody is signed in,
-   then the three counts, then the months newest first, as sections of a list
+   then the counts and this month, then the months newest first, as sections of a list
    that mounts only the rows on screen. Each row is the sheet's thumbnail (a
    216 by 384 PNG kept beside it; the full sheet loads only on its own screen),
    the day and the water, the tithi, a marigold tag on an occasion, and the
-   share state: "Sent" in teal, or "Ready to send" with a small Send. A row
+   share state: "Sent" in teal, or "Ready to send" with a small Send. Under the
+   counts, with "in a row" among them from two mornings, sits this month's grid
+   (src/patras/Month.tsx). A row
    whose thumbnail is missing draws its sheet again, one row at a time. */
 
 const SIDE = 16;
 
-function Stats({ entries }: { entries: PatraEntry[] }) {
+/** The counts, and a fourth cell for the mornings in a row from two: four cells of 89pt at 390 wide, each label on one line in both languages. */
+function Stats({ entries, run }: { entries: PatraEntry[]; run: number }) {
   const k = useTokens();
   const lang = useLang();
   const labels = PATRAS[lang].stats;
@@ -38,6 +45,7 @@ function Stats({ entries }: { entries: PatraEntry[] }) {
     { n: c.mornings, label: labels.mornings },
     { n: c.waters, label: labels.waters },
     { n: c.sent, label: labels.sent },
+    ...(run >= 2 ? [{ n: run, label: labels.inARow }] : []),
   ];
   return (
     <View style={[styles.stats, { borderColor: k.ink }]}>
@@ -105,6 +113,9 @@ export default function PatrasScreen() {
   const sections = useMemo(() => groupByMonth(entries, lang).map((g) => ({ title: g.month, data: g.entries })), [entries, lang]);
   const copy = PATRAS[lang];
   const account = useAccountActions();
+  const today = localDay(new Date(), phoneZone());
+  const days = useMemo(() => new Set(entries.map((e) => e.day)), [entries]);
+  const run = useMemo(() => chain(entries, today).run, [entries, today]);
 
   return (
     <View style={[styles.screen, { backgroundColor: k.paper }]}>
@@ -126,7 +137,12 @@ export default function PatrasScreen() {
               <AccountCard mornings={entries.length} actions={account} />
             </Arrive>
             <Arrive index={1}>
-              {entries.length > 0 ? <Stats entries={entries} /> : <Text style={[styles.empty, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.empty}</Text>}
+              {entries.length > 0 ? (
+                <>
+                  <Stats entries={entries} run={run} />
+                  <Month days={days} today={today} />
+                </>
+              ) : <Text style={[styles.empty, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.empty}</Text>}
             </Arrive>
           </>
         }

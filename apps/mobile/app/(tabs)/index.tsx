@@ -6,7 +6,7 @@ import { SettingsCog } from "~/ui/SettingsCog";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GAUGE_BY_SLUG, getGhat, greatCircleKm } from "@/shared/app";
 import { PATRAS } from "~/copy/patras";
-import { distanceLine, headline, morningWords, readingWords, SNAN } from "~/copy/snan";
+import { distanceLine, headline, morningWords, nextCountLine, readingWords, SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
@@ -15,6 +15,8 @@ import { Press } from "~/kit/Press";
 import { River } from "~/kit/River";
 import { WhatsAppGlyph } from "~/kit/WhatsAppGlyph";
 import { Thumb } from "~/patra/Thumb";
+import { chain } from "~/patras/chain";
+import { Week } from "~/patras/Week";
 import { useNextOccasion } from "~/reminders/next";
 import { istToday, readingFor } from "~/rivers/feed";
 import { useRivers } from "~/rivers/useRivers";
@@ -31,11 +33,19 @@ import { NextCard } from "~/ui/NextCard";
 import { TodayCard } from "~/panchang/TodayCard";
 import { QuietLink } from "~/ui/Onboarding";
 
-/* The Snan tab: the morning's ready screen. The river and its state, the next
-   occasion when there is one, one press into the sitting, and the sheet's edit
-   under it. Once today's snan is done the tab says so: the day's sheet with its
-   morning and whether it went home, the one press shares it, and sitting again
-   is a link. The river at the foot runs only while this tab is on screen. */
+/* The Snan tab: the morning's ready screen. The river and its state, today's
+   panchang, the week, the next occasion when there is one, the sheet's edit as
+   a link, and one press into the sitting. Once today's snan is done the tab says
+   so: the day's sheet with its morning and whether it went home, the next named
+   count when it is near, the one press shares it, and sitting again is a link.
+   The river at the foot runs only while this tab is on screen.
+
+   The press is pinned: it stands outside the scroll, on the river's horizon, so
+   it is on screen whatever the cards above it take. At 390 x 844 the tab has
+   761pt over the nav bar (83); the river takes 150 and the press block 100 (12
+   over the press, 56 of press, 6 of walls, then 26 so the sun, which stands
+   26pt above the river's box, clears the walls), so the scroll keeps 511pt,
+   top inset included. Everything else scrolls inside it. */
 
 const FOOT = 150;
 
@@ -62,7 +72,9 @@ export default function SnanScreen() {
   useStartAfterSetup();
 
   const zone = phoneZone();
-  const today = usePatras((s) => s.entries.find((e) => e.day === localDay(now, zone)));
+  const day = localDay(now, zone);
+  const entries = usePatras((s) => s.entries);
+  const today = entries.find((e) => e.day === day);
 
   const occasion = useNextOccasion(water && place ? { water, place, timeZone: phoneZone(), lang, now } : null);
 
@@ -82,9 +94,12 @@ export default function SnanScreen() {
   const hi = lang === "hi";
   const done = PATRAS[lang];
 
+  const mornings = chain(entries, day);
+  const near = today && mornings.next && mornings.next.left <= 3 ? nextCountLine(mornings.next, lang) : null;
+
   return (
     <View style={[styles.screen, { backgroundColor: k.paper }]}>
-      <ScrollView contentContainerStyle={[styles.column, { paddingTop: insets.top + 8 }]}>
+      <ScrollView testID="snan-scroll" style={styles.scroll} contentContainerStyle={[styles.column, { paddingTop: insets.top + 8 }]}>
         <View style={styles.top}>
           <SettingsCog />
         </View>
@@ -109,10 +124,11 @@ export default function SnanScreen() {
 
         <Arrive index={2}>
           <TodayCard place={place} timeZone={zone} now={now} />
+          <Week chain={mornings} />
         </Arrive>
 
         {today ? (
-          <Arrive index={2}>
+          <Arrive index={3}>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`${morningWords(today.morningNo, lang)}, ${today.shared ? done.sent : done.notSent}`}
@@ -128,42 +144,39 @@ export default function SnanScreen() {
               </View>
               <Text style={[styles.chevron, { color: k.ink }]}>›</Text>
             </Pressable>
+            {near ? <Text style={[styles.small, hi && styles.deva, styles.near, { color: k.ink }]}>{near}</Text> : null}
           </Arrive>
         ) : null}
 
-        {occasion && !today ? (
-          <Arrive index={2}>
+        {occasion ? (
+          <Arrive index={4}>
             <NextCard river={river} occasion={occasion} />
           </Arrive>
         ) : null}
 
-        <View style={styles.spacer} />
-        <Arrive index={3}>
-          <View style={styles.press}>
-            {today ? (
-              <Press
-                variant="share"
-                label={today.shared ? copy.shareAgain : SNAN[lang].share}
-                leadingIcon={<WhatsAppGlyph color={k.onMarigold} />}
-                onPress={share}
-              />
-            ) : (
-              <Press label={copy.begin} onPress={() => router.push("/sitting")} />
-            )}
+        <Arrive index={5}>
+          <View style={styles.links}>
+            {today ? <QuietLink label={copy.sitAgain} onPress={() => router.push("/sitting")} /> : null}
+            <QuietLink label={copy.edit} onPress={() => router.push("/edit/place")} />
           </View>
-          {today ? <QuietLink label={copy.sitAgain} onPress={() => router.push("/sitting")} /> : null}
-          <QuietLink label={copy.edit} onPress={() => router.push("/edit/place")} />
         </Arrive>
-
-        {/* Once today is done the press comes first, and the next occasion follows it. */}
-        {occasion && today ? (
-          <Arrive index={4}>
-            <View style={styles.after}>
-              <NextCard river={river} occasion={occasion} />
-            </View>
-          </Arrive>
-        ) : null}
       </ScrollView>
+
+      {/* The one press, pinned on the river's horizon so it never leaves the screen. */}
+      <Arrive index={3} style={styles.pin}>
+        <View style={styles.press}>
+          {today ? (
+            <Press
+              variant="share"
+              label={today.shared ? copy.shareAgain : SNAN[lang].share}
+              leadingIcon={<WhatsAppGlyph color={k.onMarigold} />}
+              onPress={share}
+            />
+          ) : (
+            <Press label={copy.begin} onPress={() => router.push("/sitting")} />
+          )}
+        </View>
+      </Arrive>
       <View style={styles.foot}>{focused ? <River height={FOOT} band={words.band ?? undefined} /> : null}</View>
     </View>
   );
@@ -171,21 +184,22 @@ export default function SnanScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  // The bottom clears the sun, which stands above the river's horizon.
-  column: { flexGrow: 1, paddingHorizontal: 16, paddingBottom: 32, width: "100%", maxWidth: 448, alignSelf: "center" },
+  scroll: { flex: 1 },
+  column: { paddingHorizontal: 16, paddingBottom: 8, width: "100%", maxWidth: 448, alignSelf: "center" },
   top: { flexDirection: "row", justifyContent: "flex-end" },
   small: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20 },
   deva: { lineHeight: 24 },
   state: { fontFamily: FONTS.displayBold, fontSize: 22, lineHeight: 28, marginTop: 20 },
   gauge: { marginTop: 14 },
-  after: { marginTop: 8 },
+  near: { marginTop: 10 },
+  links: { marginTop: 12 },
   today: { flexDirection: "row", alignItems: "center", gap: 14, borderWidth: 1.5, padding: 10, marginTop: 20 },
   todayText: { flex: 1, gap: 2 },
   morning: { fontFamily: FONTS.displayBold, fontSize: 20, lineHeight: 25 },
   morningDeva: { lineHeight: 31 },
   chevron: { fontFamily: FONTS.textHeavy, fontSize: 20, lineHeight: 24, paddingHorizontal: 4 },
-  // 12, not 24: the panchang card above takes the room, and the Begin press stays above the fold at 390 x 844.
-  spacer: { flexGrow: 1, minHeight: 12 },
+  // The pinned block: the column's width, 12 over the press; under its walls, room for the sun over the horizon.
+  pin: { width: "100%", maxWidth: 448, alignSelf: "center", paddingHorizontal: 16, paddingTop: 12, paddingBottom: 26 },
   press: { marginRight: 6, marginBottom: 6 },
   foot: { height: FOOT },
 });

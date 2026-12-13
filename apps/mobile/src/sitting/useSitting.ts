@@ -6,6 +6,7 @@ import type { AppWater } from "@/lib/app-rivers";
 import { backupNow } from "~/account/backup";
 import { drawEntryImage } from "~/patra/draw";
 import { occasionToday } from "~/reminders/plan";
+import { cuesFor, prepareSound, ring } from "~/sitting/sound";
 import { tithiNames } from "~/sitting/tithi";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { useProfile } from "~/store/profile";
@@ -23,7 +24,12 @@ import { flush, track } from "~/track/track";
 
    THE MORNING IS RECORDED AS THE MARK BEGINS, once, in the phone's zone at that
    moment: one Patra a day, any number of sittings. The cross leaves before the
-   mark and records nothing. */
+   mark and records nothing.
+
+   THE BELL FOLLOWS THE PARTS. Each change of part is compared with the last
+   one heard (`heard`), so a sound rings once per change, whether the clock or
+   Next made it, and never on a re-render. The cross silences what is still to
+   come. */
 
 const TICK_MS = 1000;
 
@@ -63,6 +69,10 @@ export function useSitting(today: SittingToday): {
   const occasion = useRef<Record<Lang, string> | null>(null);
 
   const started = useRef(false);
+  /** The last part the bell has answered; "ready" so the reading's opening rings too. */
+  const heard = useRef<SittingState["phase"]>("ready");
+  /** Sounds waiting a moment behind their change of part. */
+  const waiting = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   // The sitting opened. The ref guards the double effect of StrictMode, so one sitting counts once.
   useEffect(() => {
@@ -70,6 +80,33 @@ export function useSitting(today: SittingToday): {
     started.current = true;
     track("snan_started", { water: todayRef.current.water });
   }, []);
+
+  // The two sounds load as the sitting opens; whatever is still waiting goes when it closes.
+  useEffect(() => {
+    prepareSound();
+    const timers = waiting.current;
+    return () => {
+      timers.forEach(clearTimeout);
+      timers.length = 0;
+    };
+  }, []);
+
+  useEffect(() => {
+    const from = heard.current;
+    const to = state.phase;
+    if (from === to || left) return;
+    heard.current = to;
+    waiting.current.forEach(clearTimeout);
+    waiting.current.length = 0;
+    for (const cue of cuesFor(from, to)) {
+      if (cue.after === 0) ring(cue.tone);
+      else waiting.current.push(setTimeout(() => ring(cue.tone), cue.after));
+    }
+    // The ink has filled: the thumb feels the sankalp land, firmer than the press that began it.
+    if (from === "hold" && to === "stillness") {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+    }
+  }, [state.phase, left]);
 
   const running = !left && active && state.phase !== "ready" && state.phase !== "done";
 
@@ -132,6 +169,8 @@ export function useSitting(today: SittingToday): {
 
   const leave = useCallback(() => {
     holding.current = false;
+    waiting.current.forEach(clearTimeout);
+    waiting.current.length = 0;
     setLeft(true);
   }, []);
 

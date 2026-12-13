@@ -12,7 +12,13 @@ type PatrasCopy = {
     google: string;
     email: string;
   };
-  stats: { mornings: string; waters: string; sent: string };
+  /** The fourth cell, from two mornings in a row. */
+  stats: { mornings: string; waters: string; sent: string; inARow: string };
+  /** Weekday initials, Sunday first, under the week and over the month. */
+  weekdays: readonly [string, string, string, string, string, string, string];
+  /** The month grid's spoken label: `{month}` its name, `{n}` the mornings in it. */
+  month: string;
+  monthOne: string;
   empty: string;
   sent: string;
   notSent: string;
@@ -37,7 +43,10 @@ export const PATRAS = {
       google: "Google",
       email: "Email",
     },
-    stats: { mornings: "mornings", waters: "waters", sent: "sent home" },
+    stats: { mornings: "mornings", waters: "waters", sent: "sent home", inARow: "in a row" },
+    weekdays: ["S", "M", "T", "W", "T", "F", "S"],
+    month: "{month}: {n} mornings",
+    monthOne: "{month}: 1 morning",
     empty: "Your first Patra arrives when your first snan is done.",
     sent: "Sent",
     notSent: "Ready to send",
@@ -59,7 +68,10 @@ export const PATRAS = {
       google: "Google",
       email: "ईमेल",
     },
-    stats: { mornings: "सुबहें", waters: "नदियाँ", sent: "भेजे गए" },
+    stats: { mornings: "सुबहें", waters: "नदियाँ", sent: "भेजे गए", inARow: "लगातार" },
+    weekdays: ["र", "सो", "मं", "बु", "गु", "शु", "श"],
+    month: "{month}: {n} सुबहें",
+    monthOne: "{month}: 1 सुबह",
     empty: "आपका पहला पत्र पहला स्नान पूरा होते ही यहाँ आएगा।",
     sent: "भेजा गया",
     notSent: "भेजने के लिए तैयार",

@@ -10,19 +10,22 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { SITTING } from "@/shared/app";
-import { morningWords, sittingCopy, SNAN } from "~/copy/snan";
+import { markCountLine, morningWords, sittingCopy, SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";
 import { Press } from "~/kit/Press";
 import { Seal } from "~/kit/Seal";
+import { isNamedCount } from "~/patras/chain";
 import { WhatsAppGlyph } from "~/kit/WhatsAppGlyph";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
 /* The mark, 20s: "Snan done." in capitals, one ink line writing itself across
    the twenty seconds, the morning badge stamping in from the second morning,
-   the day's sheet pulled from the press as soon as it is drawn, and the
-   marigold press "Share now". The sheet is shown before it is sent. */
+   on the 11th, 21st, 40th and 108th morning one register line naming the
+   count ("Your 11th morning."), stamped in with the badge, the day's sheet
+   pulled from the press as soon as it is drawn, and the marigold press
+   "Share now". The sheet is shown before it is sent. */
 
 /** The sheet on the mark: a 9:16 card this wide. */
 const SHEET_W = 84;
@@ -44,8 +47,8 @@ function Sheet({ uri }: { uri: string }) {
   );
 }
 
-/** `stamp`: the seal lands from scale 1.15 and -14 degrees to its rest in 180ms, stepped. */
-function Stamp({ children }: { children: React.ReactNode }) {
+/** `stamp`: the seal lands from scale 1.15 and -14 degrees to its rest in 180ms, stepped. `flat` lands a line square, from -14 to 0. */
+function Stamp({ children, flat = false }: { children: React.ReactNode; flat?: boolean }) {
   const still = useReducedMotion();
   const t = useSharedValue(still ? 1 : 0);
   useEffect(() => {
@@ -53,7 +56,7 @@ function Stamp({ children }: { children: React.ReactNode }) {
   }, [still, t]);
   // The seal rests at +10 degrees on its own; the stamp turns it in from -14.
   const style = useAnimatedStyle(() => ({
-    transform: [{ scale: 1.15 - 0.15 * t.value }, { rotate: `${-24 * (1 - t.value)}deg` }],
+    transform: [{ scale: 1.15 - 0.15 * t.value }, { rotate: `${(flat ? -14 : -24) * (1 - t.value)}deg` }],
   }));
   return <Animated.View style={style}>{children}</Animated.View>;
 }
@@ -115,6 +118,13 @@ export function Mark({
         ) : null}
       </View>
       <MarkLine into={into} finished={finished} />
+      {morningNo !== null && isNamedCount(morningNo) ? (
+        <View style={styles.count}>
+          <Stamp flat>
+            <Text style={[styles.countText, lang === "hi" && styles.countDeva, { color: k.ink }]}>{markCountLine(morningNo, lang)}</Text>
+          </Stamp>
+        </View>
+      ) : null}
       <View style={styles.afterRow}>
         {sheet ? <Sheet uri={sheet} /> : null}
         <Text style={[styles.after, lang === "hi" && styles.afterDeva, { color: k.ink2 }]}>{copy.after}</Text>
@@ -131,6 +141,10 @@ const styles = StyleSheet.create({
   title: { flex: 1 },
   track: { height: 2, marginTop: 20 },
   line: { height: 2 },
+  // The named count's line: Eczar, the register's face, as the morning on the Snan tab sets it.
+  count: { marginTop: 16, alignItems: "flex-start" },
+  countText: { fontFamily: FONTS.displayBold, fontSize: 22, lineHeight: 27 },
+  countDeva: { lineHeight: 34 },
   afterRow: { flexDirection: "row", alignItems: "flex-end", gap: 16, marginTop: 28 },
   sheet: { width: SHEET_W, height: Math.round((SHEET_W * 16) / 9), borderWidth: 1.5, overflow: "hidden" },
   after: { flex: 1, fontFamily: FONTS.text, fontSize: 15, lineHeight: 22 },

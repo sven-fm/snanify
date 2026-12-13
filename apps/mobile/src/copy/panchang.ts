@@ -5,7 +5,9 @@ import type { Lang, Paksha, PhaseName } from "@/shared/app";
    bilingual names; these are the words around them. `{time}` is a time on the
    person's clock, `{city}` their place, `{from}` and `{to}` the two ends of a
    window, `{name}` a nakshatra, `{n}` a number, `{until}` the
-   filled `until` line. */
+   filled `until` line, `{weekday}` a day's name in full, `{what}` the
+   card's own name ("Today's panchang"), `{tithi}` the tithi with its paksha,
+   `{link}` the app's smart link. */
 
 type PanchangCopy = {
   /** The screen's headline. */
@@ -50,6 +52,17 @@ type PanchangCopy = {
   /** How the tithi, the nakshatra and the moon are read. */
   readAtSunrise: string;
   readAtNoon: string;
+  /** The image sent to the family: its name for today and for another day. */
+  cardToday: string;
+  cardDay: string;
+  /** The press that sends it, for today and for another day. */
+  sendToday: string;
+  sendDay: string;
+  /** The press while the image is drawn. */
+  sending: string;
+  /** The one line that travels with the image, with a city and without one. */
+  shareLine: string;
+  shareLineHere: string;
 };
 
 export const PANCHANG = {
@@ -94,6 +107,13 @@ export const PANCHANG = {
     lit: "{n}% lit",
     readAtSunrise: "Tithi, nakshatra and moon as they stand at sunrise.",
     readAtNoon: "Tithi, nakshatra and moon as they stand at noon.",
+    cardToday: "Today's panchang",
+    cardDay: "{weekday}'s panchang",
+    sendToday: "Send today's panchang",
+    sendDay: "Send {weekday}'s panchang",
+    sending: "Making the image",
+    shareLine: "{what} for {city}: {tithi}. See your own city's panchang each morning: {link}",
+    shareLineHere: "{what}: {tithi}. See your own city's panchang each morning: {link}",
   },
   hi: {
     title: "पंचांग",
@@ -136,5 +156,12 @@ export const PANCHANG = {
     lit: "{n}% प्रकाशित",
     readAtSunrise: "तिथि, नक्षत्र और चंद्रमा सूर्योदय के समय के अनुसार।",
     readAtNoon: "तिथि, नक्षत्र और चंद्रमा दोपहर के समय के अनुसार।",
+    cardToday: "आज का पंचांग",
+    cardDay: "{weekday} का पंचांग",
+    sendToday: "आज का पंचांग भेजिए",
+    sendDay: "{weekday} का पंचांग भेजिए",
+    sending: "चित्र बन रहा है",
+    shareLine: "{city} के लिए {what}: {tithi}। अपने शहर का पंचांग हर सुबह देखिए: {link}",
+    shareLineHere: "{what}: {tithi}। अपने शहर का पंचांग हर सुबह देखिए: {link}",
   },
 } satisfies Record<Lang, PanchangCopy>;

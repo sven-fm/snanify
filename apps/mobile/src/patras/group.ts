@@ -11,7 +11,7 @@ function civil(day: string): Date {
 }
 
 /** "October 2026" for a civil day. */
-function monthName(day: string, lang: Lang): string {
+export function monthName(day: string, lang: Lang): string {
   return new Intl.DateTimeFormat(locale(lang), { month: "long", year: "numeric", timeZone: "UTC" }).format(civil(day));
 }
 

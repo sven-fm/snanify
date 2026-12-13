@@ -48,6 +48,23 @@ beforeEach(() => {
 });
 
 describe("the Patras tab", () => {
+  it("draws this month and adds the mornings in a row from two", async () => {
+    const { localDay } = jest.requireActual<typeof import("~/store/day")>("~/store/day");
+    const { phoneZone } = jest.requireActual<typeof import("~/sitting/useSitting")>("~/sitting/useSitting");
+    const { addDays } = jest.requireActual<typeof import("~/patras/chain")>("~/patras/chain");
+    const today = localDay(new Date(), phoneZone());
+    usePatras.setState({ entries: [entry(addDays(today, -1), false), entry(today, false)] });
+    await render(<PatrasScreen />);
+    expect(screen.getByText("in a row")).toBeTruthy();
+    const inMonth = [today, addDays(today, -1)].filter((d) => d.slice(0, 7) === today.slice(0, 7)).length;
+    expect(screen.getAllByTestId("month-done")).toHaveLength(inMonth);
+  });
+
+  it("keeps three counts while the run is under two", async () => {
+    await render(<PatrasScreen />);
+    expect(screen.queryByText("in a row")).toBeNull();
+  });
+
   it("shows the count strip, a month, and each row's share state", async () => {
     await render(<PatrasScreen />);
     expect(screen.getByText("October 2026")).toBeTruthy();
