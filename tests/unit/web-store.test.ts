@@ -124,6 +124,12 @@ describe("hostile stored values", () => {
     sankalp: "My words",
   };
 
+  it("knows exactly the six waters of the muhurat table", async () => {
+    const { KNOWN_WATERS } = await import("@/lib/web/known");
+    const { GHAT_BY_ID } = await import("@/content/muhurat");
+    expect([...KNOWN_WATERS].sort()).toEqual(Object.keys(GHAT_BY_ID).sort());
+  });
+
   it("reads an unknown water or prayer as unchosen", async () => {
     const { parseProfile } = await freshStores(new StubStorage());
     const p = parseProfile({ water: "foo", prayerId: "made-up", names: ["Asha"], sankalp: "x", place: { lat: 1, lon: 2 } });
@@ -143,6 +149,8 @@ describe("hostile stored values", () => {
       { day: "2026-12-13" },
       { ...good, day: "2026-12-12", morningNo: "2" },
       { ...good, day: "2026-12-11", water: "thames" },
+      { ...good, day: "2026-12-09", reading: { kind: "modelled" } },
+      { ...good, day: "2026-12-08", reading: { kind: "modelled", cumecs: 900, modelledFor: "2026-12-08", percentile: 50, band: "huge", series: [] } },
       null,
       "2026-12-10",
     ];
@@ -151,11 +159,11 @@ describe("hostile stored values", () => {
 
   it("defaults the optional fields of a kept Patra safely", async () => {
     const { parsePatras } = await freshStores(new StubStorage());
-    const [e] = parsePatras({ entries: [{ day: "2026-12-14", morningNo: 3, water: "ganga-haridwar", tithi: 4, reading: { kind: "modelled" } }] }).entries;
+    const reading = { kind: "normal", cumecs: 900, forDate: "2026-12-14" };
+    const [e] = parsePatras({ entries: [{ day: "2026-12-14", morningNo: 3, water: "ganga-haridwar", tithi: 4, reading }] }).entries;
     expect(e.tithi).toEqual({ en: "", hi: "" });
     expect(e.occasion).toBeNull();
-    expect(e.reading.kind).toBe("normal");
-    expect(e.reading.cumecs).toBeGreaterThan(0);
+    expect(e.reading).toEqual(reading);
     expect(e.sankalp).toBe("");
     expect(e.shared).toBe(false);
     expect(typeof e.madeAt).toBe("string");

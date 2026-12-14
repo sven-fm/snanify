@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   GAUGE_BY_SLUG,
@@ -26,11 +27,9 @@ import type { AppRivers } from "@/lib/app-rivers";
 import { localePath } from "@/lib/locales";
 import { Gauge } from "@/components/kit";
 import { CTA, buttonClass } from "@/components/ui";
-import { ShareSheet } from "@/components/sheet/ShareSheet";
-import { SheetImage } from "@/components/sheet/SheetImage";
 import { HOME } from "@/content/web/home";
 import { browserZone, pinnedPress } from "@/lib/web/home";
-import { unlockSound } from "@/lib/web/sound";
+import { preloadSound, preloadSoundWhenIdle, unlockSoundSoon } from "@/lib/web/sound-lazy";
 import { startHref } from "@/lib/web/start-path";
 import { usePatras, useProfile } from "@/lib/web/stores";
 import { NextCard } from "./NextCard";
@@ -84,6 +83,11 @@ function useNow(): Date | null {
   return at ? new Date(at) : null;
 }
 
+/* The sheet's thumbnail and its share press carry the painter and the files;
+   they load only once a morning is done. */
+const SheetImage = dynamic(() => import("@/components/sheet/SheetImage").then((m) => m.SheetImage), { ssr: false });
+const ShareSheet = dynamic(() => import("@/components/sheet/ShareSheet").then((m) => m.ShareSheet), { ssr: false });
+
 const SMALL = "text-[0.875rem] leading-[1.45] text-ink2";
 const QUIET = buttonClass("quiet");
 
@@ -96,6 +100,9 @@ export function Today({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
   const water = ready ? profile.water : null;
   const place = ready ? profile.place : null;
   const day = at ? localDay(at, zone) : null;
+
+  /* The sound waits for the idle moment, or the finger on Begin. */
+  useEffect(() => preloadSoundWhenIdle(), []);
 
   /* The next occasion is a few weeks of sky: worked out after the frame. */
   const [occasion, setOccasion] = useState<{ key: string; value: NextOccasion | null } | null>(null);
@@ -205,7 +212,7 @@ export function Today({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
             {HOME[lang].calendar}
           </Link>
           {today ? (
-            <Link href={sitHref} onClick={() => unlockSound()} className={QUIET}>
+            <Link href={sitHref} onPointerDown={() => void preloadSound()} onClick={unlockSoundSoon} className={QUIET}>
               {t.sitAgain}
             </Link>
           ) : null}
@@ -222,7 +229,7 @@ export function Today({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
           {press === "share" && today ? (
             <ShareSheet day={today.day} lang={lang} />
           ) : (
-            <Link href={sitHref} onClick={() => unlockSound()} className="flex">
+            <Link href={sitHref} onPointerDown={() => void preloadSound()} onClick={unlockSoundSoon} className="flex">
               <CTA className="w-full">{t.begin}</CTA>
             </Link>
           )}

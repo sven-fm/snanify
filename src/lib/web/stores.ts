@@ -16,7 +16,7 @@ import {
 } from "@/lib/local";
 import { localStore, useStored } from "./store";
 import { isDayParam } from "./patras";
-import { seasonalNormal, type FlowBand } from "@/lib/riverdata";
+import type { FlowBand } from "@/lib/riverdata";
 import { isKnownPrayer, isKnownWater } from "./known";
 
 /* The app's three stores in the browser, under the app's keys and versions,
@@ -77,15 +77,15 @@ function isReading(r: unknown): r is PatraEntry["reading"] {
   );
 }
 
-/** One kept sheet, or null unless it has a real day, a morning number and a known water. */
+/** One kept sheet, or null unless it has a real day, a morning number, a known water and a readable figure. */
 function parseEntry(e: unknown): PatraEntry | null {
   if (!isObject(e)) return null;
   if (typeof e.day !== "string" || !isDayParam(e.day)) return null;
   if (typeof e.morningNo !== "number" || !Number.isInteger(e.morningNo) || e.morningNo < 1) return null;
   if (!isKnownWater(e.water)) return null;
-  const reading: PatraEntry["reading"] = isReading(e.reading)
-    ? e.reading
-    : { kind: "normal", cumecs: seasonalNormal(e.water, e.day).median, forDate: e.day };
+  // The day's figure is the sheet's evidence: an entry without a readable one is dropped, never given an invented figure.
+  if (!isReading(e.reading)) return null;
+  const reading = e.reading;
   return {
     day: e.day,
     water: e.water,

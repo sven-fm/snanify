@@ -16,7 +16,7 @@ import { PatraSheet } from "@/components/SankalpPatra";
 import { Gauge, Phone, RiverHorizon, Seal } from "@/components/kit";
 import { CTA, buttonClass } from "@/components/ui";
 import { When } from "@/components/web/When";
-import { Today } from "@/components/home/Today";
+import { TodayGate } from "@/components/home/TodayGate";
 
 /**
  * The Snan tab at `/`: two states of one URL.
@@ -30,7 +30,7 @@ import { Today } from "@/components/home/Today";
  * six waters, and the snan free every morning.
  *
  * SOMEONE SET UP gets today (src/components/home/Today.tsx), the app's Snan
- * tab. The server renders both halves; the boot script stamps `data-setup`
+ * tab, fetched only by a browser stamped as set up (TodayGate). The server renders both halves; the boot script stamps `data-setup`
  * on <html> before paint and globals.css hides the half that does not apply,
  * so neither flashes. Today reads the browser's stores, which are null on the
  * server and in the hydrating render, so React finds the HTML it expects.
@@ -272,7 +272,7 @@ export function Landing({
         </When>
 
         <When state="set" minHeight="100svh">
-          <Today lang={lang} rivers={rivers} />
+          <TodayGate lang={lang} rivers={rivers} />
         </When>
       </main>
 
