@@ -7,6 +7,8 @@ import type { Lang } from "@/lib/locales";
 type PatrasWebCopy = {
   meta: { title: string; description: string };
   day: { title: string; description: string };
+  /** A day this browser holds no Patra for: the page's heading and one line. */
+  missing: { title: string; line: string };
 };
 
 export const PATRAS_WEB = {
@@ -19,6 +21,10 @@ export const PATRAS_WEB = {
       title: "Your Sankalp Patra",
       description: "One morning's Sankalp Patra, kept in this browser, ready to send.",
     },
+    missing: {
+      title: "A morning kept elsewhere",
+      line: "Each Patra stays in the browser that made it. Your Patras lists every one this browser keeps.",
+    },
   },
   hi: {
     meta: {
@@ -28,6 +34,10 @@ export const PATRAS_WEB = {
     day: {
       title: "आपका संकल्प पत्र",
       description: "एक सुबह का संकल्प पत्र, इस ब्राउज़र में रखा, भेजने के लिए तैयार।",
+    },
+    missing: {
+      title: "यह सुबह कहीं और रखी है",
+      line: "हर पत्र उसी ब्राउज़र में रहता है जिसमें वह बना। इस ब्राउज़र का हर पत्र 'आपके पत्र' में है।",
     },
   },
 } satisfies Record<Lang, PatrasWebCopy>;

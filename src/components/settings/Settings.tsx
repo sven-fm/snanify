@@ -85,12 +85,12 @@ export function Settings({ lang }: { lang: Lang }) {
   }, [hydrated, seen]);
 
   const themes: { value: ThemeChoice; label: string }[] = [
-    { value: null, label: copy.followPhoneScheme },
+    { value: null, label: own.followDeviceScheme },
     { value: "light", label: copy.day },
     { value: "dark", label: copy.night },
   ];
   const langs: { value: Lang | null; label: string }[] = [
-    { value: null, label: copy.followPhone },
+    { value: null, label: own.followDeviceLanguage },
     { value: "en", label: "English" },
     { value: "hi", label: "हिन्दी" },
   ];

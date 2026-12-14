@@ -58,10 +58,10 @@ const ethicsEn = {
 
   s1: {
     id: "standard",
-    h: "What you buy",
+    h: "What you keep",
     body: [
       "The practice is yours from start to finish. You choose the water, you say the sankalp in your own words, and you keep the sheet.",
-      "Snanify brings you the river, the hour and the sheet. The rest is yours. The sheet records a river, a day and your own words. That is what you buy.",
+      "Snanify brings you the river, the hour and the sheet. The rest is yours. The sheet records a river, a day and your own words.",
       "Every figure we print can be checked against a public source. The rest of this page says where to look.",
     ],
   },
@@ -132,10 +132,10 @@ export const ethicsContent = { en: ethicsEn, hi: {
 
   s1: {
     id: "standard",
-    h: "आप क्या खरीदते हैं",
+    h: "आप क्या रखते हैं",
     body: [
       "साधना शुरू से अंत तक आपकी है। जल आप चुनते हैं, संकल्प आप अपने शब्दों में कहते हैं, और पत्र आप रखते हैं।",
-      "Snanify आपको नदी, घड़ी और पत्र देती है। बाकी सब आपका है। पत्र पर एक नदी, एक दिन और आपके अपने शब्द दर्ज होते हैं। यही आप खरीदते हैं।",
+      "Snanify आपको नदी, घड़ी और पत्र देती है। बाकी सब आपका है। पत्र पर एक नदी, एक दिन और आपके अपने शब्द दर्ज होते हैं।",
       "जो भी अंक हम छापते हैं, उसे सार्वजनिक स्रोत से मिलाया जा सकता है। आगे का पृष्ठ बताता है कि कहाँ देखना है।",
     ],
   },

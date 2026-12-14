@@ -14,6 +14,9 @@ type SettingsCopy = {
   privacyLink: string;
   /** While the photograph is cut and kept. */
   photoWorking: string;
+  /** The first theme and language choices, in place of the app's "Follow the phone". */
+  followDeviceScheme: string;
+  followDeviceLanguage: string;
 };
 
 export const SETTINGS_COPY = {
@@ -26,6 +29,8 @@ export const SETTINGS_COPY = {
     visitOnly: "This browser keeps your snan for this visit only.",
     privacyLink: "snanify.com/privacy",
     photoWorking: "Placing your photograph",
+    followDeviceScheme: "Follow the device",
+    followDeviceLanguage: "Follow the device",
   },
   hi: {
     meta: {
@@ -36,5 +41,7 @@ export const SETTINGS_COPY = {
     visitOnly: "यह ब्राउज़र आपका स्नान सिर्फ़ इसी बार के लिए रखता है।",
     privacyLink: "snanify.com/privacy",
     photoWorking: "आपकी फ़ोटो लग रही है",
+    followDeviceScheme: "डिवाइस के अनुसार",
+    followDeviceLanguage: "डिवाइस की भाषा",
   },
 } satisfies Record<Lang, SettingsCopy>;

@@ -31,28 +31,29 @@ const en = {
     },
     title: "What we hold",
     head: { title: "What we {accent}.", accent: "hold" },
-    lede: "In short: on this website your sheet and your mornings stay in your own browser. An account holds your email address, the sheet you saved and one line for each morning you kept with it. One button deletes all of that.",
+    lede: "In short: on this website your sheet and your mornings stay in your own browser. An account holds your email address, and an account from before 14 December 2026 also holds the sheet saved with it and one line for each morning kept with it. One button deletes all of that.",
     updated: "Version 5, December 2026.",
 
     sections: [
       {
         h: "What stays in your browser",
         body: [
-          "The website keeps your sheet in your own browser: your place, the water, the names, the prayer, your sankalp, your photograph and every Sankalp Patra. They stay on your phone, and only you open them.",
+          "The website keeps your sheet in your own browser: your place, the water, the names, the prayer, your sankalp, your photograph and every Sankalp Patra. They stay on your device, and only you open them.",
+          "Your names, your photograph, your sankalp, the city you chose and the location from \"Use my location\" stay in this browser. Your names and photograph leave it only on a Sankalp Patra you send yourself, and signing in sends your email address alone.",
         ],
       },
       {
         h: "What an account gives us",
         body: [
           "An email address, so you can sign in and so your morning reminder reaches you.",
-          "The sheet you saved with the account: the water, the names, a prayer if you picked one, your sankalp, and a photograph if you uploaded one.",
+          "For an account from before 14 December 2026, the sheet saved with it: the water, the names, a prayer if you picked one, your sankalp, and a photograph if you uploaded one.",
           "Your time zone and the hour of your reminder.",
         ],
       },
       {
         h: "What we make",
         body: [
-          "One row for each morning you kept with an account: the date, the water, the river's published figure that day, the sky computed for that instant, and a seed.",
+          "For each morning kept with an account before 14 December 2026, one row: the date, the water, the river's published figure that day, the sky computed for that instant, and a seed.",
           "For purchases made before 14 December 2026, the record of each one and the ledger of mornings added and spent stay with the account.",
         ],
       },
@@ -79,6 +80,7 @@ const en = {
           { k: "Vercel", v: "Hosting, file storage, and page counts with no cookies." },
           { k: "Resend", v: "Your morning reminder, and nothing else." },
           { k: "Meta", v: "Measures our ads. In the EU, the EEA, the UK and Switzerland, only after you accept. See below." },
+          { k: "Stripe", v: "The payments made before 14 December 2026, and their records. Snanify is free today." },
         ],
       },
       {
@@ -103,7 +105,7 @@ const en = {
           "On this website, your browser holds your sheet and your Patras: clear this site's data there and they are gone.",
           "An account has a button under Settings, then Account. It removes your photograph and your rendered sheets from storage, then your account and every row attached to it, then your sign-in.",
           "Links to those Sankalp Patras stop working, including ones you have already sent. That is the trade, and it is worth knowing before you press it.",
-          "Some of it lives on in backups for a short period before those expire, and the payment processor keeps the records of past payments for as long as the law requires.",
+          "Some of it lives on in backups for a short period before those expire, and Stripe keeps the records of payments made before 14 December 2026 for as long as the law requires.",
         ],
       },
       {
@@ -245,28 +247,29 @@ const hi = {
     },
     title: "हम क्या रखते हैं",
     head: { title: "हम क्या {accent}", accent: "रखते हैं" },
-    lede: "संक्षेप में: इस वेबसाइट पर आपका पत्र और आपकी सुबहें आपके अपने ब्राउज़र में रहती हैं। खाते में आपका ईमेल पता, आपका सहेजा पत्र, और उसके साथ निभाई हर सुबह की एक पंक्ति रहती है। एक बटन वह सब मिटा देता है।",
+    lede: "संक्षेप में: इस वेबसाइट पर आपका पत्र और आपकी सुबहें आपके अपने ब्राउज़र में रहती हैं। खाते में आपका ईमेल पता रहता है, और 14 दिसंबर 2026 से पहले के खाते में उसके साथ सहेजा पत्र और उसके साथ निभाई हर सुबह की एक पंक्ति भी। एक बटन वह सब मिटा देता है।",
     updated: "संस्करण ५, दिसंबर २०२६।",
 
     sections: [
       {
         h: "जो आपके ब्राउज़र में रहता है",
         body: [
-          "वेबसाइट आपका पत्र आपके अपने ब्राउज़र में रखती है: आपका स्थान, जल, नाम, प्रार्थना, आपका संकल्प, आपका चित्र और हर संकल्प पत्र। ये आपके फ़ोन पर रहते हैं, और इन्हें केवल आप खोलते हैं।",
+          "वेबसाइट आपका पत्र आपके अपने ब्राउज़र में रखती है: आपका स्थान, जल, नाम, प्रार्थना, आपका संकल्प, आपका चित्र और हर संकल्प पत्र। ये आपके डिवाइस पर रहते हैं, और इन्हें केवल आप खोलते हैं।",
+          "आपके नाम, आपका चित्र, आपका संकल्प, आपका चुना शहर और \"मेरी लोकेशन इस्तेमाल कीजिए\" से मिला स्थान इसी ब्राउज़र में रहते हैं। आपके नाम और चित्र केवल उस संकल्प पत्र पर बाहर जाते हैं जिसे आप स्वयं भेजते हैं, और प्रवेश करने पर केवल आपका ईमेल पता जाता है।",
         ],
       },
       {
         h: "खाता हमें क्या देता है",
         body: [
           "एक ईमेल पता, ताकि आप प्रवेश कर सकें और आपकी प्रातःकालीन सूचना आप तक पहुँचे।",
-          "खाते के साथ सहेजा पत्र: जल, जोड़े हुए नाम, कोई प्रार्थना यदि आपने चुनी, आपका संकल्प, और चित्र यदि आपने चढ़ाया।",
+          "14 दिसंबर 2026 से पहले के खाते के लिए, उसके साथ सहेजा पत्र: जल, जोड़े हुए नाम, कोई प्रार्थना यदि आपने चुनी, आपका संकल्प, और चित्र यदि आपने चढ़ाया।",
           "आपका समय-क्षेत्र और आपकी सूचना की घड़ी।",
         ],
       },
       {
         h: "जो हम बनाते हैं",
         body: [
-          "खाते के साथ निभाई हर सुबह के लिए एक पंक्ति: दिनांक, जल, उस दिन नदी का प्रकाशित अंक, उस क्षण का गणना किया आकाश, और एक बीज।",
+          "14 दिसंबर 2026 से पहले खाते के साथ निभाई हर सुबह के लिए एक पंक्ति: दिनांक, जल, उस दिन नदी का प्रकाशित अंक, उस क्षण का गणना किया आकाश, और एक बीज।",
           "14 दिसंबर 2026 से पहले की ख़रीदों का अभिलेख, और जोड़ी और खर्च हुई सुबहों की पंजिका, खाते के साथ रहते हैं।",
         ],
       },
@@ -293,6 +296,7 @@ const hi = {
           { k: "Vercel", v: "होस्टिंग, फ़ाइल भंडारण, और बिना कुकी के पृष्ठ-गणना।" },
           { k: "Resend", v: "आपकी प्रातःकालीन सूचना, इसके अतिरिक्त कुछ नहीं।" },
           { k: "Meta", v: "हमारे विज्ञापनों का मापन। यूरोपीय संघ, ईईए, ब्रिटेन और स्विट्ज़रलैंड में केवल आपकी स्वीकृति के बाद। नीचे देखिए।" },
+          { k: "Stripe", v: "14 दिसंबर 2026 से पहले के भुगतान, और उनके अभिलेख। आज Snanify निःशुल्क है।" },
         ],
       },
       {
@@ -317,7 +321,7 @@ const hi = {
           "इस वेबसाइट पर आपका पत्र और आपके संकल्प पत्र आपके ब्राउज़र में रहते हैं: वहाँ इस साइट का डेटा साफ़ कीजिए, और वे मिट जाते हैं।",
           "खाते का अपना बटन है, सेटिंग्स में, फिर खाता में। वह पहले आपका चित्र और बने हुए पत्र भंडार से हटाता है, फिर आपका खाता और उससे जुड़ी हर पंक्ति, फिर आपका प्रवेश।",
           "उन संकल्प पत्रों की कड़ियाँ काम करना बंद कर देती हैं, वे भी जो आपने पहले भेजी हैं। यही सौदा है, और दबाने से पहले यह जान लेना ठीक है।",
-          "कुछ अंश थोड़े समय तक बैकअप में रहते हैं और फिर समाप्त हो जाते हैं, और पिछले भुगतानों के अभिलेख भुगतान-संस्था के पास उतने समय रहते हैं जितना कानून कहता है।",
+          "कुछ अंश थोड़े समय तक बैकअप में रहते हैं और फिर समाप्त हो जाते हैं, और 14 दिसंबर 2026 से पहले के भुगतानों के अभिलेख Stripe के पास उतने समय रहते हैं जितना कानून कहता है।",
         ],
       },
       {

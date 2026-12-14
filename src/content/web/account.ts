@@ -27,7 +27,7 @@ export const ACCOUNT_COPY = {
     },
     head: { title: "Your {accent}", accent: "account", plain: "The sheets you kept, and the sheet you saved." },
     signedOut: {
-      body: "Kept an account before? Sign in to find every sheet you sent and to bring your saved sheet to this phone.",
+      body: "Kept an account before? Sign in to find every sheet you sent and to bring your saved sheet to this browser.",
       cta: "Keep your mornings safe",
     },
     sheets: {
@@ -36,7 +36,7 @@ export const ACCOUNT_COPY = {
     },
     saved: {
       heading: "Your saved sheet",
-      body: "Bring your water, your names, your prayer and your sankalp to this phone. You choose your place, and the sheet is ready.",
+      body: "Bring your water, your names, your prayer and your sankalp to this browser. You choose your place, and the sheet is ready.",
       cta: "Use my saved sheet here",
       working: "Bringing your sheet here",
       failed: "Your sheet stayed on the server. Try again in a moment.",
@@ -49,7 +49,7 @@ export const ACCOUNT_COPY = {
     },
     remove: {
       heading: "Delete your account",
-      body: "This removes your account, your sheets and your photograph from our servers. Links you have already sent stop working. Your phone keeps its own copy. Type delete to confirm.",
+      body: "This removes your account, your sheets and your photograph from our servers. Links you have already sent stop working. This browser keeps its own copy. Type delete to confirm.",
       placeholder: "delete",
       cta: "Delete my account",
       misstyped: "Type the word delete to confirm.",
@@ -63,7 +63,7 @@ export const ACCOUNT_COPY = {
     },
     head: { title: "आपका {accent}", accent: "खाता", plain: "आपके रखे पत्र, और आपका सहेजा पत्र।" },
     signedOut: {
-      body: "पहले खाता बनाया था? प्रवेश कीजिए, अपना भेजा हर पत्र देखने के लिए और अपना सहेजा पत्र इस फ़ोन पर लाने के लिए।",
+      body: "पहले खाता बनाया था? प्रवेश कीजिए, अपना भेजा हर पत्र देखने के लिए और अपना सहेजा पत्र इस ब्राउज़र में लाने के लिए।",
       cta: "अपनी सुबहें सहेजिए",
     },
     sheets: {
@@ -72,7 +72,7 @@ export const ACCOUNT_COPY = {
     },
     saved: {
       heading: "आपका सहेजा पत्र",
-      body: "अपना जल, अपने नाम, अपनी प्रार्थना और अपना संकल्प इस फ़ोन पर लाइए। आप अपना स्थान चुनिए, और पत्र तैयार है।",
+      body: "अपना जल, अपने नाम, अपनी प्रार्थना और अपना संकल्प इस ब्राउज़र में लाइए। आप अपना स्थान चुनिए, और पत्र तैयार है।",
       cta: "मेरा सहेजा पत्र यहाँ लाइए",
       working: "आपका पत्र आ रहा है",
       failed: "आपका पत्र सर्वर पर ही रहा। एक क्षण बाद फिर कोशिश कीजिए।",
@@ -85,7 +85,7 @@ export const ACCOUNT_COPY = {
     },
     remove: {
       heading: "अपना खाता मिटाइए",
-      body: "इससे आपका खाता, आपके पत्र और आपका चित्र हमारे सर्वर से हट जाते हैं। जो कड़ियाँ आपने भेजी हैं, वे काम करना बंद कर देंगी। आपके फ़ोन पर उसकी अपनी प्रति रहती है। पुष्टि के लिए delete लिखिए।",
+      body: "इससे आपका खाता, आपके पत्र और आपका चित्र हमारे सर्वर से हट जाते हैं। जो कड़ियाँ आपने भेजी हैं, वे काम करना बंद कर देंगी। इस ब्राउज़र में उसकी अपनी प्रति रहती है। पुष्टि के लिए delete लिखिए।",
       placeholder: "delete",
       cta: "मेरा खाता मिटाइए",
       misstyped: "पुष्टि के लिए delete शब्द लिखिए।",

@@ -5,6 +5,7 @@ import { PATRAS, dayLabel, getGhat, type Lang } from "@/shared/app";
 import { localePath } from "@/lib/locales";
 import { usePatras } from "@/lib/web/stores";
 import { SHEET_COPY } from "@/content/web/sheet";
+import { PATRAS_WEB } from "@/content/web/patras";
 import { SheetImage } from "@/components/sheet/SheetImage";
 import { ShareSheet } from "@/components/sheet/ShareSheet";
 import { QUIET } from "@/components/site/Reference";
@@ -38,7 +39,10 @@ export function PatraDay({ day, lang }: { day: string; lang: Lang }) {
     return (
       <div data-patra-day="missing" className="min-h-[80svh]">
         {back}
-        <p className="mt-4 text-[0.9375rem] leading-[1.5] text-ink2">{copy.sheet.missing}</p>
+        <h1 className="display mt-2 mb-3 text-[1.5rem] leading-[1.17] text-ink" style={{ fontWeight: 700 }}>
+          {PATRAS_WEB[lang].missing.title}
+        </h1>
+        <p className="text-[0.9375rem] leading-[1.5] text-ink2">{PATRAS_WEB[lang].missing.line}</p>
       </div>
     );
   }
