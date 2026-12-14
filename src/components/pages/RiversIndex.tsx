@@ -67,8 +67,10 @@ export function RiversIndex({ lang, rivers }: { lang: Lang; rivers: AppRivers })
 
         {/* ----------------------------------------- my water, if set --- */}
         <When state="set">
-          <div className="mx-auto max-w-3xl px-5 pb-4 sm:px-8">
-            <div className="min-h-[14.5rem] max-w-md">
+          {/* The frame holds the card's own height (215px in English, 226px
+              in Hindi at 390), so nothing moves when it fills in. */}
+          <div className="mx-auto max-w-3xl px-5 sm:px-8">
+            <div className={`max-w-md ${lang === "hi" ? "min-h-[14.25rem]" : "min-h-[13.5rem]"}`}>
               <MyWater lang={lang} rivers={rivers} />
             </div>
           </div>

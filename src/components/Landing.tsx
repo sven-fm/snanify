@@ -22,8 +22,9 @@ import { Today } from "@/components/home/Today";
  * The Snan tab at `/`: two states of one URL.
  *
  * A FIRST VISIT (and Google) gets the welcome, the app's own first screen
- * (apps/mobile/app/onboarding/welcome.tsx) made a page: the headline in tight
- * capitals, the three lines, the free seal, one Begin into /start. Under it
+ * (apps/mobile/app/onboarding/welcome.tsx) made a page: the site's own
+ * headline in tight capitals ("Your Ganga snan. From home.", the page's search
+ * phrase), the app's three lines, the free seal, one Begin into /start. Under it
  * the sections that sell the snan to someone arriving from search: the river
  * with its sun, the reading as a gauge, the specimen sheet in its phone, the
  * six waters, and the snan free every morning.
@@ -88,6 +89,9 @@ export function Landing({
   const home = HOME[lang];
   const hi = lang === "hi";
   const begin = startHref(lang);
+  /* The site's own headline, not the app's WELCOME title: "Your Ganga snan.
+     From home." is the phrase this page is found by (content.hero.title). */
+  const [titleLead, titleTail] = t.hero.title.split("{river}");
 
   return (
     <>
@@ -116,15 +120,13 @@ export function Landing({
                 className={`display pt-6 text-ink sm:pt-10 lg:pt-16 ${
                   hi
                     ? "text-[2.25rem] sm:text-[2.6rem] lg:text-[4.25rem]"
-                    : "text-[2.5rem] uppercase min-[380px]:text-[2.75rem] sm:text-[3rem] lg:text-[5.25rem]"
+                    : "text-[2.35rem] uppercase min-[380px]:text-[2.5rem] sm:text-[2.85rem] lg:text-[5.25rem]"
                 }`}
                 style={{ fontWeight: 800, lineHeight: hi ? 1.22 : 0.95, letterSpacing: hi ? 0 : "-0.01em" }}
               >
-                {w.title.split("\n").map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
+                {titleLead}
+                <span className="text-sindoor">{live.river}</span>
+                {titleTail}
               </h1>
 
               <ul className="mt-5 flex flex-col gap-2 lg:mx-auto lg:mt-10 lg:max-w-md lg:text-left">

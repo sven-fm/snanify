@@ -11,6 +11,8 @@ type HomeCopy = {
   free: { title: string; lede: string; link: string };
   /** The spoken name of today's sheet on the set-up tab. */
   todayAlt: string;
+  /** The quiet link to /calendar under the next occasion on the set-up tab. */
+  calendar: string;
 };
 
 export const HOME = {
@@ -21,6 +23,7 @@ export const HOME = {
       link: "Begin your first snan",
     },
     todayAlt: "Today's Sankalp Patra",
+    calendar: "Every snan date for ninety days",
   },
   hi: {
     free: {
@@ -29,5 +32,6 @@ export const HOME = {
       link: "अपना पहला स्नान शुरू कीजिए",
     },
     todayAlt: "आज का संकल्प पत्र",
+    calendar: "नब्बे दिनों की हर स्नान तिथि",
   },
 } satisfies Record<Lang, HomeCopy>;

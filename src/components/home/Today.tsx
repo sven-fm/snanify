@@ -24,7 +24,7 @@ import {
 } from "@/shared/app";
 import type { AppRivers } from "@/lib/app-rivers";
 import { localePath } from "@/lib/locales";
-import { Gauge, RiverHorizon } from "@/components/kit";
+import { Gauge } from "@/components/kit";
 import { CTA, buttonClass } from "@/components/ui";
 import { ShareSheet } from "@/components/sheet/ShareSheet";
 import { SheetImage } from "@/components/sheet/SheetImage";
@@ -53,7 +53,8 @@ import { Week } from "./Week";
 
    THE PRESS IS PINNED. It sticks to the foot of the screen, over the tab bar
    on a phone, so it stays in reach whatever the cards above it take, and
-   comes to rest on the river's horizon at the end of the tab.
+   comes to rest at the end of the tab, just above the footer's river, the
+   one river on this screen.
    --------------------------------------------------------------------------- */
 
 /* The morning this tab speaks of: taken when it first renders in the browser,
@@ -200,6 +201,9 @@ export function Today({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
         {next ? <NextCard river={river} occasion={next} lang={lang} /> : null}
 
         <div className="mt-3 flex flex-col items-start">
+          <Link href={localePath(lang, "/calendar")} className={QUIET}>
+            {HOME[lang].calendar}
+          </Link>
           {today ? (
             <Link href={sitHref} onClick={() => unlockSound()} className={QUIET}>
               {t.sitAgain}
@@ -212,7 +216,7 @@ export function Today({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
       </div>
 
       {/* The one press, pinned: sticky over the tab bar on a phone, at the
-          window's foot from md, and at rest on the river at the end. */}
+          window's foot from md, and at rest above the footer's river at the end. */}
       <div className="sticky bottom-[calc(60px+env(safe-area-inset-bottom))] z-10 mt-auto bg-paper px-4 pt-3 pb-3 md:bottom-0">
         <div className="border-t-[1.5px] border-rule pt-3 pr-1.5 pb-1.5" data-today-press={press ?? undefined}>
           {press === "share" && today ? (
@@ -224,7 +228,6 @@ export function Today({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
           )}
         </div>
       </div>
-      <RiverHorizon height={150} />
     </div>
   );
 }
