@@ -69,3 +69,6 @@ _*.tmp.config.ts
 # ads/launch: the stills for checking and the sound before it is muxed
 /ads/launch/stills/
 /ads/launch/out/tanpura.wav
+
+# local backups (git bundles); the same refs are on GitHub
+/backups/
