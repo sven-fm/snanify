@@ -7,56 +7,95 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
 
 ## For you to review
 
-1. **Switch the Meta Pixel on, your steps. P1.** In Meta Business Suite, Events Manager:
-   create a dataset (the pixel) for snanify.com and copy its ID; under Settings, generate a
-   Conversions API access token. In Vercel, set `NEXT_PUBLIC_META_PIXEL_ID` and
-   `META_CAPI_TOKEN` for Production and redeploy (the ID is compiled into the page). To watch
-   a test purchase arrive, set `META_TEST_EVENT_CODE` from the Test events tab, then remove
-   it. Verify the domain in Business Settings. In the EU, the EEA, the UK and Switzerland the
-   cookie notice appears once the ID is set, and Meta loads there only after a yes.
-2. **Bing and the index, your steps. P1.** In Bing Webmaster Tools: add
+1. **The free site on a real iPhone and a real Android phone. P1.** Before `free-web` goes to
+   `main`: on its Vercel preview, in Safari on an iPhone and Chrome on an Android phone, in
+   both editions, by day and by night. Walk: a first visit to `/` (the welcome, the fold
+   inside the Instagram browser), `/start` to the end (refuse location once, then search a
+   city; a photograph; an example sankalp), a full snan with sound on, Share now to WhatsApp,
+   Add to Home Screen and open from the icon, and a reload in the middle of a sitting. Record
+   here what each phone did. These could only be confirmed on a real phone:
+   - *iPhone:* the river bed starts after the Begin tap (the unlock); the sound comes back
+     after the phone locks and unlocks mid-sitting, or "Tap for sound" shows and works; the
+     ring switch silences the sitting (Safari 17 and later); the hold's light tick under the
+     thumb; the sheet arrives in WhatsApp as an image with the line (file sharing); the
+     keyboard does not cover the press on `/start`; a HEIC photograph from the camera roll
+     makes a portrait; the safe areas around the tab bar, the pinned press and the sitting.
+   - *Android:* the vibration on the hold, the breath and the mark; the screen stays on
+     through the stillness (the wake lock); the sheet arrives in WhatsApp as an image (file
+     sharing).
+2. **The calls made for you, to keep or reverse. P1.** From the spec and the plan of 14
+   December 2026:
+   - No account before the first snan; sign-in optional, on `/settings/account`.
+   - Both editions stay (Hindi holds most of the impressions; see "Search, measured").
+   - Depth on the occasion pages and `/calendar`, in place of a `/blog`.
+   - `/snan` and `/specimen` fold into `/`; `/today` into `/`; `/account` into
+     `/settings/account`.
+   - The payment tables stay in the database, every row kept.
+   - The fold contract moves to the welcome: Begin above 660 at 390 wide.
+   - People holding unspent paid mornings: everything is free now. A refund or a note to
+     them is yours to decide; the spec is silent.
+   - The reminder email narrows to people who sat in the last thirty days. A website sitting
+     writes no row, so thirty days after `free-web` reaches `main` the email reaches nobody
+     until the shared login lands. Keep it, or switch the cron off.
+   - `/terms` keeps its refund paragraph for past purchases until you rewrite it.
+3. **Disable the Stripe webhook endpoint, your step. P1.** In the Stripe dashboard, once
+   `free-web` is on `main`: Developers, Webhooks, the snanify.com endpoint, Disable. The
+   route is gone, so every event would fail and retry. Products, prices and Managed Payments
+   stay as they are (`docs/payments-archive.md`).
+4. **The ads still sell packs. P1.** `ads/src/copy.mjs` says "Eleven mornings for eleven."
+   and "₹501", and the creatives running in Meta carry the price. With the site free, a click
+   lands on a page with no price. Re-render the creatives with the free seal and swap them
+   (a swap resets delivery learning).
+5. **The long reads' weak sources, for your read. P2.** The two published long reads stand on
+   every source they cite, but three of those sources are thin:
+   - Makar Sankranti 2027, the Mathura paragraph: one Amar Ujala headline from 2026, with no
+     ghat named in what was readable (`docs/research/occasions/makar-sankranti-2027.md`,
+     item 25).
+   - Vaikuntha Ekadashi 2026, the story of King Vaikhanasa and the Purana chapters behind it:
+     cited through Wikipedia (Mokshada Ekadashi), which names the Brahmanda and Padma
+     Puranas; the chapters are unverified. Srirangam's crowds are cited through Wikipedia too.
+   - Vaikuntha Ekadashi 2026, the north-India custom (the morning bath at Har Ki Pauri and the
+     Sangam): the research found no web source specific to this ekadashi at either ghat
+     (item 19, its weakest area).
+6. **Search Console after launch, your steps. P1.** Once `free-web` is on `main`: submit
+   `https://www.snanify.com/sitemap.xml` again (it now lists `/calendar` in both editions and
+   drops `/snan`); request indexing for `/muhurat/vaikuntha-ekadashi-2026`,
+   `/muhurat/makar-sankranti-2027`, `/calendar`, and their `/hi` twins. Watch the CTR on the
+   two long reads' new titles against the 0.3 percent below.
+7. **Switch the Meta Pixel on, your steps. P1.** In Meta Business Suite, Events Manager:
+   create a dataset (the pixel) for snanify.com and copy its ID. In Vercel, set
+   `NEXT_PUBLIC_META_PIXEL_ID` for Production and redeploy (the ID is compiled into the
+   page). The site sends PageView, and CompleteRegistration on a browser's first mark; the
+   Conversions API left with the purchase event, so `META_CAPI_TOKEN` is unused. Verify the
+   domain in Business Settings. In the EU, the EEA, the UK and Switzerland the cookie notice
+   appears once the ID is set, and Meta loads there only after a yes.
+8. **Bing and the index, your steps. P1.** In Bing Webmaster Tools: add
    `https://www.snanify.com/` (or the domain by DNS), submit its sitemap, remove the old
-   non-www sitemap; submit the top ten URLs by hand. Win five to ten real referring
-   domains. Re-check coverage on 9 and 23 October 2026.
-3. **Design system v3, your eyes on it. P1.** Live on production since 18 October, with
-   the first round of your feedback merged the same day; read `DESIGNSYSTEM.md` for what it
-   is. On your phone, on production, by day and by night, in both editions: the landing (the fold inside the
-   Instagram browser), `/snan`, `/begin`, setup, a real sitting on a test account, the
-   Patra image and `/p/[id]`, `/account`, the reference pages, a reminder email, the link
-   card, the icons. Production writes real rows, so sit only with a test account.
-   - *The Hindi drafts, for your pass.* Every v3 Hindi line is a draft. In particular: the
-     plain river sentences ("इस समय के हिसाब से…" may read as "right now"; perhaps "साल के इस
-     समय के हिसाब से"); the price seal "11 / सुबहें / ₹501 में"; the masthead's "शुरू" (cut
-     to fit at 360); the ready line, which differs from the spec's example; "ग्यारह सुबहें ₹501
-     में।" for rupee readers; the "अधिकतर लोग" lines about how the tradition is kept, left as
-     description of practice.
+   non-www sitemap; submit the top ten URLs by hand. Win five to ten real referring domains.
+9. **Design system v3, what is left to see. P2.**
+   - *The Hindi drafts, for your pass.* The plain river sentences ("इस समय के हिसाब से…" may
+     read as "right now"; perhaps "साल के इस समय के हिसाब से"); the "अधिकतर लोग" lines about
+     how the tradition is kept, left as description of practice; every web-only line in
+     `src/content/web/`.
    - *The calls made for you, to keep or reverse.* The sun about a third hidden by the
-     horizon (one constant); the landing's river is the approved horizon drawing
-     (`RiverFlow`, unused, deleted on 18 October); the morning badge from the second morning, counted
-     across all waters; "N mornings left" on the owner's Patra page; the link card drawn in
-     v3 for old sheets too, while sent mementos stay as sent; the masthead Begin still on
-     `/begin/done`; the stillness block on `/snan`; a few headlines accent a word other than
-     the river; two full rivers on the landing (the hero and the footer's); the festival
-     panel appears after hydration; "punya kaal" kept on the muhurat pages as the name of a
-     time window.
+     horizon (one constant); the morning badge from the second morning, counted across all
+     waters; the link card drawn in v3 for old sheets too, while sent mementos stay as sent;
+     a few headlines accent a word other than the river; two full rivers on the welcome (its
+     own and the footer's); the festival panel appears after hydration; "punya kaal" kept on
+     the muhurat pages as the name of a time window.
    - *Still to see in the real world.* The bordered email button in Outlook and Gmail, and
      the Hindi email in Georgia's fallback for Devanagari; the wordmark's `foreignObject`
-     on `/rivers` in iOS Safari; the signed-in `/begin` and setup on a real account.
-   - *Yours to do after the cutover.* Swap the Facebook Page avatar and the ad account's
-     image from `public/brand-1024.png`; approve the v3 creatives for Meta (a swap resets
-     delivery learning); the ad videos still show the 13 October recording of the old app,
-     so re-record a sitting once v3 is live.
-
-4. **Share now on a real phone. P1.** On an iPhone and an Android phone with WhatsApp, share
-   from the mark (no device build exists yet) and check that the line arrives with the
-   image. If WhatsApp on iOS drops the text, record it here.
-5. **The apps into the stores, your steps. P1.** Newconic's Apple and Google accounts are
+     on `/rivers` in iOS Safari.
+   - *Yours to do.* Swap the Facebook Page avatar and the ad account's image from
+     `public/brand-1024.png`; re-record a sitting for the ad videos on the free site.
+10. **The apps into the stores, your steps. P1.** Newconic's Apple and Google accounts are
    approved, the App Store Connect key is in `eas.json` and the three app migrations ran on
    production (3 December). Left, in order in `apps/mobile/store/checklist.md`: the Expo
-   project (`eas init`), the app's own Clerk application, the link variables on Vercel,
-   the device checks, then TestFlight and Play's internal track. One blocker before
-   submission: the app section of `/privacy`, Task 20 of
-   `docs/superpowers/plans/2026-10-28-free-apps.md`, which waits for your go.
+   project (`eas init`), the link variables on Vercel, the device checks, then TestFlight and
+   Play's internal track. The app's own Clerk application waits for the shared login below:
+   one instance for both. Until the stores carry the app, `/a` lands on the site, and the
+   note after a first mark ("The free Snanify app adds...") points at an app a reader cannot
+   get yet; hold it, or accept it for the weeks until launch.
 
 ## Figures in use
 
@@ -64,33 +103,119 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
 | --- | --- | --- |
 | 200,000+ snans on snanify.com (2 लाख+ स्नान) | App Store: screenshot 1, promotional text, description opening, both languages (`apps/mobile/store/`) | The owner, 3 December 2026: completed sittings on the website. Back it with the `sittings` count before submission and refresh it at each listing update |
 
+Any usage figure needs its source in this table before it appears on the site. The welcome
+carries none while `PROOF_IS_PLACEHOLDER` is true (`src/content/app/welcome.ts`). A website
+sitting now lives in the browser, so the website's sittings from 14 December 2026 are counted
+by the `sitting_done` event in Vercel Analytics, beside the `sittings` rows from before.
+
+## Search, measured
+
+Search Console, the six months to 12 December 2026: 43 clicks, 13,700 impressions, average
+position 9.8, CTR 0.3 percent, 50 pages indexed (164 not, 95 of them "discovered, currently
+not indexed"). 27 of the 43 clicks landed on `/hi` pages, which hold about 10,000 of the
+impressions (`/hi/muhurat/kartik-snan-2026` alone 5,330), on Hinglish queries ("kartik snan
+kab hai 2026"). Google never sent the traffic; the good weeks were the Meta ads (13 to 19
+October) and the LinkedIn push. Position 9.8 with 0.3 percent says the snippet loses, as well
+as the rank: hence the long reads' titles.
+
 ## Waiting for your go
 
-1. **The hydration flake. P2.** React error 418 on 13 of 72 loads in the ten minutes
+1. **One login for the website and the app. P1.** One Clerk production instance for both,
+   and `sittings` as the one record (the spec's "One login, web and app"). In order:
+   1. *Yours, S.* The Clerk production instance on snanify.com; an Apple Services ID and key;
+      Google's web, iOS and Android client ids; the `snanify://` redirect; self-delete on.
+   2. *Build, M.* `sittings` gains `source` and takes app mornings, one a day, the first one
+      winning; `/api/app/v2/sync` (the profile per field, the mornings by day).
+   3. *Build, M.* The server draws a sheet for every synced morning, so each has a
+      `/p/[id]`; one portrait key.
+   4. *Build, M.* The website signs in optionally ("Keep your mornings safe") and syncs its
+      local stores.
+   5. *Build and yours, S.* `/privacy` in both editions; the store privacy forms (yours).
+   6. *The iOS and Android chats, M, both stores.* App 1.2.0: the shared key, a sync on each
+      mark and on open, the website's mornings on the shelf.
+   7. *Build, S.* Retire `/api/app/v1/backup` once 1.2.0 is adopted.
+   Versions 1.0 and 1.1.0 keep working throughout: they cannot sign in and never call the
+   backup route.
+2. **The weekly long reads. P1.** A scheduled task, weekly, that drafts the long reads for
+   the occasions four to six weeks ahead from `docs/research/occasions/`, runs the copy guard,
+   `tests/unit/longreads.test.ts` and `npm run seo:similarity`, then commits and pushes. Five
+   researched and waiting: Paush Purnima, Mauni Amavasya, Basant Panchami, Magh Purnima and
+   Maha Shivaratri 2027. No such task is scheduled yet.
+3. **The hydration flake. P2.** React error 418 on 13 of 72 loads in the ten minutes
    after a production deploy, 0 of 118 afterwards, HTML byte-identical, none on a cold
    preview. A transient of the deploy, not the markup. `scripts/hydration-probe.mjs`
-   measures it. Next step if it matters: a preview with `<Analytics />` swapped for
+   measures it; run it again against the free site's preview, since the boot script and
+   the islands are new. Next step if it matters: a preview with `<Analytics />` swapped for
    `@vercel/analytics/react`, probed in its first ten minutes.
-2. **A voice of its own for each indexed city. P1.** A "Snan in <City>" section for the
+4. **A voice of its own for each indexed city. P1.** A "Snan in <City>" section for the
    thirty cities in `INDEXABLE_CITIES`, en and hi, 150 to 250 words each: local mandirs
    and community centres (name and neighbourhood), the water people use, the DST shift
    against IST, the festivals kept there. Only facts that can be sourced. Gate:
    `npm run seo:similarity` at or below 0.5 on every pair (twelve pairs are above it
    today; Brampton and Mississauga at 0.78). Then, once more than sixty of the seventy
    routes are indexed, the next twenty cities, each with its content first.
-3. **Small things. P3.** A webhook e2e test in Stripe test mode; `sameAs` on the
-   Organization now that the Facebook Page exists (`src/components/StructuredData.tsx`
-   still says no profile is verified).
+5. **Small things. P3.**
+   - `sameAs` on the Organization now that the Facebook Page exists
+     (`src/components/StructuredData.tsx` still says no profile is verified).
+   - `/calendar` from the Snan tab: the spec links it from there and the footer; today it
+     has the footer and `/muhurat`.
+   - The copy guard's `PRODUCT` set (no source talk) lists the older product modules only;
+     add the product files of `src/content/app` and `src/content/web` (the Rivers tab's
+     source line stays allowed).
+   - `tests/e2e/patra-print.spec.ts` on `/p/specimen?worst=1` fails on days whose date and
+     tithi wrap the sheet's header onto two lines in English (14 December 2026: "14 December
+     2026 · Shukla Panchami", ratio 3.508 against 3.5). The fixture follows today's date, so
+     the measure moves with the calendar; pin the fixture's date or raise
+     `PRINT_WORST_RATIO` to 3.55.
+   - Dead code left by the cut: the `data-until-scrolled` and `data-past-hero` rules in
+     `globals.css`, `ThemeToggle.tsx` (Settings sets the theme now), the old masthead props
+     `Header` still accepts, and `src/db/index.ts`'s comment about the credit ledger.
+   - Web Push for reminders (on an iPhone it works only from the home-screen icon).
 
 ## After launch, argued from data
 
-Razorpay and UPI when an Indian entity exists; gifting a pack to a parent; parva-day
-folios and the email the day before; a third locale chosen from the zone data in
-`users`; remembrance sittings, with their own plan.
+Parva-day folios and the email the day before; a third locale chosen from the zone data in
+`users` and the analytics; remembrance sittings, with their own plan. Payment, Razorpay or
+anything priced comes back only on your word (`docs/payments-archive.md`).
 
 ---
 
 ## Done
+
+### 14 December 2026
+
+- **snanify.com free, made like the app**, on `free-web`, to the spec and plan of 14 December
+  in `docs/superpowers/`. Not yet on `main`; the preview walk above comes first.
+- The research for the first seven occasion long reads (`docs/research/occasions/`).
+- The app's stores, sheet layout and copy moved into the site (`src/lib/local`,
+  `src/lib/patra-sheet`, `src/content/app`), one definition for both through
+  `src/shared/app.ts`.
+- The browser keeps the app's three stores; one boot script marks a set-up browser before
+  paint, so the welcome never flashes.
+- The app's bell, soft tone, six river beds and touch in the browser.
+- The tab bar at the foot, the four tabs in the masthead on a desktop, a manifest that opens
+  on the Snan tab.
+- The Sankalp Patra drawn on a canvas from the app's layout, kept in IndexedDB, shared as an
+  image.
+- `PW_BASE_URL` points Playwright at a dev server on another port.
+- The Rivers and Muhurat tabs: my water first, the next occasion, reminders as a calendar
+  file.
+- `/start` (place, water, sheet, sankalp) and `/settings`.
+- The Patras tab: a dated shelf with each sheet's share state.
+- The Snan tab: the welcome for a first visit, today for someone set up.
+- The snan at `/sit` with sound and touch, the morning kept in the browser.
+- The Magh Mela's order and Haridwar's 2027 Kumbh corrected from the research.
+- Long reads on Vaikuntha Ekadashi 2026 and Makar Sankranti 2027, sourced, with Article and
+  FAQPage nodes.
+- `/calendar`, the snan dates of the next ninety days, in the sitemap and the footer.
+- Payment out: Stripe, the packs, the ledger reads and `/begin` gone; the old routes folded;
+  Clerk only on the account and a sheet's owner view; the paid flow kept at the tag
+  `paid-flow-2026-12-14` (`docs/payments-archive.md`).
+- `CLAUDE.md`, `ARCHITECTURE.md`, `DESIGNSYSTEM.md`, this queue and `/llms.txt` rewritten to
+  the free product.
+- Removed from the queue as paid-only: the webhook e2e test in Stripe test mode; gifting a
+  pack; the Hindi price seal and the "₹501" line.
+
 
 ### 28 October to 3 December 2026
 

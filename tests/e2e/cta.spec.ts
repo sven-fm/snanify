@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
  * for the paid site's routes. Those are folded in src/proxy.ts; a link to one
  * here would be a needless redirect.
  */
-const PAGES = ["/", "/live", "/rivers", "/faq", "/about", "/terms", "/hi", "/hi/faq"];
+const PAGES = ["/", "/live", "/rivers", "/calendar", "/patras", "/settings", "/faq", "/about", "/terms", "/hi", "/hi/faq", "/hi/calendar"];
 const FOLDED = ["/begin", "/today", "/setup", "/account", "/snan", "/specimen", "/how-it-works", "/patra", "/verify", "/ethics"];
 
 for (const path of PAGES) {
@@ -30,6 +30,8 @@ for (const [from, to] of [
   ["/setup", "/start"],
   ["/snan", "/"],
   ["/hi/setup", "/hi/start"],
+  ["/hi/today", "/hi"],
+  ["/account", "/settings/account"],
   ["/verify", "/faq"],
 ] as const) {
   test(`${from} folds into ${to}`, async ({ page }) => {

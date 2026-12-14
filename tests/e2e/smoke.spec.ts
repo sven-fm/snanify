@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 /* The one rule every page is held to on a phone: nothing scrolls sideways.
    Designed at 390, nothing breaks at 360, and it still looks right at 430
    (spec 6.11): US phone traffic sits almost entirely between those two. */
-const PAGES = ["/", "/start", "/settings", "/hi", "/hi/start"];
+const PAGES = ["/", "/start", "/settings", "/patras", "/calendar", "/hi", "/hi/start", "/hi/settings", "/hi/patras", "/hi/calendar"];
 const WIDTHS = [360, 390, 430];
 
 for (const width of WIDTHS) {

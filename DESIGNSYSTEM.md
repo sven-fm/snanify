@@ -14,6 +14,13 @@ buttons press. Where a mockup and this document disagree, this document wins. Th
 and utilities live in `src/app/globals.css`; the hex values for renderers with no stylesheet
 live in `src/lib/palette.ts`.
 
+Since 14 December 2026 the website is free and wears the app's frame: the four tabs, the
+app's onboarding, the sitting with its bell and river, the Patra drawn in the browser
+(`docs/superpowers/specs/2026-12-14-free-web-design.md`). The surfaces below are that site.
+The paid screens' pieces (the price seal, the pack picker, the label with a price) are
+retired here and kept with the paid flow at the tag `paid-flow-2026-12-14`
+(`docs/payments-archive.md`).
+
 `brand/` is this document's summary for anyone outside the code (ads, posts, decks, an
 outside designer): one README, the generated tokens and logos, and the brand book. This
 document stays canonical; change a rule here first, then in `brand/README.md`.
@@ -24,22 +31,23 @@ document stays canonical; change a rule here first, then in `brand/README.md`.
 
 Three things, in this order:
 
-1. **Buy mornings.** The pack, the price and the press are the clearest things on a selling
-   page.
+1. **Begin.** The welcome's one press, and the free seal beside it, are the clearest things
+   on a first visit.
 2. **Sit the snan.** Three calm minutes, the same every morning; only the river changes.
 3. **Send it home.** The Sankalp Patra is made to land well in a family WhatsApp group.
 
 A screen earns each element by serving one of those. Decoration that means nothing comes
 out: the petals were cut for exactly that.
 
-**One family, three volumes.** The ads shout. The selling pages (the landing, `/snan`,
-`/begin`) speak up: bold, warm, one push. The snan, the Patra, the account and the emails
-speak softly: short, calm, still active. Every piece below says where it may appear, and the
+**One family, three volumes.** The ads shout. The welcome on `/` speaks up: bold, warm, one
+push. The Snan tab, onboarding, the snan, the Patra, the tabs and the emails speak softly:
+short, calm, still active. Every piece below says where it may appear, and the
 limits are part of the design.
 
 **It fails if** the site turns into the ad (full yellow fields, stripes, shouting), if the
-snan or the Patra feels like a sale (a pack count, "7 of 11", a band on the sheet, a price
-inside the sitting), or if a line claims something the data cannot back.
+snan or the Patra feels like a sale (a band on the sheet, anything that sells inside the
+sitting), if the website stops feeling like the app, or if a line claims something the data
+cannot back.
 
 ## The bans
 
@@ -53,8 +61,8 @@ shadow.
 *, *::before, *::after { border-radius: 0 !important; }
 ```
 
-Round things are SVG: the bindu, the sun, the seal. The **phone** around the specimen and
-the looped sitting is the one rounded frame, cut with `clip-path: inset(0 round …)`. It is one
+Round things are SVG: the bindu, the sun, the seal. The **phone** around the specimen on the
+welcome is the one rounded frame, cut with `clip-path: inset(0 round …)`. It is one
 component, `src/components/kit/Phone.tsx`, drawn like a current iPhone: corners 15% of the
 width, a thin bezel inside a hairline ink-2 band, a small island in a status bar, and the
 content (nine by sixteen) below the status bar, so the island covers nothing.
@@ -75,7 +83,7 @@ print tints (cream, pale gold, a deep maroon) and the PLAIN chat mock its messen
 | `--ink` | `#141210` | `#ece3cf` | Type, the press's border, the horizon |
 | `--ink-2` | `#57513f` | `#99917f` | Secondary type |
 | `--sindoor` | `#c8251d` | `#e04a40` | **The one red.** The press, the river's name, the sun, the seal, the bindu |
-| `--marigold` | `#f2c230` | `#f2c230` | **The one yellow.** Where you pay or share, light on the water, the band's words |
+| `--marigold` | `#f2c230` | `#f2c230` | **The one yellow.** Where you share, the tab in hand, the next occasion, light on the water, the band's words |
 | `--haldi` | `#e3962b` | `#f0a83c` | Warm fills that are neither light nor money. Rare |
 | `--teal` | `#1d5a6a` | `#5c9aa5` | **The river.** The waves, the gauge's deep end |
 | `--maroon` | `#7a1a14` | `#a8352b` | Festival days only, and the calendar-art ads |
@@ -106,8 +114,8 @@ dim inks in `STILLNESS_INK`. The owner's printed copy of the Patra comes out on 
 `#16130f` (`PLATE_INK`), so it stays a positive.
 
 - **Marigold never sets running text on paper** (about 1.5:1). Ink sits on marigold.
-- The night edition is the `.dark` class on `<html>`, set by the theme script and
-  `ThemeToggle`. Same palette after dark. The press keeps its geometry; its walls go to
+- The night edition is the `.dark` class on `<html>`, set by the boot script
+  (`src/lib/web/boot.ts`) from the choice in Settings (day, night or the phone's own). Same palette after dark. The press keeps its geometry; its walls go to
   `#000` and its border to the light ink, so the edge still reads.
 - `--spot`, `--haldi-2` and `.warm` are retired.
 
@@ -139,8 +147,8 @@ voice. No others on a page.
 
 **Tracked capitals stay retired.** The one display headline a screen has is set in **tight**
 capitals; nothing else is capitalised and nothing is ever tracked. `Capitals` in
-`src/components/site/Reference.tsx` is the headline component; the landing, `/snan`,
-`/begin`, setup and the sitting set the same cut inline.
+`src/components/site/Reference.tsx` is the headline component; the welcome, the Snan tab,
+`/start` (`Headline` in `StepLine.tsx`) and the sitting set the same cut inline.
 
 ### Script rules, all load-bearing
 
@@ -169,25 +177,26 @@ thumb gets. `-webkit-tap-highlight-color` is transparent.
 | Class | Face | Where |
 | --- | --- | --- |
 | `.press` | Sindoor, white Martel 700, an arrow at the right | The primary action. At least 56px tall |
-| `.press.press-share` | Marigold, ink type | "Send it to the family", on the mark and the Patra page. The only marigold button in the product |
-| `.press-choice` | Paper on 3px walls; the chosen one stays sunk with a sindoor face | Setup's choices: the water, a prayer, an example sankalp |
+| `.press.press-share` | Marigold, ink type, the WhatsApp glyph | "Share now", on the mark, the Snan tab once today is done, and `/patras/[day]`; "Send it to the family" on a sent sheet's `/p/[id]`. The only marigold button in the product |
+| `.press-choice` | Paper on 3px walls; the chosen one stays sunk with a sindoor face | `/start`'s choices (`Choice` in `StepLine.tsx`): the water, a prayer, an example sankalp |
 | The sankalp hold | Paper; sindoor fills it left to right over 11s while held | The sitting's sankalp |
 
 **One press per screen.** A secondary action is a plain ink-underlined link (`quiet`), never
-a second block. Setup's choices are the one exception. Small controls that are not presses
+a second block. `/start`'s choices are the one exception. Small controls that are not presses
 (menu rows, the theme toggle, the language switch, footer links) still carry an `active:`
 state, usually ink to paper or ink to sindoor.
 
 ### The seal
 
 A round sindoor stamp, marigold Eczar 800 lettering, a dashed marigold ring inset 6px
-(2px stroke, dashes 4 and 3), drawn as SVG, 78px unless told otherwise. The price seal turns
--8°, the morning badge +10°. Never smaller than 66px. On the Patra image and sheet the badge
-also carries a hard ink offset, 5% of its width. Two uses only:
+(2px stroke, dashes 4 and 3), drawn as SVG, 78px unless told otherwise, turned +10°. Never
+smaller than 66px. On the Patra image and sheet the badge also carries a hard ink offset, 5%
+of its width. Two uses only (`Seal` in `src/components/kit/Seal.tsx`):
 
-- **The price seal**, "11 for €11" in the reader's currency through `<Price>`, on the landing
-  and `/begin`.
-- **The morning badge**, "7th morning" / "सातवीं सुबह" (`morningWords`), on the Patra, the
+- **The free seal** (`kind="word"`), "Free forever" / "हमेशा मुफ़्त" from `WELCOME`, as the
+  app's welcome carries it: on the welcome beside "Free for good. No subscription. No
+  payment.", 74px, and once more over the welcome's last section, 78px.
+- **The morning badge** (`kind="morning"`), "7th morning" / "सातवीं सुबह" (`morningWords`), on the Patra, the
   Patra page and the mark. Shown from the second morning on; the count is the person's
   mornings kept across all waters.
 
@@ -195,14 +204,17 @@ also carries a hard ink offset, 5% of its width. Two uses only:
 
 A strip of the day ink with marigold Martel 800 words, turned -2°, running off both edges of
 the column. Its section clips it (`overflow-x: clip`), so the page never scrolls sideways.
-It says the one thing to do. **At most one per page**, only on the landing, `/snan`, `/begin`
-and the snan's ready screen. **Never on the Patra or inside the sitting.** The band text
+It says the one thing to do. **At most one per page**, and today only on the snan's ready
+screen, before Begin. **Never on the Patra or inside the sitting.** The band text
 never drops below 14px. At night it keeps the day ink, with a light ink edge.
 
 ### The label
 
 The matchbox label: marigold ground, a 3px ink frame, a 1.5px sindoor rule inset, the words
-centred. **Only for the eleven-morning pack**, on the landing and `/begin`. Nowhere else.
+centred. It carried the eleven-morning pack and its price; with the packs gone it appears on
+no page. `Label` stays in `src/components/kit` (and in `tests/unit/kit.test.ts`) for the ads
+and for the paid flow's return (`docs/payments-archive.md`). The `Label` in
+`src/components/start/StepLine.tsx` is a different thing: the small label above a field.
 
 ### The gauge
 
@@ -212,8 +224,8 @@ dashed ink line at the middle marks "usual"; a sindoor dot ringed in ink marks t
 morning's percentile. Under it, "Thin", "Usual", "In spate". Above it, the state word and one
 plain sentence. With `pulse`, a sindoor ring swells from the dot wherever the dot is today's
 current figure (see Motion). A quiet feed draws no dot and claims nothing about today. Used everywhere a
-river figure appears: the landing reading, the snan's reading, the Patra, its page, `/live`,
-`/rivers/[river]`, the reminder email. The model is `gaugeModel` in `src/lib/gauge.ts`; the
+river figure appears: the welcome's reading, the Snan tab, the snan's reading, the Patra, its
+page, the Rivers tab's own water, `/live`, `/rivers/[river]`, the reminder email. The model is `gaugeModel` in `src/lib/gauge.ts`; the
 words are `flowContent` in `src/content/flow.ts`.
 
 ### The river
@@ -227,8 +239,9 @@ The brand's living element, in three sizes. The geometry is `src/lib/river-geome
   by it**, about a third hidden; teal waves bunch toward the horizon and open toward the
   viewer (rows spaced by `t^1.7`), each line drifting at its own pace; the **sun's path in
   marigold** runs from under the sun toward the bottom centre, widening and broken into
-  dashes that shimmer. Below the press on the landing, below the reading on `/live`, above
-  the footer on every page, and at the foot of every part of the snan.
+  dashes that shimmer. Below the press on the welcome, at the foot of the Snan tab and of
+  every `/start` step, below the reading on `/live`, above the footer on every page, and at
+  the foot of every part of the snan.
 - **The night river** (`<RiverHorizon night />`): the same drawing in the night river's
   colours, for the stillness.
 
@@ -244,7 +257,7 @@ flow.
 ### The bindu and the retired marks
 
 The **bindu** (`Bindu` in `src/components/marks`) is the one mark kept: the logo's sun, the
-dot of the wordmark's `ı`, the current step (`Steps` and the step line on `/begin`), the live
+dot of the wordmark's `ı`, the current step (the step line on `/start`), the live
 status dot (`StatusBadge`, sindoor only when `live` is true, the `--rule` faint dot otherwise).
 The selected radio is the ruled square that fills with sindoor (Forms, below). `Tilak`,
 `Kumkum`, `Mauli`, `Diya` and its `flicker`, and `Petals` are retired: the capitals headline
@@ -310,96 +323,133 @@ files come from `npm run icons` (`scripts/icons.mjs`):
 Every surface is drawn at 390 wide first. Each lists what it carries; anything else from the
 kit stays off it.
 
-### The landing (`/`)
+### The shell and the tab bar
 
-`src/components/Landing.tsx`. Above the fold, in this order:
+The website wears the app's frame (`src/components/shell/`, `src/app/[lang]/layout.tsx`).
+
+- **The tab bar** (`TabBar`, the app's Nav C): under 768px a fixed bar at the foot in the day
+  ink in both editions, with an ink-2 hairline on top. Four tabs, Snan, Muhurat, Rivers,
+  Patras, each at least 52px tall: the app's icon on a 24 grid, then the label in Martel 700
+  at 11px from `TABS`. Idle tabs in the night's ink-2; the tab in hand sits on a marigold
+  block in `--on-marigold`, and the block slides to the next tab in 240ms on the settle curve
+  (still under reduced motion). The home indicator's inset lies under it, and every page pads
+  60px plus that inset so nothing hides behind it. Hidden on `/sit` and `/start`.
+- **The masthead** (`Header`): the logo on the river strip, and at the right the language
+  switch and the cog (`Cog`, 44px) into `/settings`. From 768px the four tabs sit between them
+  (`MastheadTabs`), the tab in hand on marigold, the others ink-2 turning ink on paper under
+  the pointer. The bar at the foot is gone there. Product screens keep a `max-w-md` column on
+  a desktop; reference pages keep their own widths.
+- **The small controls** for Settings and the Muhurat tab: `Toggle`, the app's square switch
+  (a 2px ink frame on paper with an ink knob at the left, or sindoor with a white knob at
+  the right, 44px target), and `Segments`, a segmented choice 44px tall.
+- **The manifest** opens the home-screen icon on the Snan tab, standalone, on paper.
+
+### The Snan tab (`/`)
+
+`src/components/Landing.tsx`. Two states of one URL, both in the HTML: `<When state="new">`
+for a first visit and for search, `<When state="set">` for a browser holding a finished
+sheet. The boot script picks one before paint.
+
+**The welcome**, above the fold, in this order:
 
 1. The masthead: the logo over the strip.
-2. The capitals headline, "Your {River} snan. From home.", the river in sindoor. The hero
-   water is the Ganga at Haridwar.
-3. The band: "Takes just 3 minutes. Then share it with your family."
-4. The price seal, and beside it: "Breathe with the river as it runs this morning. Make
-   your sankalp. **Do your first snan today!**"
-5. The press: "Start your snan now →".
+2. The capitals headline, "Your river. From home." / "आपकी नदी। घर से।" (`WELCOME`).
+3. Three lines, each after a sindoor bindu: three minutes each morning; your river, your
+   breath, your sankalp; your Sankalp Patra to the family.
+4. The free seal, and beside it in Martel 700: "Free for good. No subscription. No payment."
+5. The press: "Begin", full column width, into `/start` (`data-hero-press`).
 
-Below the fold: the full river with the sun; the reading as a gauge with the small figure
-row under it; the specimen sheet in the phone; the six waters as a list; the packs, eleven
-on the label, one and sixty as plain rows; the footer. The page opens on the headline: no
-live sentence above it, no long lede, no second button. From `lg` up the landing stays one
-centred column, scaled up, never two: larger capitals, the band the full width of the window,
-the seal and the pitch, the press; then the river as a full-width panorama, the reading, and
-the specimen phone centred in its own section.
+Below the fold, for a reader from search: the full river with the sun; the hero water's
+reading as a gauge with the small figure row; the specimen sheet in the phone; the six
+waters as a list; and the snan free every morning, under the seal again, with a quiet link to
+`/start`. The welcome carries no usage figure while the app's proof is a placeholder. From
+`lg` it stays one centred column, scaled up, the river a full-width panorama.
 
-### `/snan`
+**Today** (`src/components/home/Today.tsx`, the app's Snan tab), in a `max-w-md` column:
+the capitals headline by the hour with the river in sindoor; the ghat and the distance in
+small ink-2; the state word in Eczar 700 and the gauge; `TodayCard` (the tithi in Eczar, the
+moon drawn flat from its lit fraction, a 1.5px ink frame); `Week`, seven 22px squares (a
+morning sat is sindoor, today wears a 2px ink outline); once today is done, the day's sheet
+as a thumbnail row with "Sent" in teal or its share state in ink-2; `NextCard`, the next
+occasion for the person's river on marigold with a 2px ink frame; "Edit your sheet" as a
+quiet link. **The press is pinned**: sticky over the tab bar on a phone, on a 1.5px rule,
+"Begin your snan" until today's sheet exists, then the marigold "Share now". The full river
+closes the tab.
 
-`src/components/pages/SnanIntro.tsx`. The landing's sibling: the capitals headline "Three
-minutes with your {River}.", the band, one press, the five parts as a list with their
-durations, and the snan walked through in a phone (`snan/Walkthrough.tsx`): the launch video's
-cut, live, on today's figure. Five screens swipe through the phone under their captions in
-capitals, each moving as it does in the sitting; a numbered row under the phone jumps to a part.
-Under reduced motion nothing plays and the row steps the screens.
+### `/start`
 
-### `/begin`, sign-in and setup
-
-- **`/begin`** (`src/components/pages/BeginView.tsx`): the three-step line with the bindu on
-  the current step; the specimen with the buyer's own names in the phone; the band once; the
-  eleven pack on the label, raised, with the price seal; one and sixty as plain rows; one
-  press to pay. The masthead's Begin is hidden (`hideCta`).
-- **Sign-in** (Clerk, `src/components/ClerkThemed.tsx` and `src/lib/clerk-look.ts`): the
-  palette, and the press for its buttons.
-- **Setup** (`src/components/setup/SetupForm.tsx`): one column, `max-w-md`; fields on a 2px
-  rule that turns sindoor on focus (`.field`); choices are `.press-choice` blocks; the step
-  line as above. No band, no seal.
+`src/components/start/`, the app's onboarding (`StepLine.tsx` is its kit). One screen a step,
+one press a screen: the place, the water, the sheet, the sankalp. Each screen is the same
+frame: the step line on top (the bindu on the step in hand, rings ahead, small ink dots
+behind), one column, the headline in tight capitals, a short hint in ink-2, the fields, the
+one sindoor press held at the foot of the screen over a rule while the fields run on under
+it, and the full river below the press. Fields sit on a 2px rule that turns sindoor with the
+cursor, at 17px so iOS keeps its zoom. Choices (the six waters, a prayer, an example
+sankalp) are small blocks on 3px walls; the chosen one stays sunk with a sindoor face. The
+sheet step sets the live `Specimen` beside the names, so the person sees their own sheet
+fill. "Use my location" is a quiet link under the city search. No tab bar, no band, no seal.
 
 Forms: a radio or a checkbox is a ruled square that fills with sindoor, never the
 platform's blue circle. Focus is a 2px sindoor outline at a 2px offset everywhere
 (`:focus-visible`).
 
-### The snan (`/today`)
+### The snan (`/sit`)
 
-`src/components/snan/Sitting.tsx`, on the durations in `src/lib/sitting-plan.ts` and nowhere
-else. Calm, and the same family. The practice takes the whole screen; the full river sits at
-the foot of every part except the stillness, which gets the night river.
+`src/components/snan/Sitting.tsx` inside `src/components/sit/SitClient.tsx`, on the
+durations in `src/lib/sitting-plan.ts` and nowhere else. Calm, and the same family. The
+practice takes the whole screen; the tab bar stands down; the full river sits at the foot of
+every part except the stillness, which gets the night river.
 
 | Part | Screen |
 | --- | --- |
-| Ready | Capitals "Your {River}, this morning.", the ghat and the distance in ink-2, the band "Take three minutes. Put your phone on silent.", the river, the press "Begin →". The page footer leaves its river out here, so the ready screen has one river |
+| Ready | Capitals "Your {River}, this morning.", the ghat and the distance in ink-2, the band "Take three minutes. Put your phone on silent.", the river, the press "Begin →". The Begin tap opens the sound. With the sound off, or already open from the Snan tab's press, the snan begins at once |
 | The reading, 15s | The river's name in sindoor capitals, the ghat, the state word, the plain sentence, the gauge with its dot pulsing (`pulse`), so the eye knows where to look, and one small ink-2 row with the exact figure and rank ("797 m³/s · 86th percentile since 1997") |
 | The breath, 45s | The river takes half the screen; its waves' vertical scale rises over 4s and falls over 6s, at the river's own amplitude (a thin river barely stirs, one in spate swells). "Breathe in" / "Breathe out" in capitals, Out in teal, with the seconds of that half under it, 4..1 and 6..1, each number fading away across its second (`count`) |
 | The sankalp, 11s | The household's names small in ink-2, the person's own words in Eczar 700, the hold filling with sindoor |
 | The stillness, 60s | Near black `#0b0a08`, "Be still with the river.", the seconds in dim ink, each cross-fading into the next (`count`), the night river, Next |
-| The mark, 20s | "Snan done." in capitals, one line writing itself, the morning badge stamping in from the second morning, the marigold press "Send it to the family →" |
+| The mark, 20s | "Snan done." in capitals, one line writing itself, the morning badge stamping in from the second morning, the marigold press "Share now" with the WhatsApp glyph |
+
+**Sound.** The app's bell at the start, the sankalp and the mark, its softer tone around the
+stillness (`cuesFor`), over the chosen river's own bed at the level of its flow
+(`riverLevel`). The phone's ring switch wins where Safari allows it. If the phone kept the
+sound after a lock, one quiet line, "Tap for sound", sits under the part and the clock runs
+on.
+
+**Touch.** On Android the app's weights: a pulse on each second of the hold, rising from
+soft to medium, a heavier one when the hold fills, a pulse on each breath, three beats at
+the mark. On an iPhone, Safari's one light tick on a tap.
 
 The story bar and the leave cross stay. From Begin on, the sitting sells nothing: no band, no
-price, no pack count. The share press goes to `/p/[id]?new=1`, where the share sheet and the
-image live; the mark still mints the Patra when it starts and moves on by itself after its
-twenty seconds.
+price, no count. After a browser's first mark only, once the mark is written, one quiet line
+and a quiet link under the share press say what the free app adds and lead to `/a`.
 
 ### The Sankalp Patra
 
-Two renderings of one design, from the owner's final cut in
+Three renderings of one design, from the owner's final cut in
 `docs/design/v3-mockups/patra-names-v3.html`:
 
-- `src/lib/patra-image.ts`, the image: plain SVG with every letter turned to outlines by
-  HarfBuzz, rasterised by resvg and sharp. `mementoSvg` is the **1080 × 1920 memento**, the
-  owner's exact layout: the one `/p/[id]/image`, `patra-store.ts`, the blob and `/specimen`
-  serve and people share. `patraSvg` and `renderPatraSheet` make the 1080 × 1350 sheet for
-  the ad renderer, in the same order with a shorter river. `patraCardSvg` is the 1200 × 630
-  link card.
-- `src/components/SankalpPatra.tsx`, HTML, the one sheet on the owner's `/p/[id]`: the same
-  layout as the memento, with the person's own sankalp in Eczar 700 under the sheet, outside
-  it, on the owner's copy only. Print CSS swaps to `#faf6ea` and holds the sheet and the
-  sankalp on one page of A4 or US Letter.
-- **The portrait is cut from the middle.** `src/lib/portrait.ts` crops an upload to the 4 : 5
-  window centred across, never by saliency: sharp's "attention" crop centres a side-lit face
-  on its lit cheek and leaves the head off to one side. A photograph taller than 4 : 5 keeps
-  more of its top (the window starts 30% into the excess), where a head sits.
+- **In the browser** (`src/lib/web/sheet.ts`, `sheet-paint.ts`): the app's own layout
+  (`layoutPatra` in `src/lib/patra-sheet`) painted on a canvas at 1080 × 1920, with a 216 ×
+  384 thumbnail for the shelf, in the page's own Eczar and Martel Sans. This is the sheet a
+  website snan makes and shares, the same sheet the app draws.
+- `src/lib/patra-image.ts`, the server's image: plain SVG with every letter turned to outlines
+  by HarfBuzz, rasterised by resvg and sharp. `mementoSvg` is the 1080 × 1920 memento the
+  sheets sent from the paid site keep serving at `/p/[id]/image`. `patraSvg` and
+  `renderPatraSheet` make the 1080 × 1350 sheet for the ad renderer. `patraCardSvg` is the
+  1200 × 630 link card.
+- `src/components/SankalpPatra.tsx`, HTML: the one sheet on the owner's `/p/[id]` with the
+  sankalp in Eczar 700 under it, and the specimen in the welcome's phone. Print CSS swaps to
+  `#faf6ea` and holds the sheet and the sankalp on one page of A4 or US Letter.
+- **The portrait is cut from the middle**: the 4 : 5 window centred across, never by
+  saliency; a photograph taller than 4 : 5 keeps more of its top (the window starts 30% into
+  the excess), where a head sits. The browser cuts it the same way
+  (`src/lib/local/portrait-window.ts`).
 
 From top to foot:
 
 1. "Sankalp Patra" in sindoor, the date and tithi in ink-2 at the right.
 2. The ghat engraving, full width.
-3. **The person's own photograph**, if uploaded, pinned on the right of the ghat picture,
+3. **The person's own photograph**, if given, pinned on the right of the ghat picture,
    vertically centred, tilted about 3°, on a paper mount with a hard 3px ink offset.
 4. **The morning badge**, small, at the print's top-right corner and set outward so it clears
    faces (at the picture's corner without a portrait). **From the second morning on**; the
@@ -414,24 +464,57 @@ From top to foot:
    marigold path.
 10. The footer: the time in the person's zone and in IST, the distance, `snanify.com`.
 
-**Never on the Patra:** the band, the label, a frame, a pack count, "7 of 11". The shared
-image never carries the sankalp. The link card carries **no portrait and no badge**, so a
-group chat's unfurl never shows a face.
+**Never on the Patra:** the band, a frame, anything that sells. The shared image never
+carries the sankalp. The link card carries **no portrait and no badge**, so a group chat's
+unfurl never shows a face.
 
-The image renderer has no stylesheet, so it reads the day hex values from
+The image renderers have no stylesheet, so they read the day hex values from
 `src/lib/palette.ts`. **Already-sent Patras stay as they were sent:** each row stores a
 renderer version (`IMAGE_VERSION` in `src/lib/patra-version.ts`, 3 for v3), and
 `src/lib/patra-image-v2.ts` regenerates a v2 sheet whose PNG is missing.
 
 **`/p/[id]`** (`src/components/patra/`): the sheet; under it the marigold share press
-(`ShareButton`); the download as a plain link. For a guest (`PatraGuest`), one sindoor press
+(`ShareButton`); the download as a plain link; for the owner, the next-morning block with
+quiet links to the Snan tab and the account. For a guest (`PatraGuest`), one sindoor press
 to start their own snan.
+
+### The Patras tab (`/patras`)
+
+`src/components/patras/`, the app's shelf, read from this browser. "Your Patras" in capitals;
+a strip of counts (mornings, waters, sent home, and the mornings in a row from two); this
+month's squares (`Month`, 26px, a morning sat ringed in sindoor, today in a 2px ink frame);
+then every morning by month, newest first. Each `Row`: the sheet's thumbnail, the day and
+the water in Eczar 700, the tithi, a small marigold tag on an occasion, and under it "Sent"
+in teal or "Ready to send" with a small marigold Send (2px ink frame, 30px) that opens
+`/patras/[day]`. No morning seal on the rows. An empty shelf says when the first Patra
+arrives and offers the one press, the snan. `/patras/[day]` shows the full sheet, the
+person's own sankalp under it in Eczar 700 (this browser only), and the share press.
+
+### Settings (`/settings`)
+
+`src/components/settings/Settings.tsx`, from the cog, a port of the app's settings. Ruled
+rows under small labels: the appearance (follow the phone, day, night) and the language as
+`Segments`, the sound as a `Toggle`, "Edit your sheet" into `/start?mode=edit`, the
+account row into `/settings/account`, the privacy page. A browser that keeps nothing hears
+it once, in one ink-2 line. `/settings/account` is the same column: the sign-in, or the
+account's old sheets as rows, "Use my saved sheet here", the email switch, delete.
+
+### The Rivers and Muhurat tabs
+
+`/rivers` and `/muhurat` stay reference pages, with one personal block each in a reserved
+`<When state="set">` slot. On `/rivers`, `MyWater`: the person's own water as the raised
+block (the name in sindoor capitals, the state word, the gauge, the ghat and the figure),
+and its compact row in the list below hides (`data-water` on `<html>`), so the six read as
+one plus five. On `/muhurat`, `NextForMe`, the marigold card of the next occasion, and at the
+foot `Reminders`: the app's five reminder switches as `Toggle` rows, and one press, "Add to
+my calendar", that downloads the plan as a calendar file. A river page's press reads "Sit
+with the {River}".
 
 ### Reference pages
 
 `/live`, `/rivers`, `/rivers/[river]`, `/panchang`, `/panchang/[city]`,
-`/panchang/shraddha`, `/muhurat`, `/muhurat/[occasion]`, `/kumbh`, `/faq`, `/about`,
-`/privacy`, `/terms`, the 404. Built from `src/components/site/Reference.tsx`:
+`/panchang/shraddha`, `/muhurat`, `/muhurat/[occasion]`, `/calendar`, `/kumbh`, `/faq`,
+`/about`, `/privacy`, `/terms`, the 404. Built from `src/components/site/Reference.tsx`:
 
 - `RefHead`: the capitals headline with the river or the occasion in sindoor, and one plain
   sentence under it. The strip sits in the masthead, the full river above the footer.
@@ -443,12 +526,26 @@ to start their own snan.
 - `Festival`: on `/kumbh`, and on an occasion page inside its window (`FestivalNow` decides
   by the IST day), the maroon panel with a haldi double rule may name the occasion once. It
   is the calendar art's one home outside the ads.
+- `/calendar`: the next ninety days by month as stacked ruled rows, each row the date, the
+  occasion's name, the tithi at sunrise (or its rule) and the waters that keep it, opening
+  its page; a small mark where the page carries a long read.
 
-### `/account`
+### The long read
 
-Your mornings as a register: one row per morning (the date, the water, the badge's ordinal
-in small sindoor), newest first; the mornings left in plain words; the reminder settings;
-the marigold press to send today's sheet when one exists.
+`src/components/longread/LongRead.tsx`, under the dates of an occasion page, in the
+`max-w-[38rem]` column. The dek in Martel 400 at 1.1875rem, leading 1.6, with "Updated {date}"
+in small ink-2. The contents under a 2px ink rule: the label, then one ruled row
+per section, 44px tall, ink-underlined. Each section an `H2` in Eczar 700 with a stable
+anchor. The body in Martel 400 at 1.0625rem, leading 1.75 (1.95 in Devanagari, keyed off
+`data-script`). Source numbers as small ink-2 superscripts, tied to the last word by a
+no-break space. The closing line in 700 under a 2px ink rule. The sources at the foot as a
+numbered ruled list in small type.
+
+**The data cards** ("from our data") are the long read's only figures, on `--paper-2`
+(`TABLE_GROUND`) with hairline rows, under an `H3` caption: the mornings (each place's
+weekday and date, Brahma muhurat and sunrise on its own clock) and the usual flow that week
+at each water, as a figure, never a reading. Times in tabular figures. No gauge, no dot: nothing in a
+long read claims to be today.
 
 ### Email
 
@@ -470,8 +567,7 @@ the marigold press to send today's sheet when one exists.
 page's own headline in capitals with its accent in sindoor, the page's one plain sentence
 in small sans (Hindi in Noto Serif Devanagari, so conjuncts stack), and the full river with
 the sun. `src/lib/page-cards.ts` says what each card says, and every card is served at
-`/opengraph-image/<lang>` (the homepage) or `/opengraph-image/<lang>/<page>` (`/snan`,
-`/rivers`, each river, `/live`, `/panchang`, `/muhurat`, `/kumbh`, `/faq`, `/about`); the old
+`/opengraph-image/<lang>` (the homepage) or `/opengraph-image/<lang>/<page>` (`/rivers`, each river, `/live`, `/panchang`, `/muhurat`, `/kumbh`, `/faq`, `/about`); the old
 `/<lang>/opengraph-image` is a rewrite to the homepage's card. A long headline steps down
 from 86 to 76 to 66 until it and the plain line stand clear of the river; a headline that
 takes one line grows to fill the measure (up to 124) and sits in the middle of the paper.
@@ -496,45 +592,45 @@ The ads shout in the same family: the same palette, the same Eczar and Martel Sa
 mark. In ad print, capitals may run large and stacked, and colour may run full-bleed and
 saturated; the bans on gradients, glows, blurs and soft shadows still hold, and the owner's
 two rules hold everywhere. The site borrows the ads' pieces at low volume (the press, the
-seal, the band, the label, the capitals headline) and keeps its own calm volume. Swapping
+seal, the band, the capitals headline) and keeps its own calm volume. Swapping
 the creatives running in Meta is a separate step the owner approves, because it resets
 delivery learning.
 
 ## Motion
 
-Nine motions, named, and nothing else. Transform and opacity only. All stop under
+Eight motions, named, and nothing else. Transform and opacity only. All stop under
 `prefers-reduced-motion`. `pulse` and `count` came from the owner's notes of 18 October 2026.
+The ninth, `swipe` (the walkthrough on `/snan`), left with that page on 14 December 2026.
 
 | Name | What | Where |
 | --- | --- | --- |
 | `sink` | The press translates to its walls' depth in 70ms on `:active` and the walls collapse; it rises back in 120ms (`--sink-down`, `--sink-up`) | Every press and choice |
 | `pull` | A stepped entrance: opacity 0 to 1 and a 6px rise in 0.45s, `steps(6, end)`, as a sheet is pulled from the press (`.pull`; its keyframes are `ink-in`, and the `.ink-in` utility is the older name) | A part of the snan, the specimen, the Patra page, the guest's Patra |
-| `settle` | 240ms on `cubic-bezier(0.2, 0.8, 0.3, 1)` for a state change (`.settle`); `settle-panel` opens a `<details>` with a 6px drop | Menus, the language switch, folds, the controls that wait for the hero to scroll off |
+| `settle` | 240ms on `cubic-bezier(0.2, 0.8, 0.3, 1)` for a state change (`.settle`); `settle-panel` opens a `<details>` with a 6px drop | Menus, the language switch, folds, the tab bar's marigold block sliding to the tab in hand |
 | `flow` | Each wave line drifts sideways by one period, linear, at its own pace (`.flow-line`, `--drift` per line, 9s by default); the sun's path dashes shimmer, opacity 0.7 to 1 and a pixel sideways, over 3 to 5s, alternating (`.flow-glint`) | The strip, the full river |
 | `breathe` | The waves' vertical scale over a 10s cycle, 4s up and 6s down on `cubic-bezier(0.45, 0, 0.55, 1)`, from `--breathe-low` to `--breathe-high` (0.9 to 1.1 for a thin river, 0.7 to 1.3 in spate) (`.breathe-waves`), scrubbed by the sitting's clock | The breath only |
 | `stamp` | The seal lands from opacity 0, scale 1.15 and -14° to its rest in 180ms, `steps(3, end)` (`.stamp`) | The morning badge at the mark |
-| `pulse` | A sindoor ring swells from the gauge's dot to 2.1 times its size and fades from 0.55, over the first 70% of a 1.6s loop on `cubic-bezier(0.2, 0.8, 0.3, 1)` (`.pulse-ring`); the dot itself stays put | Every gauge whose dot is today's current figure (`<Gauge pulse />`): the sitting's reading, the landing, `/live`, `/rivers/[river]`. The `/snan` walkthrough draws the same ring on its own reading. The Patra's gauge stays still. A quiet feed draws no dot, so nothing pulses |
+| `pulse` | A sindoor ring swells from the gauge's dot to 2.1 times its size and fades from 0.55, over the first 70% of a 1.6s loop on `cubic-bezier(0.2, 0.8, 0.3, 1)` (`.pulse-ring`); the dot itself stays put | Every gauge whose dot is today's current figure (`<Gauge pulse />`): the sitting's reading, the welcome, the Snan tab, `/live`, `/rivers/[river]`. The Patra's gauge stays still. A quiet feed draws no dot, so nothing pulses |
 | `count` | A countdown numeral's opacity, scrubbed by the sitting's clock (`src/lib/countdown.ts`): a breath number fades away across its second, a stillness number cross-fades into the next. No timer of its own. Under reduced motion the plain numbers stand at full ink | The breath, the stillness |
-| `swipe` | The launch video's cut: screens slide sideways as one track, eased in and out over 0.8s, each held 3.4s, the caption above riding with its screen; inside each screen the sitting's own motion plays in miniature. One clock in a script, run only while on screen (`snan/Walkthrough.tsx`). Under reduced motion it stands still and steps on a tap | The walkthrough on `/snan` |
 
-**Outside the nine**, the plumbing that carries them, each also stopped under reduced motion:
+**Outside the eight**, the plumbing that carries them, each also stopped under reduced motion:
 
 | What | How | Where |
 | --- | --- | --- |
 | `sheet-in` | One plain fade, 0.5s ease-out | The sitting's sheet laid over the page |
 | `reveal` | A numeral or picture sets itself: opacity in 0.42s `steps(6, end)` and an 8px rise on the settle curve, staggered 70ms by `--i` | Under an `InView` on the reference pages |
 | `grow` | A bar grows from its baseline, `scaleY` 0 to 1 in 0.7s on the settle curve, staggered 45ms | The eleven bars on a river's entry |
-| The theme fade | 200ms ease on background, colour, border, fill and stroke while `html.theming` is set | `ThemeToggle` |
-| Form marks and fields | 120ms ease-out: the radio and checkbox square scales in, the field's rule turns sindoor | Setup, the city finder, every form |
+| The theme fade | 200ms ease on background, colour, border, fill and stroke while `html.theming` is set | The appearance choice in Settings |
+| Form marks and fields | 120ms ease-out: the radio and checkbox square scales in, the field's rule turns sindoor | `/start`, the city finder, every form |
 
 `.rise`, `.sway` and `.quiver` are still defined in `globals.css` and used nowhere; they are
 not motions of the system.
 
 `flicker`, the petal drift, the old `impress` plate and the old flowing bands are retired.
 Only numerals, bars and pictures reveal on scroll (`.reveal`, `.grow`, `.ink-picture-lazy`
-under an `InView`); text is on the page from the first frame. Controls that wait for the
-hero's press to scroll off carry `data-until-scrolled`, and `PastHero` stamps
-`data-past-hero` on `<html>`; without scripts everything shows. Once the page has scrolled
+under an `InView`); text is on the page from the first frame. The `data-until-scrolled` and `data-past-hero`
+rules left in `globals.css` have nothing left to drive them since `PastHero` went with the
+masthead's Begin. Once the page has scrolled
 (`html[data-scrolled]`) the masthead lifts off as a sheet with a `--paper-3` fold.
 
 ## Voice
@@ -544,8 +640,8 @@ constructions, no em dashes, short sentences, no coined names. v3's voice is **b
 and simple, with reverence kept**.
 
 1. **Lead with the verb.** Every heading, button and line tells the reader what to do or
-   what just happened, in the second person, present tense. "Do your first snan today!"
-   "Send it to the family." "Snan done."
+   what just happened, in the second person, present tense. "Begin your snan." "Share
+   now." "Snan done."
 2. **Be bold about what is true.** The river is the real river, as it runs this morning; the
    timing comes from the sky over that ghat; the sankalp is the person's own; the sheet
    carries the family's names. Say these plainly and with pride.
@@ -556,24 +652,25 @@ and simple, with reverence kept**.
    "प्रेषित कीजिए"), always the respectful "आप", rivers in the honorific plural.
 4. **Reverence stays.** The river is a presence, never a feature: its name capitalised and in
    sindoor where the design allows. No jokes, no slang, no emoji in the product. At most one
-   exclamation mark per screen, on the selling pages only. The prayer is printed as written.
-5. **Three volumes, one voice.** The ads shout; the selling pages speak up; the snan, the
-   Patra and the emails speak softly. The sitting sells nothing.
+   exclamation mark per screen, on the welcome only. The prayer is printed as written.
+5. **Three volumes, one voice.** The ads shout; the welcome speaks up; the tabs, the snan,
+   the Patra and the emails speak softly. The sitting sells nothing.
 
 | Bold and true | Off limits, however bold |
 | --- | --- |
 | "The Ganga, as it runs this morning." | Anything a priest or a person does for them |
-| "Your Ganga snan. From home." | A dip, a bath, a ritual performed at the ghat |
+| "Your river. From home." | A dip, a bath, a ritual performed at the ghat |
 | "Your family's names, at the river." | Punya earned, blessings, sins, karma, the soul |
 | "Three minutes. Every morning." | "As good as being there", "holy water" |
 | "Fuller than usual for this time of year." | "Live" footage, "measured at the ghat" |
-| "Eleven mornings for eleven." | Statistics about other users ("most people…") |
+| "Free forever." | Statistics about other users ("most people…") |
 
 `OFF_LIMITS` in `tests/unit/copy-guard.test.ts` fails the build on the worst of the right
 column. "Punya kaal" is the panchang's name for a time window, a timing and a claim of
 nothing, and it stays. "Punya snan" is the name of the bath and stays too (the owner, 4
-December 2026); punya as something the snan earns stays off limits. In rupees eleven mornings cost ₹501, so the "eleven for eleven" line
-becomes "Eleven mornings for ₹501." through `CurrencyLine`.
+December 2026); punya as something the snan earns stays off limits. In a long read an outcome word appears
+only in a sentence that names the text saying it (`tests/unit/longreads.test.ts`); the site's
+own voice never makes the claim.
 
 ### The river in plain words
 
@@ -608,10 +705,9 @@ iPhone. So: **design at 390, nothing breaks at 360, and it still looks right at 
 v3 is live, the site's own analytics replace these numbers.
 
 - **The fold is a contract, measured where the ads land.** The Instagram and Facebook in-app
-  browsers leave about 390 × 660 to 700 of visible page. On the landing, the masthead, the
-  headline, the band, the seal with its lines, and the press all sit above **660 at 390
-  wide**, in both locales (Hindi runs taller), and above **640 at 360 wide**. If something
-  must give, the band shortens first. `tests/e2e/fold.spec.ts` holds it.
+  browsers leave about 390 × 660 to 700 of visible page. On the welcome, the masthead, the
+  headline, the three lines, the seal with its lines, and Begin all sit above **660 at 390
+  wide**, in both locales (Hindi runs taller), and above **640 at 360 wide**. `tests/e2e/fold.spec.ts` holds it.
 - **The press is thumb-sized**: at least 56px for the primary press, 44px for any other tap
   target, full column width on a phone.
 - **The kit scales in `em` and `rem`** from the 390 layout. The seal holds at 66px or more,
@@ -622,7 +718,9 @@ v3 is live, the site's own analytics replace these numbers.
   band's overhang is clipped by its section; tables become stacked ruled rows.
   `tests/e2e/smoke.spec.ts` checks every width.
 - **Desktop** centres the 390 composition in a wider column and carries only what the phone
-  carries.
+  carries. The tabs move from the foot to the masthead at 768px.
+- **The tab bar is part of the page's height**: every page pads 60px plus the home
+  indicator's inset at its foot, and a pinned press (the Snan tab's) sticks above the bar.
 
 ## Layout
 
@@ -633,8 +731,8 @@ in Eczar, the ghat in ink-2, space between, nothing boxed.
 | --- | --- |
 | Page container | `max-w-6xl px-5`, `sm:px-8` (`Section`) |
 | Section spacing | `py-16`, `sm:py-24` |
-| The landing, `/snan`, the sitting, setup, `/begin` | `max-w-md`, centred |
-| Long reading (`/faq`, `/about`, legal) | `max-w-[38rem]`, `leading-[1.75]` |
+| The welcome, the Snan tab, `/start`, `/sit`, `/settings`, the Patras | `max-w-md`, centred |
+| Long reading (`/faq`, `/about`, legal, the long reads) | `max-w-[38rem]`, `leading-[1.75]` |
 
 Blocks: `.tint` (`--paper-2`, reference data); `.plate` (photographs: the tint by day, the
 day's paper-2 `#eae0c9` by night, the picture in `#16130f`, so a masked ink picture stays a
@@ -645,12 +743,13 @@ grain, multiply by day, screen by night).
 
 **`@/components/ui`** (`src/components/ui/index.tsx`): `Section`, `CTA`, `SubmitButton`,
 `LinkButton`, `buttonClass` with the variants `solid` (the press), `share` (the marigold
-press) and `quiet` (the ink-underlined link), `MASTHEAD_PRESS` (the masthead's Begin at
-44px), `StatusBadge`, `Price`, `TaxNote`, `CurrencyLine`, `PriceText`. Inside a form, submit
-with `SubmitButton`; `CTA` is a skin for a link.
+press) and `quiet` (the ink-underlined link), `MASTHEAD_PRESS` (a 44px press for a
+masthead), `StatusBadge`. Inside a form, submit with `SubmitButton`; `CTA` is a skin for a
+link. `Price`, `PriceText`, `TaxNote` and `CurrencyLine` left with the packs; they are at the
+tag `paid-flow-2026-12-14` (`docs/payments-archive.md`).
 
-**`@/components/kit`** (`src/components/kit/`): `Seal` (`kind` `price` or `morning`, `size`,
-`stamp`) and `morningWords`, `Band` (`bleed`), `Label` (`kicker`, `title`, `price`), `Gauge`
+**`@/components/kit`** (`src/components/kit/`): `Seal` (`kind` `word` or `morning`, `size`,
+`stamp`) and `morningWords`, `Band` (`bleed`), `Label` (`kicker`, `title`; on no page today), `Gauge`
 (`percentile`, `band`, `figure`, `heading`, `pulse`), `RiverHorizon` (`height`, `sun`,
 `night`, `breathe`), `RiverStrip`, and `Phone` with `PHONE_STATUS_OVER` and
 `PHONE_GEOMETRY`.
@@ -659,14 +758,25 @@ with `SubmitButton`; `CTA` is a skin for a link.
 
 **`@/components/Logo`**: `Mark`, `Wordmark`, `Logo`.
 
-**`src/components/site/`**: `Header` (on the strip; defaults to `primaryNav(lang)` and
-`ctaHref(lang)`, `hideCta` where the page has its own press), `Footer` (the full river above
-it), `Steps`, `LangSwitch`, `HeaderCta`, `FestivalNow`, `PastHero`, and `Reference.tsx`
+**`src/components/shell/`**: `TabBar`, `MastheadTabs`, `TabIcon`, `Cog`, `Toggle`,
+`Segments`.
+
+**`src/components/web/When.tsx`**: `When` (`state` `new` or `set`, `minHeight`), the half of a
+page for a first visit or a set-up browser.
+
+**`src/components/sheet/`**: `SheetImage` (a kept sheet or its thumbnail), `ShareSheet` (the
+marigold press with the file in hand), `Specimen` (the live sheet beside the names),
+`WhatsAppGlyph`.
+
+**`src/components/site/`**: `Header` (on the strip; the logo, the tabs from 768px, the
+language switch and the cog), `Footer` (the full river above it), `LangSwitch`,
+`FestivalNow`, `TrackView`, and `Reference.tsx`
 (`Capitals`, `RefHead`, `RefClose`, `Festival`, `RowLink`, `H2`, `H3`, `W700`, `QUIET`,
 `QUIET_ROW`, `TABLE_GROUND`).
 
-**Prices are stamped by a sync `<head>` script.** Render one with `<Price>` (or `PriceText`,
-`CurrencyLine`), never by reading the currency in a component.
+**The theme and the set-up state are stamped by one sync `<head>` script** (`bootScript`).
+Show a half of a page by `<When>`, or by an arbitrary variant keyed off `<html>`
+(`[html[data-setup='1']_&]:hidden`), never by reading a store in the server render.
 
 ## The app
 
@@ -731,6 +841,8 @@ live and the tab is in front: the one motion the app has outside the table.
 - **The band overhangs its column**; its section must clip (`overflow-x: clip`).
 - **Marigold stays the same at night**; ink on it is `--on-marigold`, never `--ink`.
 - **`/favicon.ico` must exist as a file**, and the touch icon must be opaque.
+- **A store read in the server render is a hydration error.** The server and the hydrating
+  render draw an empty frame of the final height; the stored value fills it after.
 
 ## Checklist before shipping a page
 
@@ -739,11 +851,14 @@ live and the tab is in front: the one motion the app has outside the table.
 - [ ] One press on the screen, and it names an action; every other action a quiet link
 - [ ] One display headline, in tight capitals in Latin; no tracked capitals anywhere; no
       label above a heading
-- [ ] The band, the seal and the label only where this document allows them, and never on
-      the Patra or inside the sitting
+- [ ] The band and the seal only where this document allows them, and never on the Patra
+      or inside the sitting
 - [ ] Every river figure shown as a gauge, with the exact figure and rank in small type
 - [ ] Rules only where columns must line up
-- [ ] The landing's press above 660 at 390 wide and 640 at 360, in both locales
+- [ ] The welcome's Begin above 660 at 390 wide and 640 at 360, in both locales
+- [ ] Clears the tab bar on a phone; a product page is `noindex, follow`
+- [ ] Anything read from the browser's stores renders an empty frame on the server and in the
+      hydrating render
 - [ ] The page holds its width at 360, 390 and 430; tap targets 44px, the press 56px
 - [ ] No gradient, glow, blur, soft shadow or rounded box
 - [ ] Copy leads with the verb; no negative constructions, no em dashes, nothing off limits
