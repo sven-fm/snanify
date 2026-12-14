@@ -5,6 +5,7 @@ import { ConsentBanner } from "@/components/ConsentBanner";
 import { fontClass } from "@/lib/fonts";
 import { localeDef, type Lang } from "@/lib/locales";
 import { bootScript } from "@/lib/web/boot";
+import { Restamp } from "@/components/web/Restamp";
 
 /**
  * `data-script` rather than `lang` is what the type layer in globals.css keys
@@ -34,6 +35,8 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
       </head>
       <body className="antialiased">
         {children}
+        {/* The boot stamp again, after hydration and when another tab changes it. */}
+        <Restamp />
         <ScrollReveal />
         {/* Vercel Web Analytics, no cookies, no cross-site identifiers. */}
         <Analytics />

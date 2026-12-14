@@ -402,7 +402,7 @@ every part except the stillness, which gets the night river.
 
 | Part | Screen |
 | --- | --- |
-| Ready | Capitals "Your {River}, this morning.", the ghat and the distance in ink-2, the band "Take three minutes. Put your phone on silent.", the river, the press "Begin →". The Begin tap opens the sound. With the sound off, or already open from the Snan tab's press, the snan begins at once |
+| Ready | Capitals "Your {River}, this morning.", the ghat and the distance in ink-2, the band "Take three minutes. Keep your sound on.", the river, the press "Begin →". The Begin tap opens the sound. With the sound off, or already open from the Snan tab's press, the snan begins at once |
 | The reading, 15s | The river's name in sindoor capitals, the ghat, the state word, the plain sentence, the gauge with its dot pulsing (`pulse`), so the eye knows where to look, and one small ink-2 row with the exact figure and rank ("797 m³/s · 86th percentile since 1997") |
 | The breath, 45s | The river takes half the screen; its waves' vertical scale rises over 4s and falls over 6s, at the river's own amplitude (a thin river barely stirs, one in spate swells). "Breathe in" / "Breathe out" in capitals, Out in teal, with the seconds of that half under it, 4..1 and 6..1, each number fading away across its second (`count`) |
 | The sankalp, 11s | The household's names small in ink-2, the person's own words in Eczar 700, the hold filling with sindoor |

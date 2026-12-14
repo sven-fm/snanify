@@ -509,6 +509,7 @@ export async function MuhuratIndex({ lang }: { lang: Lang }) {
             zones={example.zones.map((z) => ({ zone: z.zone, label: z.label[lang] }))}
             windows={todayWindows}
             sunrise={sunriseToday}
+            renderedAt={new Date().toISOString()}
           />
           <Link
             href={localePath(lang, "/panchang")}

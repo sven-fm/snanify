@@ -16,9 +16,12 @@ import { useEffect, useState, useSyncExternalStore } from "react";
    but it drags the whole muhurat dataset into the browser bundle, which is
    the hydration trap noted on the setup form. Nothing here imports content.
 
-   The server renders the real time too, and the two spans that carry it are
-   allowed to differ at hydration: the client's first frame is a second or two
-   later than the server's, and that is not a bug worth a blank clock.
+   The page is cached for a day, so the server's own "now" is hours old by the
+   time a phone hydrates it. The first frame therefore starts from `renderedAt`,
+   the instant the server rendered, which travels in the payload and is the
+   same on both sides: the markup always matches, and the effect sets the real
+   time straight after. A mismatch here once threw React error 418 on every
+   load and took the set-up stamp off <html> with it.
    --------------------------------------------------------------------------- */
 
 const GHAT_ZONE = "Asia/Kolkata";
@@ -93,6 +96,7 @@ export function LiveClock({
   zones,
   windows,
   sunrise,
+  renderedAt,
 }: {
   lang: string;
   t: ClockCopy;
@@ -101,8 +105,10 @@ export function LiveClock({
   windows: ClockWindow[];
   /** Today's sunrise at the ghat, an ISO instant, or null. */
   sunrise: string | null;
+  /** When the server rendered the page, an ISO instant: the first frame's "now". */
+  renderedAt: string;
 }) {
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState(() => new Date(renderedAt));
   /* The reader's zone: the browser's on the client, nothing on the server. */
   const mine = useSyncExternalStore(
     () => () => {},
@@ -111,8 +117,13 @@ export function LiveClock({
   );
 
   useEffect(() => {
-    const id = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(id);
+    const tick = () => setNow(new Date());
+    const first = window.setTimeout(tick, 0);
+    const id = window.setInterval(tick, 1000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(id);
+    };
   }, []);
 
   const ms = now.getTime();
@@ -125,10 +136,10 @@ export function LiveClock({
       {/* the ghat clock, primary */}
       <div className="tint self-start p-7">
         <h3 className="display text-xl text-ink">{t.atTheGhat}</h3>
-        <p className="display mt-6 text-2xl text-ink" suppressHydrationWarning>
+        <p className="display mt-6 text-2xl text-ink">
           {dayIn(now, GHAT_ZONE, lang)}
         </p>
-        <p className="display tabular mt-1 text-4xl text-sindoor" suppressHydrationWarning>
+        <p className="display tabular mt-1 text-4xl text-sindoor">
           {timeIn(now, GHAT_ZONE, lang, true)}
         </p>
         <p className="mt-2 flex items-center gap-2 text-sm text-ink2">
@@ -151,7 +162,7 @@ export function LiveClock({
           {shown && (
             <div className="flex justify-between gap-4 border-b border-rule py-3">
               <dt className="label text-ink2">{open ? t.openNow : t.nextWindow}</dt>
-              <dd className="text-right text-ink" suppressHydrationWarning>
+              <dd className="text-right text-ink">
                 {shown.name}, {timeIn(new Date(shown.startsAt), GHAT_ZONE, lang)}
               </dd>
             </div>
@@ -178,10 +189,10 @@ export function LiveClock({
               >
                 <p className="text-sm text-ink">{z.label}</p>
                 <div>
-                  <p className="text-sm text-ink2" suppressHydrationWarning>
+                  <p className="text-sm text-ink2">
                     <span className="tabular text-ink">{timeIn(now, z.zone, lang)}</span>, {dayIn(now, z.zone, lang)}
                   </p>
-                  <p className={`mt-1 text-xs ${s === 0 ? "text-ink2" : "text-sindoor"}`} suppressHydrationWarning>
+                  <p className={`mt-1 text-xs ${s === 0 ? "text-ink2" : "text-sindoor"}`}>
                     {s < 0 ? t.shiftBack : s > 0 ? t.shiftForward : t.shiftSame}
                   </p>
                 </div>

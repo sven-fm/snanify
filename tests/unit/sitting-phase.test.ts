@@ -141,8 +141,8 @@ describe("the snan's words (spec 7.2)", () => {
 
   it("reads as the spec's table", () => {
     expect(en.begin.ready).toBe("Your {river}, this morning.");
-    expect(en.begin.band).toBe("Take three minutes. Put your phone on silent.");
-    expect(todayContent.hi.begin.band).toBe("तीन मिनट दीजिए। फ़ोन साइलेंट पर रखिए।");
+    expect(en.begin.band).toBe("Take three minutes. Keep your sound on.");
+    expect(todayContent.hi.begin.band).toBe("तीन मिनट दीजिए। आवाज़ चालू रखिए।");
     expect(en.breath.in).toBe("Breathe in");
     expect(en.breath.out).toBe("Breathe out");
     expect(todayContent.hi.breath.in).toBe("साँस लीजिए");
@@ -163,7 +163,7 @@ describe("the snan's words (spec 7.2)", () => {
 describe("the snan's parts (spec 6.4)", () => {
   it("ready: the capitals line with the river in sindoor, the band, the river, the press", () => {
     const out = part("ready");
-    expect(out).toContain("Take three minutes. Put your phone on silent.");
+    expect(out).toContain("Take three minutes. Keep your sound on.");
     expect(out).toMatch(/text-sindoor[^>]*>Ganga</);
     expect(out).toContain("this morning.");
     expect(out).toContain("press");

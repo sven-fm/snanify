@@ -19,7 +19,7 @@ const en = {
 
   begin: {
     ready: "Your {river}, this morning.",
-    band: "Take three minutes. Put your phone on silent.",
+    band: "Take three minutes. Keep your sound on.",
     cta: "Begin",
   },
 
@@ -74,7 +74,7 @@ const hi = {
 
   begin: {
     ready: "{river} के साथ, आज सुबह।",
-    band: "तीन मिनट दीजिए। फ़ोन साइलेंट पर रखिए।",
+    band: "तीन मिनट दीजिए। आवाज़ चालू रखिए।",
     cta: "शुरू कीजिए",
   },
 
