@@ -7,13 +7,11 @@
    Meta measure from the first visit. src/proxy.ts reads Vercel's geo header
    and writes `snf-ads`: "1" outside those countries, "ask" inside them. Where
    it says "ask", the cookie notice (src/components/ConsentBanner.tsx) asks,
-   and the pixel loads only after a yes; see src/lib/consent.ts. A purchase is
-   sent to the Conversions API under the same rule, decided when the checkout
-   began. An unknown country (local development, a missing header) is
+   and the pixel loads only after a yes; see src/lib/consent.ts. An unknown country (local development, a missing header) is
    treated as one that asks.
 
    NOTHING RUNS WITHOUT AN ID. With NEXT_PUBLIC_META_PIXEL_ID unset the pixel
-   is never injected and the server sends nothing, so the code ships inert
+   is never injected, so the code ships inert
    and switches on with an environment variable.
    --------------------------------------------------------------------------- */
 

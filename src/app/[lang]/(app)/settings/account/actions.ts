@@ -9,6 +9,8 @@ import { requireUser } from "@/lib/auth";
 import { remove, removePortraits } from "@/lib/blob";
 import { localePath, type Lang } from "@/lib/locales";
 
+const ROUTE = "/settings/account";
+
 /* ---------------------------------------------------------------------------
    What somebody can do to their own account.
 
@@ -22,16 +24,17 @@ import { localePath, type Lang } from "@/lib/locales";
    empty account. The other order could strand the email, the names and the
    sankalp under an id nobody can sign in as to retry.
 
-   The one thing deliberately left behind is the purchase and ledger history,
-   which cascade with the user. That is a decision worth naming: a business
-   selling to consumers has to be able to answer a chargeback, and the ledger
-   is the answer. It is also personal data, so it goes. If that trade ever
-   needs reversing, it reverses here and in the privacy page together, not in
-   one of them.
+   The paid site's purchase and ledger rows (archived, docs/payments-archive.md)
+   cascade with the user too: they are personal data, so they go. If that
+   ever needs reversing, it reverses here and in the privacy page together,
+   not in one of them.
+
+   Only the server's copy goes. The phone's own copy of the sheet and the
+   Patras lives in the browser, and the person clears it there.
    --------------------------------------------------------------------------- */
 
 export async function setReminder(lang: Lang, formData: FormData): Promise<void> {
-  const user = await requireUser(lang, "/account");
+  const user = await requireUser(lang, ROUTE);
 
   const on = formData.get("reminderOn") === "1";
   const hour = Number(formData.get("reminderHour"));
@@ -44,16 +47,16 @@ export async function setReminder(lang: Lang, formData: FormData): Promise<void>
     })
     .where(eq(users.id, user.id));
 
-  revalidatePath(localePath(lang, "/account"));
+  revalidatePath(localePath(lang, ROUTE));
 }
 
 export async function deleteAccount(lang: Lang, formData: FormData): Promise<void> {
-  const user = await requireUser(lang, "/account");
+  const user = await requireUser(lang, ROUTE);
 
   /* Typed, not clicked. A modal is dismissed by a thumb that was aiming
      somewhere else; a word has to be meant. */
   if (String(formData.get("confirm") ?? "").trim().toLowerCase() !== "delete") {
-    redirect(`${localePath(lang, "/account")}?confirm=1`);
+    redirect(`${localePath(lang, ROUTE)}?confirm=1`);
   }
 
   const [profile, kept] = await Promise.all([
@@ -81,14 +84,14 @@ export async function deleteAccount(lang: Lang, formData: FormData): Promise<voi
      under the person's own prefix so every one of them goes. */
   await removePortraits(user.id);
 
-  /* Everything else cascades from here: profile, purchases, ledger, sittings.
-     Stripe keeps the payment record, as /privacy says. */
+  /* Everything else cascades from here: profile, sittings, and the archived
+     purchase and ledger rows. */
   await db.delete(users).where(eq(users.id, user.id));
 
   const clerk = await clerkClient();
   await clerk.users.deleteUser(user.id);
 
   /* Through /sign-out, not straight to /: the session cookie still verifies
-     for about a minute, and the landing would send it on to /account. */
+     for about a minute, and /sign-out ends it in the browser. */
   redirect(localePath(lang, "/sign-out"));
 }

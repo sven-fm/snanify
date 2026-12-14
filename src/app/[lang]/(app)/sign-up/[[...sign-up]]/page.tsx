@@ -52,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
               routing="path"
               path={localePath(lang, ROUTE)}
               signInUrl={localePath(lang, "/sign-in")}
-              fallbackRedirectUrl={localePath(lang, "/begin")}
+              fallbackRedirectUrl={localePath(lang, "/settings/account")}
             />
           </div>
         </div>

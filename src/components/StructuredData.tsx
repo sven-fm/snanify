@@ -1,6 +1,5 @@
 import { content, type Lang } from "@/lib/content";
 import { localeDef, localePath, LOCALES } from "@/lib/i18n";
-import { currencyForLang, fillPrices } from "@/content/prices";
 import { ETHICS_MAIL } from "@/content/trust";
 
 /* ---------------------------------------------------------------------------
@@ -18,8 +17,8 @@ import { ETHICS_MAIL } from "@/content/trust";
       ships `startDate: "2026-09"`, which is a valid ISO 8601 reduced-precision
       date and is the coarsest correct representation. An occasion with no
       date at all ships as an EventSeries with no startDate rather than as an
-      Event with a guessed one. Losing an Event rich result is the correct
-      price for not publishing a date we have not sourced.
+      Event with a guessed one. Losing an Event rich result is the right
+      trade for not publishing a date we have not sourced.
    3. NO SEARCHACTION. The WebSite node deliberately carries no
       `potentialAction`, because there is no site search to point it at. A
       sitelinks searchbox declared against a URL that does not exist is a lie
@@ -378,9 +377,6 @@ export interface FaqGroup {
  * whole answer, every paragraph of it, because publishing a shortened answer to
  * a crawler and a longer one to a reader is exactly the divergence rule 1
  * forbids. Answers live inside <details> on the page, which is on-page content.
- *
- * `{price:…}` tokens are filled here rather than shipped raw. See the note in
- * src/content/prices.ts for why this one string has to pick a currency.
  */
 export function faqQuestions(
   lang: Lang,
@@ -388,18 +384,17 @@ export function faqQuestions(
   groups: readonly FaqGroup[],
 ): readonly JsonLdNode[] {
   const url = publicUrl(lang, path);
-  const cur = currencyForLang(lang);
   return groups.flatMap((group) =>
     group.items.map((item) => ({
       "@type": "Question",
       "@id": `${url}#${item.id}`,
-      name: fillPrices(item.q, cur),
+      name: item.q,
       url: `${url}#${item.id}`,
       inLanguage: localeDef(lang).tag,
       answerCount: 1,
       acceptedAnswer: {
         "@type": "Answer",
-        text: fillPrices(item.a.join(" "), cur),
+        text: item.a.join(" "),
         url: `${url}#${item.id}`,
         inLanguage: localeDef(lang).tag,
       },

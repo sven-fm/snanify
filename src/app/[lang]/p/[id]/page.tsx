@@ -12,7 +12,6 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { PatraGuest } from "@/components/patra/PatraGuest";
 import { PatraOwner } from "@/components/patra/PatraOwner";
-import { balance } from "@/lib/credits";
 
 /* ---------------------------------------------------------------------------
    /p/[id], the sheet somebody was sent.
@@ -115,12 +114,10 @@ export default async function Page({
   const imageUrl = `${origin}${localePath(lang, `/p/${view.id}/image`)}`;
   const imageSrc = localePath(lang, `/p/${view.id}/image`);
   const alt = `${view.names.join(", ")}, ${view.water}, ${view.keptDate}`;
-  /* The owner's count and hour, read only for the owner: a stranger's page
-     never asks the ledger anything. */
+  /* The owner's hour, read only for the owner. */
   const next =
     isOwner && viewer
       ? {
-          credits: await balance(db, viewer.id),
           reminderHour: viewer.reminderOn ? `${String(viewer.reminderHour).padStart(2, "0")}:00` : null,
           tz: viewer.tz,
         }

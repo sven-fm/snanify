@@ -4,7 +4,6 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { buttonClass } from "@/components/ui";
 import { Band, Gauge, Label, RiverHorizon, RiverStrip, Seal } from "@/components/kit";
-import { PRICE } from "@/content/prices";
 
 const css = readFileSync("src/app/globals.css", "utf8");
 const html = (node: React.ReactNode) => renderToStaticMarkup(React.createElement(React.Fragment, null, node));
@@ -34,11 +33,10 @@ describe("the kit", () => {
     expect(html(Seal({ kind: "morning", n: 7, lang: "hi" }))).toContain("सातवीं सुबह");
   });
 
-  it("the price seal carries every currency for the head script to pick", () => {
-    const out = html(Seal({ kind: "price", prices: PRICE.eleven, lang: "en" }));
-    expect(out).toContain("cur-EUR");
-    expect(out).toContain("€11");
-    expect(out).toContain("rotate(-8deg)");
+  it("the word seal turns the other way and carries its two words", () => {
+    const out = html(Seal({ kind: "word", text: "Free forever", lang: "en" }));
+    expect(out).toContain("Free forever");
+    expect(out).toContain("rotate(10deg)");
   });
 
   it("the gauge draws no dot when the feed is quiet", () => {
@@ -82,7 +80,7 @@ describe("the kit", () => {
 
   it("band and label speak in their own colours", () => {
     expect(html(Band({ children: "Three minutes." }))).toContain("rotate(-2deg)");
-    expect(html(Label({ title: "Eleven mornings", price: PRICE.eleven }))).toContain("Eleven mornings");
+    expect(html(Label({ kicker: "Every morning", title: "Three minutes" }))).toContain("Three minutes");
   });
 
   it("every motion stops under reduced motion", () => {

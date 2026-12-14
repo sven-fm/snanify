@@ -382,14 +382,6 @@ html:not([data-setup="1"]) [data-when="set"] {
   display: none;
 }
 
-/* Controls that wait for the hero to scroll off: the masthead's Begin and
-   the phone's thumb rail. PastHero in src/components/site/PastHero.tsx sets
-   `data-past-hero` on <html> once the hero's own button has left the screen.
-   Without scripts they are simply there.                                    */
-html[data-js]:not([data-past-hero]) [data-until-scrolled] {
-  opacity: 0;
-  pointer-events: none;
-}
 html[data-js]:not([data-past-hero]) [data-until-scrolled="rail"] {
   transform: translateY(100%);
 }
@@ -674,25 +666,6 @@ html:not([data-script="latin"]) i {
   .sheet-in {
     opacity: 1;
   }
-}
-
-/* --- One price, in the reader's own money --------------------------------- */
-
-/* Every currency is in the markup and CSS shows exactly one, which is what lets
-   the page stay fully prerendered with no flash of the wrong number.
-   `data-cur` is stamped in <head> before first paint; see src/lib/currency.ts.
-   The USD rule doubles as the fallback, so a reader whose script did not run
-   sees a price rather than a gap. */
-.cur {
-  display: none;
-}
-html:not([data-cur]) .cur-USD,
-html[data-cur="USD"] .cur-USD,
-html[data-cur="EUR"] .cur-EUR,
-html[data-cur="GBP"] .cur-GBP,
-html[data-cur="CAD"] .cur-CAD,
-html[data-cur="INR"] .cur-INR {
-  display: inline;
 }
 
 /* --- Scroll-driven reveals -------------------------------------------------

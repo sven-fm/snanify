@@ -7,7 +7,7 @@ import { CREDITS_PATH, IMAGE_CREDITS } from "@/content/live/pictures";
  * of /terms. The CC licences on the six photographs ask for the credit where
  * the work is used or on a page the reader can reach from it; this link is
  * that reach. Put it under every surface that prints a ghat picture: the
- * river page, /today, the Patra on /p/[id] and the specimen.
+ * river page, the Patra on /p/[id] and any other.
  */
 export function CreditsLink({ lang, className = "" }: { lang: Lang; className?: string }) {
   return (

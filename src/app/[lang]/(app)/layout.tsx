@@ -12,7 +12,7 @@ import { LANGS, type Lang } from "@/lib/locales";
    have no account on them at all. Those pages are the free, crawlable surface
    and the whole point of them is that they are cheap to open.
 
-   A route group changes no URL. `/begin` is still `/begin`. It only decides
+   A route group changes no URL. `/sign-in` is still `/sign-in`. It only decides
    which layout wraps it, and this one adds the provider that the signed-in
    pages genuinely need for their client-side Clerk widgets.
 

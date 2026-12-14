@@ -1,14 +1,13 @@
 import { alertOwner } from "@/lib/alert";
 import { timingSafeEqual } from "node:crypto";
-import { and, eq, gt, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db, users } from "@/db";
-import { creditLedger } from "@/db/schema";
 import { sendReminder } from "@/lib/email";
 import { isDue, localDate, type Remindable } from "@/lib/reminders";
 import { getLiveSnapshot } from "@/lib/riverdata";
 import { getGhat } from "@/content/rivers";
 import { waterName } from "@/content/names";
-import { profiles } from "@/db/schema";
+import { profiles, sittings } from "@/db/schema";
 import type { Lang } from "@/lib/locales";
 
 /* ---------------------------------------------------------------------------
@@ -29,9 +28,9 @@ import type { Lang } from "@/lib/locales";
    day missed. The only true reason to open it is that the water is running the
    way it is running this morning, so that is the whole message.
 
-   ONLY PEOPLE WITH A MORNING IN HAND. Somebody out of credits gets nothing:
-   a reminder to sit that ends at a pack picker is an advertisement wearing a
-   reminder's clothes.
+   ONLY PEOPLE WHO SIT. Somebody with a sitting in the last thirty days gets
+   it; somebody who has drifted away gets nothing, because a daily email to a
+   person who stopped is noise in their inbox. The link opens the Snan tab.
 
    THE WRITE HAPPENS BEFORE THE SEND. `last_reminded_on` is set first, guarded
    on its own previous value, so two overlapping runs cannot both claim the
@@ -42,6 +41,8 @@ import type { Lang } from "@/lib/locales";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
+
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
 function authorised(request: Request): boolean {
   const secret = process.env.CRON_SECRET;
@@ -58,8 +59,8 @@ export async function GET(request: Request): Promise<Response> {
 
   const at = new Date();
 
-  /* Everybody with a positive balance and a finished profile. The balance is
-     a sum over the ledger, so it is computed here rather than stored. */
+  /* Everybody with the reminder on, a finished profile and a sitting in the
+     last thirty days. */
   const candidates = await db
     .select({
       id: users.id,
@@ -77,10 +78,7 @@ export async function GET(request: Request): Promise<Response> {
       and(
         eq(users.reminderOn, true),
         sql`${profiles.completedAt} is not null`,
-        gt(
-          sql`(select coalesce(sum(${creditLedger.delta}), 0) from ${creditLedger} where ${creditLedger.userId} = ${users.id})`,
-          0,
-        ),
+        sql`exists (select 1 from ${sittings} where ${sittings.userId} = ${users.id} and ${sittings.keptAt} > ${new Date(at.getTime() - THIRTY_DAYS_MS).toISOString()}::timestamptz)`,
       ),
     );
 

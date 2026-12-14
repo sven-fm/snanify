@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { content } from "@/lib/content";
 import type { Lang } from "@/lib/locales";
 import { localePath } from "@/lib/i18n";
 import { Header } from "@/components/site/Header";
@@ -27,17 +26,6 @@ import { MUHURAT as MUHURAT_TAB } from "@/content/app";
 import { When } from "@/components/web/When";
 import { NextForMe } from "@/components/tabs/NextForMe";
 import { Reminders } from "@/components/tabs/Reminders";
-
-/* Nav is shared with the occasion pages so the two never drift. */
-export function muhuratNavLinks(lang: Lang) {
-  const t = content[lang];
-  return [
-    { href: localePath(lang, "/rivers"), label: t.nav.rivers },
-    { href: localePath(lang, "/muhurat"), label: t.nav.muhurat },
-    { href: localePath(lang, "/snan"), label: t.nav.how },
-    { href: localePath(lang, "/begin"), label: t.nav.pricing },
-  ];
-}
 
 /* --- numerals -------------------------------------------------------------
    A printed panchang sets its figures in the script it is printed in. Every

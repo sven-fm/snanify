@@ -19,15 +19,15 @@ const REFERENCE = 1;
 const LEGAL = 2;
 
 const COLUMNS: { at: number; keys: NavKey[] }[] = [
-  { at: PRACTICE, keys: ["begin", "snan", "about"] },
+  { at: PRACTICE, keys: ["snan", "settings", "about"] },
   { at: REFERENCE, keys: ["panchang", "live", "rivers", "muhurat", "faq"] },
 ];
 
 /**
  * The imprint: everything the almanac prints at the back. Every page closes on
  * the full river (spec 5.6), the sun sitting on its horizon, and the imprint
- * opens under the water. `river={false}` leaves the water out: /today has
- * its own river under the ready screen's press, and two read as a mistake.
+ * opens under the water. `river={false}` leaves the water out, for a page that
+ * draws its own river: two read as a mistake.
  */
 export function Footer({ lang, river = true }: { lang: Lang; river?: boolean }) {
   const t = content[lang];

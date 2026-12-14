@@ -85,7 +85,7 @@ describe("isDue", () => {
 /* --- the reminder's HTML (spec 6.8) ---------------------------------------- */
 
 import { afterEach, beforeEach, vi } from "vitest";
-import { sendReminder, sendReceipt } from "@/lib/email";
+import { sendReminder } from "@/lib/email";
 
 type Sent = { html: string; text: string; subject: string; headers: Record<string, string> };
 
@@ -186,13 +186,13 @@ describe("the reminder email", () => {
     expect(m.text).toContain("Stop these reminders");
   });
 
-  it("keeps the receipt's shell in the same style", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
-    vi.stubGlobal("fetch", fetchMock);
-    await sendReceipt({ to: "a@example.com", lang: "en", tier: "eleven", credits: 11, amountMinor: 1100, currency: "USD" });
-    const { html } = JSON.parse(fetchMock.mock.calls[0][1].body as string) as Sent;
-    expect(html).toContain("border-right:4px solid #141210;border-bottom:4px solid #141210");
-    expect(html).toContain("river-600x120.png");
-    expect(html).not.toContain("dashed");
+  it("links to the Snan tab, in the reader's edition", async () => {
+    const en = await renderReminder();
+    expect(en.text).toContain("https://www.snanify.com/\n");
+    expect(en.html).toContain('href="https://www.snanify.com/"');
+    vi.unstubAllGlobals();
+    const hi = await renderReminder({ lang: "hi" });
+    expect(hi.html).toContain('href="https://www.snanify.com/hi"');
+    expect(`${en.html}${hi.html}`).not.toMatch(/\/today|\/account/);
   });
 });

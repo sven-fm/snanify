@@ -10,9 +10,7 @@
    snapshot /live uses; only templates live here, and a figure never goes in
    this file.
 
-   PRICES ARE NOT IN THIS FILE. One price, in the reader's own currency, out of
-   src/content/prices.ts; see src/lib/currency.ts for how that currency is
-   chosen. The price seal and the packs render it through <Price>.
+   THE SITE IS FREE. The welcome's seal and its three lines say so.
    --------------------------------------------------------------------------- */
 
 import { operatorLine } from "@/content/operator";
@@ -30,17 +28,12 @@ export const en = {
   themeLabel: "Change theme",
   langLabel: "Language",
   nav: {
-    how: "How it works",
     rivers: "Sacred waters",
     muhurat: "Muhurat",
-    pricing: "Prices",
     cta: "Begin",
     menu: "Menu",
-    account: "Your mornings",
-    accountShort: "Mornings",
     profile: "Your account",
     snanSettings: "Your snan",
-    buy: "Buy mornings",
     signOut: "Sign out",
   },
   edition: "Samvat {samvat}",
@@ -64,45 +57,10 @@ export const en = {
     title: "Pick your river",
     lede: "The one you grew up near, or the one your family bathed in. Each has its own page, with today's flow and the ghat's calendar.",
   },
-  pricing: {
-    title: "Eleven mornings for eleven.",
-    /* For rupee readers: eleven mornings cost ₹501, so the line names it. */
-    titleInr: "Eleven mornings for {price:eleven}.",
-    lede: "Pay once, no subscription. Sit on any morning you like.",
-    labels: {
-      each: "a morning",
-      choose: "Choose this pack",
-    },
-    /* The count is the name. The packs once carried coined names with
-       Devanagari beside them, three words to learn on the one table where a
-       reader decides to pay. */
-    tiers: [
-      {
-        key: "one",
-        name: "One morning",
-        body: "Try one morning, and send the sheet it leaves.",
-      },
-      {
-        key: "eleven",
-        name: "Eleven mornings",
-        body: "Eleven mornings, paid once. Sit on any morning you like. They keep.",
-      },
-      {
-        key: "sixty",
-        name: "Sixty mornings",
-        body: "Five mornings a month for a year, at the lowest price a morning gets.",
-      },
-    ],
-    /* Read by <TaxNote>: one line for US dollars, one for every other currency. */
-    tax: {
-      exclusive: "Prices show before US sales tax.",
-      inclusive: "Tax included.",
-    },
-  },
-  /* The sheet a stranger sees before paying: drawn from today's figure, for
-     a family that does not exist, and labelled as a specimen on its face. */
-  /* The band that shows the sheet, straight under the hero: it is the thing
-     people pay for, so it comes before the figures and the six waters. */
+  /* The band that shows the sheet, straight under the hero: drawn from
+     today's figure, for a family that does not exist, and labelled as a
+     specimen on its face. It is what every snan leaves, so it comes before
+     the figures and the six waters. */
   sheet: {
     title: "Send this morning home.",
     lede: "Every snan ends with a Sankalp Patra: your family's names, the river as it ran, the tithi and the hour. It opens ready for the family group.",
@@ -122,7 +80,7 @@ export const en = {
   footer: {
     tagline: "A digital snan for Indians everywhere.",
     cols: [
-      { h: "Practice", links: ["Begin", "The snan"] },
+      { h: "Practice", links: ["The snan", "Settings", "Who we are"] },
       { h: "Reference", links: ["Panchang", "The rivers now", "Sacred waters", "Muhurat", "Questions"] },
       { h: "Legal", links: ["Privacy", "Terms"] },
     ],

@@ -6,16 +6,16 @@ import { operatorLine } from "@/content/operator";
 
    THESE ARE DRAFTS, AND THEY DESCRIBE WHAT THE CODE ACTUALLY DOES. Every
    sentence here was written against a real line in the repo: the processors
-   are the five that hold data, the deletion promise is what
-   src/app/[lang]/account/actions.ts performs, the portrait claim is what
+   are the ones that hold data, the deletion promise is what
+   src/app/[lang]/(app)/settings/account/actions.ts performs, the browser's
+   own keeping is src/lib/web/stores.ts and src/lib/web/files.ts, the portrait claim is what
    src/lib/portrait.ts and src/lib/blob.ts do, and the sankalp claim is what
    src/lib/patra-view.ts makes structurally true. If any of those change, this
    changes in the same commit.
 
    They still want a lawyer's eye before launch, and one question in
-   particular is the owner's to answer rather than mine: whether an Indian GST
-   registration is needed for selling a digital service to consumers in India.
-   The company that runs the site is in src/content/operator.ts.
+   particular is the owner's to answer: the paragraph on purchases made
+   before 14 December 2026, when the site sold mornings. The company that runs the site is in src/content/operator.ts.
 
    WRITTEN TO BE READ. Short sentences, no defined terms, no "the Company".
    Somebody who wants to know whether we keep their photograph should find that
@@ -31,29 +31,36 @@ const en = {
     },
     title: "What we hold",
     head: { title: "What we {accent}.", accent: "hold" },
-    lede: "In short: your email address, what you chose to put on your sheet, and one line for each morning you kept. One button deletes all of it.",
-    updated: "Version 4, December 2026.",
+    lede: "In short: on this website your sheet and your mornings stay in your own browser. An account holds your email address, the sheet you saved and one line for each morning you kept with it. One button deletes all of that.",
+    updated: "Version 5, December 2026.",
 
     sections: [
       {
-        h: "What you give us",
+        h: "What stays in your browser",
         body: [
-          "An email address, so you can sign in and so your receipt and your morning reminder reach you.",
-          "What goes on your Sankalp Patra: the water you chose, the names you added, a prayer if you picked one, your sankalp, and a photograph if you uploaded one.",
-          "Your time zone and the hour you want the river brought to you. The time zone comes from your browser when you fill the form, and it decides when your morning is.",
+          "The website keeps your sheet in your own browser: your place, the water, the names, the prayer, your sankalp, your photograph and every Sankalp Patra. They stay on your phone, and only you open them.",
+        ],
+      },
+      {
+        h: "What an account gives us",
+        body: [
+          "An email address, so you can sign in and so your morning reminder reaches you.",
+          "The sheet you saved with the account: the water, the names, a prayer if you picked one, your sankalp, and a photograph if you uploaded one.",
+          "Your time zone and the hour of your reminder.",
         ],
       },
       {
         h: "What we make",
         body: [
-          "One row for each morning you keep: the date, the water, the river's published figure that day, the sky computed for that instant, and a seed.",
-          "A record of what you bought, in which currency, and a ledger of the mornings added and spent. That ledger is how a question about a missing morning gets answered.",
+          "One row for each morning you kept with an account: the date, the water, the river's published figure that day, the sky computed for that instant, and a seed.",
+          "For purchases made before 14 December 2026, the record of each one and the ledger of mornings added and spent stay with the account.",
         ],
       },
       {
         h: "Your photograph",
         body: [
-          "The photograph you upload is never stored as you sent it. It is cropped, turned grey and stripped of its metadata, including the location a phone camera writes into a file, and only that version is kept.",
+          "On this website your photograph is cropped and turned grey in your browser, and kept there.",
+          "A photograph saved with an account is never stored as you sent it. It is cropped, turned grey and stripped of its metadata, including the location a phone camera writes into a file, and only that version is kept.",
           "It is stored at a web address nobody can guess, and it appears on your own Sankalp Patra. It is deliberately left off the card that unfurls when somebody pastes your link into a chat.",
         ],
       },
@@ -67,11 +74,10 @@ const en = {
       {
         h: "Who else touches it",
         rows: [
-          { k: "Stripe", v: "Payments. Card details go to them and never reach us." },
           { k: "Clerk", v: "Sign-in. Holds your email address and your session." },
-          { k: "Neon", v: "The database: your profile, your register and your sheets." },
+          { k: "Neon", v: "The database: an account's saved sheet, its register and its sheets." },
           { k: "Vercel", v: "Hosting, file storage, and page counts with no cookies." },
-          { k: "Resend", v: "Your receipt and your morning reminder, and nothing else." },
+          { k: "Resend", v: "Your morning reminder, and nothing else." },
           { k: "Meta", v: "Measures our ads. In the EU, the EEA, the UK and Switzerland, only after you accept. See below." },
         ],
       },
@@ -79,25 +85,25 @@ const en = {
         h: "Measuring our ads",
         consent: true,
         body: [
-          "This site loads the Meta Pixel: from your first visit outside the EU, the EEA, the UK and Switzerland, and inside them only after you accept the cookie notice. It sets Meta's cookie and tells Meta which pages you open, and when you reach the packs, begin a checkout or finish setting up your sheet. That is how we learn which of our ads bring people who stay.",
-          "When you buy, our server tells Meta about the purchase: the amount and currency, your email address and account number scrambled with SHA-256, your IP address, your browser, and Meta's cookie if your browser holds one.",
-          "Your sankalp, your names, your photograph and your sheets stay with us.",
-          "In the EU, the EEA, the UK and Switzerland, a purchase is told to Meta only after you accept. Your answer lasts six months, and you can change it here at any time.",
+          "This site loads the Meta Pixel: from your first visit outside the EU, the EEA, the UK and Switzerland, and inside them only after you accept the cookie notice. It sets Meta's cookie and tells Meta which pages you open, and when you keep your first morning. That is how we learn which of our ads bring people who stay.",
+          "Your sankalp, your names, your photograph and your sheets stay out of it.",
+          "In the EU, the EEA, the UK and Switzerland, the Pixel loads only after you accept. Your answer lasts six months, and you can change it here at any time.",
         ],
       },
       {
         h: "What we never do",
         body: [
           "No session replay anywhere on this site. Nothing records the screen where you type your sankalp.",
-          "Your email address is never sold or rented. Meta receives it only scrambled, to measure our ads, as above.",
+          "Your email address is never sold, rented or passed to Meta.",
         ],
       },
       {
         h: "Deleting everything",
         body: [
-          "There is a button on your account page. It removes your photograph and your rendered sheets from storage, then your account and every row attached to it, then your sign-in.",
-          "Links to your Sankalp Patras stop working, including ones you have already sent. That is the trade, and it is worth knowing before you press it.",
-          "Some of it lives on in backups for a short period before those expire, and payment records stay with Stripe for as long as the law requires them to.",
+          "On this website, your browser holds your sheet and your Patras: clear this site's data there and they are gone.",
+          "An account has a button under Settings, then Account. It removes your photograph and your rendered sheets from storage, then your account and every row attached to it, then your sign-in.",
+          "Links to those Sankalp Patras stop working, including ones you have already sent. That is the trade, and it is worth knowing before you press it.",
+          "Some of it lives on in backups for a short period before those expire, and the payment processor keeps the records of past payments for as long as the law requires.",
         ],
       },
       {
@@ -153,12 +159,12 @@ const en = {
   terms: {
     meta: {
       title: "Terms | Snanify",
-      description: "What you are buying, what it costs, and how a purchase works.",
+      description: "What Snanify is, how a morning works, and what we can be held to.",
     },
-    title: "What you are buying",
-    head: { title: "What you are {accent}.", accent: "buying" },
-    lede: "A pack of mornings. Each one is three minutes with a river's published figure for the day, and the Sankalp Patra it leaves you.",
-    updated: "Version 2, November 2026.",
+    title: "How it works",
+    head: { title: "How it {accent}.", accent: "works" },
+    lede: "A free snan. Three minutes with a river's published figure for the day, and the Sankalp Patra it leaves you.",
+    updated: "Version 3, December 2026.",
 
     sections: [
       {
@@ -169,17 +175,16 @@ const en = {
         ],
       },
       {
-        h: "The mornings you buy",
+        h: "Free to use",
         body: [
-          "Packs of one, eleven and sixty. They sit on your account until you use them. Nothing expires and nothing renews itself.",
-          "One morning a day per water. Prices are shown in your own currency, and outside the United States they include tax.",
+          "The snan, the Sankalp Patra and every page of this site are free. Sit as often as you like; each day keeps one Sankalp Patra.",
+          "Your sheet and your Patras live in your own browser. Clearing the browser's data for this site clears them.",
         ],
       },
       {
-        h: "Every purchase is final",
+        h: "Purchases before 14 December 2026",
         body: [
-          "A pack is yours once it is paid, and its mornings stay on your account until you sit them. Questions about a purchase go to hello@snanify.com.",
-          "Your statutory rights as a consumer stay as they are.",
+          "Until 14 December 2026 the site sold mornings in packs. Each of those purchases stays final, under the terms it was made under, and questions about one go to hello@snanify.com. Your statutory rights as a consumer stay as they are.",
         ],
       },
       {
@@ -193,7 +198,7 @@ const en = {
       {
         h: "Your account",
         body: [
-          "Keep your sign-in to yourself. Tell us at hello@snanify.com if you think somebody else has reached it.",
+          "An account is optional. Keep your sign-in to yourself. Tell us at hello@snanify.com if you think somebody else has reached it.",
           "We may close an account that is used to harass somebody, to impersonate them, or to break the law. We will say why.",
         ],
       },
@@ -207,7 +212,7 @@ const en = {
       {
         h: "Changes",
         body: [
-          "If these terms change, the version and date at the top change with them, and the mornings you have already bought keep the terms they were bought under.",
+          "If these terms change, the version and date at the top change with them.",
           "Write to hello@snanify.com about anything here.",
         ],
       },
@@ -240,29 +245,36 @@ const hi = {
     },
     title: "हम क्या रखते हैं",
     head: { title: "हम क्या {accent}", accent: "रखते हैं" },
-    lede: "संक्षेप में: आपका ईमेल, जो आपने अपने पत्र पर रखना चुना, और हर निभाई हुई सुबह के लिए एक पंक्ति। एक बटन यह सब मिटा देता है।",
-    updated: "संस्करण ४, दिसंबर २०२६।",
+    lede: "संक्षेप में: इस वेबसाइट पर आपका पत्र और आपकी सुबहें आपके अपने ब्राउज़र में रहती हैं। खाते में आपका ईमेल पता, आपका सहेजा पत्र, और उसके साथ निभाई हर सुबह की एक पंक्ति रहती है। एक बटन वह सब मिटा देता है।",
+    updated: "संस्करण ५, दिसंबर २०२६।",
 
     sections: [
       {
-        h: "जो आप देते हैं",
+        h: "जो आपके ब्राउज़र में रहता है",
         body: [
-          "एक ईमेल पता, ताकि आप प्रवेश कर सकें और आपकी रसीद तथा प्रातःकालीन सूचना आप तक पहुँचे।",
-          "जो आपके संकल्प पत्र पर जाता है: चुना हुआ जल, जोड़े हुए नाम, कोई प्रार्थना यदि आपने चुनी, आपका संकल्प, और चित्र यदि आपने चढ़ाया।",
-          "आपका समय-क्षेत्र और वह घड़ी जिस पर नदी आप तक लाई जाए। समय-क्षेत्र फ़ॉर्म भरते समय आपके ब्राउज़र से आता है, और वही तय करता है कि आपकी सुबह कब है।",
+          "वेबसाइट आपका पत्र आपके अपने ब्राउज़र में रखती है: आपका स्थान, जल, नाम, प्रार्थना, आपका संकल्प, आपका चित्र और हर संकल्प पत्र। ये आपके फ़ोन पर रहते हैं, और इन्हें केवल आप खोलते हैं।",
+        ],
+      },
+      {
+        h: "खाता हमें क्या देता है",
+        body: [
+          "एक ईमेल पता, ताकि आप प्रवेश कर सकें और आपकी प्रातःकालीन सूचना आप तक पहुँचे।",
+          "खाते के साथ सहेजा पत्र: जल, जोड़े हुए नाम, कोई प्रार्थना यदि आपने चुनी, आपका संकल्प, और चित्र यदि आपने चढ़ाया।",
+          "आपका समय-क्षेत्र और आपकी सूचना की घड़ी।",
         ],
       },
       {
         h: "जो हम बनाते हैं",
         body: [
-          "हर निभाई हुई सुबह के लिए एक पंक्ति: दिनांक, जल, उस दिन नदी का प्रकाशित अंक, उस क्षण का गणना किया आकाश, और एक बीज।",
-          "आपने क्या खरीदा और किस मुद्रा में, इसका अभिलेख, तथा जोड़ी और खर्च हुई सुबहों की एक पंजिका। किसी छूटी हुई सुबह का उत्तर उसी पंजिका से मिलता है।",
+          "खाते के साथ निभाई हर सुबह के लिए एक पंक्ति: दिनांक, जल, उस दिन नदी का प्रकाशित अंक, उस क्षण का गणना किया आकाश, और एक बीज।",
+          "14 दिसंबर 2026 से पहले की ख़रीदों का अभिलेख, और जोड़ी और खर्च हुई सुबहों की पंजिका, खाते के साथ रहते हैं।",
         ],
       },
       {
         h: "आपका चित्र",
         body: [
-          "आपका चढ़ाया चित्र वैसा कभी नहीं रखा जाता जैसा आपने भेजा। उसे काटा जाता है, श्वेत-श्याम किया जाता है, और उसका मेटाडेटा हटा दिया जाता है, जिसमें वह स्थान भी है जो फ़ोन का कैमरा फ़ाइल में लिख देता है। केवल वही रूप रखा जाता है।",
+          "इस वेबसाइट पर आपका चित्र आपके ब्राउज़र में ही काटा और श्वेत-श्याम किया जाता है, और वहीं रहता है।",
+          "खाते के साथ सहेजा चित्र वैसा कभी नहीं रखा जाता जैसा आपने भेजा। उसे काटा जाता है, श्वेत-श्याम किया जाता है, और उसका मेटाडेटा हटा दिया जाता है, जिसमें वह स्थान भी है जो फ़ोन का कैमरा फ़ाइल में लिख देता है। केवल वही रूप रखा जाता है।",
           "वह ऐसे पते पर रहता है जिसका अनुमान कोई नहीं लगा सकता, और आपके अपने संकल्प पत्र पर दिखता है। जो कार्ड किसी चैट में कड़ी चिपकाने पर खुलता है, उस पर वह जानबूझकर नहीं रखा जाता।",
         ],
       },
@@ -276,11 +288,10 @@ const hi = {
       {
         h: "और कौन इसे छूता है",
         rows: [
-          { k: "Stripe", v: "भुगतान। कार्ड का विवरण उन तक जाता है, हम तक कभी नहीं।" },
           { k: "Clerk", v: "प्रवेश। आपका ईमेल पता और आपका सत्र।" },
-          { k: "Neon", v: "आँकड़ा-कोष: आपकी प्रोफ़ाइल, आपकी पंजिका और आपके पत्र।" },
+          { k: "Neon", v: "आँकड़ा-कोष: खाते का सहेजा पत्र, उसकी पंजिका और उसके पत्र।" },
           { k: "Vercel", v: "होस्टिंग, फ़ाइल भंडारण, और बिना कुकी के पृष्ठ-गणना।" },
-          { k: "Resend", v: "आपकी रसीद और प्रातःकालीन सूचना, इसके अतिरिक्त कुछ नहीं।" },
+          { k: "Resend", v: "आपकी प्रातःकालीन सूचना, इसके अतिरिक्त कुछ नहीं।" },
           { k: "Meta", v: "हमारे विज्ञापनों का मापन। यूरोपीय संघ, ईईए, ब्रिटेन और स्विट्ज़रलैंड में केवल आपकी स्वीकृति के बाद। नीचे देखिए।" },
         ],
       },
@@ -288,25 +299,25 @@ const hi = {
         h: "हमारे विज्ञापनों का मापन",
         consent: true,
         body: [
-          "यह साइट Meta Pixel लोड करती है: यूरोपीय संघ, ईईए, ब्रिटेन और स्विट्ज़रलैंड से बाहर पहली बार आते ही, और उनके भीतर केवल तब, जब आप कुकी सूचना स्वीकार करें। वह Meta की कुकी रखता है और Meta को बताता है कि आप कौन-से पृष्ठ खोलते हैं, और कब आप सुबहों के मूल्य तक पहुँचते हैं, भुगतान शुरू करते हैं या अपना पत्र तैयार करते हैं। इसी से हम जानते हैं कि हमारे कौन-से विज्ञापन ऐसे लोगों को लाते हैं जो रुकते हैं।",
-          "जब आप खरीदते हैं, हमारा सर्वर Meta को उस ख़रीद के बारे में बताता है: राशि और मुद्रा, SHA-256 से गूढ़ किया हुआ आपका ईमेल पता और खाता-संख्या, आपका IP पता, आपका ब्राउज़र, और Meta की कुकी, यदि आपके ब्राउज़र में हो।",
-          "आपका संकल्प, आपके नाम, आपका चित्र और आपके पत्र हमारे पास रहते हैं।",
-          "यूरोपीय संघ, ईईए, ब्रिटेन और स्विट्ज़रलैंड में ख़रीद की सूचना Meta को केवल आपकी स्वीकृति के बाद जाती है। आपका उत्तर छह महीने रहता है, और आप उसे यहाँ कभी भी बदल सकते हैं।",
+          "यह साइट Meta Pixel लोड करती है: यूरोपीय संघ, ईईए, ब्रिटेन और स्विट्ज़रलैंड से बाहर पहली बार आते ही, और उनके भीतर केवल तब, जब आप कुकी सूचना स्वीकार करें। वह Meta की कुकी रखता है और Meta को बताता है कि आप कौन-से पृष्ठ खोलते हैं, और कब आप अपनी पहली सुबह निभाते हैं। इसी से हम जानते हैं कि हमारे कौन-से विज्ञापन ऐसे लोगों को लाते हैं जो रुकते हैं।",
+          "आपका संकल्प, आपके नाम, आपका चित्र और आपके पत्र इससे बाहर रहते हैं।",
+          "यूरोपीय संघ, ईईए, ब्रिटेन और स्विट्ज़रलैंड में Pixel केवल आपकी स्वीकृति के बाद लोड होता है। आपका उत्तर छह महीने रहता है, और आप उसे यहाँ कभी भी बदल सकते हैं।",
         ],
       },
       {
         h: "जो हम कभी नहीं करते",
         body: [
           "इस साइट पर कहीं कोई सत्र-रिकॉर्डिंग नहीं। जिस स्क्रीन पर आप संकल्प लिखते हैं, उसे कुछ भी दर्ज नहीं करता।",
-          "आपका ईमेल पता न बेचा जाता है, न किराए पर दिया जाता है। Meta को वह केवल गूढ़ रूप में मिलता है, विज्ञापनों के मापन के लिए, जैसा ऊपर लिखा है।",
+          "आपका ईमेल पता न बेचा जाता है, न किराए पर दिया जाता है, न Meta को दिया जाता है।",
         ],
       },
       {
         h: "सब कुछ मिटाना",
         body: [
-          "आपके खाते के पृष्ठ पर एक बटन है। वह पहले आपका चित्र और बने हुए पत्र भंडार से हटाता है, फिर आपका खाता और उससे जुड़ी हर पंक्ति, फिर आपका प्रवेश।",
-          "आपके संकल्प पत्रों की कड़ियाँ काम करना बंद कर देती हैं, वे भी जो आपने पहले भेजी हैं। यही सौदा है, और दबाने से पहले यह जान लेना ठीक है।",
-          "कुछ अंश थोड़े समय तक बैकअप में रहते हैं और फिर समाप्त हो जाते हैं, और भुगतान के अभिलेख Stripe के पास उतने समय रहते हैं जितना कानून कहता है।",
+          "इस वेबसाइट पर आपका पत्र और आपके संकल्प पत्र आपके ब्राउज़र में रहते हैं: वहाँ इस साइट का डेटा साफ़ कीजिए, और वे मिट जाते हैं।",
+          "खाते का अपना बटन है, सेटिंग्स में, फिर खाता में। वह पहले आपका चित्र और बने हुए पत्र भंडार से हटाता है, फिर आपका खाता और उससे जुड़ी हर पंक्ति, फिर आपका प्रवेश।",
+          "उन संकल्प पत्रों की कड़ियाँ काम करना बंद कर देती हैं, वे भी जो आपने पहले भेजी हैं। यही सौदा है, और दबाने से पहले यह जान लेना ठीक है।",
+          "कुछ अंश थोड़े समय तक बैकअप में रहते हैं और फिर समाप्त हो जाते हैं, और पिछले भुगतानों के अभिलेख भुगतान-संस्था के पास उतने समय रहते हैं जितना कानून कहता है।",
         ],
       },
       {
@@ -362,12 +373,12 @@ const hi = {
   terms: {
     meta: {
       title: "शर्तें | Snanify",
-      description: "आप क्या खरीद रहे हैं, उसका मूल्य क्या है, और खरीद कैसे होती है।",
+      description: "Snanify क्या है, एक सुबह कैसे चलती है, और हम किसके लिए उत्तरदायी हैं।",
     },
-    title: "आप क्या खरीद रहे हैं",
-    head: { title: "आप क्या {accent}", accent: "खरीद रहे हैं" },
-    lede: "सुबहों का एक पैक। हर सुबह उस दिन नदी के प्रकाशित अंक के साथ तीन मिनट, और जो संकल्प पत्र वह छोड़ जाती है।",
-    updated: "संस्करण २, नवंबर २०२६।",
+    title: "यह कैसे चलता है",
+    head: { title: "यह कैसे {accent}", accent: "चलता है" },
+    lede: "एक निःशुल्क स्नान। उस दिन नदी के प्रकाशित अंक के साथ तीन मिनट, और जो संकल्प पत्र वह छोड़ जाता है।",
+    updated: "संस्करण ३, दिसंबर २०२६।",
 
     sections: [
       {
@@ -378,17 +389,16 @@ const hi = {
         ],
       },
       {
-        h: "जो सुबहें आप खरीदते हैं",
+        h: "निःशुल्क",
         body: [
-          "एक, ग्यारह और साठ के पैक। जब तक आप उन्हें लेते नहीं, वे आपके खाते में रहती हैं। कुछ भी समाप्त नहीं होता और कुछ भी अपने आप नवीनीकृत नहीं होता।",
-          "एक जल पर दिन में एक सुबह। मूल्य आपकी अपनी मुद्रा में दिखाए जाते हैं, और संयुक्त राज्य के बाहर कर सहित।",
+          "स्नान, संकल्प पत्र और इस साइट का हर पृष्ठ निःशुल्क है। जितनी बार चाहें बैठिए; हर दिन एक संकल्प पत्र रहता है।",
+          "आपका पत्र और आपके संकल्प पत्र आपके अपने ब्राउज़र में रहते हैं। ब्राउज़र में इस साइट का डेटा साफ़ करने से वे साफ़ हो जाते हैं।",
         ],
       },
       {
-        h: "हर खरीद अंतिम है",
+        h: "14 दिसंबर 2026 से पहले की ख़रीद",
         body: [
-          "भुगतान होते ही पैक आपका है, और उसकी सुबहें तब तक आपके खाते में रहती हैं जब तक आप उन्हें बैठ नहीं लेते। किसी खरीद के बारे में प्रश्न hello@snanify.com पर लिखिए।",
-          "उपभोक्ता के रूप में आपके वैधानिक अधिकार यथावत रहते हैं।",
+          "14 दिसंबर 2026 तक साइट सुबहें पैक में बेचती थी। उनमें से हर ख़रीद अंतिम है, उन्हीं शर्तों पर जिन पर वह हुई, और उसके बारे में प्रश्न hello@snanify.com पर लिखिए। उपभोक्ता के रूप में आपके वैधानिक अधिकार यथावत रहते हैं।",
         ],
       },
       {
@@ -402,7 +412,7 @@ const hi = {
       {
         h: "आपका खाता",
         body: [
-          "अपना प्रवेश अपने पास रखिए। यदि लगे कि कोई और उस तक पहुँच गया है, तो hello@snanify.com पर बताइए।",
+          "खाता वैकल्पिक है। अपना प्रवेश अपने पास रखिए। यदि लगे कि कोई और उस तक पहुँच गया है, तो hello@snanify.com पर बताइए।",
           "जिस खाते का उपयोग किसी को परेशान करने, किसी का रूप धरने, या कानून तोड़ने के लिए हो, उसे हम बंद कर सकते हैं। कारण भी बताएँगे।",
         ],
       },
@@ -416,7 +426,7 @@ const hi = {
       {
         h: "परिवर्तन",
         body: [
-          "ये शर्तें बदलें तो ऊपर का संस्करण और तिथि भी बदलते हैं, और जो सुबहें आप पहले खरीद चुके हैं, वे उन्हीं शर्तों पर रहती हैं जिन पर खरीदी गईं।",
+          "ये शर्तें बदलें तो ऊपर का संस्करण और तिथि भी बदलते हैं।",
           "इनमें से किसी बात पर hello@snanify.com पर लिखिए।",
         ],
       },

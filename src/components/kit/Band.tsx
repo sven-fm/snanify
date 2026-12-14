@@ -1,8 +1,7 @@
 /* ---------------------------------------------------------------------------
    The band: a strip of ink with marigold Martel 800 words, turned -2deg,
    running off both edges of the column. It says the one thing to do. At most
-   one per page, and only on the selling pages (the landing, /snan, /begin)
-   and the snan's ready screen; never on the Patra or inside the sitting.
+   one per page, and only on the landing and the snan's ready screen; never on the Patra or inside the sitting.
 
    It overhangs the column by `bleed` on each side and the turn lifts its
    corners further, so its parent clips it (overflow-x: clip on the section),

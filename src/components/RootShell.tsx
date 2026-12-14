@@ -2,7 +2,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { MetaPixel } from "@/components/MetaPixel";
 import { ConsentBanner } from "@/components/ConsentBanner";
-import { currencyScript } from "@/lib/currency";
 import { fontClass } from "@/lib/fonts";
 import { localeDef, type Lang } from "@/lib/locales";
 import { bootScript } from "@/lib/web/boot";
@@ -32,9 +31,6 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
         {/* The theme, data-js, and data-setup / data-water before first paint.
             See src/lib/web/boot.ts. */}
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        {/* Stamps data-cur before first paint, so only the reader's own price
-            is ever painted. See src/lib/currency.ts. */}
-        <script dangerouslySetInnerHTML={{ __html: currencyScript }} />
       </head>
       <body className="antialiased">
         {children}

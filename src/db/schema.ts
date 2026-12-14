@@ -78,12 +78,16 @@ export const profiles = pgTable("profiles", {
   /** An id from src/content/prayers.ts, or null for none. */
   prayerId: text("prayer_id"),
   sankalpText: text("sankalp_text").notNull().default(""),
-  /** Set when the form is finished. /today redirects to /setup until it is. */
+  /** Set when the form was finished on the paid site's /setup. */
   completedAt: timestamp("completed_at", { withTimezone: true }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
 /**
+ * ARCHIVED, see docs/payments-archive.md. The paid flow left the site on
+ * 14 December 2026; the table and its rows stay, with no migration, and
+ * nothing in the site reads or writes it.
+ *
  * One row per completed Stripe Checkout Session. `stripeSessionId` is unique,
  * which is the whole of the webhook's idempotency: Stripe delivers more than
  * once, and the second delivery must not buy a second pack.
@@ -112,6 +116,9 @@ export const purchases = pgTable(
 );
 
 /**
+ * ARCHIVED, see docs/payments-archive.md. The rows stay, with no migration;
+ * nothing in the site reads or writes it since 14 December 2026.
+ *
  * Append-only. A purchase adds credits, a sitting spends one, a refund gives
  * one back. Balance is SUM(delta) and there is no other source of truth.
  *

@@ -2,7 +2,7 @@ import type { GhatId } from "@/content/muhurat";
 import type { Lang } from "@/lib/locales";
 
 /* ---------------------------------------------------------------------------
-   The prayers offered on /setup, one of which goes on the Sankalp Patra.
+   The prayers offered on /start, one of which goes on the Sankalp Patra.
 
    THE RULE THIS FILE IS WRITTEN UNDER: every verse here is a known text with a
    named source. Nothing is composed, adapted, "inspired by", or generated. A
@@ -13,7 +13,7 @@ import type { Lang } from "@/lib/locales";
    So the list is short and it is the canon: the snana verse that names the
    seven rivers, the Gayatri, the Mahamrityunjaya, Shankara's Ganga stotram,
    the opening of the Yamunashtakam, and the Shiva panchakshara. Each carries
-   the work it comes from in `source`, which the /setup page prints under it.
+   the work it comes from in `source`, which /start prints under it.
 
    ADDING ONE. Name the work and the verse number. If neither can be named, it
    does not go in. Per-water verses for the Godavari, the Shipra and the Kaveri
@@ -33,7 +33,7 @@ export type Prayer = {
   devanagari: string[];
   /** A reading aid, not a transliteration scheme. */
   roman: string[];
-  /** One sentence, plain. Printed under the verse on /setup, never on the sheet. */
+  /** One sentence, plain. Printed under the verse on /start, never on the sheet. */
   meaning: Record<Lang, string>;
   /** The work it comes from, printed beside it. */
   source: Record<Lang, string>;

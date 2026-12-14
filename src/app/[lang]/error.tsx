@@ -52,7 +52,7 @@ export default function ErrorPage({
             </LinkButton>
           </div>
           <a
-            href={localePath(lang, "/account")}
+            href={localePath(lang, "/settings/account")}
             className="mt-5 inline-flex min-h-[44px] items-center text-sm text-ink underline decoration-rule underline-offset-4 hover:decoration-sindoor active:text-sindoor"
           >
             {t.account}

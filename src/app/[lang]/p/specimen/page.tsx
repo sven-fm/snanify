@@ -91,15 +91,16 @@ export default async function Page({
         lang={lang}
         t={t}
         id="specimen"
-        imageSrc={localePath(lang, "/specimen")}
+        /* A fixture: the print is what it tests, so the image links lead nowhere. */
+        imageSrc={localePath(lang, "/p/specimen/image")}
         pageUrl={localePath(lang, "/p/specimen")}
-        imageUrl={localePath(lang, "/specimen")}
+        imageUrl={localePath(lang, "/p/specimen/image")}
         shareText={view.water}
         waterSlug={view.waterSlug}
         isPublic
         printable={printable}
         auto={false}
-        next={{ credits: 3, reminderHour: "05:00", tz: "America/New_York" }}
+        next={{ reminderHour: "05:00", tz: "America/New_York" }}
       />
       <Footer lang={lang} />
     </>

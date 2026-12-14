@@ -58,7 +58,7 @@ vi.mock("@clerk/nextjs/server", () => ({
   }),
 }));
 
-import { deleteAccount } from "@/app/[lang]/(app)/account/actions";
+import { deleteAccount } from "@/app/[lang]/(app)/settings/account/actions";
 
 describe("deleteAccount", () => {
   it("removes every file, replaced portraits included, then the rows, then the sign-in", async () => {

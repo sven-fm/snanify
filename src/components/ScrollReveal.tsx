@@ -31,7 +31,7 @@ export function ScrollReveal() {
   }, [path]);
 
   useEffect(() => {
-    if (/\/today(\/|$)/.test(path)) return;
+    if (/\/sit(\/|$)/.test(path)) return;
     if (!("IntersectionObserver" in window)) return;
 
     /* A section already marked but not yet arrived is observed again: React

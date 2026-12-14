@@ -4,20 +4,17 @@ import type { PatraRecord } from "@/content/patra";
 import { ShareButton } from "@/components/patra/ShareButton";
 import { PrintButton } from "@/components/patra/PrintButton";
 import { PatraSheet } from "@/components/SankalpPatra";
-import { buttonClass, LinkButton, SubmitButton } from "@/components/ui";
+import { buttonClass, SubmitButton } from "@/components/ui";
 import Link from "next/link";
-import { morningsContent } from "@/content/mornings";
 import { DOWNLOAD_NAME } from "@/lib/patra-download";
-import { countLine } from "@/lib/mornings";
 import { localePath } from "@/lib/locales";
 import { CreditsLink } from "@/components/live/CreditsLink";
 import { setPatraPublic } from "@/app/[lang]/p/[id]/actions";
 
 type Copy = (typeof patraPageContent)["en"];
 
-/** What the owner has in hand, for the "next morning" block. */
+/** The owner's reminder, for the "next morning" block. */
 export type OwnerNext = {
-  credits: number;
   /** "05:00", or null when the reminders are off. */
   reminderHour: string | null;
   tz: string;
@@ -58,7 +55,6 @@ export function PatraOwner({
   auto: boolean;
   next: OwnerNext;
 }) {
-  const m = morningsContent[lang];
   return (
     <main className="mx-auto max-w-xl px-4 py-6 pb-16 sm:px-8 sm:py-14">
       {/* Pulled from the press, then the send button settles under it. */}
@@ -88,20 +84,16 @@ export function PatraOwner({
 
       <section className="mt-14" data-owner-next>
         <h2 className="display text-xl text-ink">{t.next.heading}</h2>
-        <p className="mt-4 text-[1.02rem] text-ink">{countLine(m.left, next.credits)}</p>
-        {/* The cron writes only to somebody with a morning in hand. */}
-        {next.reminderHour && next.credits > 0 && (
-          <p className="mt-2 text-sm leading-relaxed text-ink2">
+        {next.reminderHour && (
+          <p className="mt-4 text-[1.02rem] leading-relaxed text-ink">
             {t.next.reminder.replace("{hour}", next.reminderHour).replace("{tz}", next.tz)}
           </p>
         )}
         <div className="mt-3 flex flex-col items-start">
-          {next.credits < 1 && (
-            <LinkButton href={`${localePath(lang, "/begin")}?out=1`} variant="quiet">
-              {m.more}
-            </LinkButton>
-          )}
-          <Link href={localePath(lang, "/account")} className={buttonClass("quiet")}>
+          <Link href={localePath(lang, "/")} className={buttonClass("quiet")}>
+            {t.next.sit}
+          </Link>
+          <Link href={localePath(lang, "/settings/account")} className={buttonClass("quiet")}>
             {t.next.account}
           </Link>
         </div>

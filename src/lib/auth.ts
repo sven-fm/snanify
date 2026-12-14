@@ -20,7 +20,7 @@ import { localePath, type Lang } from "@/lib/locales";
 
    THE LOCALE AND THE ZONE ARE SET ONCE AND THEN LEFT ALONE. A person who
    signed up on the Hindi edition and later reads an English page has not
-   changed language; they followed a link. /account is where those change,
+   changed language; they followed a link. The account page is where those change,
    deliberately, and nothing else writes them.
    --------------------------------------------------------------------------- */
 
@@ -66,8 +66,8 @@ export async function currentUser(lang: Lang = "en"): Promise<User | null> {
  * The signed-in person, or a redirect to sign in and come back here.
  *
  * `next` is where to return after signing in. Pass the path the reader asked
- * for, so buying a pack and then signing in lands back on the pack rather than
- * on the home page.
+ * for, so signing in from the account page lands back on it rather than on
+ * the home page.
  */
 export async function requireUser(lang: Lang, next: string): Promise<User> {
   const user = await currentUser(lang);

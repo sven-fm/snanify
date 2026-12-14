@@ -60,23 +60,9 @@ const en = {
     cta: "Send it to the family",
   },
 
-  already: {
-    title: "Snan done.",
-    body: "Your family will want to see this.",
-    cta: "Open your Sankalp Patra",
-    share: "Send it to the family",
-    tomorrow: "One snan a day. The next one is tomorrow.",
-    /** In place of `tomorrow` when this was the last morning on the account. */
-    out: "You kept every morning. Pick your next ones for tomorrow.",
-  },
 
-  failed: {
-    title: "Your morning is waiting",
-    body: "Your account keeps the same number of mornings. Try once more.",
-    cta: "Try once more",
-  },
 
-  /** The small cross at the corner of the practice. Leaving before the mark spends nothing. */
+  /** The small cross at the corner of the practice. Leaving before the mark keeps no sheet. */
   leave: "Leave this morning",
 };
 
@@ -126,20 +112,7 @@ const hi = {
     cta: "परिवार को भेजिए",
   },
 
-  already: {
-    title: "स्नान हो गया।",
-    body: "आपका परिवार इसे देखना चाहेगा।",
-    cta: "अपना संकल्प पत्र खोलिए",
-    share: "परिवार को भेजिए",
-    tomorrow: "दिन में एक स्नान। अगला कल है।",
-    out: "आपने हर सुबह निभाई। कल के लिए अपनी अगली सुबहें चुनिए।",
-  },
 
-  failed: {
-    title: "आपकी सुबह प्रतीक्षा में है",
-    body: "आपके खाते में सुबहें उतनी ही हैं जितनी पहले थीं। एक बार फिर कोशिश कीजिए।",
-    cta: "एक बार फिर कोशिश कीजिए",
-  },
 
   leave: "यह सुबह छोड़िए",
 };

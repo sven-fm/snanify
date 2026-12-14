@@ -43,7 +43,6 @@ const ROUTES: Route[] = [
   ...RIVER_SLUGS.map(
     (slug): Route => ({ path: `/rivers/${slug}`, priority: 0.8, changeFrequency: "monthly" }),
   ),
-  { path: "/snan", priority: 0.95, changeFrequency: "monthly" },
   { path: "/live", priority: 0.9, changeFrequency: "daily" },
   { path: "/panchang", priority: 0.85, changeFrequency: "daily" },
   { path: "/panchang/shraddha", priority: 0.8, changeFrequency: "monthly" },

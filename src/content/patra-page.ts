@@ -44,7 +44,8 @@ const en = {
     heading: "Your next morning",
     /** {hour} is "05:00", {tz} the IANA zone. */
     reminder: "Your morning email comes at {hour}, {tz} time.",
-    account: "Your mornings and your register",
+    sit: "Sit again tomorrow",
+    account: "Your sheets and your account",
   },
 };
 
@@ -74,7 +75,8 @@ const hi = {
   next: {
     heading: "आपकी अगली सुबह",
     reminder: "आपका सुबह का ईमेल {hour} बजे आता है, {tz} के समय से।",
-    account: "आपकी सुबहें और आपकी पंजिका",
+    sit: "कल फिर बैठिए",
+    account: "आपके पत्र और आपका खाता",
   },
 };
 

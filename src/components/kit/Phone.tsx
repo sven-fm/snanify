@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 /* ---------------------------------------------------------------------------
    The phone: the one rounded frame on the site, drawn like a current iPhone.
-   The specimen sheet sits in it on the landing, /snan and /begin, and the
-   looped sitting on /snan. One component, so every phone is the same phone.
+   The specimen sheet sits in it on the landing. One component, so every
+   phone is the same phone.
 
    THE PHONE IS BUILT AROUND THE SCREEN'S CONTENT, NOT THE CONTENT FITTED TO
    A PHONE. The content box is nine by sixteen, the sheet's own ratio
@@ -14,8 +14,7 @@ import type { ReactNode } from "react";
 
    All numbers are in the frame's own units, 100 wide. The CSS percentages
    are those numbers over the frame's size, so the picture holds at any
-   width, from the 136px phone beside the packs on /begin to the 320px one
-   on a desktop landing.
+   width, from a 136px thumbnail to the 320px one on a desktop landing.
 
    The base layer sets border-radius to zero everywhere, so corners are cut
    with clip-path. The corner radius is 15% of the width, the iPhone's.
@@ -104,8 +103,8 @@ export function Phone({
       >
         {/* The status bar: the hour on the left, the battery on the right,
             each centred on the island's line. Decoration, so hidden from
-            readers, and dropped on a phone under 180px wide (the one beside
-            the packs on /begin), where the hour would be a 5px smudge. */}
+            readers, and dropped on a phone under 180px wide, where the hour
+            would be a 5px smudge. */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-0 flex items-center justify-between @max-[180px]:hidden"

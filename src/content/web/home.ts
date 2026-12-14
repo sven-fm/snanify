@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/locales";
    the set-up tab gives its sheet and its panchang card. */
 
 type HomeCopy = {
-  /** The last section of the welcome, where the packs used to stand. */
+  /** The last section of the welcome. */
   free: { title: string; lede: string; link: string };
   /** The spoken name of today's sheet on the set-up tab. */
   todayAlt: string;

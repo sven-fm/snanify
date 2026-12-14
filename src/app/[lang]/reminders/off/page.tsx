@@ -14,7 +14,7 @@ import { switchOffReminders } from "./actions";
    /reminders/off, public, from the link at the foot of a reminder.
 
    WHY A PAGE AND NOT A ONE-TAP GET. A mail app opens links with no session,
-   so the old landing on /account asked a person who wanted fewer emails to
+   so the old landing on the account page asked a person who wanted fewer emails to
    sign in first. And Outlook's Safe Links, and every scanner like it, fetch
    each link in a message before anybody taps it, so a GET that wrote to the
    database switched people off unasked. Opening this page writes nothing; the
@@ -87,7 +87,7 @@ export default async function Page({
         <p className="mt-5 text-[1.02rem] leading-[1.75] text-ink2">{off ? t.doneBody : t.body}</p>
 
         {off ? (
-          <LinkButton href={localePath(lang, "/account")} className="mt-8 w-full">
+          <LinkButton href={localePath(lang, "/settings/account")} className="mt-8 w-full">
             {t.account}
           </LinkButton>
         ) : (

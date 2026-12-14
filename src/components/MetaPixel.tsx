@@ -17,10 +17,9 @@ import { CONSENT_EVENT, metaMayLoad, readAds, readConsent } from "@/lib/consent"
 
    ONE PAGEVIEW PER ROUTE. The App Router changes pages without a load, so the
    pathname is watched and every change after the first is a PageView, with
-   Meta's own history listener switched off so it is the only one. The
-   funnel events (ViewContent, InitiateCheckout, CompleteRegistration) go out
-   from src/lib/track.ts; Purchase goes from the Stripe webhook through the
-   Conversions API, see src/lib/meta-capi.ts.
+   Meta's own history listener switched off so it is the only one. The one
+   funnel event, CompleteRegistration on the first morning kept, goes out from
+   src/lib/track.ts.
    --------------------------------------------------------------------------- */
 
 type Fbq = ((...args: unknown[]) => void) & {

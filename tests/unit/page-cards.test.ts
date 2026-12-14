@@ -24,7 +24,6 @@ type PageModule = { generateMetadata: (args: { params: Promise<{ lang: string; r
 
 /** Every page with its own card, with the route its card is named by. */
 const PAGES: { dir: string; load: () => Promise<PageModule>; path: (river: string) => string }[] = [
-  { dir: "snan", load: () => import("@/app/[lang]/snan/page") as Promise<PageModule>, path: () => "/snan" },
   { dir: "rivers", load: () => import("@/app/[lang]/rivers/page") as Promise<PageModule>, path: () => "/rivers" },
   { dir: "rivers/[river]", load: () => import("@/app/[lang]/rivers/[river]/page") as Promise<PageModule>, path: (river) => `/rivers/${river}` },
   { dir: "live", load: () => import("@/app/[lang]/live/page") as Promise<PageModule>, path: () => "/live" },
@@ -40,8 +39,8 @@ function matches(pathname: string): boolean {
 }
 
 describe("each major page's own card", () => {
-  it("covers the homepage, the nine pages and every river, in both editions", () => {
-    expect(CARD_PATHS).toHaveLength(9 + RIVERS.length);
+  it("covers the homepage, the eight pages and every river, in both editions", () => {
+    expect(CARD_PATHS).toHaveLength(8 + RIVERS.length);
     for (const lang of LANGS) for (const path of CARD_PATHS) expect(cardSpec(lang, path), `${lang} ${path}`).toBeDefined();
     expect(cardSpec("en", "/privacy")).toBeUndefined();
     expect(cardSpec("en", "/rivers/nowhere")).toBeUndefined();

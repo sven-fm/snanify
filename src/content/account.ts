@@ -1,74 +1,27 @@
 import type { Lang } from "@/lib/locales";
 
 /* ---------------------------------------------------------------------------
-   Copy for the pages behind a sign-in: the two Clerk screens, and /account.
+   Copy for the two Clerk screens. The account page they lead to speaks
+   src/content/web/account.ts.
 
-   These are the plainest pages on the site. Somebody here has already
-   decided; the writing confirms what they have and what happens next, and
-   stops. Short lines, and every button says what it does.
-
-   The masthead's signed-in label lives in the landing copy as `nav.account`,
-   because the header exists in every locale and this file does not.
+   These are the plainest pages on the site. On the free site a sign-in is
+   for the account somebody kept before: the sheets they sent and the sheet
+   they saved. Short lines, and every button says what it does.
    --------------------------------------------------------------------------- */
 
 const en = {
   signIn: {
     meta: "Sign in | Snanify",
     title: "Sign in",
-    description:
-      "Sign in to Snanify with Google or a link to your email. Set up your sheet with your family's names in one minute, and you are ready to go.",
-    /* Above the card, for somebody who arrived from an ad and needs to know
-       where they are: what this is, and what follows it. */
-    next: "Set up your sheet with your family's names. Takes one minute and you're ready to go.",
-    stepsLabel: "What comes next",
-    steps: ["Your water", "Your sheet", "Your mornings"],
-    lede: "Google, or a link sent to your email. This one screen signs you in, and on your first visit it opens your account.",
+    description: "Sign in to Snanify with Google or a link to your email, and find every sheet you kept.",
+    /* Above the card: what signing in is for. */
+    next: "Sign in to find the sheets you kept and to bring your saved sheet to this phone.",
+    lede: "Google, or a link sent to your email. This one screen signs you in.",
   },
   signUp: {
     meta: "Create your account | Snanify",
     title: "Create your account",
     lede: "Use Google, or a link sent to your email. It takes a moment.",
-  },
-  account: {
-    meta: {
-      title: "Your mornings | Snanify",
-      description: "Your mornings, your register, and the hour of your reminder.",
-    },
-    title: "Your {accent}",
-    accent: "mornings",
-    left: {
-      zero: "You kept every morning.",
-      one: "You have one morning left.",
-      many: "You have {n} mornings left.",
-    },
-    buyCta: "Buy more mornings",
-    registerHeading: "Your register",
-    registerEmpty: "Sit your first morning and it will be listed here.",
-    profileHeading: "On your sheet",
-    profileEmpty: "Set up your sheet before your first morning.",
-    profileCta: "Edit",
-    reminderHeading: "Reminder",
-    reminderToggle: "Send me a reminder at this hour",
-    calendar: "Put the hour in your calendar",
-    signOut: "Sign out",
-    todayCta: "Sit this morning",
-    setupCta: "Set up your sheet",
-    save: "Save",
-    remindersOff: "Your reminders are off.",
-    deleteHeading: "Delete your account",
-    deleteBody:
-      "This removes your account, your register, your sheets and your photograph. Links you have already sent stop working. Type delete to confirm.",
-    deletePlaceholder: "delete",
-    deleteCta: "Delete my account",
-    deleteMisstyped: "Type the word delete to confirm.",
-    /** Above the delete form while mornings remain: they go with the account. */
-    deleteCreditsOne: "One morning is still on your account. It goes with the account.",
-    deleteCredits: "{n} mornings are still on your account. They go with the account.",
-    keptToday: "Today's morning is kept.",
-    keptOpen: "Open today's sheet",
-    share: "Send today's sheet to the family",
-    shareCopied: "Link copied",
-    purchasesHeading: "What you bought",
   },
 };
 
@@ -76,57 +29,14 @@ const hi = {
   signIn: {
     meta: "प्रवेश कीजिए | Snanify",
     title: "प्रवेश कीजिए",
-    description:
-      "गूगल से या ईमेल पर भेजी गई कड़ी से Snanify में प्रवेश कीजिए। एक मिनट में परिवार के नामों के साथ अपना पत्र तैयार कीजिए, और आप तैयार हैं।",
-    next: "परिवार के नामों के साथ अपना पत्र तैयार कीजिए। एक मिनट लगता है, और आप तैयार हैं।",
-    stepsLabel: "आगे क्या है",
-    steps: ["आपका जल", "आपका पत्र", "आपकी सुबहें"],
-    lede: "गूगल से, या आपके ईमेल पर भेजी गई कड़ी से। यही स्क्रीन आपको प्रवेश कराती है, और पहली बार आने पर आपका खाता भी खोल देती है।",
+    description: "गूगल से या ईमेल पर भेजी गई कड़ी से Snanify में प्रवेश कीजिए, और अपने रखे हर पत्र तक पहुँचिए।",
+    next: "प्रवेश कीजिए, अपने रखे पत्र देखने के लिए और अपना सहेजा पत्र इस फ़ोन पर लाने के लिए।",
+    lede: "गूगल से, या आपके ईमेल पर भेजी गई कड़ी से। यही स्क्रीन आपको प्रवेश कराती है।",
   },
   signUp: {
     meta: "अपना खाता बनाइए | Snanify",
     title: "अपना खाता बनाइए",
     lede: "गूगल से, या आपके ईमेल पर भेजी गई कड़ी से। एक क्षण लगता है।",
-  },
-  account: {
-    meta: {
-      title: "आपकी सुबहें | Snanify",
-      description: "आपकी सुबहें, आपकी पंजिका, और आपकी सूचना की घड़ी।",
-    },
-    title: "आपकी {accent}",
-    accent: "सुबहें",
-    left: {
-      zero: "आपने हर सुबह निभाई।",
-      one: "आपके पास एक सुबह बाकी है।",
-      many: "आपके पास {n} सुबहें बाकी हैं।",
-    },
-    buyCta: "और सुबहें लीजिए",
-    registerHeading: "आपकी पंजिका",
-    registerEmpty: "अपनी पहली सुबह बैठिए, और वह यहाँ दर्ज हो जाएगी।",
-    profileHeading: "आपके पत्र पर",
-    profileEmpty: "पहली सुबह से पहले अपना पत्र तय कीजिए।",
-    profileCta: "बदलिए",
-    reminderHeading: "सूचना",
-    reminderToggle: "इस घड़ी पर मुझे सूचना भेजिए",
-    calendar: "यह घड़ी अपने कैलेंडर में रखिए",
-    signOut: "बाहर निकलिए",
-    todayCta: "आज सुबह बैठिए",
-    setupCta: "अपना पत्र तय कीजिए",
-    save: "सहेजिए",
-    remindersOff: "आपकी सूचनाएँ बंद हैं।",
-    deleteHeading: "अपना खाता मिटाइए",
-    deleteBody:
-      "इससे आपका खाता, आपकी पंजिका, आपके पत्र और आपका चित्र हट जाते हैं। जो कड़ियाँ आपने भेजी हैं, वे काम करना बंद कर देंगी। पुष्टि के लिए delete लिखिए।",
-    deletePlaceholder: "delete",
-    deleteCta: "मेरा खाता मिटाइए",
-    deleteMisstyped: "पुष्टि के लिए delete शब्द लिखिए।",
-    deleteCreditsOne: "आपके खाते में अभी एक सुबह है। खाते के साथ वह भी मिट जाएगी।",
-    deleteCredits: "आपके खाते में अभी {n} सुबहें हैं। खाते के साथ वे भी मिट जाएँगी।",
-    keptToday: "आज की सुबह पूरी हुई।",
-    keptOpen: "आज का पत्र खोलिए",
-    share: "आज का पत्र परिवार को भेजिए",
-    shareCopied: "कड़ी प्रतिलिपि हो गई",
-    purchasesHeading: "आपकी ख़रीद",
   },
 };
 

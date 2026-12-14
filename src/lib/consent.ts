@@ -12,8 +12,7 @@
    An answer lasts six months, then the notice asks again, which is how long
    the European regulators expect a consent to stand.
 
-   Client-side only: the server reads the same cookies through next/headers in
-   src/app/[lang]/begin/actions.ts.
+   Client-side only.
    --------------------------------------------------------------------------- */
 
 import { ADS_COOKIE } from "@/lib/meta";

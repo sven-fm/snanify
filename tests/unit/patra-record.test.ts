@@ -235,7 +235,7 @@ describe("the HTML sheet: the owner's copy and the guest's page", () => {
       }),
     );
     expect(guest.match(/class="press[ "]/g) ?? []).toHaveLength(1);
-    expect(guest).toContain('href="/begin"');
+    expect(guest).toMatch(/class="press[^"]*" href="\/"/);
     expect(guest).not.toContain("press-share");
   });
 

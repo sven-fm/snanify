@@ -1,26 +1,17 @@
 import type { Lang } from "@/lib/locales";
-import type { Prices } from "@/content/prices";
 import { ordinal } from "@/lib/ordinal";
 import { nthMorning } from "@/lib/mornings";
-import { Price } from "@/components/ui";
 
 /* ---------------------------------------------------------------------------
    The seal: a round sindoor stamp, marigold Eczar 800 lettering, a dashed
-   marigold ring inset 6px. Three uses. The price seal ("11 for €11") on
-   /begin, turned -8deg; the morning badge ("7th morning") on the Patra, its
-   page and the mark, and the word seal ("Free forever") on the welcome, as
-   the app's welcome carries it, both turned +10deg. The disc is SVG, because
-   the base layer squares every box; the words sit over it as type, so the
-   price can be <Price> and the head script picks the reader's currency.
+   marigold ring inset 6px. Two uses, both turned +10deg: the morning badge
+   ("7th morning") on the Patra, its page and the mark, and the word seal
+   ("Free forever") on the welcome, as the app's welcome carries it. The disc
+   is SVG, because the base layer squares every box; the words sit over it as
+   type.
    --------------------------------------------------------------------------- */
 
-const priceWords = {
-  en: { lead: "11", join: "for" },
-  hi: { lead: "11", join: "सुबहें" },
-} satisfies Record<Lang, { lead: string; join: string }>;
-
 type SealProps = { size?: number; stamp?: boolean; className?: string } & (
-  | { kind: "price"; prices: Prices; lang: Lang }
   | { kind: "morning"; n: number; lang: Lang }
   /** Two short words, as the app's welcome seal carries them ("Free forever"). */
   | { kind: "word"; text: string; lang: Lang }
@@ -34,23 +25,14 @@ export function morningWords(n: number, lang: Lang): string {
 export function Seal(props: SealProps) {
   if (props.kind === "morning" && props.n < 2) return null;
   const size = props.size ?? 78;
-  const turn = props.kind === "price" ? -8 : 10;
+  const turn = 10;
   const ring = 6;
   const c = size / 2;
-  const fontSize = Math.round(size * (props.kind === "price" ? (props.lang === "hi" ? 0.155 : 0.17) : 0.15));
+  const fontSize = Math.round(size * 0.15);
 
   const words =
     props.kind === "word" ? (
       <span className="block">{props.text}</span>
-    ) : props.kind === "price" ? (
-      <>
-        <span className="block">{priceWords[props.lang].lead}</span>
-        <span className="block">{priceWords[props.lang].join}</span>
-        <span className="block tabular-nums">
-          <Price prices={props.prices} />
-          {props.lang === "hi" ? " में" : ""}
-        </span>
-      </>
     ) : (
       <span className="block">{morningWords(props.n, props.lang)}</span>
     );

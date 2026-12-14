@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import * as schema from "@/db/schema";
-import { book } from "@/lib/credits";
 import type { WaterState } from "@/lib/riverdata";
 import { freshDb, seedUser, type TestDb } from "./helpers/db";
 
@@ -82,7 +81,6 @@ beforeEach(async () => {
     names: [{ name: "Rekha Sharma" }],
     completedAt: new Date(),
   });
-  await book(db, { userId, delta: 11, reason: "purchase", refId: "cs_1" });
 });
 
 describe("morningNumber", () => {
@@ -93,6 +91,17 @@ describe("morningNumber", () => {
 });
 
 describe("mintSitting counts the person's mornings", () => {
+  it("mints with no ledger row and books nothing", async () => {
+    const first = await mintSitting({ userId, tz: "UTC", lang: "en", at: DAY1 });
+    expect(first.outcome).toBe("kept");
+    expect(await db.select().from(schema.creditLedger)).toEqual([]);
+  });
+
+  it("asks for a profile before it mints", async () => {
+    await db.update(schema.profiles).set({ completedAt: null }).where(eq(schema.profiles.userId, userId));
+    expect((await mintSitting({ userId, tz: "UTC", lang: "en", at: DAY1 })).outcome).toBe("no-profile");
+  });
+
   it("numbers mornings across waters, and stamps the image version", async () => {
     const first = await mintSitting({ userId, tz: "UTC", lang: "en", at: DAY1 });
     await chooseWater("godavari-nashik");

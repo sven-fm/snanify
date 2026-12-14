@@ -1,7 +1,6 @@
 import { SITE_ORIGIN, type Lang } from "@/lib/locales";
 import { withSamvat } from "@/lib/occasions";
 import { content } from "@/lib/content";
-import { snanContent } from "@/content/snan";
 import { riversIndexContent } from "@/content/rivers-index";
 import { getGhat, RIVERS, riverDetailContent } from "@/content/rivers";
 import { waterName } from "@/content/names";
@@ -47,7 +46,6 @@ export const CARD_DRAWING = "v3-2026-10-18b";
 /** Every page with its own card, by its locale-independent route. */
 export const CARD_PATHS: readonly string[] = [
   "/",
-  "/snan",
   "/rivers",
   ...RIVERS.map((r) => `/rivers/${r.slug}`),
   "/live",
@@ -68,10 +66,6 @@ function words(lang: Lang, path: string): Words | undefined {
       const ghat = getGhat(HERO_WATER);
       const river = ghat ? waterName(ghat, "river", lang) : "Ganga";
       return { title: t.hero.title.replace("{river}", "{accent}"), accent: river, plain: t.share };
-    }
-    case "/snan": {
-      const t = snanContent[lang].hero;
-      return { title: t.title.replace("{river}", "{accent}"), accent: t.riverWord, plain: t.band };
     }
     case "/rivers": {
       const t = riversIndexContent[lang].head;

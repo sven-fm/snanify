@@ -19,7 +19,7 @@ import { SITTING } from "@/lib/sitting-plan";
  *     the FAQ in the same commit
  *   · what a shared sheet shows is what src/lib/patra-view.ts returns, and the
  *     sankalp is left off it by construction
- *   · deletion is what src/app/[lang]/(app)/account/actions.ts performs
+ *   · deletion is what src/app/[lang]/(app)/settings/account/actions.ts performs
  *   · the only measurement is Vercel Web Analytics, see src/lib/track.ts
  *
  * PROVENANCE, do not loosen:
@@ -101,11 +101,11 @@ const ethicsEn = {
     h: "Who handles what",
     lede: "These companies touch this product. This is each of them and what it holds.",
     rows: [
-      { k: "Payments", v: "Stripe. Card details go to Stripe and never reach us." },
-      { k: "Accounts", v: "Clerk. Your email address and your sign-in." },
+      { k: "Your phone", v: "Your browser. Your sheet, your photograph and every Patra, kept on your phone." },
+      { k: "Accounts", v: "Clerk. Your email address and your sign-in, when you sign in." },
       { k: "Records", v: "Neon, a Postgres database. Your profile, your register and your sheets." },
       { k: "Files", v: "Vercel Blob. Your portrait and your rendered sheets." },
-      { k: "Email", v: "Resend. Your receipt and your morning reminder." },
+      { k: "Email", v: "Resend. Your morning reminder." },
       { k: "Analytics", v: "Vercel Web Analytics. Page counts, with no cookie and no tracking across sites." },
     ],
     body: ["Write to us about any of it and a person answers."],
@@ -114,7 +114,7 @@ const ethicsEn = {
 
   closing: {
     title: "Begin tomorrow morning.",
-    body: "Set it up tonight. Eleven mornings, paid once, no subscription.",
+    body: "Set it up tonight. Free, every morning.",
     cta: "Begin",
   },
 };
@@ -175,11 +175,11 @@ export const ethicsContent = { en: ethicsEn, hi: {
     h: "किसके हाथ में क्या है",
     lede: "ये कंपनियाँ इस उत्पाद को छूती हैं। यह रही हर एक, और उसके पास क्या रहता है।",
     rows: [
-      { k: "भुगतान", v: "Stripe। कार्ड का विवरण Stripe तक जाता है, हम तक कभी नहीं।" },
-      { k: "खाते", v: "Clerk। आपका ईमेल पता और आपका प्रवेश।" },
+      { k: "आपका फ़ोन", v: "आपका ब्राउज़र। आपका पत्र, आपका चित्र और हर संकल्प पत्र, आपके फ़ोन पर।" },
+      { k: "खाते", v: "Clerk। आपका ईमेल पता और आपका प्रवेश, जब आप प्रवेश करें।" },
       { k: "अभिलेख", v: "Neon, एक Postgres डेटाबेस। आपकी प्रोफ़ाइल, आपकी पंजिका और आपके पत्र।" },
       { k: "फ़ाइलें", v: "Vercel Blob। आपका चित्र और आपके बने हुए पत्र।" },
-      { k: "ईमेल", v: "Resend। आपकी रसीद और आपकी सुबह की सूचना।" },
+      { k: "ईमेल", v: "Resend। आपकी सुबह की सूचना।" },
       { k: "आँकड़े", v: "Vercel Web Analytics। पृष्ठ-गणना, बिना कुकी और बिना दूसरी साइटों तक पीछा किए।" },
     ],
     body: ["इनमें से किसी भी बात पर हमें लिखिए, उत्तर एक व्यक्ति देता है।"],
@@ -188,7 +188,7 @@ export const ethicsContent = { en: ethicsEn, hi: {
 
   closing: {
     title: "कल सुबह शुरू कीजिए।",
-    body: "आज रात तैयारी कर लीजिए। ग्यारह सुबहें, एक बार भुगतान, कोई सदस्यता नहीं।",
+    body: "आज रात तैयारी कर लीजिए। हर सुबह, निःशुल्क।",
     cta: "शुरू कीजिए",
   },
 } } satisfies Record<Lang, typeof ethicsEn>;
@@ -199,10 +199,10 @@ const faqEn = {
   meta: {
     title: "Questions | Snanify",
     description:
-      "What happens during the snan, where the river figures come from, what it costs, and what we hold about you. Plain answers.",
+      "What happens during the snan, where the river figures come from, what stays on your phone, and what we hold about you. Plain answers.",
   },
   title: "Questions",
-  lede: "Read about the snan, the river figures, prices and your data.",
+  lede: "Read about the snan, the river figures and your data.",
   /** The capitals headline: `{accent}` is set in sindoor. */
   head: { title: "Questions about the {accent}.", accent: "snan" },
   snanTitle: "Your river, tomorrow morning.",
@@ -234,7 +234,7 @@ const faqEn = {
           id: "when",
           q: "Do I have to sit before sunrise?",
           a: [
-            "Sit when you wake. You tell us the hour, and the reminder comes at that hour in your own time zone. The evening works too.",
+            "Sit when you wake. The evening works too. The Muhurat tab puts the reminders for each occasion into your phone's calendar.",
             "The muhurat windows are computed for each ghat's own sunrise. Sit inside one if that matters to you.",
           ],
         },
@@ -242,7 +242,7 @@ const faqEn = {
           id: "miss",
           q: "What if I miss a day?",
           a: [
-            "Sit the next morning. Your mornings stay on your account until you use them, and your register lists the mornings you kept.",
+            "Sit the next morning. The Patras tab keeps a sheet for every morning you sat.",
           ],
         },
         {
@@ -301,37 +301,23 @@ const faqEn = {
       ],
     },
     {
-      id: "money",
-      title: "Money",
+      id: "free",
+      title: "Free",
       items: [
         {
-          id: "paying-for",
-          q: "What am I paying for?",
-          a: [
-            "A morning: three minutes with the river's published state that day, at the hour you chose, with your own words.",
-            "And what it leaves you: a Sankalp Patra with your family's names and that day's figure, and a line in your register.",
-          ],
-        },
-        {
-          id: "prices",
+          id: "free",
           q: "What does it cost?",
           a: [
-            "One morning, {price:one}. Eleven mornings, {price:eleven}. Sixty mornings, {price:sixty}.",
-            "You pay once. The mornings stay on your account until you use them.",
-          ],
-        },
-        {
-          id: "eleven",
-          q: "Why eleven?",
-          a: [
-            "Shagun comes in elevens: 11, 51, 101, 501. The extra one carries the gift past the round number and onward. Eleven mornings keep the same custom, and so does their price.",
+            "The snan is free, every morning. So is the Sankalp Patra, and every page of this site.",
+            "No subscription, no password. Open it and sit.",
           ],
         },
         {
           id: "account",
-          q: "Do I need an account?",
+          q: "Where are my sheet and my mornings kept?",
           a: [
-            "For the snan, yes, so that your mornings, your sheets and your register belong to you. Sign in with Google or with a link sent to your email. Reading the site needs no account.",
+            "On your phone, in its browser. Your names, your photograph, your sankalp and every Patra stay there.",
+            "Did you sit with an account before 14 December 2026? Your sheets are still at their links. Sign in under Settings, then Account, to see them and to bring your saved sheet to this phone.",
           ],
         },
       ],
@@ -380,8 +366,8 @@ const faqEn = {
           id: "delete",
           q: "Can I delete everything?",
           a: [
-            "Yes. There is a button on your account page. It removes your photograph and your sheets from storage, then your account with every row attached to it, then your sign-in.",
-            "Links to your sheets stop working, including ones you have already sent. Database backups are kept for a limited time and then expire, and payment records stay with Stripe for as long as the law requires.",
+            "Yes. On your phone, everything sits in the browser: clear this site's data there and it is gone.",
+            "An account has its own button, under Settings, then Account. It removes your photograph and your sheets from storage, then your account with every row attached to it, then your sign-in. Links to those sheets stop working, including ones you have already sent. Database backups expire after a limited time.",
           ],
         },
         {
@@ -406,10 +392,10 @@ export const faqContent = { en: faqEn, hi: {
   meta: {
     title: "प्रश्न | Snanify",
     description:
-      "स्नान के दौरान क्या होता है, नदी के अंक कहाँ से आते हैं, मूल्य क्या है, और हम आपके विषय में क्या रखते हैं। हर प्रश्न का सीधा उत्तर।",
+      "स्नान के दौरान क्या होता है, नदी के अंक कहाँ से आते हैं, आपके फ़ोन पर क्या रहता है, और हम आपके विषय में क्या रखते हैं। हर प्रश्न का सीधा उत्तर।",
   },
   title: "प्रश्न",
-  lede: "स्नान, नदी के अंकों, मूल्य और आपकी जानकारी के बारे में पढ़िए।",
+  lede: "स्नान, नदी के अंकों और आपकी जानकारी के बारे में पढ़िए।",
   head: { title: "{accent} के बारे में प्रश्न", accent: "स्नान" },
   snanTitle: "कल सुबह, आपकी नदी।",
   indexLabel: "खंड",
@@ -440,7 +426,7 @@ export const faqContent = { en: faqEn, hi: {
           id: "when",
           q: "क्या सूर्योदय से पहले बैठना ज़रूरी है?",
           a: [
-            "जब आप जागें, तब बैठिए। घड़ी आप बताते हैं, और सूचना उसी घड़ी पर, आपके अपने समय-क्षेत्र में आती है। शाम को भी बैठ सकते हैं।",
+            "जब आप जागें, तब बैठिए। शाम को भी बैठ सकते हैं। मुहूर्त टैब हर पर्व की सूचना आपके फ़ोन के कैलेंडर में जोड़ता है।",
             "मुहूर्त हर घाट के अपने सूर्योदय से गणना होते हैं। यदि आपके लिए इसका महत्व है, तो मुहूर्त के भीतर बैठिए।",
           ],
         },
@@ -448,7 +434,7 @@ export const faqContent = { en: faqEn, hi: {
           id: "miss",
           q: "यदि कोई दिन छूट जाए तो?",
           a: [
-            "अगली सुबह बैठिए। आपकी सुबहें आपके खाते में तब तक रहती हैं जब तक आप उन्हें लेते नहीं, और आपकी पंजिका में वे सुबहें दर्ज होती हैं जो आपने निभाईं।",
+            "अगली सुबह बैठिए। पत्र टैब में हर उस सुबह का पत्र रहता है जब आप बैठे।",
           ],
         },
         {
@@ -507,37 +493,23 @@ export const faqContent = { en: faqEn, hi: {
       ],
     },
     {
-      id: "money",
-      title: "मूल्य",
+      id: "free",
+      title: "निःशुल्क",
       items: [
         {
-          id: "paying-for",
-          q: "मैं किसका भुगतान कर रहा हूँ?",
-          a: [
-            "एक सुबह का: उस दिन नदी की प्रकाशित स्थिति के साथ तीन मिनट, आपकी चुनी घड़ी पर, आपके अपने शब्दों के साथ।",
-            "और जो वह छोड़ जाती है: एक संकल्प पत्र, जिस पर आपके परिवार के नाम और उस दिन का अंक है, और आपकी पंजिका में एक पंक्ति।",
-          ],
-        },
-        {
-          id: "prices",
+          id: "free",
           q: "इसका मूल्य क्या है?",
           a: [
-            "एक सुबह, {price:one}। ग्यारह सुबहें, {price:eleven}। साठ सुबहें, {price:sixty}।",
-            "भुगतान एक बार होता है। सुबहें आपके खाते में तब तक रहती हैं जब तक आप उन्हें लेते नहीं।",
-          ],
-        },
-        {
-          id: "eleven",
-          q: "ग्यारह ही क्यों?",
-          a: [
-            "शगुन ग्यारह की रीति से दिया जाता है: 11, 51, 101, 501। ऊपर का एक शगुन को गोल अंक से आगे बढ़ाता है। ग्यारह सुबहें इसी रीति पर हैं, और उनका मूल्य भी।",
+            "स्नान हर सुबह निःशुल्क है। संकल्प पत्र भी, और इस साइट का हर पृष्ठ भी।",
+            "न सदस्यता, न पासवर्ड। खोलिए और बैठिए।",
           ],
         },
         {
           id: "account",
-          q: "क्या खाता बनाना ज़रूरी है?",
+          q: "मेरा पत्र और मेरी सुबहें कहाँ रहती हैं?",
           a: [
-            "स्नान के लिए हाँ, ताकि आपकी सुबहें, आपके पत्र और आपकी पंजिका आपकी रहें। Google से या ईमेल पर भेजी कड़ी से प्रवेश कीजिए। साइट पढ़ने के लिए खाते की ज़रूरत नहीं।",
+            "आपके फ़ोन पर, उसके ब्राउज़र में। आपके नाम, आपका चित्र, आपका संकल्प और हर पत्र वहीं रहते हैं।",
+            "क्या आप 14 दिसंबर 2026 से पहले खाते से बैठे थे? आपके पत्र अपनी कड़ियों पर हैं। सेटिंग्स में, फिर खाता में प्रवेश कीजिए, उन्हें देखने के लिए और अपना सहेजा पत्र इस फ़ोन पर लाने के लिए।",
           ],
         },
       ],
@@ -586,8 +558,8 @@ export const faqContent = { en: faqEn, hi: {
           id: "delete",
           q: "क्या मैं सब कुछ मिटा सकता हूँ?",
           a: [
-            "हाँ। आपके खाते के पृष्ठ पर एक बटन है। वह पहले आपका चित्र और आपके पत्र भंडार से हटाता है, फिर आपका खाता उससे जुड़ी हर पंक्ति सहित, फिर आपका प्रवेश।",
-            "आपके पत्रों की कड़ियाँ काम करना बंद कर देती हैं, वे भी जो आप पहले भेज चुके हैं। डेटाबेस के बैकअप सीमित समय तक रखे जाते हैं और फिर मिट जाते हैं, और भुगतान के अभिलेख Stripe के पास उतने समय रहते हैं जितना कानून कहता है।",
+            "हाँ। आपके फ़ोन पर सब कुछ ब्राउज़र में रहता है: वहाँ इस साइट का डेटा साफ़ कीजिए, और सब मिट जाता है।",
+            "खाते का अपना बटन है, सेटिंग्स में, फिर खाता में। वह पहले आपका चित्र और आपके पत्र भंडार से हटाता है, फिर आपका खाता उससे जुड़ी हर पंक्ति सहित, फिर आपका प्रवेश। उन पत्रों की कड़ियाँ काम करना बंद कर देती हैं, वे भी जो आप पहले भेज चुके हैं। डेटाबेस के बैकअप सीमित समय के बाद मिट जाते हैं।",
           ],
         },
         {

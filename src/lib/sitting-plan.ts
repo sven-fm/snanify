@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
    How long the snan is, in one place.
 
-   These five numbers are printed on the landing page and on /snan, and they
+   These five numbers are printed on the landing page, and they
    drive the state machine that runs the sitting. They were written out in
    three copy files and one component before, in two languages, which is four
    places for them to disagree and no way to notice. Copy reads them through
@@ -56,7 +56,7 @@ export const LIMB_START: Record<Limb, number> = (() => {
   return out;
 })();
 
-/** "1:11", for the clock column on /snan. */
+/** "1:11", a part's length as a clock. */
 export function clock(seconds: number): string {
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;

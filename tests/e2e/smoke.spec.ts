@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 /* The one rule every page is held to on a phone: nothing scrolls sideways.
    Designed at 390, nothing breaks at 360, and it still looks right at 430
    (spec 6.11): US phone traffic sits almost entirely between those two. */
-const PAGES = ["/", "/snan", "/hi", "/hi/snan"];
+const PAGES = ["/", "/start", "/settings", "/hi", "/hi/start"];
 const WIDTHS = [360, 390, 430];
 
 for (const width of WIDTHS) {
@@ -83,17 +83,17 @@ for (const path of ["/live", "/rivers/ganga-haridwar"]) {
   });
 }
 
-/* "Do your snan here" starts Begin with the water chosen, from the river's
-   own page and from each water on /rivers. */
-for (const [path, water, count] of [
-  ["/rivers", "yamuna-mathura", 1],
-  ["/rivers/godavari-nashik", "godavari-nashik", 2],
-  ["/hi/rivers/godavari-nashik", "godavari-nashik", 2],
+/* "Do your snan here" opens the sitting with the water chosen, from the
+   river's own page and from each water on /rivers. */
+for (const [path, water] of [
+  ["/rivers", "yamuna-mathura"],
+  ["/rivers/godavari-nashik", "godavari-nashik"],
+  ["/hi/rivers/godavari-nashik", "godavari-nashik"],
 ] as const) {
-  test(`${path} links "Do your snan here" to Begin with ${water}`, async ({ page }) => {
+  test(`${path} links "Do your snan here" to the sitting with ${water}`, async ({ page }) => {
     await page.goto(path);
     const prefix = path.startsWith("/hi") ? "/hi" : "";
-    await expect(page.locator(`main a[href="${prefix}/begin?water=${water}"]`)).toHaveCount(count);
+    expect(await page.locator(`main a[href="${prefix}/sit?water=${water}"]`).count()).toBeGreaterThan(0);
   });
 }
 

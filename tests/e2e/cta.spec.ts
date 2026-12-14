@@ -1,66 +1,49 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Every "Begin" on the site points at /begin.
- *
- * They used to point at #sankalp, an anchor that scrolled to the pricing
- * section, whose tier cards were plain divs. The whole site's primary action
- * was a scroll. This asserts the href rather than the navigation, because
- * /begin is its own page, and a navigation would need a signed-in reader.
+ * The free site's primary action is the Snan tab, "/", and no page reaches
+ * for the paid site's routes. Those are folded in src/proxy.ts; a link to one
+ * here would be a needless redirect.
  */
-const PAGES = ["/", "/snan", "/live", "/rivers", "/faq", "/hi", "/hi/snan"];
+const PAGES = ["/", "/live", "/rivers", "/faq", "/about", "/terms", "/hi", "/hi/faq"];
+const FOLDED = ["/begin", "/today", "/setup", "/account", "/snan", "/specimen", "/how-it-works", "/patra", "/verify", "/ethics"];
 
 for (const path of PAGES) {
-  test(`${path} sends every primary action to /begin`, async ({ page }) => {
+  test(`${path} links none of the folded routes`, async ({ page }) => {
     await page.goto(path);
-
-    const prefix = path.startsWith("/hi") ? "/hi" : "";
-    const begins = page.locator(`a[href="${prefix}/begin"]`);
-    expect(await begins.count()).toBeGreaterThan(0);
-
-    /* Nothing anywhere still reaches for the retired anchors or the four
-       folded routes. A stale href here is a 404 or a scroll to nowhere. */
+    for (const dead of FOLDED) {
+      const hrefs = [dead, `/hi${dead}`].flatMap((h) => [`a[href="${h}"]`, `a[href^="${h}?"]`, `a[href^="${h}/"]`]);
+      expect(await page.locator(hrefs.join(", ")).count(), dead).toBe(0);
+    }
     /* The retired landing anchors. /faq has a real "#how" section of its
        own, "How it is made", which every page may link to. */
-    for (const dead of path === "/faq" ? ["#sankalp"] : ["#sankalp", "#how"]) {
+    for (const dead of path.endsWith("/faq") ? ["#sankalp", "#prices"] : ["#sankalp", "#prices", "#how"]) {
       expect(await page.locator(`a[href="${dead}"], a[href="/${dead}"]`).count()).toBe(0);
     }
-    for (const dead of ["/how-it-works", "/patra", "/verify"]) {
-      expect(await page.locator(`a[href*="${dead}"]`).count()).toBe(0);
-    }
   });
 }
 
-/* /snan (spec 6.2): one press above the five parts, and no second button that
-   walks through them. */
-for (const path of ["/snan", "/hi/snan"]) {
-  test(`${path} has one press above the five parts and no walk-through link`, async ({ page }) => {
-    await page.goto(path);
-    const above = await page.evaluate(() => {
-      const list = document.querySelector("#parts");
-      if (!list) return -1;
-      return [...document.querySelectorAll("main .press")].filter(
-        (el) => el.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING,
-      ).length;
-    });
-    expect(above).toBe(1);
-    expect(await page.locator('main a[href="#form"], main a[href="#parts-long"]').count()).toBe(0);
-    await expect(page.getByText("Walk through the five parts")).toHaveCount(0);
+/* Each folded route lands on the free site's own page for it. */
+for (const [from, to] of [
+  ["/begin?pack=eleven", "/"],
+  ["/today", "/"],
+  ["/setup", "/start"],
+  ["/snan", "/"],
+  ["/hi/setup", "/hi/start"],
+  ["/verify", "/faq"],
+] as const) {
+  test(`${from} folds into ${to}`, async ({ page }) => {
+    const response = await page.request.get(from, { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(new URL(response.headers()["location"], "http://x").pathname).toBe(to);
   });
 }
 
-/* The buyer's path (spec 6.3). /begin and /setup need an account, so their
-   views are rendered in tests/unit/buyer-path.test.ts; here a signed-out
-   reader is sent to sign in, and the sign-in screen carries the step line
-   with every step still ahead and Clerk's primary button as the press. */
+/* The account sits under Settings; signed out, it shows one way in. */
 for (const prefix of ["", "/hi"]) {
-  test(`${prefix}/begin sends a signed-out reader to sign in, on the step line`, async ({ page }) => {
-    await page.goto(`${prefix}/begin?pack=eleven`);
-    await expect(page).toHaveURL(new RegExp(`${prefix}/sign-in\\?redirect_url=`));
-
-    const steps = page.locator("main ol li");
-    await expect(steps).toHaveCount(3);
-    expect(await page.locator('main [aria-current="step"]').count()).toBe(0);
+  test(`${prefix}/settings/account offers a signed-out reader the sign-in`, async ({ page }) => {
+    await page.goto(`${prefix}/settings/account`);
+    await expect(page.locator(`main a[href^="${prefix}/sign-in"]`)).toHaveCount(1);
   });
 }
 
@@ -77,15 +60,7 @@ test("the Clerk card's primary button is the press", async ({ page }) => {
   expect(look.height).toBeGreaterThanOrEqual(56);
 });
 
-/* The eleven pack: the matchbox label is the pack's face and the press under
-   it is the one link, so a keyboard reader meets one tab stop, not two to
-   the same place. */
-for (const path of ["/", "/hi"]) {
-  test(`${path} gives the eleven pack one link, the press`, async ({ page }) => {
-    await page.goto(path);
-    const label = page.locator("#prices [data-label]");
-    await expect(label).toHaveCount(1);
-    expect(await label.evaluate((el) => el.closest("a") === null)).toBe(true);
-    expect(await page.locator('#prices a[href*="pack=eleven"]').count()).toBe(1);
-  });
-}
+/* The signed-in account (the saved sheet, the old sheets, the reminder and
+   the delete fold) needs a Clerk session, which this suite does not make.
+   Its view is rendered in tests/unit/account.test.ts. */
+test.skip("the signed-in account lists the old sheets", () => {});

@@ -9,21 +9,19 @@ import { LANGS } from "./src/lib/locales";
    and nothing else may load. Clerk serves its browser script and its API
    from the instance domain (clerk.snanify.com in production, a
    *.clerk.accounts.dev host in development) and its bot check from
-   Cloudflare. Stripe is reached by a redirect, never embedded, so it appears
-   only in form-action: Chrome applies form-action to the redirect a form
-   submission ends in, and the Pay button is a form that ends on
-   checkout.stripe.com. Vercel Analytics posts to its own host. The blob store
+   Cloudflare. Every form posts to this site alone. Vercel Analytics posts to
+   its own host. The blob store
    serves portraits and sheets. The Meta Pixel loads from connect.facebook.net
    and reports to www.facebook.com.
 
-   `'unsafe-inline'` on scripts is the price of the two sync <head> scripts
-   (theme and currency) and of Next's own inline bootstrap. A nonce would
+   `'unsafe-inline'` on scripts is the price of the sync <head> boot script
+   (src/lib/web/boot.ts) and of Next's own inline bootstrap. A nonce would
    need every page to render per request, which the marketing pages must not.
    frame-ancestors, base-uri, object-src and form-action are where the value
    is, and those are strict.
 
-   Test on /sign-in, /begin, the Pay press and the Stripe return after any
-   change here. A wrong CSP is a blank checkout, silently.
+   Test on /sign-in, /settings/account and a /p/[id] owner view after any
+   change here. A wrong CSP is a blank sign-in, silently.
    --------------------------------------------------------------------------- */
 
 const CLERK = "https://clerk.snanify.com https://*.clerk.accounts.dev";
@@ -41,7 +39,7 @@ const csp = [
   "font-src 'self' data:",
   `frame-src ${CLERK} https://challenges.cloudflare.com`,
   "worker-src 'self' blob:",
-  "form-action 'self' https://checkout.stripe.com",
+  "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",

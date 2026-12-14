@@ -24,13 +24,9 @@ const LABELS = {
     en: "Questions",
     hi: "प्रश्न",
   },
-  begin: {
-    en: "Begin",
-    hi: "शुरू कीजिए",
-  },
-  account: {
-    en: "Your mornings",
-    hi: "आपकी सुबहें",
+  settings: {
+    en: "Settings",
+    hi: "सेटिंग्स",
   },
   live: {
     en: "The rivers now",
@@ -53,10 +49,9 @@ export function navLabel(lang: Lang, key: NavKey): string {
 }
 
 const PATHS: Record<NavKey, string> = {
-  begin: "/begin",
-  account: "/account",
+  settings: "/settings",
   rivers: "/rivers",
-  snan: "/snan",
+  snan: "/",
   muhurat: "/muhurat",
   faq: "/faq",
   live: "/live",

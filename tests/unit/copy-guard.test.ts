@@ -36,12 +36,10 @@ const MODULES = [
   ...copyDir("longreads"),
   "@/content/about",
   "@/content/account",
-  "@/content/begin",
   "@/content/email",
   "@/content/error",
   "@/content/kumbh",
   "@/content/legal",
-  "@/content/mornings",
   "@/content/muhurat",
   "@/content/names",
   "@/content/panchang",
@@ -50,11 +48,9 @@ const MODULES = [
   "@/content/patra",
   "@/content/patra-page",
   "@/content/prayers",
-  "@/content/prices",
   "@/content/reminders-off",
   "@/content/rivers",
   "@/content/setup",
-  "@/content/snan",
   "@/content/today",
   "@/content/trust",
   "@/content/live/index",
@@ -77,12 +73,11 @@ const MARKETING = [
   "@/content/muhurat-index/en",
   "@/content/panchang",
   "@/content/panchang-city",
-  "@/content/snan",
 ];
 const TICS = /its own sky|each on its own|on its own clock|This is that moment|part by part/;
 const MAX_WORDS = 40;
 
-/** The product surfaces: where a reader sits, pays, and receives the sheet.
+/** The product surfaces: where a reader sits and receives the sheet.
     They show the river's figure plainly. The source, the word "modelled" and
     the publisher's names live on /rivers, /live, /faq and /faq#how, by the
     owner's direction of 16 September 2026. Case-sensitive, so the specimen's
@@ -91,13 +86,10 @@ const PRODUCT = new Set([
   "@/content/today",
   "@/content/patra",
   "@/content/patra-page",
-  "@/content/snan",
-  "@/content/begin",
   "@/content/account",
   "@/content/setup",
   "@/content/email",
   "@/content/error",
-  "@/content/mornings",
   "@/content/reminders-off",
   "@/lib/content",
 ]);
@@ -113,13 +105,11 @@ const OFF_LIMITS =
     nobody else's: the owner's direction of 18 October 2026. */
 const REFUND = /refund|रिफ़ंड|रिफंड|धन वापस|राशि वापस|लौटा दी जाती|(?<!घर-)वापसी/i;
 
-/** Where "refund" may be written raw: the terms and privacy copy, and the code
-    that books a refund Stripe reports (the ledger reason, the credit back). */
+/** Where "refund" may be written raw: the terms and privacy copy, and the
+    archived ledger's reasons in the schema. */
 const REFUND_HOME = [
   "src/content/legal.ts",
-  "src/lib/credits.ts",
   "src/db/schema.ts",
-  "src/app/api/stripe/",
 ];
 
 const SOURCE_TALK = /\b(modelled|modeled|Modelled|Copernicus|GloFAS|Open-Meteo)\b|मॉडल/;

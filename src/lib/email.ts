@@ -1,11 +1,8 @@
 import "server-only";
 import { emailContent } from "@/content/email";
-import type { Currency } from "@/lib/currency";
 import { SITE_ORIGIN, type Lang } from "@/lib/locales";
-import type { TierKey } from "@/content/prices";
 import type { FlowBand } from "@/lib/riverdata";
 import { unsubscribeUrl } from "@/lib/unsubscribe";
-import { formatMoney } from "@/lib/mornings";
 import { GAUGE_FILLS, PALETTE } from "@/lib/palette";
 import { flowContent } from "@/content/flow";
 import { gaugeModel } from "@/lib/gauge";
@@ -14,7 +11,7 @@ import { ordinal } from "@/lib/ordinal";
 const P = PALETTE.day;
 
 /* ---------------------------------------------------------------------------
-   The two emails this product sends: a receipt, and the morning reminder.
+   The email this product sends: the morning reminder, and an alert to the owner.
 
    RESEND, THROUGH SVEN'S OWN ACCOUNT. snanify.com is verified there already,
    so this reads RESEND_API_KEY rather than a marketplace-provisioned account
@@ -22,10 +19,8 @@ const P = PALETTE.day;
 
    WHEN THERE IS NO KEY, NOTHING IS SENT AND NOTHING BREAKS. The message is
    logged and `sent: false` comes back. That is deliberate: local development
-   and preview deployments should not need a mail credential, and the webhook
-   must never fail a purchase because email was unavailable. The caller decides
-   what to do with `sent`, and for the receipt the answer is nothing, because
-   the credits are already booked.
+   and preview deployments should not need a mail credential. The caller decides
+   what to do with `sent`.
 
    HTML IS DELIBERATELY PLAIN. One column set in Georgia (a mail client will
    not load Eczar), the site's colours, tables for anything with a border
@@ -150,56 +145,6 @@ export async function sendAlert(subject: string, text: string): Promise<Sent> {
   });
 }
 
-export type ReceiptInput = {
-  /** The address the receipt goes to, which is the one the account signs in with. */
-  to: string;
-  lang: Lang;
-  /** Names the pack in the subject and the first line. */
-  tier: TierKey;
-  credits: number;
-  amountMinor: number;
-  currency: Currency | string;
-};
-
-/**
- * Sent once, from the webhook, after the credits are booked. The pack in the
- * first line, one button to /today, the sign-in address, and /account.
- */
-export async function sendReceipt(input: ReceiptInput): Promise<Sent> {
-  const t = emailContent[input.lang].receipt;
-  const amount = formatMoney(input.amountMinor, input.currency, "en-IN");
-  const line = t.line.replace("{amount}", amount);
-  const today = siteUrl(input.lang, "/today");
-  const account = siteUrl(input.lang, "/account");
-  const greeting = t.greeting[input.tier];
-  const signIn = t.signIn.replace("{email}", input.to);
-
-  const text = [
-    greeting,
-    "",
-    line,
-    "",
-    t.next,
-    "",
-    `${t.link} ${today}`,
-    "",
-    signIn,
-    `${t.account} ${account}`,
-  ].join("\n");
-
-  const html = wrap(
-    `<p style="margin:0 0 18px;font-size:22px;">${greeting}</p>
-     <p style="margin:0 0 14px;">${line}</p>
-     <p style="margin:0 0 22px;">${t.next}</p>
-     <div style="margin:0 0 22px;">${button(today, t.cta)}</div>
-     <p style="margin:0 0 6px;">${escapeHtml(signIn)}</p>
-     <p style="margin:0;">${t.account} <a href="${account}" style="color:${P.ink};">${account.replace(/^https?:\/\//, "")}</a></p>`,
-    t.footer,
-  );
-
-  return send({ to: input.to, subject: t.subject[input.tier], text, html });
-}
-
 export type ReminderInput = {
   to: string;
   /** Whose reminder it is, so the unsubscribe link can be signed for them. */
@@ -229,7 +174,7 @@ export async function sendReminder(input: ReminderInput): Promise<Sent> {
   const state = quiet ? t.quiet.replace("{water}", input.water) : t.lines[input.band].replace("{water}", input.water);
   const subject = state.replace(/[.।]$/, "");
   const off = unsubscribeUrl(input.userId);
-  const today = siteUrl(input.lang, "/today");
+  const today = siteUrl(input.lang, "/");
   const flow = flowContent[input.lang];
   /* The plain sentence and the figure speak of today, so a quiet feed prints
      neither: it says the usual level for the season and stops. */
@@ -283,5 +228,5 @@ export async function sendReminder(input: ReminderInput): Promise<Sent> {
 function siteUrl(lang: Lang, path: string): string {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.snanify.com";
   const prefix = lang === "en" ? "" : `/${lang}`;
-  return `${base}${prefix}${path}`;
+  return `${base}${prefix && path === "/" ? prefix : `${prefix}${path}`}`;
 }

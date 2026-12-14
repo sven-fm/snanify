@@ -69,7 +69,7 @@ export function blobUrl(key: string): string {
 
 /* A PORTRAIT IS KEPT WHEN IT IS REPLACED. A sitting snapshots the portrait
    key it was made with (src/db/schema.ts), and its Patra renders that key for
-   as long as the link lives. Replacing or removing the photograph on /setup
+   as long as the link lives. Replacing or removing the photograph on the paid site's /setup
    therefore only changes the profile row; the file stays. Every portrait a
    person ever chose is deleted together, when the account is deleted, by
    listing the store under their own prefix (removePortraits below), so a

@@ -38,7 +38,7 @@ export function PatraGuest({
       <section className="mt-12 text-center">
         <h2 className="display text-[1.7rem] leading-[1.2]">{t.visitTitle}</h2>
         <p className="mt-3 text-ink2">{t.visitBody}</p>
-        <LinkButton href={localePath(lang, "/begin")} className="mt-6 w-full sm:w-auto">
+        <LinkButton href={localePath(lang, "/")} className="mt-6 w-full sm:w-auto">
           {t.visitCta}
         </LinkButton>
       </section>

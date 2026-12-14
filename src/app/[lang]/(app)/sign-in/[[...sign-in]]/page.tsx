@@ -6,7 +6,6 @@ import { accountContent } from "@/content/account";
 import { LANGS, localePath, type Lang } from "@/lib/locales";
 import { pageMetadata } from "@/lib/seo";
 import { TrackView } from "@/components/site/TrackView";
-import { Steps } from "@/components/site/Steps";
 
 /* The sign-in screen sits inside the site rather than on a page of its own,
    because it is the first thing somebody sees after deciding to pay and a bare
@@ -53,19 +52,16 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
         <div className="mx-auto max-w-md">
           <h1 className="sr-only">{t.title}</h1>
 
-          {/* Where this sits, for a visitor who came straight from an ad: the
-              same three-step line /setup and /begin carry, none of it done yet. */}
-          <p className="text-[0.98rem] leading-[1.7] text-ink">{t.next}</p>
-          {/* All three still ahead: signing in comes before the first. */}
-          <Steps steps={t.steps} here={[]} label={t.stepsLabel} className="mt-4 mb-6" />
+          {/* What signing in is for, on the free site: the account kept before. */}
+          <p className="mb-6 text-[0.98rem] leading-[1.7] text-ink">{t.next}</p>
 
           <div className="flex justify-center">
             <SignIn
               routing="path"
               path={localePath(lang, ROUTE)}
               signUpUrl={localePath(lang, "/sign-up")}
-              fallbackRedirectUrl={localePath(lang, "/begin")}
-              signUpFallbackRedirectUrl={localePath(lang, "/begin")}
+              fallbackRedirectUrl={localePath(lang, "/settings/account")}
+              signUpFallbackRedirectUrl={localePath(lang, "/settings/account")}
               withSignUp
             />
           </div>

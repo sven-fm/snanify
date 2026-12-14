@@ -1,7 +1,6 @@
 import "server-only";
 import { and, count, eq, lt } from "drizzle-orm";
-import { db, profiles, sittings, type Sitting } from "@/db";
-import { balance, book, InsufficientCredits } from "@/lib/credits";
+import { db, profiles, sittings, users, type Sitting } from "@/db";
 import { newId } from "@/lib/ids";
 import { seedFor } from "@/lib/seed";
 import { greatCircleKm } from "@/lib/distance";
@@ -16,9 +15,12 @@ import type { Lang } from "@/lib/locales";
 /* ---------------------------------------------------------------------------
    Minting a morning.
 
-   Called once, at the start of the last limb, so the row exists even if the
-   tab is closed while the mark is drawing. Everything the sheet will ever
-   print is copied onto the row here.
+   A morning kept on the server, for a signed-in person: the paid site minted
+   one at the start of the last limb, and the shared login (phase 3) will mint
+   one for a sheet kept in an account. Everything the sheet will ever print
+   is copied onto the row here. Before 14 December 2026 this also booked a
+   credit in the same transaction; that booking is archived with the paid
+   flow (docs/payments-archive.md) and minting now costs nothing.
 
    ONE MORNING PER WATER PER LOCAL DAY. The unique index on
    (user, water, kept_on) is what enforces it, not a query beforehand: two
@@ -26,10 +28,10 @@ import type { Lang } from "@/lib/locales";
    index. A second submission returns the morning that already exists rather
    than an error, because from the person's side they kept one morning.
 
-   THE CREDIT AND THE ROW GO TOGETHER. Both are written inside one
-   transaction, so a failed insert cannot leave somebody charged, and a failed
-   charge cannot leave a free morning. The ledger's own idempotency means a
-   retried mint spends nothing extra.
+   THE COUNT IS TAKEN UNDER A LOCK. The person's own row is locked first
+   (`SELECT ... FROM users WHERE id = $1 FOR UPDATE`), so two mints of the
+   same person in flight at once count one after the other and never print
+   the same morning number twice.
 
    THE LOCAL DAY IS THEIRS, NOT INDIA'S. Somebody in Toronto sitting at six in
    the morning is on the previous IST date, and their register should read the
@@ -38,9 +40,8 @@ import type { Lang } from "@/lib/locales";
    --------------------------------------------------------------------------- */
 
 export type Minted =
-  | { outcome: "kept"; sitting: Sitting; creditsLeft: number; morning: number }
+  | { outcome: "kept"; sitting: Sitting; morning: number }
   | { outcome: "already"; sitting: Sitting; morning: number }
-  | { outcome: "no-credit" }
   | { outcome: "no-profile" };
 
 /** The civil date in somebody's own zone, "2026-08-11". */
@@ -143,12 +144,11 @@ export async function mintSitting({
 
   try {
     await db.transaction(async (tx) => {
-      await book(tx, { userId, delta: -1, reason: "sitting", refId: id });
+      await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for("update");
 
-      /* Counted AFTER book(), which takes the per-user row lock. Under the lock
-         this sees every morning another transaction of the same person has
-         committed, so two concurrent mints cannot read the same count. Do not
-         move it above the book. */
+      /* Counted AFTER the lock. Under it this sees every morning another
+         transaction of the same person has committed, so two concurrent
+         mints cannot read the same count. Do not move it above the lock. */
       const prior = await tx
         .select({ n: count() })
         .from(sittings)
@@ -176,8 +176,6 @@ export async function mintSitting({
       });
     });
   } catch (error) {
-    if (error instanceof InsufficientCredits) return { outcome: "no-credit" };
-
     /* Two tabs finished the same morning at once. The index refused the
        second, which is exactly right: return the one that was kept. */
     const raced = await db
@@ -209,7 +207,6 @@ export async function mintSitting({
   return {
     outcome: "kept",
     sitting: imageKey ? { ...kept[0], imageKey } : kept[0],
-    creditsLeft: await balance(db, userId),
     morning: kept[0].morningNo ?? morning,
   };
 }

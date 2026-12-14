@@ -4,13 +4,12 @@ import type { Lang } from "@/lib/locales";
 import { ctaHref } from "@/lib/nav";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { PriceText } from "@/components/ui";
 import { H2, H3, QUIET, RefClose, RefHead, W700 } from "@/components/site/Reference";
 import { ETHICS_MAIL, ethicsContent, faqContent } from "@/content/trust";
 
 /**
  * /faq, <details>/<summary>, so every answer is reachable with JavaScript off
- * and every question is anchor-linkable (/faq#prices). No `name` attribute:
+ * and every question is anchor-linkable (/faq#free). No `name` attribute:
  * making the group exclusive would close an answer the reader is comparing
  * against another one.
  *
@@ -22,26 +21,17 @@ import { ETHICS_MAIL, ethicsContent, faqContent } from "@/content/trust";
  */
 
 /**
- * Questions whose long answer lives elsewhere: on /snan, or further down this
- * page, in "How it is made", which was its own page (/ethics) until
- * 16 September 2026. The fragment matters: a link that lands at a masthead is
+ * Questions whose long answer lives further down this page, in "How it is
+ * made", which was its own page (/ethics) until 16 September 2026. The fragment matters: a link that lands at a masthead is
  * a link that loses the reader. Every "#how-" id is a section id in
  * ethicsContent with that prefix, because the questions have a "river"
  * group of their own; the ids are identical in both locales on purpose.
  */
 const DEEP_LINKS: Record<string, string> = {
-  "what-happens": "/snan#form",
-  "black-screen": "/snan#form",
-  shipping: "/snan#form",
-  mark: "/snan#patra",
   data: "#how-river",
   percentile: "#how-river",
   offline: "#how-river",
   verify: "#how-patra",
-  "paying-for": "/snan#price",
-  free: "/snan#price",
-  prices: "/snan#price",
-  eleven: "/snan#price",
   "sankalp-private": "#how-patra",
   delete: "#how-hands",
   tracking: "#how-hands",
@@ -158,7 +148,7 @@ export function Faq({ lang }: { lang: Lang }) {
                                   key={p}
                                   className="mt-4 max-w-[38rem] text-[1rem] leading-[1.75] text-ink2 first:mt-0"
                                 >
-                                  <PriceText>{p}</PriceText>
+                                  {p}
                                 </p>
                               ))}
                               {to && (

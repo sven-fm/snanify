@@ -14,8 +14,8 @@
    2. Nothing promises an outcome. No punya earned, no dosha, no sins washed, no tier
       that works better than a cheaper tier.
 
-   See the header of src/content/landing/en.ts for the figures and the price
-   arithmetic, and src/lib/locales.ts for the locale registry itself.
+   See the header of src/content/landing/en.ts for the figures, and
+   src/lib/locales.ts for the locale registry itself.
    --------------------------------------------------------------------------- */
 
 import { en, type LandingCopy } from "@/content/landing/en";

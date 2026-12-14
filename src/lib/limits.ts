@@ -1,16 +1,14 @@
 /* ---------------------------------------------------------------------------
-   The limits the setup form and its validator both need.
+   The limits the sheet's fields need, on the site and in the app.
 
-   THIS FILE HAS NO IMPORTS, ON PURPOSE. They used to live in
-   src/lib/profile-input.ts, which imports the muhurat dataset to check a water
-   slug. That module parses and validates a large JSON file at load, and the
-   form importing one constant from it pulled the whole thing into the browser
-   bundle, where evaluating it broke hydration on /setup: React discarded the
+   THIS FILE HAS NO IMPORTS, ON PURPOSE. They once lived in the old setup
+   form's validator, which imported the muhurat dataset to check a water slug;
+   the form importing one constant from it pulled the whole dataset into the
+   browser bundle, where evaluating it broke hydration: React discarded the
    server HTML and rebuilt the page on every first load.
 
    A leaf module is the fix and the guard. Anything a client component needs
-   from the validator belongs here, where it can be imported without dragging
-   a dataset along behind it.
+   here can be imported without dragging a dataset along behind it.
    --------------------------------------------------------------------------- */
 
 export const LIMITS = {

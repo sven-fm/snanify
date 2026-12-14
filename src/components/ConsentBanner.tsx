@@ -16,7 +16,7 @@ import { META_PIXEL_ID } from "@/lib/meta";
    else never sees this bar, and it renders nothing on the server either, so
    the HTML is the same for everyone and hydration is untouched.
 
-   NEVER INSIDE THE SITTING. Three minutes on /today are not interrupted by a
+   NEVER INSIDE THE SITTING. Three minutes on /sit are not interrupted by a
    question about cookies; the notice waits for the next page.
 
    It sits above the landing page's thumb rail (z-40) and goes the moment the
@@ -24,7 +24,7 @@ import { META_PIXEL_ID } from "@/lib/meta";
    --------------------------------------------------------------------------- */
 
 function inSitting(pathname: string): boolean {
-  return /^\/(?:hi\/)?today(?:\/|$)/.test(pathname);
+  return /^\/(?:hi\/)?sit(?:\/|$)/.test(pathname);
 }
 
 export function ConsentBanner({ lang }: { lang: Lang }) {

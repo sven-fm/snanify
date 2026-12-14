@@ -61,7 +61,7 @@ test("the owner's page shows one sheet, the sankalp under it, and no home-screen
 test("the owner's page fetches the share image only when the press is near", async ({ page }) => {
   const fetched: string[] = [];
   page.on("request", (r) => {
-    if (r.resourceType() === "fetch" && /\/specimen(\?|$)/.test(r.url()) && !r.url().includes("/p/")) fetched.push(r.url());
+    if (r.resourceType() === "fetch" && /\/p\/specimen\/image(\?|$)/.test(r.url())) fetched.push(r.url());
   });
   await open(page, "/p/specimen");
   await page.waitForTimeout(500);

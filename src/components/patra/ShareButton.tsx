@@ -27,7 +27,7 @@ import { track } from "@/lib/track";
    THE FILE IS FETCHED WHEN THE PRESS IS ABOUT TO BE USED, NEVER ON LOAD: when
    a pointer comes over it, a finger lands on it or it takes focus, and, where
    the page asks for it (`fetchInView`, the owner's sheet), when the press
-   scrolls into view. /account carries this press too and must not pull a
+   scrolls into view. Any other page that carries this press must not pull a
    megabyte on every visit. A share sheet opened after a slow fetch has lost
    the gesture that allowed it on iOS, so a press whose file is not in hand
    yet shares the link at once, inside the gesture, and the file is ready for
