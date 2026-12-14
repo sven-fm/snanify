@@ -38,6 +38,8 @@ const FOLDED: Record<string, string> = {
   "/setup": "/start",
   "/today": "/",
   "/account": "/settings/account",
+  // The old reminder calendar feed: a subscribed calendar lands on the muhurat dates.
+  "/account/reminder.ics": "/muhurat",
   "/snan": "/",
   "/specimen": "/",
   "/how-it-works": "/",

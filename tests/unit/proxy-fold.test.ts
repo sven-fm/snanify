@@ -25,6 +25,11 @@ describe("foldedTarget", () => {
     expect(foldedTarget("/hi/today")).toBe("/hi");
   });
 
+  it("sends the old reminder calendar feed to the muhurat page", () => {
+    expect(foldedTarget("/account/reminder.ics")).toBe("/muhurat");
+    expect(foldedTarget("/hi/account/reminder.ics")).toBe("/hi/muhurat");
+  });
+
   it("sends the account to its new place under settings", () => {
     expect(foldedTarget("/account")).toBe("/settings/account");
     expect(foldedTarget("/hi/account")).toBe("/hi/settings/account");
