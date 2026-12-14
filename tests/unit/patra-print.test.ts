@@ -18,8 +18,8 @@ describe("the printed column", () => {
     expect(printWidthMm(0)).toBe(PRINT_FALLBACK_MM);
     /* Five names of 60 characters, the longest prayer and a full sankalp
        measure 3.47 (tests/e2e/patra-print.spec.ts holds the page to it). */
-    expect(PRINT_WORST_RATIO).toBeGreaterThanOrEqual(3.47);
+    expect(PRINT_WORST_RATIO).toBeGreaterThanOrEqual(3.51);
     expect(PRINT_FALLBACK_MM * PRINT_WORST_RATIO).toBeLessThanOrEqual(PRINT_HEIGHT_MM);
-    expect(PRINT_FALLBACK_MM).toBe(71);
+    expect(PRINT_FALLBACK_MM).toBe(70);
   });
 });

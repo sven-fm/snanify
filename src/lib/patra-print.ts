@@ -19,9 +19,11 @@ export const PRINT_HEIGHT_MM = 250;
 /** The widest the column prints, so a short sheet stays a sheet. */
 export const PRINT_MAX_MM = 140;
 
-/** The tallest sheet the form allows, height over width: 3.47 measured in
-    English (Latin capitals wrap first), 3.07 in Hindi, rounded up. */
-export const PRINT_WORST_RATIO = 3.5;
+/** The tallest sheet the form allows, height over width: 3.51 measured in
+    English on the pinned worst fixture (Latin capitals wrap first, and the
+    September date and the longest band lines each take a second line), less
+    in Hindi (3.07), rounded up. */
+export const PRINT_WORST_RATIO = 3.55;
 
 /** The column when nothing measured it: the worst ratio inside the height. */
 export const PRINT_FALLBACK_MM = Math.floor(PRINT_HEIGHT_MM / PRINT_WORST_RATIO);

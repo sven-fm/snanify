@@ -9,6 +9,8 @@ import { localePath, type Lang } from "@/lib/locales";
 import { specimenView } from "@/lib/specimen";
 import { PRAYER_BY_ID } from "@/content/prayers";
 import { LIMITS } from "@/lib/limits";
+import { flowContent } from "@/content/flow";
+import type { FlowBand } from "@/lib/riverdata";
 
 /* ---------------------------------------------------------------------------
    /p/specimen, the owner's page on the specimen sheet, in development only.
@@ -19,8 +21,9 @@ import { LIMITS } from "@/lib/limits";
    seal) and a sankalp of the full 280 characters, so tests/e2e/
    patra-print.spec.ts can print it to A4 and to US Letter and count the
    pages. `?worst=1` draws the tallest sheet the form allows at all: five
-   names of 60 characters and the longest prayer, the case the print's
-   fallback column is sized for. A production build answers 404.
+   names of 60 characters, the longest prayer, a pinned September morning,
+   the longest tithi and the longest band lines, the case the print's
+   fallback column is sized for, the same on every day it runs. A production build answers 404.
    --------------------------------------------------------------------------- */
 
 export const dynamic = "force-dynamic";
@@ -53,6 +56,31 @@ const WORST_NAMES: Record<Lang, string[]> = {
 /** The prayer that sets tallest on the sheet. */
 const WORST_PRAYER = "ganga-stotram";
 
+/** A pinned morning, so the worst sheet is the same on every day it is drawn:
+    September is the longest month name in both editions. */
+const WORST_DAY = new Date("2026-09-30T12:00:00Z");
+
+/** The longest tithi in either edition. */
+const WORST_TITHI = "Krishna Chaturdashi";
+
+/** The band whose state and plain line run longest together, with the widest
+    figure the six waters print, in place of the live snapshot's reading. */
+function worstReading(lang: Lang): Partial<PatraRecord> {
+  const f = flowContent[lang];
+  const bands = Object.keys(f.state) as FlowBand[];
+  const band = bands.reduce((a, b) => (f.state[b].length + f.plain[b].length > f.state[a].length + f.plain[a].length ? b : a));
+  const percentile = { slack: 5, low: 20, usual: 50, full: 80, spate: 98 }[band];
+  return {
+    state: f.state[band],
+    band,
+    figureKind: "modelled",
+    flow: "19,888 m³/s",
+    rank: String(percentile),
+    percentile,
+    tithi: WORST_TITHI,
+  };
+}
+
 /** At the form's limit of 280 characters. */
 const SANKALP: Record<Lang, string> = {
   en: "May this water carry our thanks to the river that raised my grandmother, and may the year ahead keep our parents well, our children kind and our home open. I sit for them each morning this month, at the hour the panchang names, and I keep this promise in my own words to my family",
@@ -71,7 +99,7 @@ export default async function Page({
   const worst = query.worst === "1";
 
   const names = (worst ? WORST_NAMES : NAMES)[lang].map((n) => n.slice(0, LIMITS.nameChars));
-  const view = await specimenView(lang, new Date(), names);
+  const view = await specimenView(lang, worst ? WORST_DAY : new Date(), names);
   const prayer = PRAYER_BY_ID[WORST_PRAYER];
   const printable: PatraRecord = {
     ...view,
@@ -80,6 +108,7 @@ export default async function Page({
     ...(worst && prayer
       ? { prayer: { devanagari: [...prayer.devanagari], roman: [...prayer.roman], title: prayer.title[lang] } }
       : {}),
+    ...(worst ? worstReading(lang) : {}),
   };
   const t = patraPageContent[lang];
 
