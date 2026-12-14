@@ -372,6 +372,16 @@ html.theming *::after {
     stroke 200ms ease !important;
 }
 
+/* First visit or set up. The boot script (src/lib/web/boot.ts) stamps
+   `data-setup="1"` on <html> before paint when this browser holds a finished
+   sheet; `When` in src/components/web/When.tsx marks each half.             */
+html[data-setup="1"] [data-when="new"] {
+  display: none;
+}
+html:not([data-setup="1"]) [data-when="set"] {
+  display: none;
+}
+
 /* Controls that wait for the hero to scroll off: the masthead's Begin and
    the phone's thumb rail. PastHero in src/components/site/PastHero.tsx sets
    `data-past-hero` on <html> once the hero's own button has left the screen.

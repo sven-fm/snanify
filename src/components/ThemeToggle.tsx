@@ -1,7 +1,6 @@
 "use client";
 
-/** Runs before paint so the first frame is already the right edition. */
-export const themeScript = `(function(){document.documentElement.setAttribute("data-js","");try{var s=localStorage.getItem("snanify-theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);}catch(e){document.documentElement.classList.add("dark");}})();`;
+import { setSettings } from "@/lib/web/stores";
 
 /**
  * Stateless: the glyph is chosen by the `.dark` class in CSS, so there is
@@ -17,11 +16,9 @@ export function ThemeToggle({ label }: { label: string }) {
     root.classList.add("theming");
     window.setTimeout(() => root.classList.remove("theming"), 260);
     root.classList.toggle("dark", next === "dark");
-    try {
-      localStorage.setItem("snanify-theme", next);
-    } catch {
-      /* private mode, the choice just won't persist */
-    }
+    /* Kept in the settings the boot script reads first (src/lib/web/boot.ts);
+       in private mode it holds for the visit. */
+    setSettings({ theme: next });
   }
 
   return (

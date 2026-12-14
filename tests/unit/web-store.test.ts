@@ -1,0 +1,110 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { EMPTY_PROFILE, STORE_KEYS } from "@/shared/app";
+
+/* The browser's three stores over localStorage, and the memory fallback when
+   the browser keeps nothing (Review Focus 2). Each case loads the stores
+   fresh, so the lazy storage probe sees this case's stub. */
+
+class StubStorage {
+  map = new Map<string, string>();
+  constructor(private failWrites = false) {}
+  getItem(k: string) {
+    return this.map.has(k) ? this.map.get(k)! : null;
+  }
+  setItem(k: string, v: string) {
+    if (this.failWrites) {
+      const e = new Error("The quota has been exceeded.");
+      e.name = "QuotaExceededError";
+      throw e;
+    }
+    this.map.set(k, v);
+  }
+  removeItem(k: string) {
+    this.map.delete(k);
+  }
+}
+
+async function freshStores(stub: StubStorage) {
+  vi.stubGlobal("localStorage", stub);
+  vi.resetModules();
+  const stores = await import("@/lib/web/stores");
+  const storage = await import("@/lib/web/storage");
+  return { ...stores, ...storage };
+}
+
+beforeEach(() => vi.resetModules());
+afterEach(() => vi.unstubAllGlobals());
+
+describe("full storage", () => {
+  it("keeps the profile in memory when setItem throws", async () => {
+    const { updateProfile, profileStore, persistence } = await freshStores(new StubStorage(true));
+    expect(() => updateProfile({ names: ["Asha"] })).not.toThrow();
+    expect(profileStore.read().names).toEqual(["Asha"]);
+    expect(persistence()).toBe("memory");
+  });
+});
+
+describe("working storage", () => {
+  it("writes the app's envelope under snanify.profile", async () => {
+    const stub = new StubStorage();
+    const { updateProfile, persistence } = await freshStores(stub);
+    updateProfile({ names: ["  Asha "] });
+    const raw = stub.getItem(STORE_KEYS.profile);
+    expect(raw).not.toBeNull();
+    expect(JSON.parse(raw!)).toEqual({ state: { ...EMPTY_PROFILE, names: ["Asha"] }, version: 2 });
+    expect(raw!.startsWith('{"state":{')).toBe(true);
+    expect(persistence()).toBe("local");
+  });
+
+  it("returns the same object until the raw value changes", async () => {
+    const stub = new StubStorage();
+    stub.setItem(STORE_KEYS.profile, JSON.stringify({ state: { ...EMPTY_PROFILE, names: ["Asha"] }, version: 2 }));
+    const { profileStore } = await freshStores(stub);
+    const a = profileStore.read();
+    expect(profileStore.read()).toBe(a);
+    stub.setItem(STORE_KEYS.profile, JSON.stringify({ state: { ...EMPTY_PROFILE, names: ["Ravi"] }, version: 2 }));
+    expect(profileStore.read()).not.toBe(a);
+    expect(profileStore.read().names).toEqual(["Ravi"]);
+  });
+
+  it("reads a garbage raw value as the empty profile", async () => {
+    const stub = new StubStorage();
+    stub.setItem(STORE_KEYS.profile, "{not json");
+    const { profileStore } = await freshStores(stub);
+    expect(profileStore.read()).toEqual(EMPTY_PROFILE);
+  });
+
+  it("keeps one Patra a day and tells subscribers", async () => {
+    const stub = new StubStorage();
+    const { markDay, patrasStore } = await freshStores(stub);
+    const seen = vi.fn();
+    const off = patrasStore.subscribe(seen);
+    const input = {
+      at: new Date("2026-12-14T01:00:00Z"),
+      timeZone: "Asia/Kolkata",
+      water: "ganga-haridwar" as const,
+      tithi: { en: "Dashami", hi: "दशमी" },
+      occasion: null,
+      reading: { kind: "normal" as const, cumecs: 900, forDate: "2026-12-14" },
+      sankalp: "My words",
+    };
+    expect(markDay(input).isNew).toBe(true);
+    expect(markDay(input).isNew).toBe(false);
+    expect(patrasStore.read().entries).toHaveLength(1);
+    expect(JSON.parse(stub.getItem(STORE_KEYS.patras)!).version).toBe(2);
+    expect(seen).toHaveBeenCalledTimes(1);
+    off();
+  });
+
+  it("merges a settings patch through the app's merge", async () => {
+    const stub = new StubStorage();
+    const { setSettings, setReminders, settingsStore } = await freshStores(stub);
+    setSettings({ theme: "dark" });
+    setReminders({ ekadashi: true });
+    const s = settingsStore.read();
+    expect(s.theme).toBe("dark");
+    expect(s.reminders.ekadashi).toBe(true);
+    expect(s.reminders.daily).toBe(true);
+    expect(JSON.parse(stub.getItem(STORE_KEYS.settings)!).version).toBe(1);
+  });
+});
