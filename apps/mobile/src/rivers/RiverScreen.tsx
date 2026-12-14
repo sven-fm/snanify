@@ -54,7 +54,7 @@ function Cell({ label, value, sub }: { label: string; value: string; sub?: strin
   const k = useTokens();
   const hi = useLang() === "hi";
   return (
-    <View style={[styles.cell, { borderBottomColor: k.rule }]}>
+    <View style={styles.cell}>
       <Text style={[styles.cellKey, hi && styles.keyDeva, { color: k.ink2 }]}>{label}</Text>
       <Text style={[styles.cellValue, hi && styles.cellValueDeva, { color: k.ink }]}>{value}</Text>
       {sub ? <Text style={[styles.cellKey, hi && styles.keyDeva, { color: k.ink2 }]}>{sub}</Text> : null}
@@ -139,7 +139,7 @@ export default function RiverScreen() {
             </View>
           ) : null}
 
-          <View style={[styles.grid, { borderTopColor: k.rule }]}>
+          <View style={styles.grid}>
             {sunrise ? <Cell label={copy.river.sunrise} value={sunrise} /> : null}
             {occasion ? <Cell label={copy.river.next} value={occasion.name} sub={occasion.day} /> : null}
             <Cell label={flowLabel(reading, offline, lang)} value={flowFigure(reading.cumecs)} />
@@ -159,7 +159,7 @@ export default function RiverScreen() {
 
           <Text style={[styles.heading, hi && styles.headingDeva, { color: k.ink }]}>{copy.river.traditions}</Text>
           {ghat.tradition.map((t) => (
-            <View key={t.key} style={[styles.tradition, { borderBottomColor: k.rule }]}>
+            <View key={t.key} style={styles.tradition}>
               <Text style={[styles.tName, hi && styles.tNameDeva, { color: k.ink }]}>{t.name[lang]}</Text>
               <Text style={[styles.small, hi && styles.deva, { color: k.ink2 }]}>{t.note[lang]}</Text>
             </View>
@@ -187,8 +187,8 @@ const styles = StyleSheet.create({
   gauge: { marginTop: 10 },
   spark: { marginTop: 14 },
   sparkLabel: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17, marginBottom: 4 },
-  grid: { flexDirection: "row", flexWrap: "wrap", borderTopWidth: 1.5, marginTop: 14 },
-  cell: { width: "50%", paddingVertical: 8, paddingRight: 8, borderBottomWidth: 1.5 },
+  grid: { flexDirection: "row", flexWrap: "wrap", marginTop: 14 },
+  cell: { width: "50%", paddingVertical: 8, paddingRight: 8 },
   cellKey: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17 },
   keyDeva: { lineHeight: 21 },
   cellValue: { fontFamily: FONTS.displayBold, fontSize: 16, lineHeight: 20 },
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   cautionTextDeva: { lineHeight: 27 },
   heading: { fontFamily: FONTS.displayBold, fontSize: 20, lineHeight: 26, marginTop: 28 },
   headingDeva: { lineHeight: 32 },
-  tradition: { paddingVertical: 12, borderBottomWidth: 1.5, gap: 4 },
+  tradition: { paddingVertical: 12, gap: 4 },
   tName: { fontFamily: FONTS.displayBold, fontSize: 17, lineHeight: 22 },
   tNameDeva: { lineHeight: 28 },
   source: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17, marginTop: 20 },

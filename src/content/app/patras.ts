@@ -20,6 +20,8 @@ type PatrasCopy = {
   month: string;
   monthOne: string;
   empty: string;
+  /** Over the month grid: what a filled square is. */
+  legend: string;
   sent: string;
   notSent: string;
   send: string;
@@ -43,20 +45,21 @@ export const PATRAS = {
       google: "Google",
       email: "Email",
     },
-    stats: { mornings: "mornings", waters: "rivers", sent: "sent home", inARow: "in a row" },
+    stats: { mornings: "mornings", waters: "rivers", sent: "sent", inARow: "in a row" },
     weekdays: ["S", "M", "T", "W", "T", "F", "S"],
     month: "{month}: {n} mornings",
     monthOne: "{month}: 1 morning",
     empty: "Your first Sankalp Patra appears here after your first snan.",
+    legend: "A red square is a morning you did your snan.",
     sent: "Sent",
     notSent: "Ready to send",
     send: "Send",
     sheet: {
       back: "Your Patras",
       yourWords: "Your sankalp",
-      preparing: "Drawing your sheet",
-      drawFailed: "Your sheet draws again when you reopen this page.",
-      missing: "Every morning this phone keeps waits in Your Patras.",
+      preparing: "Making your Sankalp Patra",
+      drawFailed: "Go back and open this Sankalp Patra again.",
+      missing: "Go back to Your Patras to see every morning kept on this phone.",
     },
   },
   hi: {
@@ -73,15 +76,16 @@ export const PATRAS = {
     month: "{month}: {n} सुबहें",
     monthOne: "{month}: 1 सुबह",
     empty: "पहले स्नान के बाद आपका पहला संकल्प पत्र यहाँ आएगा।",
+    legend: "लाल चौकोर वह सुबह है जब आपने स्नान किया।",
     sent: "भेजा गया",
     notSent: "भेजने के लिए तैयार",
     send: "भेजिए",
     sheet: {
       back: "आपके पत्र",
       yourWords: "आपका संकल्प",
-      preparing: "आपका पत्र बन रहा है",
-      drawFailed: "यह पृष्ठ दोबारा खोलने पर आपका पत्र फिर बनेगा।",
-      missing: "इस फ़ोन की हर सुबह आपके पत्र में रखी है।",
+      preparing: "आपका संकल्प पत्र बन रहा है",
+      drawFailed: "वापस जाइए और यह संकल्प पत्र फिर खोलिए।",
+      missing: "इस फ़ोन की हर सुबह देखने के लिए आपके पत्र पर लौटिए।",
     },
   },
 } satisfies Record<Lang, PatrasCopy>;

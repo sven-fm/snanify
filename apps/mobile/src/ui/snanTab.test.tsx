@@ -43,7 +43,7 @@ describe("the Snan tab", () => {
   it("offers the snan before today's is done", async () => {
     await render(<SnanScreen />);
     expect(screen.getByRole("button", { name: "Begin your snan" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Sit again" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Do another snan" })).toBeNull();
   });
 
   it("after today's snan says it is done, offers the share and keeps a way to sit again", async () => {
@@ -52,7 +52,7 @@ describe("the Snan tab", () => {
     expect(screen.getByText("Your Ganga snan is done.")).toBeTruthy();
     expect(screen.getByText("3rd morning")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Share now" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Sit again" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Do another snan" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Begin your snan" })).toBeNull();
   });
 
@@ -72,15 +72,15 @@ describe("the Snan tab", () => {
 
   it("says what the week's squares are before a run begins", async () => {
     await render(<SnanScreen />);
-    expect(screen.getByText("Each snan fills a square.")).toBeTruthy();
+    expect(screen.getByText("Each snan fills a square. Do your first today.")).toBeTruthy();
   });
 
   it("after one morning, says so and what today brings", async () => {
     const today = localDay(new Date(), phoneZone());
     usePatras.setState({ entries: [entry({ day: addDays(today, -1), morningNo: 1 })] });
     await render(<SnanScreen />);
-    expect(screen.getByText("You sat yesterday.")).toBeTruthy();
-    expect(screen.getByText("Sit today for 2 in a row.")).toBeTruthy();
+    expect(screen.getByText("Snan done yesterday.")).toBeTruthy();
+    expect(screen.getByText("Do it today for 2 in a row.")).toBeTruthy();
   });
 
   it("shows the week, the run and what today makes before today's snan", async () => {
@@ -90,7 +90,7 @@ describe("the Snan tab", () => {
     expect(screen.getAllByTestId("week-done")).toHaveLength(2);
     expect(screen.getAllByTestId("week-open")).toHaveLength(5);
     expect(screen.getByText("2 mornings in a row.")).toBeTruthy();
-    expect(screen.getByText("Sit today for 3.")).toBeTruthy();
+    expect(screen.getByText("Do it today for 3.")).toBeTruthy();
   });
 
   it("once today is done, counts the run and names a count that is near", async () => {
@@ -100,7 +100,7 @@ describe("the Snan tab", () => {
     await render(<SnanScreen />);
     expect(screen.getByText("9 mornings in a row.")).toBeTruthy();
     expect(screen.queryByText(/Sit today/)).toBeNull();
-    expect(screen.getByText("Sit tomorrow for 10.")).toBeTruthy();
+    expect(screen.getByText("Do it tomorrow for 10.")).toBeTruthy();
     expect(screen.getByText("Your 11th morning is 2 mornings away.")).toBeTruthy();
   });
 
@@ -111,7 +111,7 @@ describe("the Snan tab", () => {
     usePatras.setState({ entries: six });
     await render(<SnanScreen />);
     expect(screen.getByText("लगातार 6 सुबह।")).toBeTruthy();
-    expect(screen.getByText("आज बैठिए, 7 हो जाएँगी।")).toBeTruthy();
+    expect(screen.getByText("आज कीजिए, 7 हो जाएँगी।")).toBeTruthy();
   });
 
   it("a sheet from yesterday leaves today open", async () => {

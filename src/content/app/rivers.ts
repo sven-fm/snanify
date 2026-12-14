@@ -43,11 +43,11 @@ type RiversCopy = {
 
 export const RIVERS_COPY = {
   en: {
-    title: "Six waters",
-    live: "Today's flow against every day since 1997",
+    title: "Six rivers",
+    live: "How full each river is today, for this time of year",
     kept: "The last figures kept on this phone",
     yours: "Your river",
-    back: "Six waters",
+    back: "Six rivers",
     source: "Modelled river discharge: Copernicus Emergency Management Service, GloFAS flood model, served by Open-Meteo, CC BY 4.0.",
     river: {
       sunrise: "Sunrise",
@@ -58,18 +58,18 @@ export const RIVERS_COPY = {
       since: "Since 1997",
       percentile: "{n} percentile",
       traditions: "Traditions",
-      caution: "Before you choose this water",
+      caution: "Before you choose this river",
       sit: "Sit with the {river}",
       today: "today",
       lastMonth: "Last month",
     },
   },
   hi: {
-    title: "छह जल",
-    live: "आज का बहाव, 1997 से हर दिन के सामने",
+    title: "छह नदियाँ",
+    live: "आज हर नदी कितनी भरी है, इस मौसम के हिसाब से",
     kept: "इस फ़ोन में रखे पिछले आँकड़े",
     yours: "आपकी नदी",
-    back: "छह जल",
+    back: "छह नदियाँ",
     source: "मॉडल किया हुआ नदी-प्रवाह: Copernicus Emergency Management Service, GloFAS बाढ़-मॉडल, Open-Meteo के माध्यम से, CC BY 4.0.",
     river: {
       sunrise: "सूर्योदय",
@@ -80,7 +80,7 @@ export const RIVERS_COPY = {
       since: "1997 से",
       percentile: "प्रतिशतक {n}",
       traditions: "परंपराएँ",
-      caution: "यह जल चुनने से पहले",
+      caution: "यह नदी चुनने से पहले",
       sit: "{river} के साथ बैठिए",
       today: "आज",
       lastMonth: "पिछला महीना",

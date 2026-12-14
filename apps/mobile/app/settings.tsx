@@ -64,7 +64,7 @@ export default function SettingsScreen() {
       <Segments label={copy.language} options={options} value={chosen} onChange={setLang} />
 
       <Label>{soundCopy.title}</Label>
-      <View style={[styles.row, { borderColor: k.rule }]}>
+      <View style={styles.row}>
         <Text style={[styles.rowLine, lang === "hi" && styles.rowLineDeva, { color: k.ink2 }]}>{soundCopy.line}</Text>
         <Toggle value={sound} onChange={setSound} label={soundCopy.title} />
       </View>
@@ -78,7 +78,7 @@ export default function SettingsScreen() {
       <AccountSettings />
 
       <Label>{copy.privacy}</Label>
-      <QuietLink label="snanify.com/privacy" onPress={() => void WebBrowser.openBrowserAsync(PRIVACY[lang])} />
+      <QuietLink label={copy.privacyLink} onPress={() => void WebBrowser.openBrowserAsync(PRIVACY[lang])} />
     </ScrollView>
   );
 }
@@ -91,8 +91,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 16,
     minHeight: 56,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
     paddingVertical: 8,
   },
   rowLine: { flex: 1, fontFamily: FONTS.text, fontSize: 15, lineHeight: 21 },

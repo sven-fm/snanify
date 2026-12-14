@@ -14,8 +14,8 @@ describe("afterSnanWords", () => {
 
   it("speaks of the river's days when the daily reminder is off", () => {
     const w = afterSnanWords("en", { ...base, daily: false });
-    expect(w.title).toBe("On your river's days.");
-    expect(w.line).toBe("A reminder at Brahma muhurat on the days the Ganga keeps.");
+    expect(w.title).toBe("On your river's festivals.");
+    expect(w.line).toBe("A reminder at Brahma muhurat on the Ganga's festival days.");
     expect(afterSnanWords("hi", { ...base, daily: false, river: "गंगा" }).line).toBe("गंगा के पर्वों पर ब्रह्म मुहूर्त में एक रिमाइंडर।");
   });
 

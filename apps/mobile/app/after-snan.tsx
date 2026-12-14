@@ -86,7 +86,7 @@ export default function AfterSnanScreen() {
         </View>
       }
     >
-      <View style={[styles.row, { borderColor: k.rule }]}>
+      <View style={styles.row}>
         <Text style={[styles.rowLabel, hi && styles.deva, { color: k.ink }]}>{words.row}</Text>
         <Toggle value={reminders.daily} onChange={(daily) => setReminders({ daily })} label={words.row} />
       </View>
@@ -103,8 +103,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 16,
     minHeight: 56,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
   },
   rowLabel: { flex: 1, fontFamily: FONTS.textBold, fontSize: 16, lineHeight: 22 },
   deva: { lineHeight: 26 },

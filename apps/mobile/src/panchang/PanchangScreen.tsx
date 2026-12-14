@@ -155,7 +155,7 @@ export default function PanchangScreen() {
         {rows ? (
           <Arrive key={day} index={1}>
             {rows.map((r) => (
-              <View key={r.key} style={[styles.row, { borderBottomColor: k.rule }]}>
+              <View key={r.key} style={styles.row}>
                 <Text style={[styles.label, hi && styles.labelDeva, { color: k.ink }]}>{r.label}</Text>
                 <View style={styles.rowText}>
                   <Text style={[styles.value, hi && styles.valueDeva, { color: k.ink }]}>{r.value}</Text>
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
   tagName: { fontFamily: FONTS.display, fontSize: 20, lineHeight: 24 },
   tagNameDeva: { lineHeight: 28 },
   // The site's ruled rows: the label in Eczar on the left, the reading on the person's clock beside it.
-  row: { flexDirection: "row", alignItems: "flex-start", gap: 12, borderBottomWidth: 1.5, paddingVertical: 12 },
+  row: { flexDirection: "row", alignItems: "flex-start", gap: 12, paddingVertical: 10 },
   label: { width: 146, fontFamily: FONTS.displayBold, fontSize: 17, lineHeight: 22 },
   labelDeva: { lineHeight: 27 },
   rowText: { flex: 1 },

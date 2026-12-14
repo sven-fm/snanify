@@ -34,9 +34,9 @@ export const WELCOME = {
   en: {
     title: "Your river.\nFrom home.",
     lines: [
-      "Three minutes each morning.",
-      "Your river, your breath, your sankalp.",
-      "Your Sankalp Patra to the family.",
+      "A three-minute snan, every morning.",
+      "See your river, breathe, make your sankalp.",
+      "Send your Sankalp Patra to your family.",
     ],
     seal: "Free forever",
     free: ["Free for good.", "No subscription.", "No payment."],
@@ -51,9 +51,9 @@ export const WELCOME = {
   hi: {
     title: "आपकी नदी।\nघर से।",
     lines: [
-      "हर सुबह तीन मिनट।",
-      "आपकी नदी, आपकी श्वास, आपका संकल्प।",
-      "आपका संकल्प पत्र, परिवार तक।",
+      "हर सुबह तीन मिनट का स्नान।",
+      "नदी देखिए, साँस लीजिए, संकल्प कीजिए।",
+      "अपना संकल्प पत्र परिवार को भेजिए।",
     ],
     seal: "हमेशा मुफ़्त",
     free: ["हमेशा के लिए मुफ़्त।", "कोई सदस्यता नहीं।", "कोई भुगतान नहीं।"],

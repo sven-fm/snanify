@@ -80,8 +80,8 @@ export const REMINDERS = {
       dailyNoTime: "Every morning",
       titleNoTime: "Every morning.",
       lineNoTime: "A reminder each morning at Brahma muhurat.",
-      titleDays: "On your river's days.",
-      lineDays: "A reminder at Brahma muhurat on the days the {river} keeps.",
+      titleDays: "On your river's festivals.",
+      lineDays: "A reminder at Brahma muhurat on the {river}'s festival days.",
       remind: "Remind me",
       notNow: "Not now",
       before: {

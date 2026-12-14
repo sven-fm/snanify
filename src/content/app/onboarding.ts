@@ -47,9 +47,9 @@ export const ONBOARDING = {
     stepOf: "Step {n} of {total}: {step}",
     place: {
       title: "Where do you live?",
-      hint: "The big city nearest you sets your sunrise and muhurat times.",
+      hint: "Type your city and pick it from the list. It sets your sunrise and muhurat times.",
       label: "Your city",
-      placeholder: "Nearest big city",
+      placeholder: "Type your city",
       useLocation: "Use my location",
       locating: "Finding your location",
       typeInstead: "Type the big city nearest you.",
@@ -73,9 +73,9 @@ export const ONBOARDING = {
     stepOf: "{total} में से चरण {n}: {step}",
     place: {
       title: "आप कहाँ रहते हैं?",
-      hint: "आपके पास का बड़ा शहर आपके सूर्योदय और मुहूर्त का समय तय करता है।",
+      hint: "अपना शहर लिखिए और सूची से चुनिए। इसी से आपका सूर्योदय और मुहूर्त का समय तय होता है।",
       label: "आपका शहर",
-      placeholder: "पास का बड़ा शहर",
+      placeholder: "अपना शहर लिखिए",
       useLocation: "मेरी लोकेशन इस्तेमाल कीजिए",
       locating: "आपकी लोकेशन ढूँढ रहे हैं",
       typeInstead: "पास का बड़ा शहर यहाँ लिखिए।",

@@ -56,13 +56,13 @@ describe("a kept sheet", () => {
     files.clear();
     await render(<PatraScreen />);
     expect(drawEntryImage).toHaveBeenCalledWith(expect.objectContaining({ day: "2026-10-28" }));
-    expect(screen.getByText("Drawing your sheet")).toBeTruthy();
+    expect(screen.getByText("Making your Sankalp Patra")).toBeTruthy();
   });
 
   it("points to the shelf when the day is one this phone has not kept", async () => {
     mockDay = "2026-01-01";
     await render(<PatraScreen />);
-    expect(screen.getByText("Every morning this phone keeps waits in Your Patras.")).toBeTruthy();
+    expect(screen.getByText("Go back to Your Patras to see every morning kept on this phone.")).toBeTruthy();
     expect(screen.queryByLabelText("Share now")).toBeNull();
   });
 

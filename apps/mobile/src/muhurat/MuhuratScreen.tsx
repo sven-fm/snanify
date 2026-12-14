@@ -48,7 +48,7 @@ function Row({
   const k = useTokens();
   const hi = useLang() === "hi";
   return (
-    <Arrive index={index} style={[styles.row, { borderBottomColor: k.rule }]}>
+    <Arrive index={index} style={styles.row}>
       <View style={styles.rowText}>
         <Text style={[styles.rowTitle, hi && styles.rowTitleDeva, { color: k.ink }]}>{title}</Text>
         {children}
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   intro: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20, marginTop: 10 },
   allow: { borderWidth: 1.5, paddingHorizontal: 10, paddingTop: 8, marginTop: 6, marginBottom: 6 },
   section: { fontFamily: FONTS.textBold, fontSize: 15, lineHeight: 22, marginTop: 22, marginBottom: 2 },
-  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 14, borderBottomWidth: 1.5, paddingVertical: 12 },
+  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 14, paddingVertical: 12 },
   rowText: { flex: 1 },
   rowTitle: { fontFamily: FONTS.displayBold, fontSize: 19, lineHeight: 23 },
   rowTitleDeva: { lineHeight: 28 },

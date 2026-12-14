@@ -84,14 +84,14 @@ describe("the Muhurat tab", () => {
     expect(useSettings.getState().reminders.daily).toBe(false);
   });
 
-  it("reads \"or pick a time\" until a time is set, then \"change the time\"", async () => {
+  it("reads \"Pick another time\" until a time is set, then \"Change the time\"", async () => {
     await render(<Screen />);
     await flush();
-    expect(screen.getByText("or pick a time")).toBeTruthy();
+    expect(screen.getByText("Pick another time")).toBeTruthy();
     await act(async () => useSettings.getState().setReminders({ dailyAt: { hour: 6, minute: 0 } }));
     await flush();
-    expect(screen.getByText("change the time")).toBeTruthy();
-    expect(screen.queryByText("or pick a time")).toBeNull();
+    expect(screen.getByText("Change the time")).toBeTruthy();
+    expect(screen.queryByText("Pick another time")).toBeNull();
   });
 
   it("speaks Hindi when the edition is Hindi", async () => {

@@ -96,8 +96,8 @@ describe("the count lines", () => {
   it("say the run and what today makes in both languages", () => {
     expect(inARowLine(6, "en")).toBe("6 mornings in a row.");
     expect(inARowLine(6, "hi")).toBe("लगातार 6 सुबह।");
-    expect(todayMakesLine(7, "en")).toBe("Sit today for 7.");
-    expect(todayMakesLine(7, "hi")).toBe("आज बैठिए, 7 हो जाएँगी।");
+    expect(todayMakesLine(7, "en")).toBe("Do it today for 7.");
+    expect(todayMakesLine(7, "hi")).toBe("आज कीजिए, 7 हो जाएँगी।");
   });
 
   it("name the next count, one morning out and further", () => {

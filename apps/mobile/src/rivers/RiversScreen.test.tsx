@@ -62,8 +62,8 @@ describe("the Rivers tab", () => {
   it("leads with the person's river as the block, then the other five in the site's order", async () => {
     await render(<RiversScreen />);
     await flush();
-    expect(screen.getByText("Six waters")).toBeTruthy();
-    expect(screen.getByText("Today's flow against every day since 1997")).toBeTruthy();
+    expect(screen.getByText("Six rivers")).toBeTruthy();
+    expect(screen.getByText("How full each river is today, for this time of year")).toBeTruthy();
     expect(screen.getByText("Your river")).toBeTruthy();
     expect(screen.getByText("Running full")).toBeTruthy();
 
@@ -100,7 +100,7 @@ describe("the Rivers tab", () => {
     await render(<RiversScreen />);
     await flush();
     expect(screen.getByText("The last figures kept on this phone")).toBeTruthy();
-    expect(screen.queryByText("Today's flow against every day since 1997")).toBeNull();
+    expect(screen.queryByText("How full each river is today, for this time of year")).toBeNull();
     expect(screen.queryByTestId("gauge-dot")).toBeNull();
     expect(screen.queryByTestId("live-mark")).toBeNull();
     expect(screen.getAllByText("Usual for the season").length).toBeGreaterThan(0);
@@ -111,7 +111,7 @@ describe("the Rivers tab", () => {
     await render(<RiversScreen />);
     await flush();
     expect(screen.getByText("आपकी नदी")).toBeTruthy();
-    expect(screen.getByText("आज का बहाव, 1997 से हर दिन के सामने")).toBeTruthy();
+    expect(screen.getByText("आज हर नदी कितनी भरी है, इस मौसम के हिसाब से")).toBeTruthy();
     expect(screen.getByText(/^मॉडल किया हुआ नदी-प्रवाह: Copernicus .*GloFAS.*Open-Meteo.*CC BY 4\.0\.$/)).toBeTruthy();
   });
 
@@ -126,7 +126,7 @@ describe("a river's screen", () => {
   it("shows the state, the line's dates, sunrise, the figure and its rank", async () => {
     await render(<RiverScreen />);
     await flush();
-    expect(screen.getByText("‹ Six waters")).toBeTruthy();
+    expect(screen.getByText("‹ Six rivers")).toBeTruthy();
     expect(screen.getByText("Running low")).toBeTruthy();
     expect(screen.getByText("19 Oct")).toBeTruthy();
     expect(screen.getByText("29 Oct")).toBeTruthy();
@@ -152,7 +152,7 @@ describe("a river's screen", () => {
   it("goes back", async () => {
     await render(<RiverScreen />);
     await flush();
-    await fireEvent.press(screen.getByRole("button", { name: "‹ Six waters" }));
+    await fireEvent.press(screen.getByRole("button", { name: "‹ Six rivers" }));
     expect(router.back).toHaveBeenCalled();
   });
 
@@ -184,7 +184,7 @@ describe("a river's screen", () => {
     await flush();
     const ghat = getGhat("godavari-nashik")!;
     const tree = JSON.stringify(screen.toJSON());
-    expect(screen.getByText("Before you choose this water")).toBeTruthy();
+    expect(screen.getByText("Before you choose this river")).toBeTruthy();
     expect(screen.getByText(ghat.caution!.en)).toBeTruthy();
     expect(tree.indexOf(ghat.caution!.en)).toBeLessThan(tree.indexOf("Sit with the Godavari"));
   });
@@ -207,7 +207,7 @@ describe("a river's screen", () => {
     mockSlug = "ganga-haridwar";
     await render(<RiverScreen />);
     await flush();
-    expect(screen.queryByText("Before you choose this water")).toBeNull();
+    expect(screen.queryByText("Before you choose this river")).toBeNull();
   });
 
   it("puts the rank's number after the noun in Hindi", async () => {
@@ -215,7 +215,7 @@ describe("a river's screen", () => {
     await render(<RiverScreen />);
     await flush();
     expect(screen.getByText("प्रतिशतक 44")).toBeTruthy();
-    expect(screen.getByText("यह जल चुनने से पहले")).toBeTruthy();
+    expect(screen.getByText("यह नदी चुनने से पहले")).toBeTruthy();
   });
 });
 

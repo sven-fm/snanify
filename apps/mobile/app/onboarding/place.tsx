@@ -94,6 +94,10 @@ export default function PlaceScreen() {
         autoCorrect={false}
         autoCapitalize="words"
         returnKeyType="search"
+        // The keyboard's own search key takes the first city in the list, for whoever never taps the list.
+        onSubmitEditing={() => {
+          if (!settled && results.length > 0) pick(results[0]);
+        }}
         selectTextOnFocus={settled}
         accessibilityLabel={copy.place.label}
       />

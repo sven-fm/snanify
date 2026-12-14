@@ -153,7 +153,7 @@ export default function RiversScreen() {
             accessibilityRole="button"
             accessibilityLabel={`${r.g.river[lang]}, ${rowWord(r.reading, lang)}`}
             onPress={() => open(r.slug)}
-            style={({ pressed }) => [styles.row, { borderBottomColor: k.rule }, pressed && { backgroundColor: k.paper2 }]}
+            style={({ pressed }) => [styles.row, pressed && { backgroundColor: k.paper2 }]}
           >
             <View style={styles.rowText}>
               <View style={styles.rowTop}>
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
   fig: { marginTop: 10, gap: 2 },
   figText: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 17 },
   list: { marginTop: 12 },
-  row: { flexDirection: "row", alignItems: "center", gap: 10, borderBottomWidth: 1.5, paddingVertical: 12, minHeight: 44 },
+  row: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 12, minHeight: 44 },
   rowText: { flex: 1, minWidth: 0 },
   rowTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: 8 },
   name: { fontFamily: FONTS.displayBold, fontSize: 19, lineHeight: 24, flexShrink: 1 },

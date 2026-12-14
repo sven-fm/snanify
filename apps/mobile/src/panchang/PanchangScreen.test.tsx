@@ -33,7 +33,7 @@ describe("the Panchang screen", () => {
     await render(<Screen />);
     await flush();
     expect(screen.getByText("Friday, 20 November")).toBeTruthy();
-    expect(screen.getByText("For Toronto. Every time on your clock.")).toBeTruthy();
+    expect(screen.getByText("For Toronto. All times are your local time.")).toBeTruthy();
     for (const label of ["Tithi", "Nakshatra", "Sunrise", "Sunset", "Brahma muhurat", "The moon"]) expect(screen.getByText(label)).toBeTruthy();
     expect(screen.getByText("Kartik Snan")).toBeTruthy();
 

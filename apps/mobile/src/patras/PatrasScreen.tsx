@@ -5,10 +5,12 @@ import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getGhat } from "@/shared/app";
 import { PATRAS } from "~/copy/patras";
+import { SNAN } from "~/copy/snan";
 import { TABS } from "~/i18n/copy";
 import { t, useLang, type Lang } from "~/i18n/lang";
 import { Arrive } from "~/kit/Arrive";
 import { Capitals } from "~/kit/Capitals";
+import { QuietLink } from "~/ui/Onboarding";
 import { SettingsCog } from "~/ui/SettingsCog";
 import { useAccountActions } from "~/account/actions";
 import { AccountCard } from "~/account/card";
@@ -67,7 +69,7 @@ function Row({ entry, lang }: { entry: PatraEntry; lang: Lang }) {
   const title = `${dayLabel(entry.day, lang)}, ${river}`;
   const occasion = entry.occasion?.[lang];
   return (
-    <View style={[styles.row, { borderBottomColor: k.rule }]}>
+    <View style={styles.row}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={title}
@@ -141,8 +143,15 @@ export default function PatrasScreen() {
                 <>
                   <Stats entries={entries} run={run} />
                   <Month days={days} today={today} />
+                  <Text style={[styles.legend, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.legend}</Text>
                 </>
-              ) : <Text style={[styles.empty, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.empty}</Text>}
+              ) : (
+                <>
+                  <Text style={[styles.empty, lang === "hi" && styles.rowSubDeva, { color: k.ink2 }]}>{copy.empty}</Text>
+                  {/* An empty page still says what to do next. */}
+                  <QuietLink label={SNAN[lang].tab.begin} onPress={() => router.push("/sitting")} />
+                </>
+              )}
             </Arrive>
           </>
         }
@@ -169,9 +178,10 @@ const styles = StyleSheet.create({
   statN: { fontFamily: FONTS.display, fontSize: 26, lineHeight: 28 },
   statLabel: { fontFamily: FONTS.text, fontSize: 12, lineHeight: 16 },
   labelDeva: { lineHeight: 20 },
+  legend: { fontFamily: FONTS.text, fontSize: 13, lineHeight: 18, marginTop: 8 },
   empty: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20, marginTop: 16 },
   month: { fontFamily: FONTS.textHeavy, fontSize: 13, lineHeight: 18, marginTop: 18, marginBottom: 2 },
-  row: { borderBottomWidth: 1.5, paddingBottom: 10 },
+  row: { paddingBottom: 10 },
   rowMain: { flexDirection: "row", alignItems: "center", gap: 12, paddingTop: 10, minHeight: 44 },
   rowText: { flex: 1 },
   rowTitle: { fontFamily: FONTS.displayBold, fontSize: 18, lineHeight: 21 },

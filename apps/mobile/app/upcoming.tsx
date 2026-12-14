@@ -42,7 +42,7 @@ export default function UpcomingScreen() {
       {rows && rows.length === 0 ? <Text style={[styles.intro, { color: k.ink2 }]}>{copy.empty}</Text> : null}
       <View>
         {(rows ?? []).map((r) => (
-          <View key={r.key} style={[styles.row, { borderBottomColor: k.rule }]}>
+          <View key={r.key} style={styles.row}>
             <Text style={[styles.name, hi && styles.nameDeva, { color: k.ink }]}>{r.name}</Text>
             <Text style={[styles.line, hi && styles.deva, { color: k.ink }]}>{r.day}</Text>
             <Text style={[styles.line, hi && styles.deva, { color: k.ink2 }]}>{r.local}</Text>
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
   column: { paddingHorizontal: 16, gap: 10, width: "100%", maxWidth: 448, alignSelf: "center" },
   intro: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20 },
   deva: { lineHeight: 24 },
-  row: { borderBottomWidth: 1.5, paddingVertical: 12 },
+  row: { paddingVertical: 12 },
   name: { fontFamily: FONTS.displayBold, fontSize: 19, lineHeight: 23 },
   nameDeva: { lineHeight: 28 },
   line: { fontFamily: FONTS.text, fontSize: 13, lineHeight: 18 },
