@@ -145,30 +145,35 @@ and Android Studio with an emulator image installed. The rest need real phones.
 Every word to paste is in `play.md`, every graphic in `play/`. In this order: Play refuses a
 release until the store listing and every App content form are complete.
 
-- [ ] **Create the app**, signed in to Play Console as the Newconic developer account: Home,
+- [x] (Steps 1 to 6 done 14 December 2026: 1.1.0 (5) is available to internal testers, list
+      "Snanify internal", opt-in link `https://play.google.com/apps/internaltest/4699829493550663946`.
+      Trader status: applies, no terms link. Ratings: Everyone, PEGI 3, USK all ages, 3+.
+      Play App Signing key SHA-256 `51:79:E6:D9:F8:AA:FD:1A:DE:02:3D:BE:B7:4C:3B:79:1E:64:E8:2C:38:04:98:B8:75:11:AE:9F:EF:66:2E:B7`.
+      The build carries no `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`, so accounts are off in it.)
+- [x] **Create the app**, signed in to Play Console as the Newconic developer account: Home,
       Create app. Name `Snanify: Ganga Snan & Panchang`, default language English (United
       States), App, Free, the two declarations ticked (`play.md`, section 1).
-- [ ] **Paste the listing** from `play.md`, section 2: Grow users, Store presence, Main store
+- [x] **Paste the listing** from `play.md`, section 2: Grow users, Store presence, Main store
       listing. The en-US name, short and full description; then Add translations, Hindi
       (hi-IN), and the hi-IN three. Then Store settings (section 3): Lifestyle, the tags, the
       contact email, the website.
-- [ ] **Upload the graphics** from `apps/mobile/store/play/`: `icon-512.png` as the app icon,
+- [x] **Upload the graphics** from `apps/mobile/store/play/`: `icon-512.png` as the app icon,
       `feature-en.png` and `feature-hi.png` as each language's feature graphic, and the eight
       phone screenshots of each language from `play/screens/en/` and `play/screens/hi/`, in
       their numbered order. (They redraw with `node apps/mobile/store/screens/play.mjs` and
       `feature.mjs`.)
-- [ ] **Data safety** (Policy and programs, App content), from `play.md`'s Data safety
+- [x] **Data safety** (Policy and programs, App content), from `play.md`'s Data safety
       section: the overview answers, the delete account URL
       `https://www.snanify.com/privacy#app-delete`, the nine data types as collected and not
       shared, every other type answered no. Before answering the Advertising ID form, look at
       the AAB's permissions (step 6) for `AD_ID`.
-- [ ] **Content rating**: the IARC questionnaire with the answers in `play.md` (All Other
+- [x] **Content rating**: the IARC questionnaire with the answers in `play.md` (All Other
       App Types, no to everything); expect Everyone and PEGI 3.
-- [ ] **Target audience**: 18 and over only, no appeal to children. Then the rest of App
+- [x] **Target audience**: 18 and over only, no appeal to children. Then the rest of App
       content from `play.md`, section 4: privacy policy, app access (everything open without
       an account), ads (none), news (no), COVID-19 (no), government (no), financial features
       (none), health (none), advertising ID.
-- [ ] **The first AAB, by hand, to Internal testing.** Google takes an app's first upload only
+- [x] **The first AAB, by hand, to Internal testing.** Google takes an app's first upload only
       in the console. The 1.1.0 file is `apps/mobile/dist/snanify-1.1.0-e05450c.aab` (versionCode
       5). Later ones: `cd apps/mobile && npx eas build --local --profile production --platform
       android`, since the cloud build passes the free plan's 45 minutes (EAS keeps the upload
