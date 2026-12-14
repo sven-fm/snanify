@@ -5,7 +5,8 @@ import { localePath } from "@/lib/i18n";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Section } from "@/components/ui";
-import { ctaHref } from "@/lib/nav";
+import { snanHereHref } from "@/lib/nav";
+import { RIVERS_COPY } from "@/content/app";
 import { FestivalNow } from "@/components/site/FestivalNow";
 import { H2, H3, QUIET, RefClose, RefHead, TABLE_GROUND, W700 } from "@/components/site/Reference";
 import { ProvisionalBadge } from "@/components/pages/MuhuratIndex";
@@ -57,6 +58,11 @@ export function MuhuratDetail({ lang, occasion }: { lang: Lang; occasion: Occasi
   })();
   const { prev, next } = neighbours(occasion);
   const windows = occasion.windows.map((id) => WINDOW_BY_ID[id]).filter(Boolean);
+  /* The close sits at the occasion's first water: the sitting, with that water
+     carried through (somebody not yet set up is sent on to /start with it chosen). */
+  const firstWater = GHAT_BY_ID[occasion.ghats[0]?.id ?? "ganga-haridwar"] ?? GHAT_BY_ID["ganga-haridwar"];
+  const sitHref = snanHereHref(lang, firstWater?.id ?? "ganga-haridwar");
+  const sitLabel = firstWater ? RIVERS_COPY[lang].river.sit.replace("{river}", firstWater.river[lang]) : t.cta.snan;
 
   return (
     <>
@@ -323,7 +329,7 @@ export function MuhuratDetail({ lang, occasion }: { lang: Lang; occasion: Occasi
           </div>
         </section>
 
-        <RefClose title={t.cta.title} body={t.cta.lede} label={t.cta.snan} href={ctaHref(lang)}>
+        <RefClose title={t.cta.title} body={t.cta.lede} label={sitLabel} href={sitHref}>
           <Link href={localePath(lang, "/rivers")} className={`${QUIET} mt-4`}>
             {t.cta.primary}
           </Link>

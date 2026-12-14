@@ -8,6 +8,10 @@ import { Footer } from "@/components/site/Footer";
 import { H2, H3, QUIET, RefClose, RefHead, RowLink, W700 } from "@/components/site/Reference";
 import { RIVERS } from "@/content/rivers";
 import { riversIndexContent } from "@/content/rivers-index";
+import type { GhatId } from "@/content/muhurat";
+import type { AppRivers } from "@/lib/app-rivers";
+import { When } from "@/components/web/When";
+import { MyWater } from "@/components/tabs/MyWater";
 
 /* ---------------------------------------------------------------------------
    /rivers, in v3 (spec 6.6). A register of six places and a page of advice
@@ -22,9 +26,27 @@ import { riversIndexContent } from "@/content/rivers-index";
    presses on rows of about 300px at 390 would put two or three on one screen. Each river's own
    page carries it as the press. The one press here is the close: Begin with
    no water chosen.
+
+   The Rivers tab (Task 10 of the free web): for someone set up, their own
+   water leads as the raised block (MyWater, filled in after hydration inside
+   a frame that holds its height), and that water's entry below stands down
+   before paint, keyed off `data-water` on <html>. Every visitor else, and
+   every crawler, gets the page whole from the server.
    --------------------------------------------------------------------------- */
 
-export function RiversIndex({ lang }: { lang: Lang }) {
+/* One literal class per water, so Tailwind finds each: the entry hides when
+   the boot script has stamped that water on <html>. */
+const MINE_HIDES: Record<GhatId, string> = {
+  "ganga-haridwar": "[html[data-water='ganga-haridwar']_&]:hidden",
+  "triveni-prayagraj": "[html[data-water='triveni-prayagraj']_&]:hidden",
+  "yamuna-mathura": "[html[data-water='yamuna-mathura']_&]:hidden",
+  "godavari-nashik": "[html[data-water='godavari-nashik']_&]:hidden",
+  "shipra-ujjain": "[html[data-water='shipra-ujjain']_&]:hidden",
+  "kaveri-talakaveri": "[html[data-water='kaveri-talakaveri']_&]:hidden",
+};
+const minePlace = (slug: string) => MINE_HIDES[slug as GhatId] ?? "";
+
+export function RiversIndex({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
   const t = riversIndexContent[lang];
 
   const first = RIVERS[0];
@@ -43,8 +65,17 @@ export function RiversIndex({ lang }: { lang: Lang }) {
       <main>
         <RefHead lang={lang} title={t.head.title} accent={t.head.accent} plain={t.head.plain} />
 
+        {/* ----------------------------------------- my water, if set --- */}
+        <When state="set">
+          <div className="mx-auto max-w-3xl px-5 pb-4 sm:px-8">
+            <div className="min-h-[14.5rem] max-w-md">
+              <MyWater lang={lang} rivers={rivers} />
+            </div>
+          </div>
+        </When>
+
         {/* ------------------------------------------- the lead water --- */}
-        <section>
+        <section data-river={first.slug} className={minePlace(first.slug)}>
           <div className="mx-auto max-w-3xl px-5 pb-14 sm:px-8">
             <h2 className="display text-[2rem] leading-[1.05] text-sindoor sm:text-[2.6rem]" style={{ fontWeight: 800 }}>
               {waterName(first, "river", lang)}
@@ -76,7 +107,7 @@ export function RiversIndex({ lang }: { lang: Lang }) {
             {/* A register, unnumbered: five waters are a choice, not a sequence. */}
             <ul className="mt-8 border-t border-rule">
               {rest.map((r) => (
-                <li key={r.slug} className="border-b border-rule py-6">
+                <li key={r.slug} data-river={r.slug} className={`border-b border-rule py-6 ${minePlace(r.slug)}`}>
                   <Link href={localePath(lang, `/rivers/${r.slug}`)} className="group block">
                     <h3 className="display text-[1.5rem] leading-[1.15] text-ink group-active:text-sindoor" style={W700}>
                       {waterName(r, "river", lang)}

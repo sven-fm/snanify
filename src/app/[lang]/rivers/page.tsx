@@ -15,6 +15,8 @@ import { waterName } from "@/content/names";
 import { navLabel } from "@/lib/nav";
 import { cardImages } from "@/lib/page-cards";
 import { pageMetadata } from "@/lib/seo";
+import { appRivers } from "@/lib/app-rivers";
+import { getLiveSnapshot, REVALIDATE_SECONDS } from "@/lib/riverdata";
 
 /**
  * Public URL shape: English unprefixed, Hindi under /hi. Never `/en/...`, and
@@ -22,6 +24,14 @@ import { pageMetadata } from "@/lib/seo";
  * cannot strand one locale.
  */
 const ROUTE = "/rivers";
+
+/* The person's own water leads with today's reading, from the snapshot /live
+   prints, so the page is regenerated on the same schedule. */
+export const revalidate = 1800;
+
+if (revalidate !== REVALIDATE_SECONDS) {
+  throw new Error(`rivers: revalidate is ${revalidate} but riverdata caches for ${REVALIDATE_SECONDS}`);
+}
 
 export function generateStaticParams() {
   return langParams();
@@ -80,7 +90,7 @@ export default async function Page({ params }: { params: Promise<{ lang: Lang }>
   return (
     <>
       <StructuredData graph={graph} />
-      <RiversIndex lang={lang} />
+      <RiversIndex lang={lang} rivers={appRivers(await getLiveSnapshot())} />
     </>
   );
 }

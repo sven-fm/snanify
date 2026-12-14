@@ -9,6 +9,7 @@ import { H2, H3, QUIET, RefHead, TABLE_GROUND, W700 } from "@/components/site/Re
 import { Reading, readingView } from "@/components/live/Reading";
 import { TrendLine, WaterDetail } from "@/components/live/WaterDetail";
 import { ghatNeighbours, riverDetailContent, type Ghat } from "@/content/rivers";
+import { RIVERS_COPY } from "@/content/app";
 import type { WaterState } from "@/lib/riverdata";
 
 /* ---------------------------------------------------------------------------
@@ -53,6 +54,8 @@ export function RiverDetail({ lang, ghat, water }: { lang: Lang; ghat: Ghat; wat
   const muhuratHref = localePath(lang, "/muhurat");
   const liveHref = localePath(lang, "/live");
   const here = snanHereHref(lang, ghat.slug);
+  /* "Sit with the Ganga": the app's line, to the sitting at this water. */
+  const sit = RIVERS_COPY[lang].river.sit.replace("{river}", ghat.river[lang]);
   const neighbours = ghatNeighbours(ghat.slug);
 
   const facts: { key: string; label: string; value: string }[] = [
@@ -101,7 +104,7 @@ export function RiverDetail({ lang, ghat, water }: { lang: Lang; ghat: Ghat; wat
               </>
             )}
             <LinkButton href={here} className="mt-7 w-full sm:w-auto">
-              {t.here}
+              {sit}
             </LinkButton>
           </div>
           {water && (
@@ -277,7 +280,7 @@ export function RiverDetail({ lang, ghat, water }: { lang: Lang; ghat: Ghat; wat
               {t.head.close.replace("{river}", ghat.river[lang])}
             </h2>
             <Link href={here} className={`${QUIET} mt-5`}>
-              {t.here}
+              {sit}
             </Link>
           </div>
         </section>

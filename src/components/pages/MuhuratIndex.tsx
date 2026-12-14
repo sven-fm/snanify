@@ -22,6 +22,10 @@ import { LiveClock } from "@/components/live/LiveClock";
 import { getLiveSnapshot } from "@/lib/riverdata";
 import { horizonFrom, resolveOccasion, sayDay, sayResolvedShort, type ResolvedDate } from "@/lib/occasions";
 import { occasionName, windowName } from "@/content/names";
+import { MUHURAT as MUHURAT_TAB } from "@/content/app";
+import { When } from "@/components/web/When";
+import { NextForMe } from "@/components/tabs/NextForMe";
+import { Reminders } from "@/components/tabs/Reminders";
 
 /* Nav is shared with the occasion pages so the two never drift. */
 export function muhuratNavLinks(lang: Lang) {
@@ -259,7 +263,12 @@ function almanac(now: Date) {
   return { from, out };
 }
 
-/* --- page ----------------------------------------------------------------- */
+/* --- page -----------------------------------------------------------------
+   The Muhurat tab (Task 10 of the free web): for someone set up, the next day
+   their river keeps leads on the marigold card, and the reminder switches
+   follow the register. Both are islands that fill in after hydration inside
+   frames that hold their height; every visitor else, and every crawler, gets
+   the calendar whole from the server. */
 
 export async function MuhuratIndex({ lang }: { lang: Lang }) {
   const t = muhuratIndexContent[lang];
@@ -311,6 +320,15 @@ export async function MuhuratIndex({ lang }: { lang: Lang }) {
             </div>
           </div>
         </RefHead>
+
+        {/* ---------------- the next day for my river ---------------- */}
+        <When state="set">
+          <div className="mx-auto max-w-6xl px-5 pb-6 sm:px-8">
+            <div className="min-h-[5.75rem] max-w-md">
+              <NextForMe lang={lang} />
+            </div>
+          </div>
+        </When>
 
         {/* ---------------- how to read this ---------------- */}
         <Section>
@@ -417,6 +435,18 @@ export async function MuhuratIndex({ lang }: { lang: Lang }) {
             </dl>
           </div>
         </Section>
+
+        {/* ---------------- remind me ----------------
+            The app's five switches, kept in this browser, and the press that
+            hands the planned reminders to the person's calendar. */}
+        <When state="set">
+          <Section id="remind">
+            <Heading title={MUHURAT_TAB[lang].remind} />
+            <div className="mt-6 min-h-[34rem] max-w-md">
+              <Reminders lang={lang} />
+            </div>
+          </Section>
+        </When>
 
         {/* ---------------- daily windows ---------------- */}
         <Section>
