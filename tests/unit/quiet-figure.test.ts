@@ -16,7 +16,8 @@ it("keeps the Hindi row as written", () => {
 });
 
 it("builds every quiet figure row through quietFigure", () => {
-  for (const file of ["src/app/[lang]/page.tsx", "src/app/[lang]/(app)/today/page.tsx", "src/components/live/Reading.tsx"]) {
+  // /today hands the snan to /sit now, which builds its figure through readingWords.
+  for (const file of ["src/app/[lang]/page.tsx", "src/components/live/Reading.tsx"]) {
     const src = readFileSync(file, "utf8");
     expect(src).not.toContain("${words.stateMedian}");
     expect(src).toContain("quietFigure(flow, lang)");

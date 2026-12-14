@@ -86,8 +86,8 @@ describe("which part a moment falls in", () => {
    The snan in v3 (spec 6.4, 7.2): its words, and each part as it renders.
 
    The parts are rendered from a given machine state with the clock stopped
-   (speed 0), the way the screenshots are taken. The router and the server
-   action are stubbed: neither is reached by a first render.
+   (speed 0), the way the screenshots are taken. The router is stubbed and
+   the mark's keeping is never reached by a first render.
    --------------------------------------------------------------------------- */
 
 import React from "react";
@@ -97,7 +97,11 @@ import { todayContent } from "@/content/today";
 import type { SittingState } from "@/lib/sitting-machine";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
-vi.mock("@/app/[lang]/(app)/today/actions", () => ({ keepThisMorning: async () => ({ id: null }) }));
+
+/* A first render never reaches the mark's effect, so the morning is never kept here. */
+const noMark = () => {
+  throw new Error("a still picture keeps no morning");
+};
 
 const { Sitting } = await import("@/components/snan/Sitting");
 
@@ -124,8 +128,8 @@ function part(phase: SittingState["phase"], into = 0, lang: "en" | "hi" = "en") 
       sankalp: "For my mother, every morning this month.",
       names: ["Anjali Sharma", "Vikram Sharma"],
       waterSlug: "ganga-haridwar",
-      outHref: "/begin?out=1",
-      leaveHref: "/account",
+      onMark: noMark,
+      leaveHref: "/",
       speed: 0,
       start: { phase, into, held: 0 },
     }),
@@ -204,8 +208,8 @@ describe("the snan's parts (spec 6.4)", () => {
         sankalp: "",
         names: [],
         waterSlug: "ganga-haridwar",
-        outHref: "/begin?out=1",
-        leaveHref: "/account",
+        onMark: noMark,
+        leaveHref: "/",
         speed: 0,
         start: { phase: "breath", into: 1, held: 0 },
       }),
@@ -252,8 +256,8 @@ describe("the snan's parts (spec 6.4)", () => {
         sankalp: "",
         names: [],
         waterSlug: "ganga-haridwar",
-        outHref: "/begin?out=1",
-        leaveHref: "/account",
+        onMark: noMark,
+        leaveHref: "/",
         reducedMotionDefault: true,
         speed: 0,
         start: { phase: "stillness", into: 12.8, held: 0 },
@@ -269,8 +273,8 @@ describe("the snan's parts (spec 6.4)", () => {
         sankalp: "",
         names: [],
         waterSlug: "ganga-haridwar",
-        outHref: "/begin?out=1",
-        leaveHref: "/account",
+        onMark: noMark,
+        leaveHref: "/",
         reducedMotionDefault: true,
         speed: 0,
         start: { phase: "breath", into: 0.9, held: 0 },

@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { BREATH, LIMB_ORDER, SITTING } from "@/lib/sitting-plan";
 import { Band, Gauge, RiverHorizon, Seal } from "@/components/kit";
 import { buttonClass } from "@/components/ui";
+import { ShareSheet } from "@/components/sheet/ShareSheet";
+import { SheetImage } from "@/components/sheet/SheetImage";
 import { STILLNESS, STILLNESS_INK } from "@/lib/palette";
 import { breathCount, fadeAway, stillCount } from "@/lib/countdown";
 import type { FlowBand } from "@/lib/riverdata";
@@ -17,31 +18,39 @@ import {
   type Phase,
   type SittingState,
 } from "@/lib/sitting-machine";
+import { breathWeight, holdWeight, isNamedCount, type PatraEntry, type TouchWeight } from "@/lib/local";
+import { markCountLine, shortDate } from "@/content/app";
+import { SHEET_COPY } from "@/content/web/sheet";
+import { SIT_COPY } from "@/content/web/sit";
 import type { todayContent } from "@/content/today";
-import { keepThisMorning, type Kept } from "@/app/[lang]/(app)/today/actions";
+import type { AudioState } from "@/lib/web/sound";
 import { track } from "@/lib/track";
 import type { Lang } from "@/lib/locales";
 
 /* ---------------------------------------------------------------------------
-   The snan: five parts, three minutes, once a morning (spec 6.4).
+   The snan: five parts, three minutes (CLAUDE.md, "The product").
 
    CALM, AND THE SAME FAMILY AS THE LANDING. The same capitals, the same
    river, the same press, spoken softly. The ready screen carries the band
-   and the one press; from Begin on there is no selling at all, and no count
-   of mornings. The full river sits at the foot of every part; the stillness
-   gets the night river on near black.
+   and the one press; from Begin on there is no selling at all. The full
+   river sits at the foot of every part; the stillness gets the night river
+   on near black.
 
-   THE PRACTICE OWNS THE SCREEN. From the press of Begin to the done screen
-   the sitting is a fixed sheet over the whole viewport: no masthead, no
-   footer, nothing to tap but Next, the hold and a small cross in the corner.
+   THE PRACTICE OWNS THE SCREEN. From the press of Begin on the sitting is a
+   fixed sheet over the whole viewport: no masthead, no tab bar, nothing to
+   tap but Next, the hold, the share press at the mark and a small cross in
+   the corner.
 
    THE CLOCK IS A FRAME LOOP, NOT AN INTERVAL. `setInterval` drifts, and a
    browser throttles it hard in a background tab. This accumulates real
    elapsed time from `performance.now()` deltas, so it is accurate to the
-   frame and immune to throttling.
+   frame.
 
-   LEAVING PAUSES; IT NEVER RESTARTS. If the phone locks or a call arrives,
-   the clock stops and resumes where it stopped.
+   A HIDDEN PAGE PAUSES; IT NEVER RESTARTS. A locked phone or a switched tab
+   stops the clock and the sound where they stood, and both come back with
+   the page. A phone that keeps its sound after a lock (Safari's
+   "interrupted") leaves one quiet "Tap for sound" line, and the sitting
+   runs on in silence until the tap.
 
    THE MACHINE LIVES IN src/lib/sitting-machine.ts, with no React in it:
    "next" leaves the reading, the breath and the stillness early, the hold
@@ -53,17 +62,21 @@ import type { Lang } from "@/lib/locales";
    barely stirs, a river in spate swells. The motion is scrubbed by the
    sitting's own clock, so the water and the words never drift apart.
 
-   THE MORNING IS MINTED AT THE START OF THE MARK, not at the end, so closing
-   the tab while the line draws still leaves a Sankalp Patra. The mark's
-   marigold press goes to the sheet's page, where the share sheet lives; the
-   mark still moves on by itself after its twenty seconds.
+   THE BELL FOLLOWS THE PARTS, as on the phone (apps/mobile/src/sitting/
+   useSitting.ts). Each change of part is compared with the last one heard,
+   so a cue rings once per change, whether the clock or Next made it.
 
-   THE CROSS GOES WHEN THE MARK BEGINS. Until then leaving spends nothing.
+   THE HAND FEELS THE PARTS where the browser has touch: each second of the
+   breath (`breathWeight`), the thumb landing on the hold, each unbroken
+   second under it (`holdWeight`), the filled hold heavy, the mark's three
+   beats.
 
-   A MORNING WITH NO CREDIT BEHIND IT goes to the pack picker.
+   THE MORNING IS KEPT AT THE START OF THE MARK, in this browser (`onMark`),
+   so closing the tab while the line draws still leaves a Sankalp Patra. The
+   mark ends on the marigold press that shares the sheet.
 
-   HAPTICS where the browser has them (Android): a short pulse as the thumb
-   lands on the hold and one as the mark completes.
+   THE CROSS GOES WHILE THE MARK KEEPS THE MORNING, and comes back once it is
+   done. Before the mark, leaving keeps nothing.
 
    THE COUNTDOWNS READ THE SAME CLOCK. The breath counts 4..1 in and 6..1
    out under its words, each number fading away across its second; the
@@ -82,19 +95,35 @@ type Reading = {
   water: string;
   ghat: string;
   city: string;
-  /** The morning's percentile and band; null when the feed is quiet. */
+  /** The morning's percentile and band; null on the week's usual flow. */
   percentile: number | null;
   band: FlowBand | null;
   /** The exact figure and rank, "797 m³/s, 86th percentile since 1997". */
   figure: string;
-  /** "3,880 km from you", or null when the request carried no coordinates. */
+  /** "3,880 km from you", or null without a place. */
   distance: string | null;
+};
+
+/** The sitting's sound, as the page wires it (src/lib/web/sound.ts). */
+export type SittingSound = {
+  /** Sounds the change of part; returns a cancel for the cues still waiting. */
+  cues(from: Phase, to: Phase): () => void;
+  pause(): void;
+  resume(): Promise<AudioState>;
+  /** Inside a tap: opens the sound again after a phone kept it. */
+  unlock(): AudioState;
+};
+
+/** The sitting's touch, as the page wires it (src/lib/web/touch.ts). */
+export type SittingTouch = {
+  /** `inGesture` when the call runs inside the person's own press. */
+  weight(w: TouchWeight, inGesture?: boolean): void;
+  done(): void;
 };
 
 /** How far the river swells on the breath: a thin river barely, one in spate most. */
 const SWELL: Record<FlowBand, number> = { slack: 0.1, low: 0.15, usual: 0.2, full: 0.25, spate: 0.3 };
 
-/** The river's height at the foot of a part, and in the breath its share of the screen. */
 /* The stillness tones as custom properties, so the leave cross and Next can
    name them in classes and carry a press state on the dark ground. */
 const STILL_VARS = {
@@ -103,16 +132,9 @@ const STILL_VARS = {
   "--still-line": STILLNESS_INK.line,
 } as React.CSSProperties;
 
+/** The river's height at the foot of a part, and in the breath its share of the screen. */
 const FOOT = 150;
 const BREATH_SHARE = 0.5;
-
-function pulse(ms: number) {
-  try {
-    navigator.vibrate?.(ms);
-  } catch {
-    /* not every browser has it, and none of them should complain */
-  }
-}
 
 /** The capitals headline in the landing's cut. Devanagari takes its own leading and no case. */
 function caps(lang: Lang): { className: string; style: React.CSSProperties } {
@@ -130,12 +152,15 @@ export function Sitting({
   sankalp,
   names,
   waterSlug,
-  outHref,
   leaveHref,
   reducedMotionDefault = false,
   speed = 1,
   start,
-  keep = keepThisMorning,
+  onMark,
+  onBegin,
+  sound,
+  touch,
+  markNote,
 }: {
   lang: Lang;
   t: Copy;
@@ -144,9 +169,7 @@ export function Sitting({
   names: string[];
   /** One of six, and the only thing measurement is told about a morning. */
   waterSlug: string;
-  /** The pack picker's "your mornings are complete" line, for a refused spend. */
-  outHref: string;
-  /** Where the corner cross goes. Leaving before the mark spends nothing. */
+  /** Where the corner cross goes. Leaving before the mark keeps nothing. */
   leaveHref: string;
   reducedMotionDefault?: boolean;
   /**
@@ -155,30 +178,41 @@ export function Sitting({
    * clock, for a still picture of one part.
    */
   speed?: number;
-  /** Where the machine starts, for tests and still pictures. /today never passes it. */
+  /** Where the machine starts: past the ready screen when nothing waits for a tap, or a still picture. */
   start?: SittingState;
-  /** How the morning is kept. /today uses the server action; a fixture passes its own. */
-  keep?: (lang: Lang) => Promise<Kept>;
+  /** Keeps the morning as the mark begins, and says which morning it is. */
+  onMark: () => { entry: PatraEntry; isNew: boolean };
+  /** Runs inside the Begin tap, before the reading: where the sound opens. */
+  onBegin?: () => void;
+  sound?: SittingSound;
+  touch?: SittingTouch;
+  /** A quiet line under the share press once the mark is done. */
+  markNote?: React.ReactNode;
 }) {
-  const router = useRouter();
-
   /* One reducer holds the phase, the seconds into it and the held seconds,
      and every change to them goes through `step`. */
   const [state, dispatch] = useReducer(step, start ?? INITIAL);
-  const [outcome, setOutcome] = useReducer(
-    (
-      was: { patraId: string | null; morning: number | null; failed: boolean },
-      next: Partial<{ patraId: string | null; morning: number | null; failed: boolean }>,
-    ) => ({ ...was, ...next }),
-    { patraId: null, morning: null, failed: false },
-  );
+  const [entry, setEntry] = useState<PatraEntry | null>(null);
+  const [muted, setMuted] = useState(false);
   const { phase, into, held } = state;
-  const { patraId, morning, failed } = outcome;
   const running = phase !== "ready" && phase !== "done";
+  const begun = phase !== "ready";
   const holding = useRef(false);
+  const hidden = useRef(false);
   const minted = useRef(false);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
   const [screen, setScreen] = useState(844);
+
+  /* The latest sound and touch, read from effects that must not re-run when
+     a parent re-renders with a new object. */
+  const soundRef = useRef(sound);
+  const touchRef = useRef(touch);
+  const onMarkRef = useRef(onMark);
+  useEffect(() => {
+    soundRef.current = sound;
+    touchRef.current = touch;
+    onMarkRef.current = onMark;
+  });
 
   const reduced =
     reducedMotionDefault ||
@@ -198,16 +232,16 @@ export function Sitting({
       const delta = ((now - last) / 1000) * speed;
       last = now;
 
-      dispatch({ type: "tick", delta, holding: holding.current });
+      /* A hidden page counts nothing; some browsers keep painting frames
+         for a hidden page, so the clock checks rather than trusting them. */
+      if (!hidden.current) dispatch({ type: "tick", delta, holding: holding.current });
 
       frame = requestAnimationFrame(tick);
     };
 
     frame = requestAnimationFrame(tick);
 
-    /* A locked phone or a switched tab stops the clock rather than letting it
-       run on without the person. `last` is reset on return so the gap is not
-       counted as elapsed time. */
+    /* `last` is reset on return, so the time away is never counted. */
     const onVisibility = () => {
       if (document.visibilityState === "visible") last = performance.now();
     };
@@ -219,6 +253,59 @@ export function Sitting({
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [running, speed]);
+
+  /* --- a hidden page: the clock and the sound stop, and come back -------- */
+  useEffect(() => {
+    if (!begun) return;
+    let live = true;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        hidden.current = true;
+        holding.current = false;
+        soundRef.current?.pause();
+        return;
+      }
+      hidden.current = false;
+      const s = soundRef.current;
+      if (!s) return;
+      void s.resume().then((now) => {
+        if (live) setMuted(now === "interrupted");
+      });
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      live = false;
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [begun]);
+
+  /* --- the bell follows the parts ---------------------------------------- */
+  const heard = useRef<Phase>("ready");
+  const cancelCues = useRef<() => void>(() => {});
+  useEffect(() => {
+    const from = heard.current;
+    if (from === phase) return;
+    heard.current = phase;
+    cancelCues.current();
+    cancelCues.current = soundRef.current?.cues(from, phase) ?? (() => {});
+    // The ink has filled: the thumb feels the sankalp land, firmer than the press that began it.
+    if (from === "hold" && phase === "stillness") touchRef.current?.weight("heavy");
+  }, [phase]);
+  useEffect(() => () => cancelCues.current(), []);
+
+  /* --- the hand: each second of the breath, each unbroken second held ---- */
+  const second = Math.floor(into + 1e-6);
+  useEffect(() => {
+    if (phase !== "breath") return;
+    const w = breathWeight(second);
+    if (w) touchRef.current?.weight(w);
+  }, [phase, second]);
+
+  const heldSecond = Math.floor(held + 1e-6);
+  useEffect(() => {
+    if (phase !== "hold" || heldSecond <= 0) return;
+    touchRef.current?.weight(holdWeight(heldSecond));
+  }, [phase, heldSecond]);
 
   /* --- the screen stays awake ------------------------------------------- */
   useEffect(() => {
@@ -253,7 +340,7 @@ export function Sitting({
   /* --- the sheet over the page: the body must not scroll under it, and the
          breath's river is half of whatever screen this is ------------------ */
   useEffect(() => {
-    if (!running) return;
+    if (!begun) return;
     const was = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const measure = () => setScreen(window.innerHeight);
@@ -263,35 +350,19 @@ export function Sitting({
       document.body.style.overflow = was;
       window.removeEventListener("resize", measure);
     };
-  }, [running]);
+  }, [begun]);
 
-  /* --- the morning is written as the mark begins ------------------------ */
+  /* --- the morning is kept as the mark begins ---------------------------- */
   useEffect(() => {
     if (phase !== "mark" || minted.current) return;
     minted.current = true;
-
-    keep(lang)
-      .then((result) => {
-        if (result.id) {
-          setOutcome({ patraId: result.id, morning: result.morning ?? null });
-          track("sitting_done", { water: waterSlug, lang });
-          pulse(12);
-        } else if (result.reason === "no-credit") router.push(outHref);
-        else setOutcome({ failed: true });
-      })
-      .catch(() => setOutcome({ failed: true }));
-  }, [phase, lang, waterSlug, router, outHref, keep]);
-
-  /* --- and the page moves on once both are finished --------------------- */
-  const patraHref = patraId ? `${lang === "en" ? "" : `/${lang}`}/p/${patraId}?new=1` : null;
-
-  useEffect(() => {
-    if (phase !== "done" || !patraHref) return;
-    router.push(patraHref);
-  }, [phase, patraHref, router]);
+    const made = onMarkRef.current();
+    setEntry(made.entry);
+    touchRef.current?.done();
+  }, [phase]);
 
   const hold = useCallback((down: boolean) => {
-    if (down && !holding.current) pulse(8);
+    if (down && !holding.current) touchRef.current?.weight("light", true);
     holding.current = down;
   }, []);
 
@@ -299,6 +370,15 @@ export function Sitting({
     track("sitting_next", { water: waterSlug, lang, from: phase });
     dispatch({ type: "next" });
   }, [phase, waterSlug, lang]);
+
+  /* Inside the tap: the sound opens again, and the line goes. */
+  const wake = useCallback(() => {
+    const s = soundRef.current;
+    if (!s) return;
+    s.unlock();
+    setMuted(false);
+    void s.resume().then((now) => setMuted(now === "interrupted"));
+  }, []);
 
   const head = caps(lang);
 
@@ -315,7 +395,7 @@ export function Sitting({
         <p className="mt-3 text-[0.875rem] leading-[1.45] text-ink2">
           {reading.ghat}, {reading.city}
         </p>
-        {/* How far the water is from here, when the request carried a fix. */}
+        {/* How far the water is from here, when the sheet has a place. */}
         {reading.distance && <p className="text-[0.875rem] leading-[1.45] text-ink2">{reading.distance}</p>}
 
         <Band className="mt-5">{t.begin.band}</Band>
@@ -325,10 +405,14 @@ export function Sitting({
         <button
           type="button"
           onClick={() => {
+            /* The sound opens here, synchronously inside the tap: Safari
+               allows audio only from a gesture. */
+            onBegin?.();
             track("sitting_start", { water: waterSlug, lang });
             dispatch({ type: "start" });
           }}
           className={buttonClass("solid", "mt-6 w-full")}
+          data-begin
         >
           <span>{t.begin.cta}</span>
           <span aria-hidden="true">→</span>
@@ -365,8 +449,25 @@ export function Sitting({
             <p className={`mt-3 text-sm ${stillness ? "" : "text-ink2"}`} style={stillness ? { color: STILLNESS_INK.dim } : undefined}>
               {labelFor(t, phase)}
             </p>
+            {/* The phone kept the sound after a lock: one quiet line, and
+                its tap opens the sound again. The clock never waits for it. */}
+            {muted && (
+              <button
+                type="button"
+                onClick={wake}
+                className={`-ml-2 inline-flex min-h-[44px] items-center px-2 text-sm underline underline-offset-4 ${
+                  stillness
+                    ? "text-[var(--still-dim)] active:bg-[var(--still-edge)] active:text-[var(--still-line)]"
+                    : "text-ink2 active:bg-ink active:text-paper"
+                }`}
+                style={stillness ? STILL_VARS : undefined}
+                data-tap-for-sound
+              >
+                {SIT_COPY[lang].tapForSound}
+              </button>
+            )}
           </div>
-          {phase !== "done" && phase !== "mark" && (
+          {phase !== "mark" && (
             <Link
               href={leaveHref}
               aria-label={t.leave}
@@ -428,42 +529,40 @@ export function Sitting({
             <div className="pull">
               <div className="flex items-start justify-between gap-4">
                 <p className={`${head.className} text-[2.35rem]`} style={head.style}>
-                  {failed ? t.failed.title : t.mark.done}
+                  {t.mark.done}
                 </p>
-                {!failed && morning !== null && (
-                  <Seal kind="morning" n={morning} lang={lang} stamp={phase === "mark" && !reduced} className="-mt-1" />
+                {/* The morning badge, from the second morning on. */}
+                {entry && (
+                  <Seal kind="morning" n={entry.morningNo} lang={lang} stamp={phase === "mark" && !reduced} className="-mt-1" />
                 )}
               </div>
-              {failed ? (
-                <p className="mt-4 text-ink2">{t.failed.body}</p>
-              ) : (
-                <MarkLine reduced={reduced || phase === "done"} into={into} />
+              <MarkLine reduced={reduced || phase === "done"} into={into} />
+              {/* On the 11th, 21st, 40th and 108th morning, one register line. */}
+              {entry && isNamedCount(entry.morningNo) && (
+                <p className="display mt-4 text-[1.375rem] leading-[1.25]" style={{ fontWeight: 700 }} data-count-line>
+                  {markCountLine(entry.morningNo, lang)}
+                </p>
               )}
 
-              {failed && phase === "done" && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    minted.current = false;
-                    setOutcome({ failed: false, patraId: null, morning: null });
-                    dispatch({ type: "retry" });
-                  }}
-                  className={buttonClass("solid", "mt-8 w-full")}
-                >
-                  <span>{t.failed.cta}</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-              )}
-
-              {/* The sheet's page holds the share sheet. The page moves on by
-                  itself after the mark; this lets the person go sooner. */}
-              {!failed && patraHref && (
+              {entry && (
                 <>
-                  <p className="mt-8 text-[0.9375rem] leading-[1.45] text-ink2">{t.mark.after}</p>
-                  <Link href={patraHref} className={buttonClass("share", "mt-3 w-full")} data-share>
-                    <span>{t.mark.cta}</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
+                  {/* The day's sheet, shown before it is sent, and the press that sends it. */}
+                  <div className="mt-7 flex items-end gap-4">
+                    <div className="w-[84px] shrink-0 border-[1.5px] border-ink">
+                      <SheetImage
+                        name={entry.imageUri}
+                        day={entry.day}
+                        lang={lang}
+                        thumb
+                        alt={SHEET_COPY[lang].alt.replace("{date}", shortDate(entry.day, lang))}
+                      />
+                    </div>
+                    <p className="flex-1 text-[0.9375rem] leading-[1.45] text-ink2">{t.mark.after}</p>
+                  </div>
+                  <div className="mt-3" data-share>
+                    <ShareSheet day={entry.day} lang={lang} />
+                  </div>
+                  {phase === "done" && markNote}
                 </>
               )}
             </div>

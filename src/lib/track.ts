@@ -44,6 +44,7 @@ export type Event =
   | "sitting_start"
   | "sitting_next"
   | "sitting_done"
+  | "first_mark"
   | "share_open"
   | "share_done";
 
@@ -97,5 +98,7 @@ export function track(event: Event, props: Props = {}, options: MetaOptions = {}
 const META_EVENTS: Partial<Record<Event, string>> = {
   begin_view: "ViewContent",
   setup_done: "CompleteRegistration",
+  /* The first mark in a browser: on the free site, the first morning kept is the sign-up. */
+  first_mark: "CompleteRegistration",
   checkout_start: "InitiateCheckout",
 };
