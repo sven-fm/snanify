@@ -38,6 +38,22 @@ Wired into it: `/today` (the balance check), `mintSitting` in `src/lib/sitting.t
 currency cookie in `src/proxy.ts`, the currency head script in `RootShell.tsx`, the reminder
 cron, the landing, `/snan`, `/account`, the emails and the structured data.
 
+## When it left the branch
+
+On 14 December 2026, commit `83ad1aa` on `free-web` ("web: payment out, the old routes
+folded into the free site, ...") removed every file listed above, with these differences:
+
+- `src/components/live/CreditsLink.tsx` stays. It is the "Image credits" link under each ghat
+  picture, which the photographs' CC licences require, and was listed here by mistake.
+- `tests/unit/mint.test.ts` stays, rewritten: `mintSitting` now mints with no ledger row.
+- `meta-capi.ts` went: only the purchase event used it.
+- The paid site's `/setup`, `/today`, `/account`, `/snan` and `/specimen` went with it, and
+  `src/instrumentation-client.ts` (BotID on `/begin` and `/setup` only). `withBotId` stays in
+  `next.config.ts`.
+- `purchases` and `credit_ledger` stay in `src/db/schema.ts`, marked archived. No migration.
+- The reminder cron now writes to anyone with a sitting in the last thirty days, in place of
+  anyone with a morning in hand.
+
 ## What stays outside git
 
 - **Stripe.** The account, the products and prices made by `scripts/stripe-catalogue.mjs`, the
