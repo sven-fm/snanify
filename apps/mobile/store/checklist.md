@@ -27,7 +27,9 @@ The app signs in through the website's Clerk production instance (`clerk.snanify
 one login for web and app (owner, 14 December 2026). The website's two methods, Google and
 the email link, are the app's; Apple shows on iOS only.
 
-- [ ] In Clerk (Vercel, Storage, `clerk-bronze-sail`, Open in Clerk), Native applications:
+- [x] (Done 14 December 2026, on production: Native API on, `snanify://` allowed, Android
+      `com.snanify.app` with both fingerprints, iOS `7666DV9ZDC.com.snanify.app`.)
+      In Clerk (Vercel, Storage, `clerk-bronze-sail`, Open in Clerk), Native applications:
       turn on **Native API**, and add the Android app (`com.snanify.app`, with the SHA-256
       fingerprints of the Play App Signing key and the EAS upload key, from step 4) and the
       iOS app (team id and `com.snanify.app`). Allow the redirect `snanify://`.
@@ -35,7 +37,7 @@ the email link, are the app's; Apple shows on iOS only.
 - [ ] Before an iOS build carries the key: Apple's Services ID and key into Clerk's Apple
       connection, with Apple hidden on the website's sign-in if it should stay Google and the
       email link there. The Android build needs none of it.
-- [ ] Copy the publishable key (Vercel's `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `pk_live_`) into
+- [x] (Done 14 December 2026: production, preview and development.) Copy the publishable key (Vercel's `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `pk_live_`) into
       EAS as `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` (`npx eas env:create`, production). It is
       compiled into the app, so it ships with the next build (1.1.1).
 - [x] The backup route verifies with the website's `CLERK_SECRET_KEY`, already on Vercel.
