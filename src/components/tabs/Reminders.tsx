@@ -7,8 +7,9 @@ import { QUIET_ROW } from "@/components/site/Reference";
 import { MUHURAT, fill } from "@/content/app";
 import { TABS_WEB } from "@/content/web/tabs";
 import { muhuratFacts, planReminders, setupComplete, type ReminderSettings } from "@/lib/local";
-import { localePath, type Lang } from "@/lib/locales";
+import type { Lang } from "@/lib/locales";
 import { calendarFile, downloadCalendar } from "@/lib/web/calendar";
+import { startHref } from "@/lib/web/start-path";
 import { setReminders, useProfile, useSettings } from "@/lib/web/stores";
 
 /* The Muhurat tab's reminder choices (apps/mobile/src/muhurat/MuhuratScreen.tsx):
@@ -88,9 +89,8 @@ export function Reminders({ lang }: { lang: Lang }) {
   if (!profile || !settings) return null;
 
   if (!setupComplete(profile) || !water || !place) {
-    // Task 6 swaps this for startHref(lang) from src/lib/web/start-path.ts.
     return (
-      <Link href={localePath(lang, "/start")} className={`${QUIET_ROW} mt-6`}>
+      <Link href={startHref(lang)} className={`${QUIET_ROW} mt-6`}>
         <span>{web.start}</span>
         <span aria-hidden="true" className="shrink-0 text-[1.25rem] leading-none">
           →
