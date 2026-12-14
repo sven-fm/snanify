@@ -36,6 +36,10 @@ const LABELS = {
     en: "Panchang",
     hi: "पंचांग",
   },
+  calendar: {
+    en: "Snan dates",
+    hi: "स्नान तिथियाँ",
+  },
   about: {
     en: "Who we are",
     hi: "हम कौन हैं",
@@ -56,6 +60,7 @@ const PATHS: Record<NavKey, string> = {
   faq: "/faq",
   live: "/live",
   panchang: "/panchang",
+  calendar: "/calendar",
   about: "/about",
 };
 

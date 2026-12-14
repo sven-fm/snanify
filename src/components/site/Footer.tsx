@@ -20,7 +20,7 @@ const LEGAL = 2;
 
 const COLUMNS: { at: number; keys: NavKey[] }[] = [
   { at: PRACTICE, keys: ["snan", "settings", "about"] },
-  { at: REFERENCE, keys: ["panchang", "live", "rivers", "muhurat", "faq"] },
+  { at: REFERENCE, keys: ["panchang", "calendar", "live", "rivers", "muhurat", "faq"] },
 ];
 
 /**

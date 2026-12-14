@@ -51,6 +51,7 @@ const ROUTES: Route[] = [
   ...OCCASION_SLUGS.map(
     (slug): Route => ({ path: `/muhurat/${slug}`, priority: 0.7, changeFrequency: "weekly" }),
   ),
+  { path: "/calendar", priority: 0.85, changeFrequency: "daily" },
   { path: "/kumbh", priority: 0.8, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "yearly" },
