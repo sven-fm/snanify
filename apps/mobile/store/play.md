@@ -15,7 +15,7 @@ Latin in Hindi. The graphics are in `store/play/`; `checklist.md` has the order 
 | App name | 30 | 30 | 29 |
 | Short description | 80 | 79 | 69 |
 | Full description | 4000 | 3184 | 2837 |
-| Release notes, 1.1.0 | 500 | 450 | 430 |
+| Release notes, 1.1.0 | 500 | 499 | 484 |
 
 ---
 

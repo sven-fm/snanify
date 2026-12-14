@@ -169,9 +169,10 @@ release until the store listing and every App content form are complete.
       an account), ads (none), news (no), COVID-19 (no), government (no), financial features
       (none), health (none), advertising ID.
 - [ ] **The first AAB, by hand, to Internal testing.** Google takes an app's first upload only
-      in the console. `cd apps/mobile && npx eas build --profile production --platform android`
-      (EAS keeps the upload key and raises the version code itself). Download the `.aab` from
-      the build page, then Test and release, Testing, Internal testing, Create new release.
+      in the console. The 1.1.0 file is `apps/mobile/dist/snanify-1.1.0-e05450c.aab` (versionCode
+      5). Later ones: `cd apps/mobile && npx eas build --local --profile production --platform
+      android`, since the cloud build passes the free plan's 45 minutes (EAS keeps the upload
+      key and raises the version code itself). Then Test and release, Testing, Internal testing, Create new release.
       Accept Play App Signing when asked (Google holds the signing key, EAS the upload key),
       upload the `.aab`, paste the release notes from `play.md`, section 5, add the testers'
       list (the owner's Google accounts), and roll it out to internal. Install it on a real
