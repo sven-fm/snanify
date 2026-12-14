@@ -189,7 +189,10 @@ release until the store listing and every App content form are complete.
       for Snanify. Give the key to EAS, outside the repo: `npx eas credentials -p android`,
       Google Service Account, upload the JSON. From then on `npx eas submit -p android` sends
       each build to Internal testing as a draft (`eas.json`).
-- [ ] **The Play App Signing fingerprint on Vercel.** Play Console, Test and release, App
+- [ ] (14 December 2026: `ANDROID_CERT_SHA256` set on Production with both keys and redeployed;
+      `assetlinks.json` answers 200 with both. Left: `pm get-app-links` on the phone, and the
+      Clerk SHA-1 once the app's Clerk application exists.)
+      **The Play App Signing fingerprint on Vercel.** Play Console, Test and release, App
       integrity, App signing: copy the **app signing key certificate** SHA-256. On Vercel,
       Production, set `ANDROID_CERT_SHA256` to it and the upload key's SHA-256
       (`npx eas credentials -p android`), comma separated, and redeploy. Check
