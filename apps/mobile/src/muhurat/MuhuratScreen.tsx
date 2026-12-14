@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { AppState, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { AppState, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getGhat, zonePlace } from "@/shared/app";
@@ -15,6 +15,7 @@ import { Toggle } from "~/kit/Toggle";
 import { useDeferred } from "~/reminders/deferred";
 import { muhuratFacts } from "~/reminders/facts";
 import { useNextOccasion } from "~/reminders/next";
+import { askForReminders, refreshReminders, remindersAllowed } from "~/reminders/schedule";
 import { phoneZone } from "~/sitting/useSitting";
 import { localDay } from "~/store/day";
 import { useProfile } from "~/store/profile";
@@ -98,6 +99,29 @@ export default function MuhuratScreen() {
     return () => sub.remove();
   }, []);
 
+  // Whether the phone lets the app remind: read again with the day, so coming back from the phone's settings shows it.
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  useEffect(() => {
+    let live = true;
+    remindersAllowed()
+      .then((ok) => live && setAllowed(ok))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [now]);
+  const allow = async () => {
+    try {
+      const ok = await askForReminders();
+      setAllowed(ok);
+      if (ok) await refreshReminders();
+      // Refused once already: the phone asks no second time, so its own settings page is the way.
+      else await Linking.openSettings();
+    } catch (e: unknown) {
+      console.warn("reminders: the phone was not asked", e);
+    }
+  };
+
   const zone = phoneZone();
   const input = water && place ? { water, place, timeZone: zone, lang, now } : null;
   const occasion = useNextOccasion(input);
@@ -121,6 +145,7 @@ export default function MuhuratScreen() {
         <Capitals size={36}>{t(TABS, lang).muhurat}</Capitals>
         <Text style={[styles.intro, hi && styles.subDeva, { color: k.ink2 }]}>{fill(copy.intro, { city: zonePlace(zone) })}</Text>
         <Link label={PANCHANG[lang].link} onPress={() => router.push("/panchang")} />
+        <Link label={copy.upcoming.link} onPress={() => router.push("/upcoming")} />
 
         {occasion ? (
           <Arrive index={0}>
@@ -129,6 +154,14 @@ export default function MuhuratScreen() {
         ) : null}
 
         <Text style={[styles.section, { color: k.ink }]}>{copy.remind}</Text>
+
+        {/* The switches below are on from the start; with notifications blocked nothing would ever arrive, so the tab says so. */}
+        {allowed === false ? (
+          <View style={[styles.allow, { borderColor: k.ink }]}>
+            <Text style={[styles.sub, hi && styles.subDeva, { color: k.ink }]}>{copy.allow.line}</Text>
+            <Link label={copy.allow.press} onPress={allow} />
+          </View>
+        ) : null}
 
         <Row index={1} title={copy.daily.title} value={reminders.daily} onChange={(daily) => setReminders({ daily })}>
           <Sub>{daily}</Sub>
@@ -167,6 +200,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   column: { paddingHorizontal: 16, width: "100%", maxWidth: 448, alignSelf: "center" },
   intro: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20, marginTop: 10 },
+  allow: { borderWidth: 1.5, paddingHorizontal: 10, paddingTop: 8, marginTop: 6, marginBottom: 6 },
   section: { fontFamily: FONTS.textBold, fontSize: 15, lineHeight: 22, marginTop: 22, marginBottom: 2 },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 14, borderBottomWidth: 1.5, paddingVertical: 12 },
   rowText: { flex: 1 },

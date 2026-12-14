@@ -43,7 +43,7 @@ type OnboardingCopy = {
 export const ONBOARDING = {
   en: {
     next: "Next",
-    steps: { place: "City", water: "Water", sheet: "Patra", sankalp: "Sankalp" },
+    steps: { place: "City", water: "River", sheet: "Patra", sankalp: "Sankalp" },
     stepOf: "Step {n} of {total}: {step}",
     place: {
       title: "Where do you live?",
@@ -59,7 +59,7 @@ export const ONBOARDING = {
     },
     sheet: {
       title: "Your Sankalp Patra",
-      hint: "After each snan this sheet goes to your family. Your names go on it.",
+      hint: "After each snan you send this Sankalp Patra to your family. Your names, a prayer and a photo go on it.",
       yourName: "Your name",
       name: "Name",
       addPhoto: "Add a photograph",
@@ -69,7 +69,7 @@ export const ONBOARDING = {
   },
   hi: {
     next: "आगे",
-    steps: { place: "शहर", water: "जल", sheet: "पत्र", sankalp: "संकल्प" },
+    steps: { place: "शहर", water: "नदी", sheet: "पत्र", sankalp: "संकल्प" },
     stepOf: "{total} में से चरण {n}: {step}",
     place: {
       title: "आप कहाँ रहते हैं?",
@@ -85,7 +85,7 @@ export const ONBOARDING = {
     },
     sheet: {
       title: "आपका संकल्प पत्र",
-      hint: "हर स्नान के बाद यह पत्र आपके परिवार तक जाता है। इस पर आपके नाम आते हैं।",
+      hint: "हर स्नान के बाद आप यह संकल्प पत्र परिवार को भेजते हैं। इस पर आपके नाम, एक प्रार्थना और फ़ोटो आते हैं।",
       yourName: "आपका नाम",
       name: "नाम",
       addPhoto: "फ़ोटो जोड़िए",

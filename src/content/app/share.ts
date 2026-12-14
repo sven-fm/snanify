@@ -13,6 +13,8 @@ type ShareCopy = {
   /** From the second morning: `{nth}` as the seal counts it. */
   morning: string;
   invite: string;
+  /** On the iPhone, under the share press: WhatsApp takes the picture alone, so the words wait on the clipboard. */
+  paste: string;
 };
 
 export const SHARE = {
@@ -21,11 +23,13 @@ export const SHARE = {
     lineDay: "I sat with the {river} from home this morning, on {day}, and made my sankalp.",
     morning: "My {nth} morning.",
     invite: "Sit with your own river tomorrow. The app is free: {link}",
+    paste: "Your message is copied too. In WhatsApp, press and hold the caption line, then tap Paste.",
   },
   hi: {
     line: "आज सुबह मैंने घर से {river} के साथ बैठकर अपना संकल्प लिया।",
     lineDay: "आज {day} की सुबह मैंने घर से {river} के साथ बैठकर अपना संकल्प लिया।",
     morning: "यह मेरी {nth} सुबह है।",
     invite: "कल आप भी अपनी नदी के साथ बैठिए। ऐप निःशुल्क है: {link}",
+    paste: "आपका संदेश भी कॉपी हो जाता है। WhatsApp में कैप्शन की पंक्ति को दबाए रखिए, फिर Paste दबाइए।",
   },
 } satisfies Record<Lang, ShareCopy>;

@@ -6,6 +6,7 @@
    and clear `files` between tests. */
 
 export const DOCS = "file:///docs/";
+export const CACHE = "file:///cache/";
 
 export const files = new Set<string>();
 
@@ -36,6 +37,12 @@ export function fakeFileSystem() {
       files.add(this.uri);
       return Promise.resolve();
     }
+    get name(): string {
+      return this.uri.slice(this.uri.lastIndexOf("/") + 1);
+    }
+    copy(to: File): void {
+      files.add(to.uri);
+    }
     move(to: File): void {
       files.delete(this.uri);
       files.add(to.uri);
@@ -55,5 +62,5 @@ export function fakeFileSystem() {
     }
     create(): void {}
   }
-  return { File, Directory, Paths: { document: { uri: DOCS } } };
+  return { File, Directory, Paths: { document: { uri: DOCS }, cache: { uri: CACHE } } };
 }

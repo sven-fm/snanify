@@ -27,8 +27,8 @@ describe("upcomingRows", () => {
 
   it("gives each row the local and the IST window, comma-free of middle dots", () => {
     for (const r of rows) {
-      expect(r.local).toMatch(/^Toronto \d\d:\d\d to \d\d:\d\d$/);
-      expect(r.ist).toMatch(/^IST \d\d:\d\d to \d\d:\d\d$/);
+      expect(r.local).toMatch(/^Brahma muhurat in Toronto: \d\d:\d\d to \d\d:\d\d$/);
+      expect(r.ist).toMatch(/^The same hour in India: \d\d:\d\d to \d\d:\d\d IST$/);
       expect(`${r.name}${r.day}${r.local}${r.ist}`).not.toMatch(/[·—]/);
     }
     // Brahma muhurat 05:08 in Toronto is the same instant as the IST line beside it.
@@ -46,6 +46,6 @@ describe("upcomingRows", () => {
 
   it("speaks Hindi in the Hindi edition", () => {
     const hi = upcomingRows({ ...base, lang: "hi" });
-    expect(hi[0].local).toMatch(/^Toronto \d\d:\d\d से \d\d:\d\d$/);
+    expect(hi[0].local).toMatch(/^Toronto में ब्रह्म मुहूर्त: \d\d:\d\d से \d\d:\d\d$/);
   });
 });

@@ -10,6 +10,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { SITTING } from "@/shared/app";
+import { PasteHint } from "~/share/PasteHint";
 import { markCountLine, morningWords, sittingCopy, SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";
@@ -131,6 +132,7 @@ export function Mark({
       </View>
       <View style={styles.press}>
         <Press variant="share" label={SNAN[lang].share} leadingIcon={<WhatsAppGlyph color={k.onMarigold} />} onPress={onShare} />
+        <PasteHint />
       </View>
     </View>
   );

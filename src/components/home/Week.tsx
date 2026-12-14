@@ -1,19 +1,15 @@
-import { PATRAS, SNAN, inARowLine, todayMakesLine, tomorrowMakesLine, weekday, type Chain, type Lang } from "@/shared/app";
+import { PATRAS, SNAN, weekLines, weekday, type Chain, type Lang } from "@/shared/app";
 
 /* The week on the Snan tab (apps/mobile/src/patras/Week.tsx): seven small
    squares for the last seven days ending today, each with its weekday's
    initial under it. A day with a Patra is filled sindoor; today stands
    outlined in ink until its snan is done; the other days are paper with a
-   rule. Beside them one or two short lines: the run from two mornings, what
-   today makes while the run is live, and once today is done, what tomorrow
-   makes. */
+   rule. Beside them one or two short lines (weekLines): what a square is
+   before a run begins, then the run and the one thing to do for the next. */
 
 export function Week({ chain, lang }: { chain: Chain; lang: Lang }) {
   const initials = PATRAS[lang].weekdays;
-  const lines: string[] = [];
-  if (chain.run >= 2) lines.push(inARowLine(chain.run, lang));
-  if (!chain.todayDone && chain.run >= 1) lines.push(todayMakesLine(chain.run + 1, lang));
-  if (chain.todayDone) lines.push(tomorrowMakesLine(chain.run + 1, lang));
+  const lines = weekLines(chain, lang);
   const done = chain.week.filter((d) => d.done).length;
 
   return (

@@ -1,5 +1,5 @@
 import { Directory, File, Paths } from "expo-file-system";
-import { Linking, Platform } from "react-native";
+import { Platform } from "react-native";
 import type { ShareSingleOptions } from "react-native-share";
 import { appLink, refFor, shareLine, type Lang } from "@/shared/app";
 import { PANCHANG } from "~/copy/panchang";
@@ -9,7 +9,7 @@ import { drawEntryImage, sheetUri } from "~/patra/draw";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { track } from "~/track/track";
 
-/* Share now: the Patra's image and one line with the link, WhatsApp first.
+/* Share now: the Patra's image and one line with the link, WhatsApp the target.
    The share link host is www: iOS Universal Links do not follow redirects. */
 
 /* The ref, the link and the line moved to src/lib/local/share-line.ts, one
@@ -29,13 +29,11 @@ function isCancel(error: unknown): boolean {
   return /cancel|did not share|dismiss/i.test(text);
 }
 
+/** Android only: the iPhone goes through the system sheet. */
 async function whatsAppInstalled(): Promise<boolean> {
   try {
-    if (Platform.OS === "android") {
-      const Share = require("react-native-share").default as typeof import("react-native-share").default;
-      return (await Share.isPackageInstalled("com.whatsapp")).isInstalled;
-    }
-    return await Linking.canOpenURL("whatsapp://send");
+    const Share = require("react-native-share").default as typeof import("react-native-share").default;
+    return (await Share.isPackageInstalled("com.whatsapp")).isInstalled;
   } catch {
     return false;
   }
@@ -97,8 +95,50 @@ function shareable(url: string): string {
   }
 }
 
-/** An image file and a line to WhatsApp where it is installed, else to the system sheet; the line alone when there is no file. */
+/* WhatsApp on the iPhone takes a picture or words from the share sheet, never
+   both: given both it keeps one and drops the other, and react-native-share's
+   own WhatsApp route sends the picture as "image.jpg" with no words at all.
+   So on the iPhone the system sheet opens with the picture for every app and
+   the line for every app but WhatsApp, and the line is put on the clipboard
+   first, where one paste makes it the caption. Messages, Mail and the rest
+   get both as they always did. */
+const WHATSAPP_IOS = ["net.whatsapp.WhatsApp.ShareExtension", "net.whatsapp.WhatsAppSMB.ShareExtension"];
+
+async function sendOnIphone(url: string | null, line: string): Promise<ShareResult> {
+  const Share = require("react-native-share").default as typeof import("react-native-share").default;
+  try {
+    const Clipboard = require("expo-clipboard") as typeof import("expo-clipboard");
+    await Clipboard.setStringAsync(line);
+  } catch (e: unknown) {
+    console.warn("share: the line was not copied", e);
+  }
+  if (!url) {
+    const r = await Share.open({ message: line, failOnCancel: false });
+    return r.success ? "opened" : "dismissed";
+  }
+  const words = { type: "text", content: line } as const;
+  const picture = { type: "url", content: url } as const;
+  const r = await Share.open({
+    failOnCancel: false,
+    activityItemSources: [
+      { placeholderItem: picture, item: { default: picture }, dataTypeIdentifier: { default: "public.png" } },
+      // null for WhatsApp: the item source hands it nothing, so the picture goes whole.
+      { placeholderItem: words, item: { default: words, ...Object.fromEntries(WHATSAPP_IOS.map((id) => [id, null])) } },
+    ],
+  } as unknown as Parameters<typeof Share.open>[0]);
+  return r.success ? "opened" : "dismissed";
+}
+
+/** An image file and a line: on the iPhone through the system sheet (see above); on Android to WhatsApp where it is installed, which takes both, else to the system sheet. The line alone when there is no file. */
 async function sendImage(url: string | null, line: string): Promise<ShareResult> {
+  if (Platform.OS === "ios") {
+    try {
+      return await sendOnIphone(url, line);
+    } catch (error) {
+      if (isCancel(error)) return "dismissed";
+      throw error;
+    }
+  }
   const Share = require("react-native-share").default as typeof import("react-native-share").default;
   const options = {
     message: line,

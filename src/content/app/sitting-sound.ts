@@ -12,10 +12,10 @@ type SittingSoundCopy = {
 export const SITTING_SOUND = {
   en: {
     title: "Sound",
-    line: "The river under your sitting, and a bell at the start, the sankalp and the mark.",
+    line: "The river under your snan, and a bell at the start, at your sankalp and at the end.",
   },
   hi: {
     title: "ध्वनि",
-    line: "स्नान के साथ नदी की ध्वनि, और आरंभ, संकल्प और चिह्न पर घंटी।",
+    line: "स्नान के साथ नदी की ध्वनि, और आरंभ, संकल्प और अंत में घंटी।",
   },
 } satisfies Record<Lang, SittingSoundCopy>;

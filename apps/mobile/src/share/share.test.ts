@@ -1,4 +1,5 @@
-import { Linking } from "react-native";
+import { Platform } from "react-native";
+import * as Clipboard from "expo-clipboard";
 import Share from "react-native-share";
 import { panchangLine, refFor, sharePanchang, sharePatra, shareLine, shareToday } from "~/share/share";
 import type { PanchangCardModel } from "~/panchang/card/model";
@@ -17,12 +18,13 @@ jest.mock("react-native-share", () => ({
     isPackageInstalled: jest.fn(),
   },
 }));
+jest.mock("expo-clipboard", () => ({ setStringAsync: jest.fn().mockResolvedValue(true) }));
 jest.mock("~/patra/draw", () => ({ ...jest.requireActual("~/patra/draw"), drawEntryImage: jest.fn() }));
 jest.mock("~/track/track", () => ({ track: jest.fn() }));
 jest.mock("~/panchang/card/render", () => ({ renderCardFile: jest.fn() }));
 jest.mock("expo-file-system", () => require("~/test/files").fakeFileSystem());
 
-const share = Share as unknown as { shareSingle: jest.Mock; open: jest.Mock };
+const share = Share as unknown as { shareSingle: jest.Mock; open: jest.Mock; isPackageInstalled: jest.Mock };
 const draw = drawEntryImage as jest.MockedFunction<typeof drawEntryImage>;
 
 const ENTRY: PatraEntry = {
@@ -42,6 +44,9 @@ const ENTRY: PatraEntry = {
 /** Where the entry's kept name resolves in this test's documents folder. */
 const KEPT = `${DOCS}patras/2026-10-29.png`;
 
+/** The copy Android hands on: react-native-share's FileProvider shares the cache folder only. */
+const SENT = "file:///cache/share/2026-10-29.png";
+
 const shared = () => usePatras.getState().entries[0].shared;
 
 beforeEach(() => {
@@ -49,7 +54,9 @@ beforeEach(() => {
   files.clear();
   files.add(`${DOCS}patras/2026-10-29.png`);
   usePatras.setState({ entries: [{ ...ENTRY }] });
-  jest.spyOn(Linking, "canOpenURL").mockResolvedValue(true);
+  // The routes below are Android's, where WhatsApp takes the picture and the line together; the iPhone's has its own block.
+  Platform.OS = "android";
+  share.isPackageInstalled.mockResolvedValue({ isInstalled: true });
   jest.spyOn(console, "warn").mockImplementation(() => {});
 });
 
@@ -90,7 +97,7 @@ describe("sharePatra", () => {
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
     await expect(sharePatra(ENTRY, "the line")).resolves.toBe("opened");
     expect(share.shareSingle).toHaveBeenCalledWith(
-      expect.objectContaining({ social: "whatsapp", url: KEPT, message: "the line", type: "image/png" }),
+      expect.objectContaining({ social: "whatsapp", url: SENT, message: "the line", type: "image/png" }),
     );
     expect(share.open).not.toHaveBeenCalled();
     expect(shared()).toBe(true);
@@ -99,11 +106,11 @@ describe("sharePatra", () => {
   });
 
   it("opens the system sheet with the same payload when WhatsApp is absent", async () => {
-    (Linking.canOpenURL as jest.Mock).mockResolvedValue(false);
+    share.isPackageInstalled.mockResolvedValue({ isInstalled: false });
     share.open.mockResolvedValue({ success: true, message: "" });
     await expect(sharePatra(ENTRY, "the line")).resolves.toBe("opened");
     expect(share.shareSingle).not.toHaveBeenCalled();
-    expect(share.open).toHaveBeenCalledWith(expect.objectContaining({ url: KEPT, message: "the line", type: "image/png" }));
+    expect(share.open).toHaveBeenCalledWith(expect.objectContaining({ url: SENT, message: "the line", type: "image/png" }));
     expect(shared()).toBe(true);
   });
 
@@ -137,6 +144,36 @@ describe("sharePatra", () => {
   });
 });
 
+describe("sharePatra on the iPhone", () => {
+  beforeEach(() => {
+    Platform.OS = "ios";
+  });
+
+  it("opens the system sheet with the picture for every app and the line for every app but WhatsApp, and copies the line", async () => {
+    share.open.mockResolvedValue({ success: true, message: "" });
+    await expect(sharePatra(ENTRY, "the line")).resolves.toBe("opened");
+    expect(share.shareSingle).not.toHaveBeenCalled();
+    expect(Clipboard.setStringAsync).toHaveBeenCalledWith("the line");
+    const [picture, words] = share.open.mock.calls[0][0].activityItemSources;
+    expect(picture.item.default).toEqual({ type: "url", content: KEPT });
+    expect(words.item.default).toEqual({ type: "text", content: "the line" });
+    expect(words.item["net.whatsapp.WhatsApp.ShareExtension"]).toBeNull();
+    expect(shared()).toBe(true);
+  });
+
+  it("shares the line alone when the entry has no image", async () => {
+    share.open.mockResolvedValue({ success: true, message: "" });
+    await sharePatra({ ...ENTRY, imageUri: null }, "the line");
+    expect(share.open).toHaveBeenCalledWith(expect.objectContaining({ message: "the line" }));
+  });
+
+  it("is dismissed when the sheet is closed", async () => {
+    share.open.mockRejectedValue(new Error("User did not share"));
+    await expect(sharePatra(ENTRY, "the line")).resolves.toBe("dismissed");
+    expect(shared()).toBe(false);
+  });
+});
+
 describe("shareToday", () => {
   it("draws the sheet when it is not kept yet, then shares it", async () => {
     usePatras.setState({ entries: [{ ...ENTRY, imageUri: null }] });
@@ -147,7 +184,7 @@ describe("shareToday", () => {
     });
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
     await expect(shareToday({ ...ENTRY, imageUri: null }, "Ganga", "en", "ab12cd34-0000")).resolves.toBe("opened");
-    expect(share.shareSingle.mock.calls[0][0].url).toBe(KEPT);
+    expect(share.shareSingle.mock.calls[0][0].url).toBe(SENT);
     expect(share.shareSingle.mock.calls[0][0].message).toContain("r=ab12cd34");
   });
 
@@ -169,7 +206,7 @@ describe("shareToday", () => {
     share.shareSingle.mockResolvedValue({ success: true, message: "" });
     await shareToday(ENTRY, "Ganga", "en", "ab12cd34");
     expect(draw).toHaveBeenCalledTimes(1);
-    expect(share.shareSingle.mock.calls[0][0].url).toBe(KEPT);
+    expect(share.shareSingle.mock.calls[0][0].url).toBe(SENT);
   });
 
   it("does not draw again when the sheet is kept", async () => {
@@ -239,7 +276,7 @@ describe("sharePanchang", () => {
   });
 
   it("opens the system sheet when WhatsApp is absent", async () => {
-    (Linking.canOpenURL as jest.Mock).mockResolvedValue(false);
+    share.isPackageInstalled.mockResolvedValue({ isInstalled: false });
     drawCard.mockResolvedValue("file:///cache/panchang/2026-12-13-en.png");
     share.open.mockResolvedValue({ success: true, message: "" });
     await expect(sharePanchang(CARD, "ab12cd34")).resolves.toBe("opened");

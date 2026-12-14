@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import { create } from "zustand";
 import type { SetupStep } from "@/shared/app";
 import { backupNow } from "~/account/backup";
+import { redrawToday } from "~/patra/draw";
 import { forgetPortrait } from "~/photo/portrait";
 import { cleanPatch, EMPTY_PROFILE, profileOf, setupComplete, useProfile, type Profile } from "~/store/profile";
 
@@ -84,6 +85,8 @@ export function saveEdit(sankalp: string): boolean {
   if (was && was !== next.photoUri) forgetPortrait(was);
   useDraft.setState({ ...EMPTY_PROFILE });
   saveToAccount();
+  // Today's Patra, when there is one, takes the sheet as it now stands.
+  redrawToday();
   return true;
 }
 

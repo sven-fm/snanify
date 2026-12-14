@@ -55,7 +55,7 @@ describe("the Muhurat tab", () => {
     await flush();
     expect(screen.getByText(expected!.name)).toBeTruthy();
     // The times are the phone's, so the line names the phone's zone, not the chosen city.
-    expect(screen.getByText(`We remind you in the morning, and the evening before a day you keep. ${zonePlace(phoneZone())} times, IST beside them.`)).toBeTruthy();
+    expect(screen.getByText(`Turn on the reminders you want. Times are for ${zonePlace(phoneZone())}.`)).toBeTruthy();
   });
 
   it("schedules an ekadashi reminder when Ekadashi is switched on", async () => {
@@ -99,6 +99,6 @@ describe("the Muhurat tab", () => {
     await render(<Screen />);
     await flush();
     expect(screen.getByRole("switch", { name: "हर सुबह" })).toBeTruthy();
-    expect(screen.getByText(`हम सुबह याद दिलाते हैं, और आपके चुने पर्व से एक शाम पहले भी। समय ${zonePlace(phoneZone())} के, साथ में IST।`)).toBeTruthy();
+    expect(screen.getByText(`जो रिमाइंडर चाहिए, उन्हें चालू कीजिए। समय ${zonePlace(phoneZone())} के हैं।`)).toBeTruthy();
   });
 });

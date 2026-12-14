@@ -113,7 +113,7 @@ describe("the Patras tab", () => {
   it("shows the empty line and no save card before the first morning", async () => {
     usePatras.setState({ entries: [] });
     await render(<PatrasScreen />);
-    expect(screen.getByText(/first Patra/)).toBeTruthy();
+    expect(screen.getByText(/first Sankalp Patra/)).toBeTruthy();
     expect(screen.queryByText(/safe\./)).toBeNull();
   });
 });

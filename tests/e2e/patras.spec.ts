@@ -100,7 +100,7 @@ test.describe("empty storage", () => {
   test("/patras shows the empty line and the way to begin", async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto("/patras");
-    await expect(page.getByText("Your first Patra arrives when your first snan is done.")).toBeVisible();
+    await expect(page.getByText("Your first Sankalp Patra appears here after your first snan.")).toBeVisible();
     await expect(page.locator("[data-patra-row]")).toHaveCount(0);
     await expect(page.locator("main .press")).toHaveCount(1);
     expect(errors.join("\n")).not.toMatch(/418|Hydration|did not match/);

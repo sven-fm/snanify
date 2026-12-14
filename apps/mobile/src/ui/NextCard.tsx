@@ -7,8 +7,9 @@ import type { NextOccasion } from "~/reminders/next";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
-/* The marigold card of the next occasion for the person's river: on the Snan tab
-   a plain card, on the Muhurat tab a button that opens the coming days. */
+/* The marigold card of the next occasion for the person's river: a button on
+   both tabs. On the Snan tab it opens the Muhurat tab, on the Muhurat tab the
+   coming days. */
 
 export function NextCard({ river, occasion, onPress }: { river: string; occasion: NextOccasion; onPress?: () => void }) {
   const k = useTokens();
@@ -35,7 +36,7 @@ export function NextCard({ river, occasion, onPress }: { river: string; occasion
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 2, paddingVertical: 10, paddingHorizontal: 12, marginTop: 20, flexDirection: "row", alignItems: "center", gap: 10 },
+  card: { borderWidth: 2, paddingVertical: 10, paddingHorizontal: 12, marginTop: 12, flexDirection: "row", alignItems: "center", gap: 10 },
   text: { flex: 1 },
   key: { fontFamily: FONTS.textBold, fontSize: 12, lineHeight: 17 },
   keyDeva: { lineHeight: 21 },

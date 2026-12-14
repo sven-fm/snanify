@@ -17,7 +17,7 @@ const en = {
   },
 
   water: {
-    label: "Select your water",
+    label: "Choose your river",
   },
   portrait: {
     label: "Photo (optional)",
@@ -37,7 +37,7 @@ const en = {
   },
   sankalp: {
     label: "Your own sankalp",
-    hint: "Your own words. Read them back every morning.",
+    hint: "Your intention for the snan. You hold it on screen each morning. Take one or write your own.",
     placeholder: "Your sankalp, in your own words",
     remaining: "{n} characters left",
     /** Three to take as they are, or to start from. Tap one and it fills the field. */
@@ -57,7 +57,7 @@ const hi = {
   },
 
   water: {
-    label: "अपना जल चुनिए",
+    label: "अपनी नदी चुनिए",
   },
   portrait: {
     label: "फ़ोटो (चाहें तो)",
@@ -77,7 +77,7 @@ const hi = {
   },
   sankalp: {
     label: "आपका अपना संकल्प",
-    hint: "आपके अपने शब्द। हर सुबह इन्हें फिर से पढ़िए।",
+    hint: "यह स्नान का आपका संकल्प है। हर सुबह आप इसे स्क्रीन पर थामते हैं। एक चुनिए या अपने शब्दों में लिखिए।",
     placeholder: "आपका संकल्प, आपके अपने शब्दों में",
     remaining: "{n} अक्षर बाकी",
     examplesLabel: "या इनमें से एक लीजिए",

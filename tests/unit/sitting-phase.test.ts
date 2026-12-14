@@ -149,7 +149,7 @@ describe("the snan's words (spec 7.2)", () => {
     expect(todayContent.hi.breath.out).toBe("साँस छोड़िए");
     expect(en.stillness.line).toBe("Be still with the river.");
     expect(en.mark.done).toBe("Snan done.");
-    expect(en.mark.after).toBe("Your family will want to see this.");
+    expect(en.mark.after).toBe("Your Sankalp Patra is ready. Send it to your family.");
     expect(en.mark.cta).toBe("Send it to the family");
   });
 

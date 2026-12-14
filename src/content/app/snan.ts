@@ -25,10 +25,17 @@ type SnanCopy = {
     shareAgain: string;
     /** The run beside the week, from two mornings: `{n}` is the count. */
     inARow: string;
-    /** Before today's snan while the run is live: `{nth}` is the ordinal today makes (English a figure, Hindi a word to ten). */
+    /** Before today's snan while the run is live: `{n}` is the run today brings. */
     todayMakes: string;
-    /** Once today is done: `{nth}` is the ordinal tomorrow makes. */
+    /** Once today is done: `{n}` is the run tomorrow brings. */
     tomorrowMakes: string;
+    /** The same two for a run of one, where the count needs its noun. */
+    todayInARow: string;
+    tomorrowInARow: string;
+    /** What the squares are, before the first of a run; the day before held a snan; today holds one. */
+    weekStart: string;
+    satYesterday: string;
+    todayFilled: string;
     /** Once today is done, within three mornings of a named count: `{nth}` the count's ordinal, `{left}` the mornings to it. */
     nextCount: string;
     nextCountOne: string;
@@ -73,8 +80,13 @@ export const SNAN = {
       sitAgain: "Sit again",
       shareAgain: "Share again",
       inARow: "{n} mornings in a row.",
-      todayMakes: "Today makes {nth}.",
-      tomorrowMakes: "Tomorrow makes {nth}.",
+      todayMakes: "Sit today for {n}.",
+      tomorrowMakes: "Sit tomorrow for {n}.",
+      todayInARow: "Sit today for {n} in a row.",
+      tomorrowInARow: "Sit tomorrow for {n} in a row.",
+      weekStart: "Each snan fills a square.",
+      satYesterday: "You sat yesterday.",
+      todayFilled: "Today is filled.",
       nextCount: "Your {nth} morning is {left} mornings away.",
       nextCountOne: "Your {nth} morning comes next.",
       week: "Patras on {n} of the last seven days",
@@ -91,8 +103,8 @@ export const SNAN = {
       night: "Night",
       language: "Language",
       followPhone: "Follow the phone",
-      sheet: "Your sheet",
-      editSheet: "Edit your sheet",
+      sheet: "Your Sankalp Patra",
+      editSheet: "Change your river, names or photo",
       reminders: "Reminders",
       remindersLink: "Set your reminders",
       privacy: "Privacy",
@@ -111,8 +123,13 @@ export const SNAN = {
       sitAgain: "फिर से बैठिए",
       shareAgain: "फिर से साझा कीजिए",
       inARow: "लगातार {n} सुबह।",
-      todayMakes: "आज {nth} होगी।",
-      tomorrowMakes: "कल {nth} होगी।",
+      todayMakes: "आज बैठिए, {n} हो जाएँगी।",
+      tomorrowMakes: "कल बैठिए, {n} हो जाएँगी।",
+      todayInARow: "आज बैठिए, लगातार {n} सुबह होंगी।",
+      tomorrowInARow: "कल बैठिए, लगातार {n} सुबह होंगी।",
+      weekStart: "हर स्नान एक चौकोर भरता है।",
+      satYesterday: "कल आप बैठे थे।",
+      todayFilled: "आज का चौकोर भर गया।",
       nextCount: "आपकी {nth} सुबह अब {left} सुबह दूर है।",
       nextCountOne: "आपकी {nth} सुबह अगली है।",
       week: "पिछले सात दिनों में {n} दिन पत्र",
@@ -129,8 +146,8 @@ export const SNAN = {
       night: "रात",
       language: "भाषा",
       followPhone: "फ़ोन की भाषा",
-      sheet: "आपका पत्र",
-      editSheet: "अपना पत्र बदलिए",
+      sheet: "आपका संकल्प पत्र",
+      editSheet: "नदी, नाम या फ़ोटो बदलिए",
       reminders: "रिमाइंडर",
       remindersLink: "अपने रिमाइंडर चुनिए",
       privacy: "गोपनीयता",
@@ -168,14 +185,32 @@ export function inARowLine(run: number, lang: Lang): string {
   return SNAN[lang].tab.inARow.replace("{n}", String(run));
 }
 
-/** "Today makes 7." / "आज सातवीं होगी।" English counts with the figure; Hindi with the ordinal word, as the seal does. */
+/** "Sit today for 7." / "आज बैठिए, 7 हो जाएँगी।" The line beside a run of two or more, before today's snan. */
 export function todayMakesLine(n: number, lang: Lang): string {
-  return SNAN[lang].tab.todayMakes.replace("{nth}", lang === "hi" ? nthMorning(n, "hi") : String(n));
+  return SNAN[lang].tab.todayMakes.replace("{n}", String(n));
 }
 
-/** "Tomorrow makes 8." / "कल आठवीं होगी।" The line that stands once today is done. */
+/** "Sit tomorrow for 8." / "कल बैठिए, 8 हो जाएँगी।" The line that stands once today is done. */
 export function tomorrowMakesLine(n: number, lang: Lang): string {
-  return SNAN[lang].tab.tomorrowMakes.replace("{nth}", lang === "hi" ? nthMorning(n, "hi") : String(n));
+  return SNAN[lang].tab.tomorrowMakes.replace("{n}", String(n));
+}
+
+/**
+ * The words beside the week's seven squares, so the row explains itself:
+ * what a square is before a run begins, then the run and the one thing to do
+ * for the next. Two short lines at most.
+ */
+export function weekLines(chain: { run: number; todayDone: boolean }, lang: Lang): string[] {
+  const tab = SNAN[lang].tab;
+  const next = String(chain.run + 1);
+  if (chain.todayDone) {
+    return chain.run >= 2
+      ? [inARowLine(chain.run, lang), tomorrowMakesLine(chain.run + 1, lang)]
+      : [tab.todayFilled, tab.tomorrowInARow.replace("{n}", next)];
+  }
+  if (chain.run >= 2) return [inARowLine(chain.run, lang), todayMakesLine(chain.run + 1, lang)];
+  if (chain.run === 1) return [tab.satYesterday, tab.todayInARow.replace("{n}", next)];
+  return [tab.weekStart];
 }
 
 /** "Your 11th morning is 2 mornings away." or, one morning out, "Your 11th morning comes next." */

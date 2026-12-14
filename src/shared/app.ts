@@ -198,6 +198,7 @@ export {
   inARowLine,
   todayMakesLine,
   tomorrowMakesLine,
+  weekLines,
   nextCountLine,
   markCountLine,
   headline,

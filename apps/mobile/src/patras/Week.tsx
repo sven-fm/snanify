@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { PATRAS } from "~/copy/patras";
-import { inARowLine, SNAN, todayMakesLine, tomorrowMakesLine } from "~/copy/snan";
+import { SNAN, weekLines } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Text } from "~/kit/Text";
 import { weekday, type Chain } from "~/patras/chain";
@@ -10,10 +10,10 @@ import { useTokens } from "~/theme/tokens";
 /* The week on the Snan tab: seven small squares for the last seven days ending
    today, each with its weekday's initial under it. A day with a Patra is filled
    sindoor; today stands outlined in ink until its snan is done; the other days
-   are paper with an ink rule. Beside them one or two short lines: the run from
-   two mornings ("6 mornings in a row."), and before today's snan, while the run
-   is live, what today makes ("Today makes 7."); once today is done, what
-   tomorrow makes ("Tomorrow makes 8."). 22pt squares and a 14pt initial
+   are paper with an ink rule. Beside them one or two short lines that say what
+   the row is and what to do next (weekLines): "Each snan fills a square."
+   before a run, "You sat yesterday. Sit today for 2 in a row.", "6 mornings in
+   a row. Sit today for 7.", and once today is done "Sit tomorrow for 8.". 22pt squares and a 14pt initial
    (17pt in Hindi) under them: 39pt, 42pt in Hindi; the two lines run to 40pt
    (48pt in Hindi), so the strip stands 44 to 48pt tall. Seven squares at 22
    with 4 between take 178pt; the lines keep the other 168 of the 358 column. */
@@ -26,10 +26,7 @@ export function Week({ chain }: { chain: Chain }) {
   const lang = useLang();
   const hi = lang === "hi";
   const initials = PATRAS[lang].weekdays;
-  const lines: string[] = [];
-  if (chain.run >= 2) lines.push(inARowLine(chain.run, lang));
-  if (!chain.todayDone && chain.run >= 1) lines.push(todayMakesLine(chain.run + 1, lang));
-  if (chain.todayDone) lines.push(tomorrowMakesLine(chain.run + 1, lang));
+  const lines = weekLines(chain, lang);
   const done = chain.week.filter((d) => d.done).length;
 
   return (
@@ -60,7 +57,7 @@ export function Week({ chain }: { chain: Chain }) {
 }
 
 const styles = StyleSheet.create({
-  strip: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44, marginTop: 16 },
+  strip: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 44, marginTop: 12 },
   days: { flexDirection: "row", gap: GAP },
   day: { alignItems: "center", gap: 3 },
   square: { width: SQUARE, height: SQUARE, borderWidth: 1 },

@@ -8,6 +8,8 @@ import type { Lang } from "@/lib/locales";
 type MuhuratCopy = {
   intro: string;
   remind: string;
+  /** Shown while the phone blocks the app's notifications: the line, and the press that asks or opens the phone's settings. */
+  allow: { line: string; press: string };
   daily: {
     title: string;
     /** The daily reminder at Brahma muhurat, with today's time. */
@@ -33,6 +35,8 @@ type MuhuratCopy = {
     title: string;
     back: string;
     intro: string;
+    /** On the Muhurat tab, always there: opens the list. */
+    link: string;
     local: string;
     ist: string;
     empty: string;
@@ -41,8 +45,9 @@ type MuhuratCopy = {
 
 export const MUHURAT = {
   en: {
-    intro: "We remind you in the morning, and the evening before a day you keep. {city} times, IST beside them.",
-    remind: "Remind me",
+    intro: "Turn on the reminders you want. Times are for {city}.",
+    remind: "Your reminders",
+    allow: { line: "Your phone has notifications off for Snanify. Allow them, and these reminders arrive.", press: "Allow notifications" },
     daily: {
       title: "Every morning",
       brahma: "At Brahma muhurat, {time} today",
@@ -57,22 +62,24 @@ export const MUHURAT = {
       earlier: "Earlier",
       later: "Later",
     },
-    river: { title: "My river's days", fallback: "The days your river keeps" },
+    river: { title: "My river's festivals", fallback: "The festivals of your river" },
     moon: { title: "Purnima and Amavasya", line: "Full and new moon, twice a month" },
     ekadashi: { title: "Ekadashi", line: "Twice a month", lineNext: "Twice a month, next {day}" },
     festivals: { title: "The great festivals", fallback: "The festivals of the year" },
     upcoming: {
       title: "Coming up",
       back: "Back",
-      intro: "The next 60 days.",
-      local: "{city} {from} to {to}",
-      ist: "IST {from} to {to}",
+      intro: "Holy days in the next 60 days, each with its Brahma muhurat.",
+      link: "See the next 60 days",
+      local: "Brahma muhurat in {city}: {from} to {to}",
+      ist: "The same hour in India: {from} to {to} IST",
       empty: "Check again soon.",
     },
   },
   hi: {
-    intro: "हम सुबह याद दिलाते हैं, और आपके चुने पर्व से एक शाम पहले भी। समय {city} के, साथ में IST।",
-    remind: "मुझे याद दिलाइए",
+    intro: "जो रिमाइंडर चाहिए, उन्हें चालू कीजिए। समय {city} के हैं।",
+    remind: "आपके रिमाइंडर",
+    allow: { line: "आपके फ़ोन में Snanify की सूचनाएँ बंद हैं। इन्हें चालू कीजिए, तब ये रिमाइंडर आएँगे।", press: "सूचनाएँ चालू कीजिए" },
     daily: {
       title: "हर सुबह",
       brahma: "ब्रह्म मुहूर्त पर, आज {time}",
@@ -81,7 +88,7 @@ export const MUHURAT = {
       pick: "या समय चुनिए",
       change: "समय बदलिए",
       useBrahma: "या ब्रह्म मुहूर्त रखिए",
-      done: "पूरा हुआ",
+      done: "ठीक है",
       hours: "घंटा",
       minutes: "मिनट",
       earlier: "पहले",
@@ -94,9 +101,10 @@ export const MUHURAT = {
     upcoming: {
       title: "आगे के दिन",
       back: "वापस",
-      intro: "अगले 60 दिन।",
-      local: "{city} {from} से {to}",
-      ist: "IST {from} से {to}",
+      intro: "अगले 60 दिनों के पर्व, हर एक का ब्रह्म मुहूर्त।",
+      link: "अगले 60 दिन देखिए",
+      local: "{city} में ब्रह्म मुहूर्त: {from} से {to}",
+      ist: "भारत में यही समय: {from} से {to} IST",
       empty: "थोड़ी देर में फिर देखिए।",
     },
   },

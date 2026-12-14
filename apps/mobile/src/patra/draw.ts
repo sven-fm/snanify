@@ -1,6 +1,7 @@
 import { getLocales } from "expo-localization";
 import { deviceLang } from "~/i18n/lang";
 import { patraModel } from "~/patra/model";
+import { localDay } from "~/store/day";
 import { presentUri, thumbName, type KeptName } from "~/store/kept";
 import { usePatras, type PatraEntry } from "~/store/patras";
 import { profileOf, useProfile } from "~/store/profile";
@@ -18,6 +19,18 @@ import { useSettings } from "~/store/settings";
 
 const inFlight = new Map<string, Promise<KeptName>>();
 
+/* A sheet drawn again keeps its file name, and the phone's image cache keys on
+   the name: without a new address the screen goes on showing the old picture
+   until the app restarts. Each draw in this session stamps its day, and the
+   screen asks for the file under that stamp. */
+const drawnAt = new Map<string, number>();
+
+/** The uri to show a day's file with: the same file, under an address that changes when it is drawn again. Share the plain uri, not this one. */
+export function shown(uri: string | null, day: string): string | null {
+  const at = drawnAt.get(day);
+  return uri && at ? `${uri}?v=${at}` : uri;
+}
+
 /** The kept name of the entry's sheet, drawn now. Rejects when the draw fails. */
 export function drawEntryImage(entry: PatraEntry): Promise<KeptName> {
   const running = inFlight.get(entry.day);
@@ -30,6 +43,7 @@ export function drawEntryImage(entry: PatraEntry): Promise<KeptName> {
       return renderPatra(model, entry.day);
     })
     .then((name) => {
+      drawnAt.set(entry.day, Date.now());
       usePatras.getState().setImage(entry.day, name);
       return name;
     })
@@ -46,6 +60,23 @@ export function sheetUri(entry: PatraEntry): string | null {
 /** The uri of the entry's thumbnail when its file is on the phone, else null. */
 export function thumbUri(entry: PatraEntry): string | null {
   return entry.imageUri ? presentUri(thumbName(entry.day)) : null;
+}
+
+/**
+ * The sheet changed (a new photograph, a name, the prayer): today's Patra, when
+ * there is one, is drawn again so it carries the sheet as it now stands. One
+ * Patra a day, so without this a second sitting kept the morning's picture.
+ * Earlier days stay as they were made.
+ */
+export function redrawToday(): void {
+  const entries = usePatras.getState().entries;
+  const last = entries[entries.length - 1];
+  if (!last || last.day !== localDay(new Date(), last.timeZone)) return;
+  const waiting = inFlight.get(last.day) ?? Promise.resolve();
+  waiting
+    .catch(() => {})
+    .then(() => drawEntryImage(last))
+    .catch((e: unknown) => console.warn("patra: today's sheet was not drawn again", e));
 }
 
 let turn: Promise<unknown> = Promise.resolve();

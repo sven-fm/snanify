@@ -76,6 +76,7 @@ export function Hold({
     <View>
       <Text style={[styles.names, lang === "hi" && styles.namesDeva, { color: k.ink2 }]}>{names.join(", ")}</Text>
       <Text style={[styles.sankalp, { color: k.ink }]}>{sankalp}</Text>
+      <Text style={[styles.say, lang === "hi" && styles.namesDeva, { color: k.ink2 }]}>{copy.say}</Text>
 
       <Pressable
         testID="hold-press"
@@ -128,6 +129,7 @@ export function Hold({
 const styles = StyleSheet.create({
   names: { fontFamily: FONTS.text, fontSize: 13, lineHeight: 19 },
   namesDeva: { lineHeight: 22 },
+  say: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20, marginTop: 14 },
   sankalp: { fontFamily: FONTS.displayBold, fontSize: 26, lineHeight: 34, marginTop: 12 },
   root: { position: "relative", alignSelf: "stretch", marginTop: 32 },
   wall: { position: "absolute" },

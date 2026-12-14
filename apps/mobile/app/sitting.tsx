@@ -6,7 +6,7 @@ import { useState } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getGhat, STILLNESS, type GhatId } from "@/shared/app";
-import { readingWords } from "~/copy/snan";
+import { readingWords, sittingCopy } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { River } from "~/kit/River";
 import { istToday, readingFor } from "~/rivers/feed";
@@ -20,13 +20,14 @@ import { Stillness } from "~/sitting/Stillness";
 import { useSitting } from "~/sitting/useSitting";
 import { sittingWater } from "~/sitting/water";
 import { shareToday } from "~/share/share";
-import { thumbUri } from "~/patra/draw";
+import { shown, thumbUri } from "~/patra/draw";
 import { useDevice } from "~/store/device";
 import { usePatras } from "~/store/patras";
 import { useProfile } from "~/store/profile";
 import { useSettings } from "~/store/settings";
 import { useTokens } from "~/theme/tokens";
 import { consentDue } from "~/track/consent";
+import { QuietLink } from "~/ui/Onboarding";
 
 /* The sitting: five parts, three minutes, over the whole screen with no tab
    bar. Nothing to tap but Next, the hold, the share press at the mark and the
@@ -75,7 +76,7 @@ function Sitting({
 
   // The day's entry as the store holds it, so the sheet appears on the mark once it is drawn.
   const kept = usePatras((s) => (entry ? s.entries.find((e) => e.day === entry.day) : undefined));
-  const sheet = kept ? thumbUri(kept) : null;
+  const sheet = kept ? shown(thumbUri(kept), kept.day) : null;
 
   const { phase, into, held } = state;
   const still = phase === "stillness";
@@ -132,7 +133,11 @@ function Sitting({
           </Pull>
         </View>
 
-        <View style={styles.nextRow}>{skippable ? <NextLink onPress={next} dark={still} /> : null}</View>
+        <View style={styles.nextRow}>
+          {skippable ? <NextLink onPress={next} dark={still} /> : null}
+          {/* The mark is done: a worded way out, for whoever reads the cross as "cancel". */}
+          {phase === "done" ? <QuietLink label={sittingCopy(lang).mark.home} onPress={exit} /> : null}
+        </View>
       </View>
 
       <View style={{ paddingBottom: insets.bottom }}>

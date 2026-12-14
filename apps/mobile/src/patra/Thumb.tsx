@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Image, Platform, StyleSheet, View } from "react-native";
-import { drawInTurn, thumbUri } from "~/patra/draw";
+import { drawInTurn, shown, thumbUri } from "~/patra/draw";
 import type { PatraEntry } from "~/store/patras";
 import { useTokens } from "~/theme/tokens";
 
@@ -19,7 +19,7 @@ export function Thumb({ entry, width }: { entry: PatraEntry; width: number }) {
   }, [entry.day, uri]);
   return (
     <View style={[styles.thumb, { width, height: Math.round((width * 16) / 9), borderColor: k.ink, backgroundColor: k.paper3 }]}>
-      {uri ? <Image testID={`thumb-${entry.day}`} source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+      {uri ? <Image testID={`thumb-${entry.day}`} source={{ uri: shown(uri, entry.day) ?? uri }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
     </View>
   );
 }

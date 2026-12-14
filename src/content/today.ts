@@ -28,7 +28,7 @@ const en = {
   next: "Next",
 
   reading: {
-    label: "The reading",
+    label: "Your river today",
     /** "3,880 km from you", from the request's own coordinates. Absent when there are none. */
     distance: "{km} km from you",
   },
@@ -42,7 +42,9 @@ const en = {
 
   vow: {
     label: "Your sankalp",
-    hold: "Press and hold until the ink fills",
+    hold: "Press and hold until this turns red",
+    /** Over the press: what to do with the words while the thumb is down. */
+    say: "Say your sankalp, in your heart or aloud.",
     holding: "Keep holding",
     done: "Held",
   },
@@ -54,16 +56,18 @@ const en = {
   },
 
   mark: {
-    label: "The mark",
+    label: "Your Sankalp Patra",
     done: "Snan done.",
-    after: "Your family will want to see this.",
+    after: "Your Sankalp Patra is ready. Send it to your family.",
     cta: "Send it to the family",
+    /** Once the mark is done: the plain way out, beside the cross. */
+    home: "Back to today",
   },
 
 
 
   /** The small cross at the corner of the practice. Leaving before the mark keeps no sheet. */
-  leave: "Leave this morning",
+  leave: "Close",
 };
 
 const hi = {
@@ -82,7 +86,7 @@ const hi = {
   next: "आगे",
 
   reading: {
-    label: "पाठ",
+    label: "आज आपकी नदी",
     distance: "आपसे {km} कि.मी. दूर",
   },
 
@@ -94,8 +98,9 @@ const hi = {
 
   vow: {
     label: "आपका संकल्प",
-    hold: "स्याही भरने तक दबाए रखिए",
-    holding: "थामे रहिए",
+    hold: "इसके लाल होने तक दबाए रखिए",
+    say: "अपना संकल्प मन में या बोलकर कहिए।",
+    holding: "दबाए रखिए",
     done: "थाम लिया",
   },
 
@@ -106,15 +111,16 @@ const hi = {
   },
 
   mark: {
-    label: "चिह्न",
+    label: "आपका संकल्प पत्र",
     done: "स्नान हो गया।",
-    after: "आपका परिवार इसे देखना चाहेगा।",
+    after: "आपका संकल्प पत्र तैयार है। इसे परिवार को भेजिए।",
     cta: "परिवार को भेजिए",
+    home: "आज पर लौटिए",
   },
 
 
 
-  leave: "यह सुबह छोड़िए",
+  leave: "बंद कीजिए",
 };
 
 export const todayContent = { en, hi } satisfies Record<Lang, typeof en>;

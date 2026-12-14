@@ -9,7 +9,8 @@ import { SNAN } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Press } from "~/kit/Press";
 import { WhatsAppGlyph } from "~/kit/WhatsAppGlyph";
-import { drawEntryImage, sheetUri } from "~/patra/draw";
+import { drawEntryImage, sheetUri, shown } from "~/patra/draw";
+import { PasteHint } from "~/share/PasteHint";
 import { dayLabel } from "~/patras/group";
 import { sendEntry } from "~/patras/send";
 import { usePatras } from "~/store/patras";
@@ -58,7 +59,7 @@ export default function PatraScreen() {
             <Text style={[styles.title, hi && styles.titleDeva, { color: k.ink }]}>{`${dayLabel(entry.day, lang)}, ${river}`}</Text>
             <View style={[styles.sheet, { width: column, height: (column * 4) / 3, borderColor: k.ink, backgroundColor: k.paper3 }]}>
               {uri ? (
-                <Image testID="patra-sheet" source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="contain" accessibilityIgnoresInvertColors />
+                <Image testID="patra-sheet" source={{ uri: shown(uri, entry.day) ?? uri }} style={StyleSheet.absoluteFill} resizeMode="contain" accessibilityIgnoresInvertColors />
               ) : (
                 <Text style={[styles.note, hi && styles.deva, styles.drawing, { color: k.ink2 }]}>{failed ? copy.sheet.drawFailed : copy.sheet.preparing}</Text>
               )}
@@ -71,6 +72,7 @@ export default function PatraScreen() {
             ) : null}
             <View style={styles.press}>
               <Press variant="share" label={SNAN[lang].share} leadingIcon={<WhatsAppGlyph color={k.onMarigold} />} onPress={() => sendEntry(entry, lang)} />
+              <PasteHint />
             </View>
           </>
         )}
