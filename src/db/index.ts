@@ -16,17 +16,15 @@ const schema = { ...websiteSchema, ...appSchema };
    at all. It does not degrade or batch them; `db.transaction()` throws "No
    transactions support in neon-http driver" the moment it is called.
 
-   That is fatal for src/lib/credits.ts, which takes `SELECT ... FOR UPDATE` on
-   the person's row before reading their balance. Without it, two tabs spending
-   the last credit both read a balance of 1, both pass their check, and the
-   balance goes to -1: there is no row for them to conflict on, so no unique
-   index can save it. A lock needs a transaction, and a transaction needs a
-   session, so the driver is the WebSocket one.
+   That is fatal for every write here that must land whole: the app's backup
+   (src/lib/app-backup.ts) locks an account's row, merges its Patras by day
+   and writes them back,
+   and the app's events (src/lib/app-events.ts) upsert the install and append
+   its moments in one go. A transaction needs a session, so the driver is the
+   WebSocket one.
 
-   The bug was invisible in tests, which run against Postgres in process, and
-   invisible in review. It surfaced the first time a real webhook was delivered
-   to a running server, which is the argument for delivering one before launch
-   rather than after.
+   The failure is invisible in tests, which run against Postgres in process,
+   and surfaces only against the real database.
 
    The pool is created once per module load and reused across invocations on a
    live instance.

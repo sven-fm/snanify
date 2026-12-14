@@ -382,15 +382,6 @@ html:not([data-setup="1"]) [data-when="set"] {
   display: none;
 }
 
-html[data-js]:not([data-past-hero]) [data-until-scrolled="rail"] {
-  transform: translateY(100%);
-}
-[data-until-scrolled] {
-  transition:
-    opacity 240ms cubic-bezier(0.2, 0.8, 0.3, 1),
-    transform 240ms cubic-bezier(0.2, 0.8, 0.3, 1);
-}
-
 /* --- Paper ------------------------------------------------------------------
    Depth without a shadow. The masthead is a sheet laid over the page: once
    the page has scrolled, a hairline of the deeper tint appears under it, the
