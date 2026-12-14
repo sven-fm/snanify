@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { GhatId } from "@/content/muhurat";
 import { sittingCopy } from "@/content/app";
+import { showsAppNote } from "@/lib/stores-live";
 import { SIT_COPY } from "@/content/web/sit";
 import { Sitting, type SittingSound, type SittingTouch } from "@/components/snan/Sitting";
 import { buttonClass } from "@/components/ui";
@@ -142,7 +143,7 @@ function Sit({
     if (made.isNew) void ensureSheet(made.entry.day, lang).catch(() => null);
     track("sitting_done", { water, lang });
     if (made.isNew && made.entry.morningNo === 1) track("first_mark");
-    if (!webStore.read().appNoteShown) {
+    if (showsAppNote(webStore.read().appNoteShown)) {
       setWeb({ appNoteShown: true });
       setNote(true);
     }

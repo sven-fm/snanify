@@ -17,6 +17,8 @@ type SheetCopy = {
   save: string;
   /** The one line between them. */
   fallback: string;
+  /** The line's last sentence while the stores are closed (src/lib/stores-live.ts), in place of SHARE.invite. */
+  invite: string;
 };
 
 export const SHEET_COPY = {
@@ -27,6 +29,7 @@ export const SHEET_COPY = {
     whatsapp: "Send on WhatsApp",
     save: "Save image",
     fallback: "Save the image, then send it with the line.",
+    invite: "Sit with your own river tomorrow. Snanify is free: {link}",
   },
   hi: {
     alt: "आपका संकल्प पत्र, {date}",
@@ -35,5 +38,6 @@ export const SHEET_COPY = {
     whatsapp: "WhatsApp पर भेजिए",
     save: "चित्र सहेजिए",
     fallback: "चित्र सहेजिए, फिर पंक्ति के साथ भेजिए।",
+    invite: "कल आप भी अपनी नदी के साथ बैठिए। Snanify निःशुल्क है: {link}",
   },
 } satisfies Record<Lang, SheetCopy>;

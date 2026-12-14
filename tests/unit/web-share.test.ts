@@ -83,4 +83,12 @@ describe("todayText", () => {
     expect(t).toContain("कार्तिक पूर्णिमा");
     expect(t.endsWith("https://www.snanify.com/hi/a?r=web")).toBe(true);
   });
+
+  it("offers the app only once the stores are live", () => {
+    for (const lang of ["en", "hi"] as const) {
+      const t = todayText(entry, lang);
+      expect(t).not.toMatch(/\bapp\b|ऐप/i);
+      expect(todayText(entry, lang, true)).toMatch(/\bapp\b|ऐप/i);
+    }
+  });
 });

@@ -1,4 +1,6 @@
-import { getGhat, shareLine, type Lang, type PatraEntry } from "@/shared/app";
+import { SHARE, appLink, getGhat, shareLine, type Lang, type PatraEntry } from "@/shared/app";
+import { SHEET_COPY } from "@/content/web/sheet";
+import { STORES_LIVE } from "@/lib/stores-live";
 
 /* ---------------------------------------------------------------------------
    Share now, in the browser: the sheet as a file through Web Share Level 2,
@@ -71,11 +73,16 @@ export function sheetFileName(day: string): string {
 /**
  * The line that travels with the day's sheet: the river, the day's occasion
  * or its tithi, the morning from the second on, and the app's link with the
- * web's ref. The app's own words (SHARE). Never the sankalp.
+ * web's ref. The app's own words (SHARE), except the invitation: until the
+ * stores are live (src/lib/stores-live.ts) it names Snanify, not the app.
+ * Never the sankalp.
  */
-export function todayText(entry: PatraEntry, lang: Lang): string {
+export function todayText(entry: PatraEntry, lang: Lang, storesLive: boolean = STORES_LIVE): string {
   const ghat = getGhat(entry.water);
   const river = ghat ? ghat.river[lang] : entry.water;
   const day = entry.occasion?.[lang] ?? entry.tithi?.[lang] ?? null;
-  return shareLine(river, lang, "web", { day, morning: entry.morningNo });
+  const line = shareLine(river, lang, "web", { day, morning: entry.morningNo });
+  if (storesLive) return line;
+  const link = appLink(lang, "web");
+  return line.replace(SHARE[lang].invite.replace("{link}", link), SHEET_COPY[lang].invite.replace("{link}", link));
 }
