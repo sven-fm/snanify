@@ -1,7 +1,7 @@
 import type { Lang } from "@/shared/app";
 
 /* The account's words beyond the card's title and line (src/copy/patras.ts):
-   the email door's two steps, a failed attempt, the prompt's way out, and the
+   the email door's two steps (the address, then the link on its way), a failed attempt, the prompt's way out, and the
    signed-in account in settings with its delete screen. */
 
 type AccountCopy = {
@@ -9,12 +9,9 @@ type AccountCopy = {
     /** The address field's label. */
     address: string;
     send: string;
-    /** "A code is on its way to {email}." */
+    /** "A link is on its way to {email}.", shown while the app waits for it to be opened. */
     sent: string;
-    /** The code field's label. */
-    code: string;
-    confirm: string;
-    /** Back to the three doors. */
+    /** Back to the doors. */
     back: string;
   };
   /** A sign-in that did not complete. */
@@ -50,10 +47,8 @@ export const ACCOUNT = {
   en: {
     email: {
       address: "Your email",
-      send: "Send the code",
-      sent: "A code is on its way to {email}.",
-      code: "The code from the email",
-      confirm: "Keep my mornings",
+      send: "Send the link",
+      sent: "A link is on its way to {email}. Open it, and your mornings are kept.",
       back: "Back",
     },
     again: "Try once more.",
@@ -76,10 +71,8 @@ export const ACCOUNT = {
   hi: {
     email: {
       address: "आपका ईमेल",
-      send: "कोड भेजिए",
-      sent: "{email} पर कोड भेजा जा रहा है।",
-      code: "ईमेल में आया कोड",
-      confirm: "मेरी सुबहें सहेजिए",
+      send: "लिंक भेजिए",
+      sent: "{email} पर लिंक भेजा जा रहा है। उसे खोलिए, आपकी सुबहें सहेज ली जाएँगी।",
       back: "वापस",
     },
     again: "एक बार फिर कोशिश कीजिए।",

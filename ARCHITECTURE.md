@@ -332,7 +332,7 @@ merged by day, and the photograph's Blob URL.
 | --- | --- |
 | `GET rivers` | The six waters with today's reading, as the app draws them (`src/lib/app-rivers.ts`); public, cached at the edge for thirty minutes |
 | `POST events` | The device record and up to fifty events (`src/lib/app-events.ts`); answers whether consent is required where the request came from |
-| `GET` / `PUT backup` | The account's backup (`src/lib/app-backup.ts`), behind a bearer token from the app's Clerk application, verified with `CLERK_APP_SECRET_KEY`; 503 until that secret is set. Retired once app 1.2.0 syncs through the shared login |
+| `GET` / `PUT backup` | The account's backup (`src/lib/app-backup.ts`), behind a bearer token from the website's own Clerk instance (one login for both), verified with `CLERK_SECRET_KEY`; 503 without it. Retired once app 1.2.0 syncs through the shared login |
 
 **The smart link.** `/a` and `/hi/a` count the tap and send a phone to its store
 (`APP_STORE_URL`, `PLAY_STORE_URL`), or to the landing until those are set

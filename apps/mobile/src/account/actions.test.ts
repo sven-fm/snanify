@@ -7,8 +7,8 @@ import { track } from "~/track/track";
 const mockClerk = {
   setActive: jest.fn(() => Promise.resolve()),
   startSSOFlow: jest.fn(),
-  signIn: { create: jest.fn(), attemptFirstFactor: jest.fn() },
-  signUp: { create: jest.fn(), prepareEmailAddressVerification: jest.fn(), attemptEmailAddressVerification: jest.fn() },
+  signIn: { create: jest.fn() },
+  signUp: { create: jest.fn() },
 };
 
 jest.mock("~/account/auth", () => ({ ACCOUNTS_ON: true }));
@@ -49,20 +49,45 @@ describe("account_made", () => {
     expect(track).not.toHaveBeenCalled();
   });
 
-  it("counts an email code that made the account, and stays quiet for one that signed in", async () => {
+  it("counts an email link that made the account, and stays quiet for one that signed in", async () => {
+    const landing = { redirectUrl: "https://www.snanify.com/a" };
+    const signUpFlow = jest.fn(() => Promise.resolve({ status: "complete", createdSessionId: "sess_new" }));
     mockClerk.signIn.create.mockRejectedValueOnce({ clerk: true, errors: [{ code: "form_identifier_not_found" }] });
-    mockClerk.signUp.attemptEmailAddressVerification.mockResolvedValueOnce({ status: "complete", createdSessionId: "sess_new" });
-    const view = await press((a) => a.email.send("asha@example.com"));
-    await act(async () => view.result.current.email.confirm("424242"));
-    await waitFor(() => expect(track).toHaveBeenCalledWith("account_made", { via: "email" }));
+    mockClerk.signUp.create.mockResolvedValueOnce({ createEmailLinkFlow: () => ({ startEmailLinkFlow: signUpFlow, cancelEmailLinkFlow: jest.fn() }) });
+    await press((a) => a.email.send("asha@example.com"));
+    expect(signUpFlow).toHaveBeenCalledWith(landing);
+    expect(mockClerk.setActive).toHaveBeenCalledWith({ session: "sess_new" });
+    expect(track).toHaveBeenCalledWith("account_made", { via: "email" });
 
     (track as jest.Mock).mockClear();
-    const prepareFirstFactor = jest.fn(() => Promise.resolve());
-    mockClerk.signIn.create.mockResolvedValueOnce({ supportedFirstFactors: [{ strategy: "email_code", emailAddressId: "ema_1" }], prepareFirstFactor });
-    mockClerk.signIn.attemptFirstFactor.mockResolvedValueOnce({ status: "complete", createdSessionId: "sess_old" });
-    const again = await press((a) => a.email.send("ravi@example.com"));
-    await act(async () => again.result.current.email.confirm("111111"));
-    await waitFor(() => expect(mockClerk.setActive).toHaveBeenLastCalledWith({ session: "sess_old" }));
+    const signInFlow = jest.fn(() => Promise.resolve({ firstFactorVerification: { status: "verified" }, createdSessionId: "sess_old" }));
+    mockClerk.signIn.create.mockResolvedValueOnce({
+      supportedFirstFactors: [{ strategy: "email_link", emailAddressId: "ema_1" }],
+      createEmailLinkFlow: () => ({ startEmailLinkFlow: signInFlow, cancelEmailLinkFlow: jest.fn() }),
+    });
+    const view = await press((a) => a.email.send("ravi@example.com"));
+    expect(signInFlow).toHaveBeenCalledWith({ emailAddressId: "ema_1", ...landing });
+    expect(mockClerk.setActive).toHaveBeenLastCalledWith({ session: "sess_old" });
     expect(track).not.toHaveBeenCalled();
+    expect(view.result.current.email.stage).toBe("closed");
+  });
+
+  it("stops waiting when Back is pressed, and sets no session", async () => {
+    let finish: (v: unknown) => void = () => {};
+    const cancelEmailLinkFlow = jest.fn();
+    mockClerk.signIn.create.mockResolvedValueOnce({
+      supportedFirstFactors: [{ strategy: "email_link", emailAddressId: "ema_1" }],
+      createEmailLinkFlow: () => ({ startEmailLinkFlow: () => new Promise((r) => (finish = r)), cancelEmailLinkFlow }),
+    });
+    const view = await renderHook(() => useAccountActions());
+    await act(async () => view.result.current.email.send("ravi@example.com"));
+    await waitFor(() => expect(view.result.current.email.stage).toBe("sent"));
+    await act(async () => view.result.current.email.close());
+    expect(cancelEmailLinkFlow).toHaveBeenCalled();
+    expect(view.result.current.email.stage).toBe("closed");
+    expect(view.result.current.busy).toBe(false);
+    await act(async () => finish({ firstFactorVerification: { status: "verified" }, createdSessionId: "sess_late" }));
+    expect(mockClerk.setActive).not.toHaveBeenCalled();
+    expect(view.result.current.failed).toBe(false);
   });
 });

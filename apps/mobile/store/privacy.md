@@ -47,8 +47,8 @@ the city list, which sign-in made the account. Never a name, the sankalp, a coor
 photograph.
 
 **3. The account, only when the person makes one.** Optional, offered from the second
-session. Sign-in runs through the app's own Clerk application with Apple, Google or an
-emailed code. Clerk holds the email address, and the name when Apple or Google passes one
+session. Sign-in runs through Snanify's Clerk instance, the website's own, with Google or an
+emailed link, and Apple on iOS. Clerk holds the email address, and the name when Apple or Google passes one
 on, and the Clerk user id. The backup (`app.backups`, one row per account) holds:
 
 - the profile: the place (its label, and a GPS place's latitude and longitude rounded to

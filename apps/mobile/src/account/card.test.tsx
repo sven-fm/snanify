@@ -13,22 +13,28 @@ function actions(over: Partial<AccountActions> = {}, email: Partial<AccountActio
     signedIn: false,
     busy: false,
     failed: false,
+    appleShown: true,
     apple: jest.fn(),
     google: jest.fn(),
     ...over,
-    email: { stage: "closed", address: "", open: jest.fn(), close: jest.fn(), send: jest.fn(), confirm: jest.fn(), ...email },
+    email: { stage: "closed", address: "", open: jest.fn(), close: jest.fn(), send: jest.fn(), ...email },
   };
 }
 
 beforeEach(() => useSettings.setState({ lang: "en" }));
 
 describe("the account card", () => {
-  it("offers three doors, and hides without a Clerk key, once signed in, or before a morning", async () => {
+  it("offers its doors, Apple only where it is shown, and hides without a Clerk key, once signed in, or before a morning", async () => {
     const a = actions();
     await render(<AccountCard mornings={3} actions={a} />);
     await fireEvent.press(screen.getByLabelText("Google"));
     expect(a.google).toHaveBeenCalled();
     expect(screen.getByText("Keep your 3 mornings safe.")).toBeTruthy();
+    expect(screen.getByLabelText("Apple")).toBeTruthy();
+
+    await render(<AccountCard mornings={3} actions={actions({ appleShown: false })} />);
+    expect(screen.queryByLabelText("Apple")).toBeNull();
+    expect(screen.getByLabelText("Google")).toBeTruthy();
 
     for (const [mornings, over] of [[3, { available: false }], [3, { signedIn: true }], [0, {}]] as const) {
       const r = await render(<AccountCard mornings={mornings} actions={actions(over)} />);
@@ -36,19 +42,19 @@ describe("the account card", () => {
     }
   });
 
-  it("asks for the address, then the code, in place", async () => {
+  it("asks for the address, then waits for the link, in place", async () => {
     const a = actions({}, { stage: "address" });
     const r = await render(<AccountCard mornings={1} actions={a} />);
     await fireEvent.changeText(screen.getByLabelText("Your email"), "asha@example.com");
-    await fireEvent.press(screen.getByLabelText("Send the code"));
+    await fireEvent.press(screen.getByLabelText("Send the link"));
     expect(a.email.send).toHaveBeenCalledWith("asha@example.com");
 
-    const b = actions({}, { stage: "code", address: "asha@example.com" });
+    const b = actions({ busy: true }, { stage: "sent", address: "asha@example.com" });
     await r.rerender(<AccountCard mornings={1} actions={b} />);
-    expect(screen.getByText("A code is on its way to asha@example.com.")).toBeTruthy();
-    await fireEvent.changeText(screen.getByLabelText("The code from the email"), "424242");
-    await fireEvent.press(screen.getByLabelText("Keep my mornings"));
-    expect(b.email.confirm).toHaveBeenCalledWith("424242");
+    expect(screen.getByText("A link is on its way to asha@example.com. Open it, and your mornings are kept.")).toBeTruthy();
+    // Back stays open while the app waits, and stops the wait.
+    await fireEvent.press(screen.getByLabelText("Back"));
+    expect(b.email.close).toHaveBeenCalled();
   });
 });
 

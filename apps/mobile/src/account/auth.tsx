@@ -3,14 +3,15 @@ import { tokenCache } from "@clerk/clerk-expo/token-cache";
 import { useEffect, useRef, type ReactNode } from "react";
 import { setTokenSource, syncAccount } from "~/account/backup";
 
-/* The optional account. It runs on the app's own Clerk application, never the
-   website's: its publishable key is EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY. Without
+/* The optional account. It runs on the website's own Clerk instance, so a
+   person is one Clerk user on the web and on the phone: its publishable key is
+   EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY, the website's NEXT_PUBLIC_ one. Without
    that key the account is switched off whole: no provider, no card, no prompt,
    and the app runs as it did before. */
 
 const PUBLISHABLE_KEY = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
 
-/** True when this build carries the app's Clerk key. Fixed for the life of the bundle. */
+/** True when this build carries the Clerk key. Fixed for the life of the bundle. */
 export const ACCOUNTS_ON = PUBLISHABLE_KEY.length > 0;
 
 /** Hands the backup its token while someone is signed in, and saves once per signed-in open. */

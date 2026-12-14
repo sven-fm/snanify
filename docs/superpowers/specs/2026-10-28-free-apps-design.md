@@ -176,8 +176,8 @@ Building and testing in the simulators does not wait for them.
   own location, in their own zone.
 - **The Patra is drawn on the phone** (for example with Skia), from the same layout as
   `mementoSvg` in `src/lib/patra-image.ts`, so sharing needs no network and no account.
-- **The account** uses a separate Clerk application for the app (Expo SDK, Apple, Google and
-  email) and its own Neon database, with photos in Vercel Blob. The schema is the builder's.
+- **The account** uses the website's Clerk production instance (changed 14 December 2026, by
+  the owner: one login for web and app; Google and the email link, Apple on iOS) and its own Neon database, with photos in Vercel Blob. The schema is the builder's.
 - **The events,** sent to an endpoint on snanify.com and stored in the app's own database, so the
   owner holds the audience data: first open, location set, setup done, snan started, snan done,
   share pressed, second session, reminder permission granted, account made, and smart-link clicks

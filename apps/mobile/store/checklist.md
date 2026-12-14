@@ -21,28 +21,24 @@ Data safety walk), the privacy answers in `privacy.md`.
       EAS Build and Submit. Then, in `apps/mobile`: `npx eas login`, `npx eas init` (it
       writes the project id into `app.json`; commit it).
 
-## 2. The app's own Clerk application
+## 2. Clerk: the website's own instance
 
-The app signs in through a **second Clerk application**, never the website's.
+The app signs in through the website's Clerk production instance (`clerk.snanify.com`),
+one login for web and app (owner, 14 December 2026). The website's two methods, Google and
+the email link, are the app's; Apple shows on iOS only.
 
-- [ ] In Clerk, create the application. Sign-up fields: **email address only** (no phone,
-      no username, no password; email verification by code). Social connections: **Apple**
-      and **Google**, both on.
-- [ ] Apple: register a Services ID and a Sign in with Apple key under the Apple team, and
-      enter them in Clerk's Apple connection (Clerk's dashboard lists the fields). Add the
-      bundle id `com.snanify.app` as the native app.
-- [ ] Google: create OAuth client ids for iOS and Android (`com.snanify.app`, with the
-      Android certificate fingerprints from step 4) and enter them in Clerk's Google
-      connection.
-- [ ] Under Native applications in Clerk, allow the app's redirect (`snanify://`).
-- [ ] Under User and authentication, Account settings (or Restrictions), turn on **users
-      can delete their own account**. The app's Delete account calls Clerk's own delete,
-      and Clerk refuses it while this is off.
-- [ ] Copy the keys:
-  - `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`: into EAS (`npx eas env:create`, for the
-    development, preview and production environments). It is compiled into the app.
-  - `CLERK_APP_SECRET_KEY`: into Vercel, Production. Until it is set, the backup route
-    answers 503 and the app keeps the account card hidden.
+- [ ] In Clerk (Vercel, Storage, `clerk-bronze-sail`, Open in Clerk), Native applications:
+      turn on **Native API**, and add the Android app (`com.snanify.app`, with the SHA-256
+      fingerprints of the Play App Signing key and the EAS upload key, from step 4) and the
+      iOS app (team id and `com.snanify.app`). Allow the redirect `snanify://`.
+- [x] Self-delete is on in the instance (`delete_self`), so the app's Delete account works.
+- [ ] Before an iOS build carries the key: Apple's Services ID and key into Clerk's Apple
+      connection, with Apple hidden on the website's sign-in if it should stay Google and the
+      email link there. The Android build needs none of it.
+- [ ] Copy the publishable key (Vercel's `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `pk_live_`) into
+      EAS as `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` (`npx eas env:create`, production). It is
+      compiled into the app, so it ships with the next build (1.1.1).
+- [x] The backup route verifies with the website's `CLERK_SECRET_KEY`, already on Vercel.
 
 ## 3. The database
 
@@ -182,7 +178,11 @@ release until the store listing and every App content form are complete.
       upload the `.aab`, paste the release notes from `play.md`, section 5, add the testers'
       list (the owner's Google accounts), and roll it out to internal. Install it on a real
       Android phone from the testers' link and run section 5's phone checks there.
-- [ ] **A service account for `eas submit`**, so every later build goes up without the
+- [x] (Done 14 December 2026: `eas-submit@snanify.iam.gserviceaccount.com` in the Snanify
+      Cloud project, key creation allowed for that project only, release to testing tracks for
+      Snanify in Play, the key at `~/.config/snanify/play-service-account.json` on the owner's
+      Mac, read by `eas.json` through `$HOME`; a Play API edit opened and deleted cleanly.)
+      **A service account for `eas submit`**, so every later build goes up without the
       console. In Google Cloud (a project for Newconic), create a service account, turn on
       the Google Play Android Developer API, and download its JSON key. In Play Console,
       Users and permissions, invite the service account's email with the Release permissions
@@ -191,7 +191,7 @@ release until the store listing and every App content form are complete.
       each build to Internal testing as a draft (`eas.json`).
 - [ ] (14 December 2026: `ANDROID_CERT_SHA256` set on Production with both keys and redeployed;
       `assetlinks.json` answers 200 with both. Left: `pm get-app-links` on the phone, and the
-      Clerk SHA-1 once the app's Clerk application exists.)
+      Android app in Clerk's Native applications, section 2.)
       **The Play App Signing fingerprint on Vercel.** Play Console, Test and release, App
       integrity, App signing: copy the **app signing key certificate** SHA-256. On Vercel,
       Production, set `ANDROID_CERT_SHA256` to it and the upload key's SHA-256

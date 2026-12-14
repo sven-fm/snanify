@@ -23,7 +23,8 @@
     "production": {
       "android": {
         "track": "internal",
-        "releaseStatus": "draft"
+        "releaseStatus": "draft",
+        "serviceAccountKeyPath": "$HOME/.config/snanify/play-service-account.json"
       },
       "ios": {
         "ascAppId": "6842399246"

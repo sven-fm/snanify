@@ -16,9 +16,10 @@ jest.mock("~/account/actions", () => ({
     signedIn: false,
     busy: false,
     failed: false,
+    appleShown: true,
     apple: jest.fn(),
     google: jest.fn(),
-    email: { stage: "closed", address: "", open: jest.fn(), close: jest.fn(), send: jest.fn(), confirm: jest.fn() },
+    email: { stage: "closed", address: "", open: jest.fn(), close: jest.fn(), send: jest.fn() },
   }),
 }));
 jest.mock("~/patra/draw", () => ({ ...jest.requireActual("~/patra/draw"), drawInTurn: jest.fn(() => new Promise(() => {})) }));

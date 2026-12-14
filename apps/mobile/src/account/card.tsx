@@ -9,8 +9,8 @@ import { useLang } from "~/i18n/lang";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 
-/* The account card: "Keep your mornings safe" and three doors. The email door
-   opens two steps in place, the address and then the code. The Patras tab
+/* The account card: "Keep your mornings safe" and its doors. The email door
+   opens two steps in place, the address and then the link on its way. The Patras tab
    leads with it, and the second-session prompt carries the same card. It
    shows only while accounts are on, nobody is signed in and a morning exists. */
 
@@ -43,18 +43,32 @@ function EmailSteps({ actions }: { actions: AccountActions }) {
   const copy = ACCOUNT[lang].email;
   const [value, setValue] = useState("");
   const paper = PALETTE.day.paper;
-  const onCode = actions.email.stage === "code";
-  const submit = () => (onCode ? actions.email.confirm(value) : actions.email.send(value));
-  return (
-    <View>
-      {onCode ? (
+  const back = (
+    <Door
+      label={copy.back}
+      filled={false}
+      onPress={() => {
+        setValue("");
+        actions.email.close();
+      }}
+    />
+  );
+  if (actions.email.stage === "sent") {
+    return (
+      <View>
         <Text style={[styles.cardLine, hi && styles.cardLineDeva, { color: PALETTE.night.ink2 }]}>
           {copy.sent.replace("{email}", actions.email.address)}
         </Text>
-      ) : null}
+        <View style={styles.doors}>{back}</View>
+      </View>
+    );
+  }
+  const submit = () => actions.email.send(value);
+  return (
+    <View>
       <TextInput
-        accessibilityLabel={onCode ? copy.code : copy.address}
-        placeholder={onCode ? copy.code : copy.address}
+        accessibilityLabel={copy.address}
+        placeholder={copy.address}
         placeholderTextColor={PALETTE.night.ink2}
         value={value}
         onChangeText={setValue}
@@ -62,21 +76,14 @@ function EmailSteps({ actions }: { actions: AccountActions }) {
         autoFocus
         autoCapitalize="none"
         autoCorrect={false}
-        keyboardType={onCode ? "number-pad" : "email-address"}
-        textContentType={onCode ? "oneTimeCode" : "emailAddress"}
-        autoComplete={onCode ? "one-time-code" : "email"}
+        keyboardType="email-address"
+        textContentType="emailAddress"
+        autoComplete="email"
         style={[styles.field, { borderColor: paper, color: paper }]}
       />
       <View style={styles.doors}>
-        <Door
-          label={copy.back}
-          filled={false}
-          onPress={() => {
-            setValue("");
-            actions.email.close();
-          }}
-        />
-        <Door label={onCode ? copy.confirm : copy.send} filled disabled={actions.busy || value.trim().length === 0} onPress={submit} />
+        {back}
+        <Door label={copy.send} filled disabled={actions.busy || value.trim().length === 0} onPress={submit} />
       </View>
     </View>
   );
@@ -97,7 +104,7 @@ export function AccountCard({ mornings, actions }: { mornings: number; actions: 
       <Text style={[styles.cardLine, hi && styles.cardLineDeva, { color: PALETTE.night.ink2 }]}>{copy.line}</Text>
       {actions.email.stage === "closed" ? (
         <View style={styles.doors}>
-          <Door label={copy.apple} onPress={actions.apple} filled disabled={actions.busy} />
+          {actions.appleShown ? <Door label={copy.apple} onPress={actions.apple} filled disabled={actions.busy} /> : null}
           <Door label={copy.google} onPress={actions.google} filled disabled={actions.busy} />
           <Door label={copy.email} onPress={actions.email.open} filled={false} disabled={actions.busy} />
         </View>

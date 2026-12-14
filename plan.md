@@ -92,8 +92,9 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
    approved, the App Store Connect key is in `eas.json` and the three app migrations ran on
    production (3 December). Left, in order in `apps/mobile/store/checklist.md`: the Expo
    project (`eas init`), the link variables on Vercel, the device checks, then TestFlight and
-   Play's internal track. The app's own Clerk application waits for the shared login below:
-   one instance for both. Until the stores carry the app, `/a` lands on the site, and the
+   Play's internal track. The app signs in through the website's Clerk instance
+   (14 December 2026): the backup route verifies with `CLERK_SECRET_KEY`, and app 1.1.1
+   carries the publishable key once Native API is on in Clerk. Until the stores carry the app, `/a` lands on the site, and the
    note after a first mark ("The free Snanify app adds...") points at an app a reader cannot
    get yet; hold it, or accept it for the weeks until launch.
 

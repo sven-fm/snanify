@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-/* The route itself: switched off without the app's Clerk secret, and a token
+/* The route itself: switched off without the Clerk secret, and a token
    the verifier refuses is a 401. The database is never reached. */
 
 const h = vi.hoisted(() => ({ verifyToken: vi.fn() }));
@@ -20,26 +20,25 @@ afterEach(() => {
 });
 
 describe("the backup route", () => {
-  it("answers 503 while CLERK_APP_SECRET_KEY is unset, whatever the website's key", async () => {
-    vi.stubEnv("CLERK_APP_SECRET_KEY", "");
-    vi.stubEnv("CLERK_SECRET_KEY", "sk_test_website");
+  it("answers 503 while CLERK_SECRET_KEY is unset", async () => {
+    vi.stubEnv("CLERK_SECRET_KEY", "");
     expect((await GET(req("GET"))).status).toBe(503);
     expect((await PUT(req("PUT"))).status).toBe(503);
     expect((await DELETE(req("DELETE"))).status).toBe(503);
     expect(h.verifyToken).not.toHaveBeenCalled();
   });
 
-  it("verifies against the app's secret, and a refused or subjectless token is a 401", async () => {
-    vi.stubEnv("CLERK_APP_SECRET_KEY", "sk_test_app");
+  it("verifies against the website's Clerk secret, and a refused or subjectless token is a 401", async () => {
+    vi.stubEnv("CLERK_SECRET_KEY", "sk_test_site");
     h.verifyToken.mockRejectedValueOnce(new Error("bad signature"));
     expect((await GET(req("GET", "bad"))).status).toBe(401);
-    expect(h.verifyToken).toHaveBeenCalledWith("bad", expect.objectContaining({ secretKey: "sk_test_app" }));
+    expect(h.verifyToken).toHaveBeenCalledWith("bad", expect.objectContaining({ secretKey: "sk_test_site" }));
     h.verifyToken.mockResolvedValueOnce({ sub: "" });
     expect((await GET(req("GET", "empty"))).status).toBe(401);
   });
 
   it("refuses a DELETE without a token, before the database", async () => {
-    vi.stubEnv("CLERK_APP_SECRET_KEY", "sk_test_app");
+    vi.stubEnv("CLERK_SECRET_KEY", "sk_test_site");
     const bare = new Request("https://www.snanify.com/api/app/v1/backup", { method: "DELETE" });
     expect((await DELETE(bare)).status).toBe(401);
     expect(h.verifyToken).not.toHaveBeenCalled();
