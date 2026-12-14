@@ -1,7 +1,8 @@
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
-import { EMPTY_PROFILE, setupComplete, STORE_KEYS, type Profile } from "@/shared/app";
+import { EMPTY_PROFILE, readEnvelope, setupComplete, STORE_KEYS, type Profile } from "@/shared/app";
 import { BOOT_ATTRS, bootScript } from "@/lib/web/boot";
+import { parseProfile } from "@/lib/web/stores";
 
 /* The boot script runs in a bare VM against a fake <html>, so what it stamps
    before paint can be held against `setupComplete` itself (Review Focus 4). */
@@ -70,13 +71,37 @@ const complete: Profile = {
 
 const envelope = (state: unknown) => JSON.stringify({ state, version: 2 });
 
-const cases: [string, string][] = [
+const cases: [string, string | null][] = [
   ["complete", envelope(complete)],
   ["missing sankalp", envelope({ ...complete, sankalp: "" })],
   ["blank names", envelope({ ...complete, names: ["  "] })],
   ["place null", envelope({ ...complete, place: null })],
   ["garbage JSON", "{nope"],
+  ["nothing stored", null],
+  ["unknown water", envelope({ ...complete, water: "foo" })],
+  ["water a number", envelope({ ...complete, water: 7 })],
+  ["unknown prayer", envelope({ ...complete, prayerId: "made-up" })],
+  ["string lat", envelope({ ...complete, place: { ...complete.place, lat: "1", lon: 2 } })],
+  ["missing lon", envelope({ ...complete, place: { lat: 1, label: "x" } })],
+  ["place an array", envelope({ ...complete, place: [1, 2] })],
+  ["names an object", envelope({ ...complete, names: { 0: "Asha" } })],
+  ["names of numbers", envelope({ ...complete, names: [1, 2] })],
+  ["names mixed", envelope({ ...complete, names: [1, " Ravi "] })],
+  ["sankalp a number", envelope({ ...complete, sankalp: 5 })],
+  ["missing fields", envelope({ water: "ganga-haridwar" })],
+  ["state an array", envelope([complete])],
+  ["state null", envelope(null)],
+  ["state a string", envelope("complete")],
+  ["no state key", JSON.stringify({ version: 2 })],
+  ["envelope an array", JSON.stringify([{ state: complete, version: 2 }])],
+  ["wrong version", JSON.stringify({ state: complete, version: 99 })],
+  ["wrong version, hostile", JSON.stringify({ state: { ...complete, water: "foo" }, version: 1 })],
+  ["JSON null", "null"],
+  ["JSON number", "42"],
 ];
+
+/** What the islands see: the stored envelope through the stores' own parser. */
+const islandSetUp = (raw: string | null) => setupComplete(readEnvelope(raw, parseProfile, EMPTY_PROFILE));
 
 describe("bootScript", () => {
   it("is one IIFE", () => {
@@ -86,20 +111,20 @@ describe("bootScript", () => {
   });
 
   for (const [name, raw] of cases) {
-    it(`stamps data-setup exactly when setupComplete: ${name}`, () => {
-      let parsed: Profile = EMPTY_PROFILE;
-      try {
-        parsed = { ...EMPTY_PROFILE, ...JSON.parse(raw).state };
-      } catch {
-        parsed = EMPTY_PROFILE;
-      }
-      const r = run({ items: { [STORE_KEYS.profile]: raw } });
+    it(`stamps data-setup exactly when the island is set up: ${name}`, () => {
+      const r = run({ items: raw === null ? {} : { [STORE_KEYS.profile]: raw } });
+      const setUp = islandSetUp(raw);
       expect(r.attrs.has("data-js")).toBe(true);
-      expect(r.attrs.get(BOOT_ATTRS.setup) === "1").toBe(setupComplete(parsed));
-      if (setupComplete(parsed)) expect(r.attrs.get(BOOT_ATTRS.water)).toBe("ganga-haridwar");
+      expect(r.attrs.get(BOOT_ATTRS.setup) === "1").toBe(setUp);
+      if (setUp) expect(r.attrs.get(BOOT_ATTRS.water)).toBe("ganga-haridwar");
       else expect(r.attrs.has(BOOT_ATTRS.water)).toBe(false);
     });
   }
+
+  it("holds the complete profile as set up, so the table tests both answers", () => {
+    expect(islandSetUp(envelope(complete))).toBe(true);
+    expect(islandSetUp(envelope({ ...complete, names: [1, " Ravi "] }))).toBe(true);
+  });
 
   it("stays silent when localStorage throws", () => {
     const r = run({ throwingStorage: true });

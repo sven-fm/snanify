@@ -15,6 +15,9 @@ import {
   type SettingsData,
 } from "@/lib/local";
 import { localStore, useStored } from "./store";
+import { isDayParam } from "./patras";
+import { seasonalNormal, type FlowBand } from "@/lib/riverdata";
+import { isKnownPrayer, isKnownWater } from "./known";
 
 /* The app's three stores in the browser, under the app's keys and versions,
    and one web-only store for the notes the site shows once. The actions are
@@ -23,13 +26,27 @@ import { localStore, useStored } from "./store";
 const isObject = (s: unknown): s is Record<string, unknown> => !!s && typeof s === "object" && !Array.isArray(s);
 const strOrNull = (v: unknown): string | null => (typeof v === "string" ? v : null);
 
-function parseProfile(s: unknown): Profile {
-  if (!isObject(s)) return EMPTY_PROFILE;
-  const place = isObject(s.place) && typeof s.place.lat === "number" && typeof s.place.lon === "number" ? (s.place as Profile["place"]) : null;
+/** A stored place, or null unless it carries two numbers. The boot script
+    applies the same test before it stamps data-setup (src/lib/web/boot.ts). */
+function parsePlace(v: unknown): Profile["place"] {
+  if (!isObject(v) || !isNum(v.lat) || !isNum(v.lon)) return null;
   return {
-    place,
-    water: strOrNull(s.water) as Profile["water"],
-    prayerId: strOrNull(s.prayerId),
+    lat: v.lat,
+    lon: v.lon,
+    label: typeof v.label === "string" ? v.label : "",
+    source: v.source === "gps" ? "gps" : "city",
+    ...(typeof v.citySlug === "string" ? { citySlug: v.citySlug } : {}),
+  };
+}
+
+/** Every field checked, every unknown water or prayer read as unchosen, so a
+    hand-edited or stale value can never reach the river or the sheet. */
+export function parseProfile(s: unknown): Profile {
+  if (!isObject(s)) return EMPTY_PROFILE;
+  return {
+    place: parsePlace(s.place),
+    water: isKnownWater(s.water) ? s.water : null,
+    prayerId: isKnownPrayer(s.prayerId) ? s.prayerId : null,
     names: Array.isArray(s.names) ? s.names.filter((n): n is string => typeof n === "string") : [],
     photoUri: strOrNull(s.photoUri) as KeptName | null,
     sankalp: typeof s.sankalp === "string" ? s.sankalp : "",
@@ -39,9 +56,54 @@ function parseProfile(s: unknown): Profile {
 type PatrasState = { entries: PatraEntry[] };
 const NO_PATRAS: PatrasState = { entries: [] };
 
-function parsePatras(s: unknown): PatrasState {
+const isBilingual = (v: unknown): v is Record<"en" | "hi", string> =>
+  isObject(v) && typeof v.en === "string" && typeof v.hi === "string";
+
+const BANDS: readonly string[] = ["slack", "low", "usual", "full", "spate"] satisfies FlowBand[];
+
+const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+
+function isReading(r: unknown): r is PatraEntry["reading"] {
+  if (!isObject(r) || !isNum(r.cumecs)) return false;
+  if (r.kind === "normal") return typeof r.forDate === "string";
+  return (
+    r.kind === "modelled" &&
+    typeof r.modelledFor === "string" &&
+    isNum(r.percentile) &&
+    typeof r.band === "string" &&
+    BANDS.includes(r.band) &&
+    Array.isArray(r.series) &&
+    r.series.every((p) => isObject(p) && typeof p.date === "string" && isNum(p.cumecs))
+  );
+}
+
+/** One kept sheet, or null unless it has a real day, a morning number and a known water. */
+function parseEntry(e: unknown): PatraEntry | null {
+  if (!isObject(e)) return null;
+  if (typeof e.day !== "string" || !isDayParam(e.day)) return null;
+  if (typeof e.morningNo !== "number" || !Number.isInteger(e.morningNo) || e.morningNo < 1) return null;
+  if (!isKnownWater(e.water)) return null;
+  const reading: PatraEntry["reading"] = isReading(e.reading)
+    ? e.reading
+    : { kind: "normal", cumecs: seasonalNormal(e.water, e.day).median, forDate: e.day };
+  return {
+    day: e.day,
+    water: e.water,
+    madeAt: typeof e.madeAt === "string" ? e.madeAt : `${e.day}T00:00:00.000Z`,
+    timeZone: typeof e.timeZone === "string" ? e.timeZone : "UTC",
+    morningNo: e.morningNo,
+    tithi: isBilingual(e.tithi) ? e.tithi : { en: "", hi: "" },
+    occasion: isBilingual(e.occasion) ? e.occasion : null,
+    reading: reading.kind === "modelled" ? { ...reading, stale: reading.stale === true } : reading,
+    imageUri: strOrNull(e.imageUri) as KeptName | null,
+    shared: e.shared === true,
+    sankalp: typeof e.sankalp === "string" ? e.sankalp : "",
+  };
+}
+
+export function parsePatras(s: unknown): PatrasState {
   if (!isObject(s) || !Array.isArray(s.entries)) return NO_PATRAS;
-  return { entries: s.entries.filter((e): e is PatraEntry => isObject(e) && typeof e.day === "string") };
+  return { entries: s.entries.map(parseEntry).filter((e): e is PatraEntry => e !== null) };
 }
 
 export type WebFlags = {

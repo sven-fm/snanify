@@ -1,4 +1,5 @@
 import { STORE_KEYS } from "@/lib/local";
+import { KNOWN_PRAYERS, KNOWN_WATERS } from "./known";
 
 /* The one sync script in <head>, run before first paint. It must stay a real
    <head> child (React refuses to hydrate a sync script directly under <html>),
@@ -20,6 +21,8 @@ const PROFILE = JSON.stringify(STORE_KEYS.profile);
 const SETTINGS = JSON.stringify(STORE_KEYS.settings);
 const SETUP = JSON.stringify(BOOT_ATTRS.setup);
 const WATER = JSON.stringify(BOOT_ATTRS.water);
+const WATERS = JSON.stringify(KNOWN_WATERS);
+const PRAYERS = JSON.stringify(KNOWN_PRAYERS);
 
 export const bootScript = [
   "(function(){",
@@ -32,8 +35,11 @@ export const bootScript = [
   'else{try{var s=localStorage.getItem("snanify-theme");d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){d=true;}}',
   'try{h.classList.toggle("dark",d);}catch(e){}',
   "try{",
-  `var po=JSON.parse(localStorage.getItem(${PROFILE}));var p=po&&po.state;`,
-  "if(p&&p.place&&typeof p.place==\"object\"&&typeof p.water==\"string\"&&typeof p.prayerId==\"string\"",
+  "var has=function(a,v){for(var j=0;j<a.length;j++){if(a[j]===v)return true;}return false;};",
+  "var obj=function(v){return !!v&&typeof v==\"object\"&&Object.prototype.toString.call(v)!==\"[object Array]\";};",
+  `var po=JSON.parse(localStorage.getItem(${PROFILE}));var p=obj(po)&&po.state;`,
+  "if(obj(p)&&obj(p.place)&&typeof p.place.lat==\"number\"&&typeof p.place.lon==\"number\"",
+  `&&has(${WATERS},p.water)&&has(${PRAYERS},p.prayerId)`,
   '&&typeof p.sankalp=="string"&&p.sankalp.trim().length>0',
   "&&Object.prototype.toString.call(p.names)==\"[object Array]\"){",
   "var n=false;for(var i=0;i<p.names.length;i++){",

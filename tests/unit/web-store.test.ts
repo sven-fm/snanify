@@ -108,3 +108,64 @@ describe("working storage", () => {
     expect(JSON.parse(stub.getItem(STORE_KEYS.settings)!).version).toBe(1);
   });
 });
+
+describe("hostile stored values", () => {
+  const good = {
+    day: "2026-12-14",
+    water: "ganga-haridwar",
+    madeAt: "2026-12-14T01:00:00.000Z",
+    timeZone: "Asia/Kolkata",
+    morningNo: 1,
+    tithi: { en: "Dashami", hi: "दशमी" },
+    occasion: null,
+    reading: { kind: "normal", cumecs: 900, forDate: "2026-12-14" },
+    imageUri: null,
+    shared: false,
+    sankalp: "My words",
+  };
+
+  it("reads an unknown water or prayer as unchosen", async () => {
+    const { parseProfile } = await freshStores(new StubStorage());
+    const p = parseProfile({ water: "foo", prayerId: "made-up", names: ["Asha"], sankalp: "x", place: { lat: 1, lon: 2 } });
+    expect(p.water).toBeNull();
+    expect(p.prayerId).toBeNull();
+    expect(p.place).toEqual({ lat: 1, lon: 2, label: "", source: "city" });
+    expect(parseProfile({ place: { lat: "1", lon: 2 } }).place).toBeNull();
+    expect(parseProfile({ water: "ganga-haridwar", prayerId: "gayatri" })).toMatchObject({ water: "ganga-haridwar", prayerId: "gayatri" });
+  });
+
+  it("keeps only Patras with a real day, a morning number and a known water", async () => {
+    const { parsePatras } = await freshStores(new StubStorage());
+    const entries = [
+      good,
+      { ...good, day: "zzz" },
+      { ...good, day: "2026-02-30" },
+      { day: "2026-12-13" },
+      { ...good, day: "2026-12-12", morningNo: "2" },
+      { ...good, day: "2026-12-11", water: "thames" },
+      null,
+      "2026-12-10",
+    ];
+    expect(parsePatras({ entries }).entries.map((e) => e.day)).toEqual(["2026-12-14"]);
+  });
+
+  it("defaults the optional fields of a kept Patra safely", async () => {
+    const { parsePatras } = await freshStores(new StubStorage());
+    const [e] = parsePatras({ entries: [{ day: "2026-12-14", morningNo: 3, water: "ganga-haridwar", tithi: 4, reading: { kind: "modelled" } }] }).entries;
+    expect(e.tithi).toEqual({ en: "", hi: "" });
+    expect(e.occasion).toBeNull();
+    expect(e.reading.kind).toBe("normal");
+    expect(e.reading.cumecs).toBeGreaterThan(0);
+    expect(e.sankalp).toBe("");
+    expect(e.shared).toBe(false);
+    expect(typeof e.madeAt).toBe("string");
+  });
+
+  it("groups the kept Patras by month without throwing", async () => {
+    const stub = new StubStorage();
+    stub.setItem(STORE_KEYS.patras, JSON.stringify({ state: { entries: [good, { ...good, day: "zzz" }] }, version: 2 }));
+    const { patrasStore } = await freshStores(stub);
+    const { groupByMonth } = await import("@/shared/app");
+    expect(() => groupByMonth(patrasStore.read().entries, "en")).not.toThrow();
+  });
+});
