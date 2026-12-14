@@ -2,6 +2,7 @@ import "../globals.css";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { RootShell } from "@/components/RootShell";
+import { TabBar } from "@/components/shell/TabBar";
 import { content } from "@/lib/content";
 import { langParams, parseLang } from "@/lib/locales";
 import { pageMetadata, siteMetadata } from "@/lib/seo";
@@ -65,5 +66,12 @@ export default async function LangLayout({
   params: Promise<{ lang: string }>;
 }) {
   const lang = requireLang((await params).lang);
-  return <RootShell lang={lang}>{children}</RootShell>;
+  /* The page clears the tab bar at the foot on a phone: its 60px and the home
+     indicator's inset. From 768px the tabs are in the masthead. */
+  return (
+    <RootShell lang={lang}>
+      <div className="pb-[calc(60px+env(safe-area-inset-bottom))] md:pb-0">{children}</div>
+      <TabBar lang={lang} />
+    </RootShell>
+  );
 }

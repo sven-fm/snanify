@@ -12,7 +12,7 @@ import { renderToStaticMarkup } from "react-dom/server";
    the setup form with the router and the save action stubbed.
    --------------------------------------------------------------------------- */
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }), usePathname: () => "/" }));
 vi.mock("@/app/[lang]/begin/actions", () => ({ startCheckout: async () => {} }));
 vi.mock("@/app/[lang]/(app)/setup/actions", () => ({ saveProfile: async () => ({ ok: false, errors: {} }) }));
 
@@ -200,12 +200,12 @@ describe("setup", () => {
   });
 });
 
-describe("the masthead on a screen with its own press", () => {
-  it("drops its sindoor Begin, and draws it as the press elsewhere", async () => {
+describe("the masthead", () => {
+  it("carries no sindoor press: the screen's own press is the one", async () => {
     const { Header } = await import("@/components/site/Header");
     const shown = html(React.createElement(Header, { lang: "en", currentPath: "/" }));
     const hidden = html(React.createElement(Header, { lang: "en", currentPath: "/begin", hideCta: true }));
-    expect(count(shown, PRESS)).toBeGreaterThan(0);
+    expect(count(shown, PRESS)).toBe(0);
     expect(count(hidden, PRESS)).toBe(0);
     expect(shown + hidden).not.toMatch(/<a[^>]*impress[^>]*bg-sindoor/);
   });
