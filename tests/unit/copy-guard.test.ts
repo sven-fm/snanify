@@ -82,7 +82,13 @@ const MAX_WORDS = 40;
     the publisher's names live on /rivers, /live, /faq and /faq#how, by the
     owner's direction of 16 September 2026. Case-sensitive, so the specimen's
     canonical line with its GLOFAS cell id is left alone: that is data. */
+/** The app's tables and the web's own lines are product surfaces too (the
+    welcome, the Snan tab, the sitting, the sheet, the Patras), all but the
+    Rivers tab's table, whose source line is printed on /rivers, and the
+    barrel that re-exports it (each table is checked in its own file). */
+const NAMES_THE_SOURCE = new Set(["@/content/app/rivers", "@/content/app/index"]);
 const PRODUCT = new Set([
+  ...[...copyDir("app"), ...copyDir("web")].filter((m) => !NAMES_THE_SOURCE.has(m)),
   "@/content/today",
   "@/content/patra",
   "@/content/patra-page",
