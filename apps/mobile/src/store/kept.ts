@@ -1,4 +1,5 @@
 import { File, Paths } from "expo-file-system";
+import type { KeptName } from "@/shared/app";
 
 /* The files the app keeps in its documents folder (the sheets, their
    thumbnails, the portrait), as the stores hold them: a name relative to the
@@ -7,46 +8,21 @@ import { File, Paths } from "expo-file-system";
    today; the name resolves against today's folder at the moment it is used.
 
    A value with a scheme of its own (the web build's blob: portrait, a
-   download's https:) is used as it stands. */
+   download's https:) is used as it stands.
+
+   The names and their migration moved to src/lib/local/kept-names.ts, one
+   definition for the phone and the site; the files themselves stay here. */
+
+export {
+  sheetName,
+  thumbName,
+  portraitName,
+  migrateSheetUri,
+  migratePortraitUri,
+  type KeptName,
+} from "@/shared/app";
 
 const SCHEME = /^[a-z][a-z0-9+.-]*:/i;
-
-/** The kept file's name as the stores hold it. */
-export type KeptName = string;
-
-/** A day's sheet. */
-export function sheetName(day: string): KeptName {
-  return `patras/${day}.png`;
-}
-
-/** A day's thumbnail, kept beside its sheet for the Patras tab. */
-export function thumbName(day: string): KeptName {
-  return `patras/${day}.thumb.png`;
-}
-
-/** A portrait kept at this moment. */
-export function portraitName(at = Date.now()): KeptName {
-  return `portrait-${at}.jpg`;
-}
-
-function base(uri: string): string {
-  const path = uri.split(/[?#]/)[0];
-  return path.slice(path.lastIndexOf("/") + 1);
-}
-
-/**
- * An older store's absolute file path as the name it now holds. A sheet keeps
- * its folder, a portrait sits at the top. Anything else passes unchanged.
- */
-export function migrateSheetUri(uri: string | null): KeptName | null {
-  if (!uri || !uri.startsWith("file:")) return uri;
-  return `patras/${base(uri)}`;
-}
-
-export function migratePortraitUri(uri: string | null): KeptName | null {
-  if (!uri || !uri.startsWith("file:")) return uri;
-  return base(uri);
-}
 
 /** The file for a kept name in today's documents folder. */
 export function keptFile(name: KeptName): File {

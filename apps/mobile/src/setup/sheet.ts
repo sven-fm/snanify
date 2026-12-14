@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { create } from "zustand";
+import type { SetupStep } from "@/shared/app";
 import { backupNow } from "~/account/backup";
 import { forgetPortrait } from "~/photo/portrait";
 import { cleanPatch, EMPTY_PROFILE, profileOf, setupComplete, useProfile, type Profile } from "~/store/profile";
@@ -43,10 +44,8 @@ export function useSheet<T>(selector: (s: SheetStore) => T): T {
   return mode === "edit" ? draft : stored;
 }
 
-export type SetupStep = "place" | "water" | "sheet" | "sankalp";
-
-/** The steps in the order the screens come. */
-export const SETUP_STEPS: readonly SetupStep[] = ["place", "water", "sheet", "sankalp"];
+/* The steps moved to src/lib/local/setup-steps.ts, one definition for the phone and the site. */
+export { SETUP_STEPS, type SetupStep } from "@/shared/app";
 
 const HREF = {
   first: { place: "/onboarding/place", water: "/onboarding/water", sheet: "/onboarding/sheet", sankalp: "/onboarding/sankalp" },

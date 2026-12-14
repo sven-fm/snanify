@@ -1,10 +1,9 @@
 import { Directory, File, Paths } from "expo-file-system";
 import { Linking, Platform } from "react-native";
 import type { ShareSingleOptions } from "react-native-share";
-import { nthMorning, ordinal, type Lang } from "@/shared/app";
+import { appLink, refFor, shareLine, type Lang } from "@/shared/app";
 import { PANCHANG } from "~/copy/panchang";
 import { fill } from "~/copy/reminders";
-import { SHARE } from "~/copy/share";
 import type { PanchangCardModel } from "~/panchang/card/model";
 import { drawEntryImage, sheetUri } from "~/patra/draw";
 import { usePatras, type PatraEntry } from "~/store/patras";
@@ -13,35 +12,9 @@ import { track } from "~/track/track";
 /* Share now: the Patra's image and one line with the link, WhatsApp first.
    The share link host is www: iOS Universal Links do not follow redirects. */
 
-const HOST = "https://www.snanify.com";
-
-/**
- * The link's `r`: the first eight hex characters of the sharer's own device
- * id, so a click and an install can be counted back to the phone that sent it.
- */
-export function refFor(deviceId: string): string {
-  return deviceId.replace(/[^0-9a-f]/gi, "").slice(0, 8).toLowerCase();
-}
-
-/** The app's smart link in the edition, carrying the sharer's ref. */
-export function appLink(lang: Lang, ref: string): string {
-  return `${HOST}${lang === "hi" ? "/hi" : ""}/a?r=${ref}`;
-}
-
-/** What the entry adds to the line: its tithi or occasion, and which morning it is. */
-export type ShareDay = { day?: string | null; morning?: number };
-
-/**
- * "I sat with the Ganga from home this morning, on Ekadashi, and made my
- * sankalp. My 7th morning. Sit with your own river tomorrow. The app is free:
- * https://..." The count joins from the second morning, as the seal does.
- */
-export function shareLine(river: string, lang: Lang, ref: string, of: ShareDay = {}): string {
-  const c = SHARE[lang];
-  const first = (of.day ? c.lineDay.replace("{day}", of.day) : c.line).replace("{river}", river);
-  const count = of.morning && of.morning > 1 ? [c.morning.replace("{nth}", lang === "hi" ? nthMorning(of.morning, "hi") : ordinal(of.morning, "en"))] : [];
-  return [first, ...count, c.invite.replace("{link}", appLink(lang, ref))].join(" ");
-}
+/* The ref, the link and the line moved to src/lib/local/share-line.ts, one
+   definition for the phone and the site. */
+export { refFor, appLink, shareLine, type ShareDay } from "@/shared/app";
 
 /**
  * "opened": the share target opened with the sheet (WhatsApp, or a pick from

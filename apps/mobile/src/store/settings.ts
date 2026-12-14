@@ -1,42 +1,18 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { Lang } from "@/shared/app";
+import { DEFAULT_REMINDERS, mergeSettings, type SettingsData } from "@/shared/app";
 
-export type ReminderSettings = {
-  daily: boolean;
-  dailyAt: "brahma" | { hour: number; minute: number };
-  riverDays: boolean;
-  moon: boolean;
-  ekadashi: boolean;
-  festivals: boolean;
-};
+/* The settings' shape, their defaults and the merge moved to
+   src/lib/local/settings.ts, one definition for the phone and the site. This
+   file keeps the app's import path and the phone's store. */
 
-export const DEFAULT_REMINDERS: ReminderSettings = {
-  daily: true,
-  dailyAt: "brahma",
-  riverDays: true,
-  moon: true,
-  ekadashi: false,
-  festivals: true,
-};
+export { DEFAULT_REMINDERS, type ReminderSettings, type ThemeChoice } from "@/shared/app";
 
-/** The app's appearance: day, night, or null to follow the phone. */
-export type ThemeChoice = "light" | "dark" | null;
-
-type SettingsStore = {
-  /** null follows the phone. */
-  lang: Lang | null;
-  /** null follows the phone. */
-  theme: ThemeChoice;
-  reminders: ReminderSettings;
-  /** The after-snan screen has asked for reminders once; it never asks again. */
-  remindersAsked: boolean;
-  /** The bell in the sitting. On unless the person turns it off. */
-  sound: boolean;
-  setLang: (lang: Lang | null) => void;
-  setTheme: (theme: ThemeChoice) => void;
-  setReminders: (patch: Partial<ReminderSettings>) => void;
+type SettingsStore = SettingsData & {
+  setLang: (lang: SettingsData["lang"]) => void;
+  setTheme: (theme: SettingsData["theme"]) => void;
+  setReminders: (patch: Partial<SettingsData["reminders"]>) => void;
   setRemindersAsked: () => void;
   setSound: (sound: boolean) => void;
 };
@@ -60,13 +36,10 @@ export const useSettings = create<SettingsStore>()(
       version: 1,
       storage: createJSONStorage(() => AsyncStorage),
       // A key added to the defaults later still reaches a phone that saved an older shape.
+      // What the phone saved wins over the state in hand; mergeSettings settles the theme, the bell and the reminders.
       merge: (persisted, current) => {
-        const p = (persisted ?? {}) as Partial<SettingsStore>;
-        // Anything but day or night, an older phone's missing key included, follows the phone.
-        const theme = p.theme === "light" || p.theme === "dark" ? p.theme : null;
-        // A phone that saved before the bell existed keeps it on.
-        const sound = typeof p.sound === "boolean" ? p.sound : true;
-        return { ...current, ...p, theme, sound, reminders: { ...DEFAULT_REMINDERS, ...p.reminders } };
+        const { theme, sound, reminders } = mergeSettings(persisted);
+        return { ...current, ...(persisted as Partial<SettingsStore> | undefined), theme, sound, reminders };
       },
     },
   ),

@@ -1,6 +1,7 @@
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import { File } from "expo-file-system";
 import { Platform } from "react-native";
+import { portraitWindow } from "@/shared/app";
 import { keptFile, portraitName, type KeptName } from "~/store/kept";
 
 /* The photograph for the sheet: the website's window (src/lib/portrait.ts),
@@ -8,22 +9,12 @@ import { keptFile, portraitName, type KeptName } from "~/store/kept";
    keeps more of its top, because in a phone portrait the head sits in the
    upper third. The window starts 30% of the way into the excess. */
 
-const ASPECT = 4 / 5;
-const TALL_TOP = 0.3;
 /** Wide enough for the sheet at three times its point size. */
 const OUT_WIDTH = 960;
 
-export type Window = { originX: number; originY: number; width: number; height: number };
-
-/** The 4 : 5 window inside a photograph of this size, in whole pixels. */
-export function portraitWindow(width: number, height: number): Window {
-  if (width / height > ASPECT) {
-    const w = Math.round(height * ASPECT);
-    return { originX: Math.round((width - w) / 2), originY: 0, width: w, height };
-  }
-  const h = Math.round(width / ASPECT);
-  return { originX: 0, originY: Math.round((height - h) * TALL_TOP), width, height: h };
-}
+/* The window moved to src/lib/local/portrait-window.ts, one definition for the
+   phone and the site; its type is `PortraitWindow` there. */
+export { portraitWindow, type PortraitWindow as Window } from "@/shared/app";
 
 /** Cut the window, size it for the sheet and keep it in the app's documents. Returns its kept name. */
 export async function cropPortrait(uri: string): Promise<KeptName> {

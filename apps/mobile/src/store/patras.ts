@@ -1,68 +1,14 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { GhatId, Lang } from "@/shared/app";
-import type { AppWater } from "@/lib/app-rivers";
-import { localDay } from "~/store/day";
-import { migrateSheetUri, type KeptName } from "~/store/kept";
+import { recordMark, type MarkInput, type PatraEntry } from "@/shared/app";
+import { migrateSheetUri } from "~/store/kept";
 
-export type PatraEntry = {
-  day: string;
-  water: GhatId;
-  madeAt: string;
-  timeZone: string;
-  morningNo: number;
-  /** The tithi's name in both editions, so either language prints its own. */
-  tithi: Record<Lang, string>;
-  /** The day's occasion for this water in both editions, when the day is one. */
-  occasion: Record<Lang, string> | null;
-  reading: AppWater["reading"];
-  /** The sheet's kept name, "patras/<day>.png", relative to the documents folder (src/store/kept.ts). */
-  imageUri: KeptName | null;
-  shared: boolean;
-  /** The words made that morning, kept with the sheet. Shown to its owner only. */
-  sankalp: string;
-};
+/* The entry's shape and `recordMark` moved to src/lib/local/patras.ts, one
+   definition for the phone and the site. This file keeps the app's import
+   path and the phone's store. */
 
-export type MarkInput = {
-  at: Date;
-  timeZone: string;
-  water: GhatId;
-  /** The tithi's name in both editions, so either language prints its own. */
-  tithi: Record<Lang, string>;
-  /** The day's occasion for this water in both editions, when the day is one. */
-  occasion: Record<Lang, string> | null;
-  reading: AppWater["reading"];
-  /** The profile's sankalp as it stands when the mark begins. */
-  sankalp: string;
-};
-
-/**
- * One Patra per local calendar day, judged in the phone's zone when the mark begins.
- * A second sitting that day returns the existing entry, even after travel.
- */
-export function recordMark(
-  entries: PatraEntry[],
-  input: MarkInput,
-): { entries: PatraEntry[]; entry: PatraEntry; isNew: boolean } {
-  const day = localDay(input.at, input.timeZone);
-  const existing = entries.find((e) => e.day === day);
-  if (existing) return { entries, entry: existing, isNew: false };
-  const entry: PatraEntry = {
-    day,
-    water: input.water,
-    madeAt: input.at.toISOString(),
-    timeZone: input.timeZone,
-    morningNo: entries.length + 1,
-    tithi: input.tithi,
-    occasion: input.occasion,
-    reading: input.reading,
-    imageUri: null,
-    shared: false,
-    sankalp: input.sankalp,
-  };
-  return { entries: [...entries, entry], entry, isNew: true };
-}
+export { recordMark, type MarkInput, type PatraEntry } from "@/shared/app";
 
 type PatraStore = {
   entries: PatraEntry[];

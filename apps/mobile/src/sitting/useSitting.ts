@@ -1,8 +1,8 @@
 import * as Haptics from "expo-haptics";
-import { touch, touchDone } from "~/kit/touch";
+import { HAPTIC, touch, touchDone } from "~/kit/touch";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { AppState } from "react-native";
-import { INITIAL, readTithi, step, type GhatId, type Lang, type SittingState } from "@/shared/app";
+import { holdWeight, INITIAL, readTithi, step, type GhatId, type Lang, type SittingState } from "@/shared/app";
 import type { AppWater } from "@/lib/app-rivers";
 import { backupNow } from "~/account/backup";
 import { drawEntryImage } from "~/patra/draw";
@@ -45,9 +45,7 @@ const TICK_MS = 1000;
 
 /** The tick for the `held`th unbroken second of the hold: it firms as the ink fills. */
 export function holdTouch(held: number): Haptics.ImpactFeedbackStyle {
-  if (held <= 3) return Haptics.ImpactFeedbackStyle.Soft;
-  if (held <= 7) return Haptics.ImpactFeedbackStyle.Light;
-  return Haptics.ImpactFeedbackStyle.Medium;
+  return HAPTIC[holdWeight(held)];
 }
 
 /** The water and its reading for this sitting. */

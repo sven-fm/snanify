@@ -1,55 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import type { GhatId, Lang } from "@/shared/app";
-import { fill, REMINDERS } from "~/copy/reminders";
-import { datedOccasions } from "~/reminders/dates";
-import { brahmaOn, byWeight, listsWater, sayTime } from "~/reminders/plan";
-import { localDay } from "~/store/day";
+import { localDay, nextOccasion, type NextOccasion, type NextOccasionInput } from "@/shared/app";
 
-/** The next occasion for a water, as the Snan tab's card and the Muhurat card show it. */
-export type NextOccasion = { name: string; day: string; window: string };
+/* The next occasion moved to src/lib/local/next.ts, one definition for the
+   phone and the site. This file keeps the app's import path and the hook. */
 
-export type NextOccasionInput = {
-  water: GhatId;
-  place: { lat: number; lon: number };
-  timeZone: string;
-  lang: Lang;
-  now: Date;
-};
-
-const LOCALE: Record<Lang, string> = { en: "en-IN", hi: "hi-IN" };
-
-/** "Sun, 8 Nov" for a civil day. */
-export function sayDay(day: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }).format(
-    new Date(`${day}T12:00:00Z`),
-  );
-}
-
-/** "05:41" on the person's clock. It lives with the plan, which names times in its reminders. */
-export { sayTime };
-
-/**
- * The next day this water keeps, from today on, with the person's Brahma
- * muhurat that morning: the occasions that list this water, the monthly
- * Ekadashi left to its own toggle. A span counts from its first day.
- */
-export function nextOccasion(input: NextOccasionInput): NextOccasion | null {
-  const { water, place, timeZone, lang, now } = input;
-  const today = localDay(now, timeZone);
-  const next = datedOccasions(water, now)
-    .filter((d) => listsWater(d.occasion, water) && d.occasion.tier !== "nitya" && d.resolved.date >= today)
-    .sort((a, b) => a.resolved.date.localeCompare(b.resolved.date) || byWeight(a, b));
-  for (const d of next) {
-    const brahma = brahmaOn(place, timeZone, d.resolved.date);
-    if (!brahma) continue;
-    return {
-      name: d.occasion.name[lang],
-      day: sayDay(d.resolved.date, lang),
-      window: fill(REMINDERS[lang].window, { from: sayTime(brahma.start, timeZone, lang), to: sayTime(brahma.end, timeZone, lang) }),
-    };
-  }
-  return null;
-}
+export { sayDay, sayTime, nextOccasion, type NextOccasion, type NextOccasionInput } from "@/shared/app";
 
 /**
  * `nextOccasion` for a screen, computed after the frame: the first reading of a

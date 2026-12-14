@@ -1,4 +1,4 @@
-import type { FlowBand, GhatId } from "@/shared/app";
+import { riverLevel, type FlowBand, type GhatId } from "@/shared/app";
 import { AUDIO_MODE } from "~/sitting/sound";
 import { useSettings } from "~/store/settings";
 
@@ -28,14 +28,9 @@ const BEDS: Record<GhatId, () => number> = {
   "kaveri-talakaveri": () => require("../../assets/sounds/river-kaveri.m4a") as number,
 };
 
-/** The bed's volume for the day's flow; `usual` when the day has no band. */
-const USUAL = 0.32;
-const LEVEL: Record<FlowBand, number> = { slack: 0.2, low: 0.26, usual: USUAL, full: 0.4, spate: 0.5 };
-
-/** How loud the river plays for the day's band. Exported for the test. */
-export function riverLevel(band: FlowBand | null | undefined): number {
-  return (band && LEVEL[band]) || USUAL;
-}
+/* How loud the river plays for the day's band moved to src/lib/local/cues.ts,
+   one definition for the phone and the site. Exported for the test. */
+export { riverLevel } from "@/shared/app";
 
 type Player = { volume: number; loop: boolean; play(): void; pause(): void; release?(): void };
 type Audio = {

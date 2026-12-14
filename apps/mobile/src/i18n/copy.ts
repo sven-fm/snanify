@@ -1,9 +1,6 @@
-import type { Lang } from "@/shared/app";
-
-export type TabKey = "index" | "muhurat" | "rivers" | "patras";
-
-/** The four tabs, named in each edition. The route file names are the keys. */
-export const TABS = {
-  en: { index: "Snan", muhurat: "Muhurat", rivers: "Rivers", patras: "Patras" },
-  hi: { index: "स्नान", muhurat: "मुहूर्त", rivers: "नदियाँ", patras: "पत्र" },
-} satisfies Record<Lang, Record<TabKey, string>>;
+/* Moved to src/content/app/tabs.ts, one definition for the phone and the site.
+   This file keeps the app's import path. */
+export {
+  TABS,
+  type TabKey,
+} from "@/shared/app";

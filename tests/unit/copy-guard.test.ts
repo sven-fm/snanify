@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -19,8 +19,20 @@ import { describe, expect, it } from "vitest";
 const ROOT = path.resolve(__dirname, "../..");
 const SRC = path.join(ROOT, "src");
 
+/** The app's copy tables and the web's own lines, one file each, found on disk
+    so a new file is checked without being listed. */
+function copyDir(dir: string): string[] {
+  const at = path.join(SRC, "content", dir);
+  if (!existsSync(at)) return [];
+  return readdirSync(at)
+    .filter((n) => n.endsWith(".ts"))
+    .map((n) => `@/content/${dir}/${n.replace(/\.ts$/, "")}`);
+}
+
 /** Every content module that ships, plus the two lib files that carry copy. */
 const MODULES = [
+  ...copyDir("app"),
+  ...copyDir("web"),
   "@/content/about",
   "@/content/account",
   "@/content/begin",

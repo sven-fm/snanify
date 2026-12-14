@@ -1,5 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { Platform } from "react-native";
+import type { TouchWeight } from "@/shared/app";
 
 /* The app's touches. On iOS each is the Taptic Engine's own impact, as it was.
 
@@ -17,6 +18,14 @@ const ANDROID: Record<Haptics.ImpactFeedbackStyle, Haptics.ImpactFeedbackStyle> 
   [Haptics.ImpactFeedbackStyle.Medium]: Haptics.ImpactFeedbackStyle.Heavy,
   [Haptics.ImpactFeedbackStyle.Rigid]: Haptics.ImpactFeedbackStyle.Heavy,
   [Haptics.ImpactFeedbackStyle.Heavy]: Haptics.ImpactFeedbackStyle.Heavy,
+};
+
+/** The shared weights (src/lib/local/cues.ts) as the Taptic Engine's impacts. */
+export const HAPTIC: Record<TouchWeight, Haptics.ImpactFeedbackStyle> = {
+  soft: Haptics.ImpactFeedbackStyle.Soft,
+  light: Haptics.ImpactFeedbackStyle.Light,
+  medium: Haptics.ImpactFeedbackStyle.Medium,
+  heavy: Haptics.ImpactFeedbackStyle.Heavy,
 };
 
 /** One impact at this weight. Never throws. */

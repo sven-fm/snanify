@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { touch } from "~/kit/touch";
+import { HAPTIC, touch } from "~/kit/touch";
 import { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import { Text, withLeading } from "~/kit/Text";
@@ -12,7 +12,7 @@ import Animated, {
   withTiming,
   type SharedValue,
 } from "react-native-reanimated";
-import { BREATH, breathCount } from "@/shared/app";
+import { BREATH, breathCount, breathWeight } from "@/shared/app";
 import { sittingCopy } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { FONTS } from "~/theme/fonts";
@@ -38,12 +38,8 @@ export function isTurn(into: number): boolean {
  * firms, the top is the firmest, the fall ticks every other second and fades.
  */
 export function breathTouch(into: number): Haptics.ImpactFeedbackStyle | null {
-  const at = ((into % CYCLE) + CYCLE) % CYCLE;
-  if (at < BREATH.in) return at < BREATH.in / 2 ? Haptics.ImpactFeedbackStyle.Soft : Haptics.ImpactFeedbackStyle.Light;
-  const down = at - BREATH.in;
-  if (down === 0) return Haptics.ImpactFeedbackStyle.Medium;
-  if (down % 2 !== 0) return null;
-  return down < BREATH.out / 2 + 1 ? Haptics.ImpactFeedbackStyle.Light : Haptics.ImpactFeedbackStyle.Soft;
+  const weight = breathWeight(into);
+  return weight ? HAPTIC[weight] : null;
 }
 
 const SETTLE = { duration: 240, easing: Easing.bezier(0.2, 0.8, 0.3, 1) };

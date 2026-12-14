@@ -1,4 +1,4 @@
-import type { Phase } from "@/shared/app";
+import { TONE_VOLUME, type Tone } from "@/shared/app";
 import { useSettings } from "~/store/settings";
 
 /* The sitting's two sounds: the bell, one clear strike that rings out over
@@ -25,10 +25,9 @@ import { useSettings } from "~/store/settings";
    a build without the native module, the web, a test, a file that will not
    load. The sitting runs on in silence. */
 
-export type Tone = "bell" | "soft";
-
-/** The soft tone sits under the bell. */
-const VOLUME: Record<Tone, number> = { bell: 1, soft: 0.55 };
+/* The tones, their volumes and the cues moved to src/lib/local/cues.ts, one
+   definition for the phone and the site. */
+export { cuesFor, type Cue, type Tone } from "@/shared/app";
 
 type Player = { volume: number; play(): void; seekTo(seconds: number): Promise<void>; release?(): void };
 type Audio = {
@@ -82,7 +81,7 @@ export function prepareSound(): void {
   for (const tone of Object.keys(sources) as Tone[]) {
     try {
       const p = a.createAudioPlayer(sources[tone]);
-      p.volume = VOLUME[tone];
+      p.volume = TONE_VOLUME[tone];
       players[tone] = p;
     } catch {
       // This tone stays silent; the other may still ring.
@@ -131,27 +130,6 @@ export function ring(tone: Tone): void {
     }
   };
   now.mode.then(fromStart, fromStart);
-}
-
-/** One sound at a moment of the sitting, `after` milliseconds from it. */
-export type Cue = { tone: Tone; after: number };
-
-/** The soft tone opens the stillness once the sankalp's bell has fallen away. */
-const STILL_OPENS_MS = 3000;
-/** The mark's bell follows the stillness's closing tone. */
-const MARK_FOLLOWS_MS = 1500;
-
-/**
- * What sounds as the sitting moves from one part to the next. The reading
- * begins on the bell, the filled sankalp rings it, the stillness opens and
- * closes on the soft tone, and the mark rings it once more. A part left with
- * Next is the same change, so it sounds the same.
- */
-export function cuesFor(from: Phase, to: Phase): Cue[] {
-  if (from === "ready" && to === "reading") return [{ tone: "bell", after: 0 }];
-  if (from === "hold" && to === "stillness") return [{ tone: "bell", after: 0 }, { tone: "soft", after: STILL_OPENS_MS }];
-  if (from === "stillness" && to === "mark") return [{ tone: "soft", after: 0 }, { tone: "bell", after: MARK_FOLLOWS_MS }];
-  return [];
 }
 
 /** For tests: forget the loaded players. */
