@@ -7,6 +7,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Section } from "@/components/ui";
 import { ctaHref } from "@/lib/nav";
+import { CALENDAR_WEB } from "@/content/web/calendar";
 import { H2, H3, QUIET, RefClose, RefHead, TABLE_GROUND, W700 } from "@/components/site/Reference";
 import {
   MUHURAT,
@@ -318,6 +319,9 @@ export async function MuhuratIndex({ lang }: { lang: Lang }) {
               <ProvisionalBadge lang={lang} />
               <p className="text-sm text-ink2">{deva(t.hero.asOf.replace("{date}", sayDay(today, lang)), lang)}</p>
             </div>
+            <Link href={localePath(lang, "/calendar")} className={`${QUIET} mt-4`}>
+              {CALENDAR_WEB[lang].link}
+            </Link>
           </div>
         </RefHead>
 
