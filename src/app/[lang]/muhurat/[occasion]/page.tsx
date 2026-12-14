@@ -27,6 +27,8 @@ import { muhuratIndexContent, occasionDescription, occasionTitle } from "@/conte
 import { occasionName } from "@/content/names";
 import { horizonFrom, resolveOccasion, sayResolved } from "@/lib/occasions";
 import { localeDef } from "@/lib/locales";
+import { longReadFor } from "@/content/longreads";
+import { longReadArticle, longReadFaq } from "@/components/longread/structured";
 
 /** Every (lang, occasion) pair, the slug is identical in both locales. */
 /* The dates are computed from today; the page is remade once a day so the
@@ -86,8 +88,10 @@ export async function generateMetadata({
   const { from, to } = horizonFrom(new Date());
   const next = resolveOccasion(occasion, from, to)[0];
   const year = next?.date?.slice(0, 4);
-  const title = occasionTitle(lang, occasion, year);
-  const description = occasionDescription(lang, occasion, next ? sayResolved(next, lang) : undefined);
+  /* A long read brings its own title and description, written for the click. */
+  const long = longReadFor(slug)?.[lang];
+  const title = long?.title ?? occasionTitle(lang, occasion, year);
+  const description = long?.description ?? occasionDescription(lang, occasion, next ? sayResolved(next, lang) : undefined);
 
   return pageMetadata({
     lang,
@@ -117,7 +121,9 @@ export default async function Page({
   const { from, to } = horizonFrom(new Date());
   const resolved = resolveOccasion(occasion, from, to);
   const first = resolved[0];
-  const description = occasionDescription(lang, occasion, first ? sayResolved(first, lang) : undefined);
+  const longRead = longReadFor(slug);
+  const description =
+    longRead?.[lang].description ?? occasionDescription(lang, occasion, first ? sayResolved(first, lang) : undefined);
   const year = first?.date?.slice(0, 4);
   const when =
     first && year
@@ -178,6 +184,8 @@ export default async function Page({
       repeatFrequency: repeatFrequency(occasion),
       byMonth: byMonth(occasion),
     }),
+    ...(longRead ? [longReadArticle(lang, route, longRead)] : []),
+    ...(longRead ? [longReadFaq(lang, route, longRead)].filter((x) => x !== null) : []),
   ];
 
   return (

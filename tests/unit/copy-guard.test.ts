@@ -33,6 +33,7 @@ function copyDir(dir: string): string[] {
 const MODULES = [
   ...copyDir("app"),
   ...copyDir("web"),
+  ...copyDir("longreads"),
   "@/content/about",
   "@/content/account",
   "@/content/begin",

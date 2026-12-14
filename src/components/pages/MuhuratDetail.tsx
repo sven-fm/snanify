@@ -21,6 +21,8 @@ import {
 import { muhuratIndexContent } from "@/content/muhurat-index";
 import { GAUGES } from "@/lib/riverdata";
 import { horizonFrom, resolveOccasion, RESOLVER, sayResolved } from "@/lib/occasions";
+import { longReadFor } from "@/content/longreads";
+import { LongRead } from "@/components/longread/LongRead";
 
 /** A section heading, in order after the h1. */
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -56,6 +58,7 @@ export function MuhuratDetail({ lang, occasion }: { lang: Lang; occasion: Occasi
     const hourIst = (new Date(first.instant).getUTCHours() + 5.5) % 24;
     return hourIst >= 18 || hourIst < 5;
   })();
+  const longRead = longReadFor(occasion.slug);
   const { prev, next } = neighbours(occasion);
   const windows = occasion.windows.map((id) => WINDOW_BY_ID[id]).filter(Boolean);
   /* The close sits at the occasion's first water: the sitting, with that water
@@ -167,6 +170,11 @@ export function MuhuratDetail({ lang, occasion }: { lang: Lang; occasion: Occasi
             </div>
           </div>
         </section>
+
+        {/* ---------------- the long read ----------------
+            Under the dates, where it exists: the depth Google is sent here
+            for, with its own sources at its foot. */}
+        {longRead && <LongRead lang={lang} doc={longRead} occasion={occasion} resolved={dates[0]} />}
 
         {/* ---------------- what it is ---------------- */}
         <Section>
