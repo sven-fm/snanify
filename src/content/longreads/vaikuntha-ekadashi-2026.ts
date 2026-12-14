@@ -93,7 +93,7 @@ export const vaikunthaEkadashi2026: LongRead = {
         body: [
           {
             kind: "p",
-            text: "The day's story belongs to the Brahmanda Purana and the Padma Purana. Krishna tells it to Yudhishthira.",
+            text: "The vrata katha tells the day's story as Krishna's words to Yudhishthira.",
             sources: ["wikiMokshada"],
           },
           {
@@ -119,12 +119,12 @@ export const vaikunthaEkadashi2026: LongRead = {
           },
           {
             kind: "p",
-            text: "The 2026 festival opened on 9 December with Thirunedunthandakam. Pagal Pathu, ten days, began on 10 December, and Mohini Alankaram fell on 19 December.",
+            text: "LiveChennai reports the temple's 2026 schedule: the festival opened on 9 December with Thirunedunthandakam, Pagal Pathu began on 10 December, and Mohini Alankaram fell on 19 December.",
             sources: ["liveChennai"],
           },
           {
             kind: "p",
-            text: "On Sunday 20 December the temple's published schedule opens the Paramapada Vasal at 5:15 am. That morning begins Ra Pathu, and the festival closes with Nammalvar Moksham on 30 December.",
+            text: "By the same report, the Paramapada Vasal opens at 5:15 am on Sunday 20 December. Ra Pathu begins that morning, and Nammalvar Moksham closes the festival on 30 December.",
             sources: ["liveChennai"],
           },
           {
@@ -150,7 +150,7 @@ export const vaikunthaEkadashi2026: LongRead = {
           },
           {
             kind: "p",
-            text: "The Chakrasnanam comes four times a year: at the Brahmotsavams, on Rathasaptami, on Ananta Padmanabha Vratam and on Vaikunta Dvadashi.",
+            text: "The Chakrasnanam comes a few times a year, Vaikunta Dvadashi among them.",
             sources: ["hansIndiaChakra"],
           },
           {
@@ -166,18 +166,13 @@ export const vaikunthaEkadashi2026: LongRead = {
         body: [
           {
             kind: "p",
-            text: "In the north the bath comes first and the fast follows. At Har Ki Pauri and at the Sangam the morning bath is kept as on any great tithi.",
+            text: "In the north the bath comes first and the fast follows. Many families bathe at Har Ki Pauri and at the Sangam that morning, as on any great tithi.",
             sources: ["record"],
           },
           {
             kind: "p",
             text: "Kurukshetra keeps the Gita's day at scale. The International Gita Mahotsav 2026 runs from 5 to 25 December around Brahma Sarovar, with programmes at Jyotisar, held to be the place where the Gita was spoken.",
             sources: ["airMahotsav", "gktoday"],
-          },
-          {
-            kind: "p",
-            text: "Its main events run from 14 to 20 December, so they close on the ekadashi itself.",
-            sources: ["gktoday"],
           },
         ],
       },
@@ -305,7 +300,7 @@ export const vaikunthaEkadashi2026: LongRead = {
         body: [
           {
             kind: "p",
-            text: "इस दिन की कथा ब्रह्मांड पुराण और पद्म पुराण से आती है। इसे श्रीकृष्ण युधिष्ठिर को सुनाते हैं।",
+            text: "व्रत कथा इस दिन की कहानी श्रीकृष्ण के मुख से युधिष्ठिर को सुनाई गई कथा के रूप में कहती है।",
             sources: ["wikiMokshada"],
           },
           {
@@ -336,11 +331,6 @@ export const vaikunthaEkadashi2026: LongRead = {
           },
           {
             kind: "p",
-            text: "महोत्सव के मुख्य आयोजन 14 से 20 दिसंबर तक हैं, यानी वे एकादशी के दिन ही पूरे होते हैं।",
-            sources: ["gktoday"],
-          },
-          {
-            kind: "p",
             text: "बहुत से परिवार गीता जयंती पर गीता का पाठ करते हैं।",
             sources: ["record"],
           },
@@ -362,12 +352,12 @@ export const vaikunthaEkadashi2026: LongRead = {
           },
           {
             kind: "p",
-            text: "2026 का उत्सव 9 दिसंबर को तिरुनेडुंदांडकम से शुरू हुआ। पगल पत्तु के दस दिन 10 दिसंबर से चले, और 19 दिसंबर को मोहिनी अलंकारम हुआ।",
+            text: "LiveChennai मंदिर की 2026 की सूची इस तरह बताता है: उत्सव 9 दिसंबर को तिरुनेडुंदांडकम से शुरू हुआ, पगल पत्तु 10 दिसंबर से चला, और 19 दिसंबर को मोहिनी अलंकारम हुआ।",
             sources: ["liveChennai"],
           },
           {
             kind: "p",
-            text: "मंदिर की प्रकाशित सूची के अनुसार रविवार 20 दिसंबर की सुबह 5:15 बजे परमपद वासल खुलेगा, और उसी सुबह से रा पत्तु शुरू होगा। उत्सव 30 दिसंबर को नम्माळ्वार मोक्षम के साथ पूरा होगा।",
+            text: "उसी समाचार के अनुसार रविवार 20 दिसंबर की सुबह 5:15 बजे परमपद वासल खुलेगा, और उसी सुबह से रा पत्तु शुरू होगा। उत्सव 30 दिसंबर को नम्माळ्वार मोक्षम के साथ पूरा होगा।",
             sources: ["liveChennai"],
           },
           {
@@ -393,7 +383,7 @@ export const vaikunthaEkadashi2026: LongRead = {
           },
           {
             kind: "p",
-            text: "चक्रस्नानम साल में चार बार होता है: ब्रह्मोत्सव पर, रथसप्तमी पर, अनंत पद्मनाभ व्रत पर और वैकुंठ द्वादशी पर।",
+            text: "चक्रस्नानम साल में कुछ ही बार होता है, और वैकुंठ द्वादशी उनमें से एक है।",
             sources: ["hansIndiaChakra"],
           },
           {
@@ -409,7 +399,7 @@ export const vaikunthaEkadashi2026: LongRead = {
         body: [
           {
             kind: "p",
-            text: "उत्तर में पहले स्नान होता है, फिर व्रत। हर की पौड़ी पर और संगम पर इस सुबह का स्नान हर बड़ी तिथि की तरह रखा जाता है।",
+            text: "उत्तर में पहले स्नान होता है, फिर व्रत। बहुत से परिवार इस सुबह हर की पौड़ी और संगम पर स्नान करते हैं, जैसे हर बड़ी तिथि पर।",
             sources: ["record"],
           },
         ],

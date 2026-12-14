@@ -66,7 +66,7 @@ export const makarSankranti2027: LongRead = {
           { kind: "data", slot: "windows" },
           {
             kind: "p",
-            text: "In the Americas and in Europe the crossing falls on the 14th, in daylight. The table shows it on your own clock, beside the morning of the 15th that India keeps.",
+            text: "Abroad the crossing falls on the 14th: in the morning across North America (10:45 am in New York, 7:45 am in San Francisco), in the late afternoon in London (3:45 pm) and in the evening in Berlin (4:45 pm, after sunset). The table shows it on your own clock, beside the morning of the 15th that India keeps.",
             sources: ["engine"],
           },
         ],
@@ -156,7 +156,7 @@ export const makarSankranti2027: LongRead = {
         body: [
           {
             kind: "p",
-            text: "Prayagraj. Magh Mela 2027 opens on the Sangam sands on 15 January and runs to 6 March. In 2026 mela officials counted more than 85 lakh bathers at the Sangam by the evening of 14 January.",
+            text: "Prayagraj. Magh Mela 2027 opens on the Sangam sands on 15 January and runs to 6 March. In 2026 PTI reported that mela officials counted more than 85 lakh bathers at the Sangam by the evening of 14 January.",
             sources: ["incredibleMagh", "theprint85"],
           },
           {
@@ -178,11 +178,6 @@ export const makarSankranti2027: LongRead = {
             kind: "p",
             text: "Ujjain. At Ram Ghat on the Shipra the day is kept with a dip, arghya to the sun and gifts to the poor.",
             sources: ["fpjUjjain"],
-          },
-          {
-            kind: "p",
-            text: "Mathura. Amar Ujala reported Yamuna bathing at Mathura on Makar Sankranti 2026.",
-            sources: ["amarUjala"],
           },
           {
             kind: "p",
@@ -301,7 +296,7 @@ export const makarSankranti2027: LongRead = {
           { kind: "data", slot: "windows" },
           {
             kind: "p",
-            text: "अमेरिका और यूरोप में संक्रमण 14 तारीख़ को दिन में ही पड़ता है। तालिका उसे आपकी अपनी घड़ी में दिखाती है, उस 15 तारीख़ की सुबह के साथ जिसे भारत रखता है।",
+            text: "विदेश में संक्रमण 14 तारीख़ को पड़ता है: पूरे उत्तर अमेरिका में सुबह (न्यूयॉर्क में सुबह 10:45, सैन फ़्रांसिस्को में सुबह 7:45), लंदन में दोपहर बाद (3:45 बजे) और बर्लिन में शाम को (4:45 बजे, सूर्यास्त के बाद)। तालिका उसे आपकी अपनी घड़ी में दिखाती है, उस 15 तारीख़ की सुबह के साथ जिसे भारत रखता है।",
             sources: ["engine"],
           },
         ],
@@ -408,7 +403,7 @@ export const makarSankranti2027: LongRead = {
         body: [
           {
             kind: "p",
-            text: "प्रयागराज। माघ मेला 2027 संगम की रेती पर 15 जनवरी को शुरू होकर 6 मार्च तक चलेगा। 2026 में मेला अधिकारियों के अनुसार 14 जनवरी की शाम तक 85 लाख से अधिक लोग संगम में स्नान कर चुके थे।",
+            text: "प्रयागराज। माघ मेला 2027 संगम की रेती पर 15 जनवरी को शुरू होकर 6 मार्च तक चलेगा। 2026 में PTI ने बताया कि मेला अधिकारियों के अनुसार 14 जनवरी की शाम तक 85 लाख से अधिक लोग संगम में स्नान कर चुके थे।",
             sources: ["incredibleMagh", "theprint85"],
           },
           {
@@ -425,11 +420,6 @@ export const makarSankranti2027: LongRead = {
             kind: "p",
             text: "उज्जैन। शिप्रा के राम घाट पर यह दिन डुबकी, सूर्य को अर्घ्य और ज़रूरतमंदों को दान के साथ मनाया जाता है।",
             sources: ["fpjUjjain"],
-          },
-          {
-            kind: "p",
-            text: "मथुरा। अमर उजाला ने मकर संक्रांति 2026 पर मथुरा में यमुना स्नान की ख़बर छापी थी।",
-            sources: ["amarUjala"],
           },
           {
             kind: "p",
@@ -588,11 +578,6 @@ export const makarSankranti2027: LongRead = {
     fpjUjjain: {
       label: "Free Press Journal, Makar Sankranti in Ujjain",
       url: "https://www.freepressjournal.in/ujjain/madhya-pradesh-surya-arghya-holy-dip-donations-mark-makar-sankranti-celebrations-in-ujjain",
-    },
-    amarUjala: {
-      label: "Amar Ujala, Mathura, 15 January 2026",
-      detail: "headline only indexed; the ghat is unnamed in what was readable",
-      url: "https://www.amarujala.com/uttar-pradesh/mathura/makar-sankranti-earned-merit-by-bathing-in-the-yamuna-river-mathura-news-c-369-1-mt11002-141190-2026-01-15",
     },
     tnTourism: {
       label: "Tamil Nadu Tourism, Pongal",
