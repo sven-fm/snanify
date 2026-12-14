@@ -85,7 +85,8 @@ test.describe("a shelf of two mornings", () => {
 
   test("a day this browser lacks shows the empty line and the way back", async ({ page }) => {
     await page.goto("/hi/patras/2026-12-01");
-    await expect(page.getByText("इस फ़ोन की हर सुबह आपके पत्र में रखी है।")).toBeVisible();
+    await expect(page.locator("main h1")).toHaveText("यह सुबह कहीं और रखी है");
+    await expect(page.getByText("इस ब्राउज़र का हर पत्र 'आपके पत्र' में है।", { exact: false })).toBeVisible();
     await expect(page.locator('main a[href="/hi/patras"]')).toBeVisible();
   });
 

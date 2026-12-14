@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { STORES_LIVE } from "../../src/lib/stores-live";
 
 /* The snan at /sit, all in the browser: the ready press, a hidden tab that
    pauses the clock (Review Focus 1), and a fast sitting that keeps one Patra
@@ -106,7 +107,8 @@ test.describe("someone set up on the Ganga", () => {
     // The mark finishes on its own and the cross comes back.
     await expect(page.locator("[data-sitting]")).toHaveAttribute("data-phase", "done", { timeout: 10_000 });
     await expect(page.locator("[data-leave]")).toBeVisible();
-    await expect(page.locator("[data-app-note]")).toBeVisible();
+    // The app is offered only once both stores are live (src/lib/stores-live.ts).
+    await expect(page.locator("[data-app-note]")).toHaveCount(STORES_LIVE ? 1 : 0);
 
     // A second snan the same day keeps the same one.
     await sitFast(page, "/sit?speed=30&water=kaveri-talakaveri");
