@@ -51,6 +51,11 @@ describe("the proxy matcher", () => {
     }
   });
 
+  it("skips the sitting's sounds", () => {
+    expect(matches("/sounds/bell.m4a")).toBe(false);
+    expect(matches("/sounds/river-ganga.m4a")).toBe(false);
+  });
+
   it("skips the app association files and still runs for the smart link", () => {
     expect(matches("/.well-known/apple-app-site-association")).toBe(false);
     expect(matches("/.well-known/assetlinks.json")).toBe(false);
