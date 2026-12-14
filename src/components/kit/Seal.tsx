@@ -6,9 +6,10 @@ import { Price } from "@/components/ui";
 
 /* ---------------------------------------------------------------------------
    The seal: a round sindoor stamp, marigold Eczar 800 lettering, a dashed
-   marigold ring inset 6px. Two uses only. The price seal ("11 for €11") on
-   the landing and /begin, turned -8deg; the morning badge ("7th morning") on
-   the Patra, its page and the mark, turned +10deg. The disc is SVG, because
+   marigold ring inset 6px. Three uses. The price seal ("11 for €11") on
+   /begin, turned -8deg; the morning badge ("7th morning") on the Patra, its
+   page and the mark, and the word seal ("Free forever") on the welcome, as
+   the app's welcome carries it, both turned +10deg. The disc is SVG, because
    the base layer squares every box; the words sit over it as type, so the
    price can be <Price> and the head script picks the reader's currency.
    --------------------------------------------------------------------------- */
@@ -21,6 +22,8 @@ const priceWords = {
 type SealProps = { size?: number; stamp?: boolean; className?: string } & (
   | { kind: "price"; prices: Prices; lang: Lang }
   | { kind: "morning"; n: number; lang: Lang }
+  /** Two short words, as the app's welcome seal carries them ("Free forever"). */
+  | { kind: "word"; text: string; lang: Lang }
 );
 
 /** "7th morning" / "सातवीं सुबह". */
@@ -34,10 +37,12 @@ export function Seal(props: SealProps) {
   const turn = props.kind === "price" ? -8 : 10;
   const ring = 6;
   const c = size / 2;
-  const fontSize = Math.round(size * (props.kind === "morning" ? 0.15 : props.lang === "hi" ? 0.155 : 0.17));
+  const fontSize = Math.round(size * (props.kind === "price" ? (props.lang === "hi" ? 0.155 : 0.17) : 0.15));
 
   const words =
-    props.kind === "price" ? (
+    props.kind === "word" ? (
+      <span className="block">{props.text}</span>
+    ) : props.kind === "price" ? (
       <>
         <span className="block">{priceWords[props.lang].lead}</span>
         <span className="block">{priceWords[props.lang].join}</span>

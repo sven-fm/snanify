@@ -9,9 +9,12 @@ import { waterName } from "@/content/names";
 import { getLiveSnapshot, REVALIDATE_SECONDS, type WaterState } from "@/lib/riverdata";
 import { liveContent } from "@/content/live";
 import { flowContent, quietFigure } from "@/content/flow";
+import { appRivers } from "@/lib/app-rivers";
+import { specimenView } from "@/lib/specimen";
 
 /* ---------------------------------------------------------------------------
-   The landing page, with a real river on it.
+   The Snan tab: the welcome for a first visit, today for someone set up
+   (src/components/Landing.tsx). The welcome carries a real river.
 
    THE CARD USED TO BE FOUR HARDCODED STRINGS under a heading reading "The
    river, now": a flow, a percentile and an hour, none of them true. That is
@@ -94,5 +97,15 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   const water =
     snapshot.waters.find((w) => w.slug === HERO_WATER) ?? snapshot.waters[0];
 
-  return <Landing lang={lang} live={buildCard(lang, water)} />;
+  /* The set-up half reads today's figure for the person's own water in the
+     browser (`readingFor`), from the feed the app reads; the welcome's phone
+     shows the specimen sheet drawn from today's figure. */
+  return (
+    <Landing
+      lang={lang}
+      live={buildCard(lang, water)}
+      rivers={appRivers(snapshot)}
+      specimen={await specimenView(lang)}
+    />
+  );
 }
