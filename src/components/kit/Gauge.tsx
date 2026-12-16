@@ -8,7 +8,7 @@ import { flowContent } from "@/content/flow";
    fills, widths 1 : 2 : 4 : 2 : 1 (the bands' own cut points at the 10th,
    30th, 70th and 90th percentile), a dashed ink line at the middle for
    "usual", and a sindoor dot ringed in ink at the morning's percentile.
-   Under it "Thin", "Usual", "In spate"; above it the state and one plain
+   Under it "Very low", "Usual", "Very high"; above it the state and one plain
    sentence (src/content/flow.ts). A quiet feed draws no dot and claims
    nothing about today.
    --------------------------------------------------------------------------- */
@@ -27,7 +27,7 @@ export function Gauge({
   percentile: number | null;
   band: FlowBand | null;
   lang: Lang;
-  /** The small proof under the words, e.g. "797 m³/s, 86th percentile since 1997". */
+  /** The small proof under the words, e.g. "797 m³/s, higher than on 86% of days this time of year". */
   figure?: string;
   /** The state and its plain sentence above the strip. */
   heading?: boolean;

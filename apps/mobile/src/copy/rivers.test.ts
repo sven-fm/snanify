@@ -1,5 +1,5 @@
 import { flowContent } from "@/shared/app";
-import { percentileWords, waterWord } from "~/copy/rivers";
+import { rankCell, waterWord } from "~/copy/rivers";
 import { readingWords } from "~/copy/snan";
 
 const modelled = {
@@ -14,8 +14,8 @@ const modelled = {
 
 describe("waterWord", () => {
   it("gives today's word while the feed holds today's figure", () => {
-    expect(waterWord({ reading: modelled, asOf: "2026-10-29", offline: false }, "en")).toEqual({ text: "Full", today: true });
-    expect(waterWord({ reading: modelled, asOf: "2026-10-29", offline: false }, "hi")).toEqual({ text: "भरी", today: true });
+    expect(waterWord({ reading: modelled, asOf: "2026-10-29", offline: false }, "en")).toEqual({ text: "High", today: true });
+    expect(waterWord({ reading: modelled, asOf: "2026-10-29", offline: false }, "hi")).toEqual({ text: "ज़्यादा", today: true });
   });
 
   it("gives the usual-flow line for a kept figure or a seasonal median, never a word for today", () => {
@@ -25,24 +25,25 @@ describe("waterWord", () => {
   });
 });
 
-describe("percentileWords", () => {
-  it("puts the bare number after the noun in Hindi, so a low rank reads right", () => {
-    expect(percentileWords(4, "hi")).toBe("प्रतिशतक 4");
-    expect(percentileWords(86, "en")).toBe("86th percentile");
+describe("rankCell", () => {
+  it("says the rank as a plain share of days, the larger share always", () => {
+    expect(rankCell(4, "hi")).toBe("96% दिनों से कम");
+    expect(rankCell(86, "en")).toBe("Higher than on 86% of days");
+    expect(rankCell(5, "en")).toBe("Lower than on 95% of days");
   });
 });
 
 describe("waterWord on a stale figure", () => {
   it("gives the plain word with no today dot when the feed's figure is stale", () => {
     const stale = { ...modelled, stale: true };
-    expect(waterWord({ reading: stale, asOf: "2026-10-29", offline: false }, "en")).toEqual({ text: "Full", today: false });
+    expect(waterWord({ reading: stale, asOf: "2026-10-29", offline: false }, "en")).toEqual({ text: "High", today: false });
   });
 });
 
 describe("readingWords' rank line", () => {
-  it("puts the bare number after the noun in Hindi, everywhere the app prints it", () => {
+  it("says the rank as a plain share of days, in either edition", () => {
     const names = { river: "गंगा", city: "हरिद्वार" };
-    expect(readingWords({ ...modelled, percentile: 4 }, names, "hi", false).figure).toBe("900 m³/s, 1997 से प्रतिशतक 4");
-    expect(readingWords(modelled, { river: "Ganga", city: "Haridwar" }, "en", false).figure).toBe("900 m³/s, 86th percentile since 1997");
+    expect(readingWords({ ...modelled, percentile: 4 }, names, "hi", false).figure).toBe("900 m³/s, साल के इस समय के 96% दिनों से कम");
+    expect(readingWords(modelled, { river: "Ganga", city: "Haridwar" }, "en", false).figure).toBe("900 m³/s, higher than on 86% of days this time of year");
   });
 });

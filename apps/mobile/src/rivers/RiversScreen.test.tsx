@@ -63,14 +63,14 @@ describe("the Rivers tab", () => {
     await render(<RiversScreen />);
     await flush();
     expect(screen.getByText("Six rivers")).toBeTruthy();
-    expect(screen.getByText("How full each river is today, for this time of year")).toBeTruthy();
+    expect(screen.getByText("How high each river is today, for this time of year")).toBeTruthy();
     expect(screen.getByText("Your river")).toBeTruthy();
-    expect(screen.getByText("Running full")).toBeTruthy();
+    expect(screen.getByText("High today")).toBeTruthy();
 
     // The block first, then the other five rows in RIVERS order.
     const labels = screen.getAllByRole("button").map((b) => String(b.props.accessibilityLabel));
     expect(labels).toHaveLength(6);
-    expect(labels[0]).toBe("Ganga, Running full");
+    expect(labels[0]).toBe("Ganga, High today");
     RIVERS.slice(1).forEach((g, i) => expect(labels[i + 1].startsWith(`${g.river.en}, `)).toBe(true));
     expect(screen.getAllByTestId("gauge-dot")).toHaveLength(6);
   });
@@ -100,7 +100,7 @@ describe("the Rivers tab", () => {
     await render(<RiversScreen />);
     await flush();
     expect(screen.getByText("The last figures kept on this phone")).toBeTruthy();
-    expect(screen.queryByText("How full each river is today, for this time of year")).toBeNull();
+    expect(screen.queryByText("How high each river is today, for this time of year")).toBeNull();
     expect(screen.queryByTestId("gauge-dot")).toBeNull();
     expect(screen.queryByTestId("live-mark")).toBeNull();
     expect(screen.getAllByText("Usual for the season").length).toBeGreaterThan(0);
@@ -111,7 +111,7 @@ describe("the Rivers tab", () => {
     await render(<RiversScreen />);
     await flush();
     expect(screen.getByText("आपकी नदी")).toBeTruthy();
-    expect(screen.getByText("आज हर नदी कितनी भरी है, इस मौसम के हिसाब से")).toBeTruthy();
+    expect(screen.getByText("आज हर नदी में कितना पानी है, साल के इस समय के हिसाब से")).toBeTruthy();
     expect(screen.getByText(/^मॉडल किया हुआ नदी-प्रवाह: Copernicus .*GloFAS.*Open-Meteo.*CC BY 4\.0\.$/)).toBeTruthy();
   });
 
@@ -127,13 +127,14 @@ describe("a river's screen", () => {
     await render(<RiverScreen />);
     await flush();
     expect(screen.getByText("‹ Six rivers")).toBeTruthy();
-    expect(screen.getByText("Running low")).toBeTruthy();
+    expect(screen.getByText("Low today")).toBeTruthy();
+    expect(screen.getByText("This time of year, since 1997")).toBeTruthy();
     expect(screen.getByText("19 Oct")).toBeTruthy();
     expect(screen.getByText("29 Oct")).toBeTruthy();
     expect(screen.getByText("06:31 IST")).toBeTruthy();
     expect(screen.getByText("Flow today")).toBeTruthy();
     expect(screen.getByText("497 m³/s")).toBeTruthy();
-    expect(screen.getByText("44th percentile")).toBeTruthy();
+    expect(screen.getByText("Lower than on 56% of days")).toBeTruthy();
     // The line draws once the phone has measured its width.
     await fireEvent(screen.getByText("19 Oct").parent!.parent!, "layout", { nativeEvent: { layout: { width: 300, height: 46 } } });
     expect(screen.getByTestId("spark-today", { hidden: true })).toBeTruthy();
@@ -167,7 +168,7 @@ describe("a river's screen", () => {
     expect(screen.getByText("48 m³/s")).toBeTruthy();
     expect(screen.queryByTestId("spark-today", { hidden: true })).toBeNull();
     expect(screen.queryByTestId("gauge-dot")).toBeNull();
-    expect(screen.queryByText("Since 1997")).toBeNull();
+    expect(screen.queryByText("This time of year, since 1997")).toBeNull();
   });
 
   it("works out sunrise at the ghat when the feed has none for today", async () => {
@@ -199,7 +200,7 @@ describe("a river's screen", () => {
     expect(at).toBeGreaterThan(-1);
     // Before the plate, the river's name and the reading.
     expect(at).toBeLessThan(tree.indexOf("Talakaveri, Kodagu"));
-    expect(at).toBeLessThan(tree.indexOf("Running low"));
+    expect(at).toBeLessThan(tree.indexOf("Low today"));
     expect(at).toBeLessThan(tree.indexOf("Sit with the Kaveri"));
   });
 
@@ -210,11 +211,11 @@ describe("a river's screen", () => {
     expect(screen.queryByText("Before you choose this river")).toBeNull();
   });
 
-  it("puts the rank's number after the noun in Hindi", async () => {
+  it("says the rank in plain Hindi", async () => {
     useSettings.setState({ lang: "hi" });
     await render(<RiverScreen />);
     await flush();
-    expect(screen.getByText("प्रतिशतक 44")).toBeTruthy();
+    expect(screen.getByText("56% दिनों से कम")).toBeTruthy();
     expect(screen.getByText("यह नदी चुनने से पहले")).toBeTruthy();
   });
 });

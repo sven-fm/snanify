@@ -13,7 +13,7 @@ export {
   type Phase,
 } from "@/lib/sitting-machine";
 export { gaugeModel, type GaugeModel } from "@/lib/gauge";
-export { flowContent } from "@/content/flow";
+export { flowContent, rankWords, rankedFigure, type RankForm } from "@/content/flow";
 export { PALETTE, GAUGE_FILLS, NIGHT_RIVER, STILLNESS, STILLNESS_INK } from "@/lib/palette";
 export { breathCount, stillCount, OUT as STILL_FADE_OUT, IN as STILL_FADE_IN } from "@/lib/countdown";
 export { LIMITS } from "@/lib/limits";
@@ -213,7 +213,7 @@ export {
   SHARE,
   RIVERS_COPY,
   rowWord,
-  percentileWords,
+  rankCell,
   flowLabel,
   waterWord,
   MUHURAT,

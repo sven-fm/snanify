@@ -12,7 +12,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import Svg, { Circle, Line } from "react-native-svg";
-import { flowContent, gaugeModel, ordinal, type Lang } from "@/shared/app";
+import { flowContent, gaugeModel, rankWords, type Lang } from "@/shared/app";
 import { useLang } from "~/i18n/lang";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
@@ -26,13 +26,12 @@ import { useTokens } from "~/theme/tokens";
 /** A percentile as a share of the strip, rounded so the layout is stable. */
 const pct = (f: number) => `${Number((f * 100).toFixed(2))}%`;
 
-/** "Running full, 86th percentile" / "भरी धार, प्रतिशतक 86". Hindi puts the bare number after the noun. */
+/** "High today, higher than on 86% of days this time of year", read aloud; the rank from rankWords. */
 function gaugeLabel(percentile: number | null, lang: Lang): string {
   const words = flowContent[lang];
   const model = gaugeModel(percentile);
   if (model.band === null || model.dot === null) return words.stateMedian;
-  const n = Math.round(model.dot * 100);
-  return lang === "hi" ? `${words.state[model.band]}, प्रतिशतक ${n}` : `${words.state[model.band]}, ${ordinal(n, "en")} percentile`;
+  return `${words.state[model.band]}, ${rankWords(model.dot * 100, lang, "short")}`;
 }
 
 /** The pulse: scale 1 to 2.1 and opacity 0.55 to 0 across the first 70% of 1.6s, then rest. */

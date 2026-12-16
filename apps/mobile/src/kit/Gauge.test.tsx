@@ -10,18 +10,18 @@ describe("Gauge", () => {
   it("puts today's dot at the percentile and says the state in words", async () => {
     await render(<Gauge percentile={86} />);
     expect(screen.getByTestId("gauge-dot")).toHaveStyle({ left: "86%" });
-    expect(screen.getByLabelText("Running full, 86th percentile")).toBeTruthy();
+    expect(screen.getByLabelText("High today, higher than on 86% of days this time of year")).toBeTruthy();
   });
 
-  it("calls a river at the 95th percentile in spate", async () => {
+  it("calls a river at the 95th percentile very high", async () => {
     await render(<Gauge percentile={95} />);
-    expect(screen.getByLabelText("In spate, 95th percentile")).toBeTruthy();
+    expect(screen.getByLabelText("Very high today, higher than on 95% of days this time of year")).toBeTruthy();
   });
 
-  it("says the state and the bare percentile in Hindi", async () => {
+  it("says the state and the rank in Hindi, the larger share for a low river", async () => {
     mockLang.mockReturnValue("hi");
     await render(<Gauge percentile={4} />);
-    expect(screen.getByLabelText("पतली धार, प्रतिशतक 4")).toBeTruthy();
+    expect(screen.getByLabelText("आज पानी बहुत कम, साल के इस समय के 96% दिनों से कम")).toBeTruthy();
   });
 
   it("draws no dot and claims nothing about today on a quiet feed", async () => {
@@ -37,6 +37,6 @@ describe("Gauge", () => {
 
   it("drops the words under the strip when compact", async () => {
     await render(<Gauge percentile={50} compact />);
-    expect(screen.queryByText("Thin")).toBeNull();
+    expect(screen.queryByText("Very low")).toBeNull();
   });
 });

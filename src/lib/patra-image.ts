@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import type { Sitting } from "@/db/schema";
-import { flowContent } from "@/content/flow";
+import { flowContent, rankWords } from "@/content/flow";
 import { closingRiver } from "@/lib/engraving";
 import { gaugeModel } from "@/lib/gauge";
 import { SITE_ORIGIN, type Lang } from "@/lib/locales";
@@ -79,7 +79,7 @@ const COPY = {
     specimenTitle: "Sankalp Patra, specimen",
     place: (v) => ["at the ", v.water, `${v.ghat ? `, ${v.ghat}` : ""}${v.city ? `, ${v.city}` : ""}`],
     stop: ".",
-    rank: (n) => `${ordinal(n, "en")} percentile since 1997`,
+    rank: (n) => rankWords(n, "en", "cell"),
     median: "Seasonal median, 1997 to 2025",
     morning: (n) => [ordinal(n, "en"), "morning"],
   },
@@ -88,7 +88,7 @@ const COPY = {
     specimenTitle: "संकल्प पत्र, नमूना",
     place: (v) => ["", v.water, ` के तट पर${v.ghat ? `, ${v.ghat}` : ""}${v.city ? `, ${v.city}` : ""}`],
     stop: "।",
-    rank: (n) => `1997 से ${n}वाँ प्रतिशतक`,
+    rank: (n) => rankWords(n, "hi", "cell"),
     median: "1997 से 2025 का सामान्य स्तर",
     morning: (n) => [nthMorning(n, "hi"), "सुबह"],
   },

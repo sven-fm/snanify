@@ -69,7 +69,7 @@ Open the app and the day is there: the tithi, the nakshatra, sunrise and sunset,
 
 THE SNAN
 Three minutes, the same every day. Only the river changes.
-• The reading, 15 seconds: the river's flow today, and its rank against every day since 1997.
+• The reading, 15 seconds: the river's flow today, and how it compares with the same time of year since 1997.
 • The breath, 45 seconds: the river rises for four seconds and falls for six. Breathe with it.
 • The sankalp, 11 seconds: your own words, held under your thumb while the ink fills.
 • The stillness, 60 seconds: the screen goes dark over the night river.

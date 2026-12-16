@@ -4,7 +4,7 @@ import { Image, ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cityDay, GAUGE_BY_SLUG, PALETTE, getGhat, greatCircleKm, type City, type GhatId } from "@/shared/app";
-import { flowLabel, percentileWords, RIVERS_COPY } from "~/copy/rivers";
+import { flowLabel, rankCell, RIVERS_COPY } from "~/copy/rivers";
 import { distanceLine, flowFigure, readingWords } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";
@@ -144,7 +144,7 @@ export default function RiverScreen() {
             {occasion ? <Cell label={copy.river.next} value={occasion.name} sub={occasion.day} /> : null}
             <Cell label={flowLabel(reading, offline, lang)} value={flowFigure(reading.cumecs)} />
             {reading.kind === "modelled" ? (
-              <Cell label={copy.river.since} value={percentileWords(reading.percentile, lang)} />
+              <Cell label={copy.river.since} value={rankCell(reading.percentile, lang)} />
             ) : null}
           </View>
 

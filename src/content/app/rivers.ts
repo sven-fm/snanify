@@ -1,9 +1,8 @@
 import { shortDate } from "@/content/app/snan";
-import { flowContent } from "@/content/flow";
+import { flowContent, rankWords } from "@/content/flow";
 import type { AppWater } from "@/lib/app-rivers";
 import type { RiverReading } from "@/lib/local/reading";
 import type { Lang } from "@/lib/locales";
-import { ordinal } from "@/lib/ordinal";
 
 /* The Rivers tab and a river's screen. The state words and the figure line come
    from snan.ts (readingWords), the site's own flow words; this file holds only
@@ -28,8 +27,8 @@ type RiversCopy = {
     flowToday: string;
     flowOn: string;
     flowUsual: string;
+    /** Over the rank cell: the window the rank is drawn from. */
     since: string;
-    percentile: string;
     traditions: string;
     /** Over a water's caution, the site's own label. */
     caution: string;
@@ -44,7 +43,7 @@ type RiversCopy = {
 export const RIVERS_COPY = {
   en: {
     title: "Six rivers",
-    live: "How full each river is today, for this time of year",
+    live: "How high each river is today, for this time of year",
     kept: "The last figures kept on this phone",
     yours: "Your river",
     back: "Six rivers",
@@ -55,8 +54,7 @@ export const RIVERS_COPY = {
       flowToday: "Flow today",
       flowOn: "Flow on {date}",
       flowUsual: "Usual flow this week",
-      since: "Since 1997",
-      percentile: "{n} percentile",
+      since: flowContent.en.rankLabel,
       traditions: "Traditions",
       caution: "Before you choose this river",
       sit: "Sit with the {river}",
@@ -66,7 +64,7 @@ export const RIVERS_COPY = {
   },
   hi: {
     title: "छह नदियाँ",
-    live: "आज हर नदी कितनी भरी है, इस मौसम के हिसाब से",
+    live: "आज हर नदी में कितना पानी है, साल के इस समय के हिसाब से",
     kept: "इस फ़ोन में रखे पिछले आँकड़े",
     yours: "आपकी नदी",
     back: "छह नदियाँ",
@@ -77,8 +75,7 @@ export const RIVERS_COPY = {
       flowToday: "आज का बहाव",
       flowOn: "{date} का बहाव",
       flowUsual: "इस सप्ताह का सामान्य बहाव",
-      since: "1997 से",
-      percentile: "प्रतिशतक {n}",
+      since: flowContent.hi.rankLabel,
       traditions: "परंपराएँ",
       caution: "यह नदी चुनने से पहले",
       sit: "{river} के साथ बैठिए",
@@ -88,16 +85,15 @@ export const RIVERS_COPY = {
   },
 } satisfies Record<Lang, RiversCopy>;
 
-/** The short state word on a row: "Usual", "Thin". A seasonal median says so and claims nothing about today. */
+/** The short state word on a row: "Usual", "Very low". A seasonal median says so and claims nothing about today. */
 export function rowWord(reading: AppWater["reading"], lang: Lang): string {
   const words = flowContent[lang];
   return reading.kind === "normal" ? words.stateMedian : words.word[reading.band];
 }
 
-/** "86th percentile" / "प्रतिशतक 86": Hindi puts the bare number after the noun, as the Gauge does. */
-export function percentileWords(percentile: number, lang: Lang): string {
-  const n = Math.round(percentile);
-  return RIVERS_COPY[lang].river.percentile.replace("{n}", lang === "hi" ? String(n) : ordinal(n, "en"));
+/** The rank cell under `river.since`: "Higher than on 86% of days", from the one rank function. */
+export function rankCell(percentile: number, lang: Lang): string {
+  return rankWords(percentile, lang, "cell");
 }
 
 /** The label over the flow cell: today's, a kept day's, or the week's usual. */

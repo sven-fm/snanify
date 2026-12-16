@@ -1,4 +1,4 @@
-import type { Lang } from "@/shared/app";
+import { flowFigure, rankWords, type Lang } from "@/shared/app";
 import { PANCHANG } from "~/copy/panchang";
 import { fill } from "~/copy/reminders";
 import { readingWords } from "~/copy/snan";
@@ -38,8 +38,11 @@ export type PanchangCardModel = {
   /** The day the person's river keeps, or null. */
   occasion: string | null;
   rows: CardRow[];
-  /** Today's live figure for the person's river, or null. */
-  river: { name: string; city: string; state: string; figure: string; percentile: number } | null;
+  /**
+   * Today's live figure for the person's river, or null: the flow beside the
+   * gauge, and its rank in words on a line of its own under it.
+   */
+  river: { name: string; city: string; state: string; figure: string; rank: string; percentile: number } | null;
   /** How the tithi, nakshatra and moon are read: at sunrise, or at noon. */
   note: string;
   /** Eight hex digits; the river at the foot is drawn from them. */
@@ -124,7 +127,14 @@ export function panchangCardModel({ p, zone, lang, today, city, occasion, river 
     rows: rowsOf(p, zone, lang),
     river:
       live && words && words.percentile !== null
-        ? { name: live.name, city: live.city, state: words.state, figure: words.figure, percentile: words.percentile }
+        ? {
+            name: live.name,
+            city: live.city,
+            state: words.state,
+            figure: flowFigure(live.reading.reading.cumecs),
+            rank: rankWords(words.percentile, lang, "long"),
+            percentile: words.percentile,
+          }
         : null,
     note: p.sunrise ? c.readAtSunrise : c.readAtNoon,
     seed: seedOf([p.day, p.tithi.name.en, city ?? "", live ? Math.round(words?.percentile ?? 0) : "normal"].join("|")),

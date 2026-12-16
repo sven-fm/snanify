@@ -1,4 +1,4 @@
-import { flowContent } from "@/content/flow";
+import { flowContent, rankedFigure } from "@/content/flow";
 import { todayContent } from "@/content/today";
 import type { AppWater } from "@/lib/app-rivers";
 import type { Lang } from "@/lib/locales";
@@ -46,8 +46,6 @@ type SnanCopy = {
   markCount: string;
   /** After the figure when the phone shows the last figure it kept. */
   asOf: string;
-  /** The figure and its rank. The site's line, except that Hindi puts the bare number after the noun. */
-  proof: string;
   share: string;
   settings: {
     title: string;
@@ -94,7 +92,6 @@ export const SNAN = {
     },
     markCount: "Your {nth} morning.",
     asOf: "figure for {date}",
-    proof: "{flow}, {n} percentile since 1997",
     share: "Share now",
     settings: {
       title: "Settings",
@@ -138,7 +135,6 @@ export const SNAN = {
     },
     markCount: "आपकी {nth} सुबह।",
     asOf: "{date} का आँकड़ा",
-    proof: "{flow}, 1997 से प्रतिशतक {n}",
     share: "अभी साझा कीजिए",
     settings: {
       title: "सेटिंग्स",
@@ -234,11 +230,11 @@ export function headline(lang: Lang, hour: number): string {
 }
 
 export type ReadingWords = {
-  /** The state word: "Running full", or the usual-flow words on a seasonal median. */
+  /** The state word: "High today", or the usual-flow words on a seasonal median. */
   state: string;
   /** One plain sentence about the river at its city. */
   sentence: string;
-  /** "797 m³/s, 86th percentile since 1997", or the usual-flow figure. */
+  /** "797 m³/s, higher than on 86% of days this time of year", or the usual-flow figure. */
   figure: string;
   /** The band for the gauge and the river's swell; null on a seasonal median. */
   band: FlowBand | null;
@@ -268,10 +264,7 @@ export function readingWords(
       percentile: null,
     };
   }
-  const n = Math.round(reading.percentile);
-  const rank = lang === "hi" ? String(n) : ordinal(n, "en");
-  // "{flow}, {n} percentile since 1997"; the Hindi rank reads "प्रतिशतक {n}", as the Gauge says it.
-  const figure = SNAN[lang].proof.replace("{flow}", flowFigure(reading.cumecs)).replace("{n}", rank);
+  const figure = rankedFigure(flowFigure(reading.cumecs), reading.percentile, lang);
   const kept = offline ? `, ${SNAN[lang].asOf.replace("{date}", shortDate(reading.modelledFor, lang))}` : "";
   return {
     state: words.state[reading.band],

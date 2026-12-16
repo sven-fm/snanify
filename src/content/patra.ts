@@ -2,6 +2,7 @@ import type { Lang } from "@/lib/locales";
 import type { PatraView } from "@/lib/patra-view";
 import { ordinal } from "@/lib/ordinal";
 import { nthMorning } from "@/lib/mornings";
+import { rankWords } from "@/content/flow";
 
 /* ---------------------------------------------------------------------------
    The Sankalp Patra in HTML: the words printed on the sheet, and the owner's
@@ -50,7 +51,7 @@ const en: { sheet: SheetCopy } = {
     specimenTitle: "Sankalp Patra, specimen",
     place: (v) => ["at the ", v.water, tail(v)],
     stop: ".",
-    rank: (n) => `${ordinal(n, "en")} percentile since 1997`,
+    rank: (n) => rankWords(n, "en", "cell"),
     median: "Seasonal median, 1997 to 2025",
     morning: (n) => [ordinal(n, "en"), "morning"],
     sankalpAria: "Your sankalp",
@@ -65,7 +66,7 @@ const hi: typeof en = {
     specimenTitle: "संकल्प पत्र, नमूना",
     place: (v) => ["", v.water, ` के तट पर${tail(v)}`],
     stop: "।",
-    rank: (n) => `1997 से ${n}वाँ प्रतिशतक`,
+    rank: (n) => rankWords(n, "hi", "cell"),
     median: "1997 से 2025 का सामान्य स्तर",
     morning: (n) => [nthMorning(n, "hi"), "सुबह"],
     sankalpAria: "आपका संकल्प",

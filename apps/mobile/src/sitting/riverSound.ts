@@ -9,7 +9,7 @@ import { useSettings } from "~/store/settings";
    plays through without a join, and it loops for a sankalp held late.
 
    IT SITS UNDER THE BELL, AND FOLLOWS THE DAY'S FLOW. A slack river is quieter
-   and a river in spate fuller (`LEVEL`); the bell always rings over it.
+   and a very high river louder (`LEVEL`); the bell always rings over it.
 
    THE PHONE'S OWN SWITCHES WIN, as for the bell: the same ambient session, so
    the silent switch silences it and the person's music plays on.

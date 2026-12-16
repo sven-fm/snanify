@@ -105,8 +105,8 @@ export const RIVERS: Ghat[] = [
       hi: "जहाँ गंगा पर्वत छोड़कर मैदान में उतरती हैं",
     },
     standfirst: {
-      en: "The gateway ghat, and the kund where a drop of the amrit is said to have fallen.",
-      hi: "द्वार का घाट, और वह कुंड जहाँ अमृत की एक बूँद गिरी मानी जाती है।",
+      en: "The gateway ghat. A drop of the amrit, the nectar of the gods, is said to have fallen in its kund.",
+      hi: "द्वार का घाट। माना जाता है कि इसके कुंड में अमृत की एक बूँद गिरी थी।",
     },
     sacred: {
       en: [
@@ -130,28 +130,28 @@ export const RIVERS: Ghat[] = [
       {
         key: "snan",
         kind: "personal",
-        name: { en: "The dawn dip at Brahmakund", hi: "ब्रह्मकुंड पर प्रातःकालीन स्नान" },
+        name: { en: "The morning dip at Brahmakund", hi: "ब्रह्मकुंड पर सुबह का स्नान" },
         note: {
-          en: "The dip itself, taken at first light from the steps at Brahmakund. It is what the ghat is for.",
-          hi: "स्नान स्वयं, प्रातः की पहली किरण के साथ ब्रह्मकुंड की सीढ़ियों से। घाट इसी के लिए है।",
+          en: "People bathe from the steps at Brahmakund at first light. This dip, the snan, is what the ghat is for.",
+          hi: "लोग भोर की पहली किरण के साथ ब्रह्मकुंड की सीढ़ियों से स्नान करते हैं। यह घाट इसी स्नान के लिए है।",
         },
       },
       {
         key: "tarpan",
         kind: "personal",
-        name: { en: "Tarpan", hi: "तर्पण" },
+        name: { en: "Water for the ancestors (tarpan)", hi: "पूर्वजों को जल (तर्पण)" },
         note: {
-          en: "Water offered to the ancestors by name, from the hand, standing in the river. Practice varies by community, and families with a purohit follow his order.",
-          hi: "पूर्वजों को नामपूर्वक जल-अर्पण, हाथ से, नदी में खड़े होकर। विधि समुदाय के अनुसार भिन्न है, और जिन परिवारों के अपने पुरोहित हैं वे उन्हीं का क्रम मानते हैं।",
+          en: "A person stands in the river and offers water from the hand to each ancestor by name. This is tarpan. Each community has its own way, and families with a purohit, their family priest, follow his order.",
+          hi: "व्यक्ति नदी में खड़े होकर, हाथ से, हर पूर्वज का नाम लेकर जल अर्पित करता है। इसे तर्पण कहते हैं। हर समुदाय की अपनी विधि है, और जिन परिवारों के अपने पुरोहित हैं, वे उन्हीं का क्रम मानते हैं।",
         },
       },
       {
         key: "asthi-visarjan",
         kind: "personal",
-        name: { en: "Asthi visarjan", hi: "अस्थि विसर्जन" },
+        name: { en: "Giving the ashes to the river (asthi visarjan)", hi: "अस्थियाँ जल को सौंपना (अस्थि विसर्जन)" },
         note: {
-          en: "Ashes given to the water at the ghat by the family. It is one of the oldest reasons families travel to Haridwar.",
-          hi: "घाट पर परिवार अस्थियाँ जल को सौंपता है। यह उन पुराने कारणों में से एक है जिनसे परिवार हरिद्वार तक आते हैं।",
+          en: "The family gives the ashes to the water at the ghat. This is asthi visarjan, one of the oldest reasons families travel to Haridwar.",
+          hi: "परिवार घाट पर अस्थियाँ जल को सौंपता है। इसे अस्थि विसर्जन कहते हैं। परिवार जिन सबसे पुराने कारणों से हरिद्वार आते हैं, यह उनमें से एक है।",
         },
       },
       {
@@ -159,17 +159,17 @@ export const RIVERS: Ghat[] = [
         kind: "of-the-place",
         name: { en: "The evening aarti", hi: "संध्या आरती" },
         note: {
-          en: "Performed at these steps at dusk by Shri Ganga Sabha, every evening, for whoever is standing there.",
-          hi: "इन्हीं सीढ़ियों पर संध्या के समय श्री गंगा सभा द्वारा प्रतिदिन, जो भी वहाँ खड़ा हो उसके लिए।",
+          en: "Every evening at dusk, Shri Ganga Sabha performs the aarti at these steps. It is for whoever stands there.",
+          hi: "हर शाम संध्या के समय श्री गंगा सभा इन्हीं सीढ़ियों पर आरती करती है। जो भी वहाँ खड़ा हो, आरती उसके लिए है।",
         },
       },
       {
         key: "deep-daan",
         kind: "personal",
-        name: { en: "Deep daan", hi: "दीप दान" },
+        name: { en: "Floating a lamp (deep daan)", hi: "जल पर दीप (दीप दान)" },
         note: {
-          en: "A lamp on a leaf, lit and set on the water from the step.",
-          hi: "पत्ते पर एक दीप, जलाकर सीढ़ी से जल पर रखा हुआ।",
+          en: "People light a lamp on a leaf and set it on the water from the step.",
+          hi: "लोग पत्ते पर दीप जलाकर सीढ़ी से जल पर रखते हैं।",
         },
       },
     ],
@@ -197,7 +197,7 @@ export const RIVERS: Ghat[] = [
         name: { en: "Makar Sankranti", hi: "मकर संक्रांति" },
         reckoning: { en: "The sun's entry into Makara", hi: "सूर्य का मकर राशि में प्रवेश" },
         note: {
-          en: "A solar reckoning rather than a lunar one, and the beginning of the northward course.",
+          en: "Counted by the sun, not by the moon. It marks the start of uttarayan, the sun's northward course.",
           hi: "यह तिथि नहीं, सौर गणना है, और उत्तरायण का आरंभ।",
         },
       },
@@ -206,7 +206,7 @@ export const RIVERS: Ghat[] = [
         name: { en: "Somvati Amavasya", hi: "सोमवती अमावस्या" },
         reckoning: { en: "An amavasya falling on a Monday", hi: "सोमवार को पड़ने वाली अमावस्या" },
         note: {
-          en: "Uncommon, and long kept at this ghat for bathing and for tarpan.",
+          en: "It comes rarely. This ghat has long kept it for bathing and for tarpan.",
           hi: "यह संयोग विरल है, और इस घाट पर स्नान तथा तर्पण के लिए बहुत पहले से माना जाता रहा है।",
         },
       },
@@ -257,28 +257,28 @@ export const RIVERS: Ghat[] = [
       {
         key: "sangam-snan",
         kind: "personal",
-        name: { en: "The dip at the meeting point", hi: "संगम-बिंदु पर स्नान" },
+        name: { en: "The dip where the rivers meet", hi: "संगम पर स्नान" },
         note: {
-          en: "Taken out in the stream rather than from a step, because the point where the two waters meet is reached by boat.",
-          hi: "सीढ़ी से नहीं, धारा के बीच में, क्योंकि जहाँ दोनों जल मिलते हैं वहाँ नाव से पहुँचा जाता है।",
+          en: "People bathe out in the stream, away from the steps. The point where the two waters meet is reached by boat.",
+          hi: "यहाँ स्नान सीढ़ी से नहीं, धारा के बीच होता है। जहाँ दोनों जल मिलते हैं, वहाँ नाव से पहुँचते हैं।",
         },
       },
       {
         key: "pind-daan",
         kind: "personal",
-        name: { en: "Pind daan and tarpan", hi: "पिंडदान एवं तर्पण" },
+        name: { en: "Rites for the ancestors (pind daan and tarpan)", hi: "पूर्वजों के लिए कर्म (पिंडदान एवं तर्पण)" },
         note: {
-          en: "Conducted at Prayagraj by the Prayagwal purohits, with the family there. The right to officiate for a pilgrim is held by descent, and eligibility for the rite varies by community and by region.",
-          hi: "प्रयागराज में यह प्रयागवाल पुरोहितों द्वारा, परिवार की उपस्थिति में संपन्न होता है। तीर्थयात्री के लिए कर्म कराने का अधिकार वंश-परंपरा से मिलता है, और कर्म का अधिकार स्वयं समुदाय तथा क्षेत्र के अनुसार भिन्न रहता है।",
+          en: "At Prayagraj the Prayagwal purohits, the local priest families, conduct these rites with the family there. Their right to do this for pilgrims passes down by descent. Who may perform the rite differs by community and by region.",
+          hi: "प्रयागराज में ये कर्म प्रयागवाल पुरोहित कराते हैं, और परिवार वहाँ उपस्थित रहता है। तीर्थयात्रियों के लिए कर्म कराने का उनका अधिकार वंश-परंपरा से चला आता है। यह कर्म कौन कर सकता है, यह समुदाय और क्षेत्र के अनुसार बदलता है।",
         },
       },
       {
         key: "kalpavas",
         kind: "personal",
-        name: { en: "Kalpavas", hi: "कल्पवास" },
+        name: { en: "A month on the sands (kalpavas)", hi: "रेती पर एक मास (कल्पवास)" },
         note: {
-          en: "A month of residence on the sands through Magha, with one meal a day, restraint, and a bath at first light every day. It is a month of a person's life, spent in a tent on a riverbed.",
-          hi: "माघ भर रेती पर निवास, एक समय का भोजन, संयम, और प्रत्येक दिन प्रातः स्नान। यह किसी के जीवन का एक मास है, जो नदी की रेत पर एक तंबू में बीतता है।",
+          en: "Some pilgrims live on the sands through the month of Magha. They eat one meal a day, live with restraint, and bathe at first light every day. This is kalpavas: a month of a person's life, spent in a tent on a riverbed.",
+          hi: "कुछ तीर्थयात्री पूरे माघ मास रेती पर रहते हैं। वे दिन में एक बार भोजन करते हैं, संयम से रहते हैं, और हर दिन भोर में स्नान करते हैं। इसे कल्पवास कहते हैं: जीवन का एक मास, नदी की रेत पर एक तंबू में।",
         },
       },
       {
@@ -286,17 +286,17 @@ export const RIVERS: Ghat[] = [
         kind: "of-the-place",
         name: { en: "The Magh Mela", hi: "माघ मेला" },
         note: {
-          en: "A city of canvas laid out on the sands each Magha by the district administration and the akharas, and dismantled when the river returns.",
-          hi: "प्रत्येक माघ में ज़िला प्रशासन और अखाड़ों द्वारा रेती पर बसाया गया तंबुओं का नगर, जो नदी के लौटने पर उठा लिया जाता है।",
+          en: "Each Magha, a city of tents goes up on the sands. The district administration and the akharas, the orders of sadhus, set it up. It comes down when the river returns.",
+          hi: "हर माघ में रेती पर तंबुओं का एक नगर बसता है। इसे ज़िला प्रशासन और अखाड़े मिलकर बसाते हैं। नदी के लौटने पर यह नगर उठा लिया जाता है।",
         },
       },
       {
         key: "deep-daan",
         kind: "personal",
-        name: { en: "Deep daan", hi: "दीप दान" },
+        name: { en: "Floating a lamp (deep daan)", hi: "जल पर दीप (दीप दान)" },
         note: {
-          en: "A lamp set on the water at the confluence, usually from the boat that brought you.",
-          hi: "संगम के जल पर रखा एक दीप, प्रायः उसी नाव से जो आपको वहाँ लाई।",
+          en: "People set a lamp on the water where the rivers meet. They usually do it from the boat that brought them.",
+          hi: "लोग संगम के जल पर दीप रखते हैं, प्रायः उसी नाव से जो उन्हें वहाँ लाई।",
         },
       },
     ],
@@ -362,8 +362,8 @@ export const RIVERS: Ghat[] = [
       hi: "कृष्ण की अपनी नदी",
     },
     standfirst: {
-      en: "Vishram, rest. The ghat at which Mathura's parikrama of its own ghats begins and ends.",
-      hi: "विश्राम, ठहराव। वह घाट जहाँ से मथुरा के घाटों की परिक्रमा आरंभ होकर वहीं लौटती है।",
+      en: "Vishram means rest. The walk around Mathura's ghats, the parikrama, starts and ends here.",
+      hi: "विश्राम यानी ठहराव। मथुरा के घाटों की परिक्रमा यहीं से शुरू होकर यहीं पूरी होती है।",
     },
     sacred: {
       en: [
@@ -380,8 +380,8 @@ export const RIVERS: Ghat[] = [
       ],
     },
     caution: {
-      en: "The Yamuna at Mathura carries a heavy pollution load for much of the year. Through the dry months a large share of the water at the ghat is regulated release and drain water rather than mountain flow. If you are going there to bathe, know that beforehand and ask locally on the day.",
-      hi: "मथुरा में यमुना का जल वर्ष के अधिकांश समय अत्यंत प्रदूषित रहता है, और सूखे महीनों में घाट के सामने से जो बहता है उसका बड़ा भाग पर्वतीय प्रवाह नहीं, नियंत्रित छोड़ा गया जल और नालों का जल होता है। यदि आप वहाँ स्नान के लिए जा रहे हैं, तो यह पहले जान लीजिए और उस दिन स्थानीय लोगों से पूछ लीजिए।",
+      en: "The Yamuna at Mathura is heavily polluted for much of the year. In the dry months, a large share of the water at the ghat is not mountain water. It is let out through gates upstream, or it comes from drains. If you plan to bathe there, know this first, and ask local people on the day.",
+      hi: "मथुरा में यमुना का जल वर्ष के अधिकांश समय बहुत प्रदूषित रहता है। सूखे महीनों में घाट पर के जल का बड़ा भाग पहाड़ों से नहीं आता: वह ऊपर के द्वारों से छोड़ा गया जल और नालों का जल होता है। यदि आप वहाँ स्नान करने जा रहे हैं, तो यह पहले जान लीजिए, और उस दिन स्थानीय लोगों से पूछ लीजिए।",
     },
     reading: {
       en: "The cell this site reads for Mathura sits on the Yamuna main stem below Vishram Ghat. The modelled figure behaves less like a mountain river and more like a set of gates, because upstream of here it is one. It is ranked against the Yamuna's own record for this week of the year, 1997 to 2025.",
@@ -393,26 +393,26 @@ export const RIVERS: Ghat[] = [
         kind: "personal",
         name: { en: "The dip at Vishram Ghat", hi: "विश्राम घाट पर स्नान" },
         note: {
-          en: "Taken from the steps, most heavily on Yama Dwitiya and through Kartik. Read the note above about the water before you plan one.",
-          hi: "सीढ़ियों से, सबसे अधिक यम द्वितीया पर और कार्तिक भर। योजना बनाने से पहले जल के विषय में ऊपर दी गई सूचना पढ़ लें।",
+          en: "People bathe from the steps of Vishram Ghat. The busiest days are Yama Dwitiya and the whole month of Kartik. Read the note about the water above before you plan a dip.",
+          hi: "लोग विश्राम घाट की सीढ़ियों से स्नान करते हैं। सबसे अधिक स्नान यम द्वितीया पर और पूरे कार्तिक मास में होता है। स्नान की योजना बनाने से पहले ऊपर जल के बारे में दी गई सूचना पढ़ लें।",
         },
       },
       {
         key: "parikrama",
         kind: "personal",
-        name: { en: "The parikrama of the ghats", hi: "घाटों की परिक्रमा" },
+        name: { en: "Walking the ghats (parikrama)", hi: "घाटों की परिक्रमा" },
         note: {
-          en: "The round of Mathura's riverfront, taken on foot in order, beginning and ending at Vishram.",
-          hi: "मथुरा के तट की परिक्रमा, पैदल, क्रम से, विश्राम से आरंभ और वहीं समाप्त।",
+          en: "People walk along Mathura's riverfront on foot, from ghat to ghat in order. This walk is the parikrama. It starts and ends at Vishram Ghat.",
+          hi: "लोग मथुरा के तट पर पैदल, क्रम से, एक घाट से दूसरे घाट तक चलते हैं। इसे घाटों की परिक्रमा कहते हैं। यह विश्राम घाट से शुरू होकर वहीं पूरी होती है।",
         },
       },
       {
         key: "yamuna-puja",
         kind: "personal",
-        name: { en: "Yamuna puja in the Braj register", hi: "ब्रज रीति में यमुना पूजा" },
+        name: { en: "Yamuna puja", hi: "यमुना पूजा" },
         note: {
-          en: "The upachara sequence offered to the river as to someone loved. Braj keeps its own words for it.",
-          hi: "नदी को अर्पित उपचार-क्रम, किसी प्रियजन की भाँति। ब्रज के अपने शब्द इसके लिए हैं।",
+          en: "People worship the river as they would care for someone they love. They offer the upachara, the steps of a puja, one by one in order. Braj, the land of Krishna around Mathura, keeps its own words for this puja.",
+          hi: "लोग नदी की पूजा ऐसे करते हैं जैसे किसी प्रियजन की सेवा। वे पूजा के उपचार एक-एक कर, क्रम से अर्पित करते हैं। ब्रज में इस पूजा के अपने शब्द हैं।",
         },
       },
       {
@@ -420,17 +420,17 @@ export const RIVERS: Ghat[] = [
         kind: "of-the-place",
         name: { en: "The evening aarti", hi: "संध्या आरती" },
         note: {
-          en: "Run at the ghat by a local samiti at dusk. Smaller than Haridwar's and mostly attended by the town itself.",
-          hi: "संध्या के समय घाट पर एक स्थानीय समिति द्वारा। हरिद्वार से छोटी, और प्रायः नगर के अपने लोग ही उसमें रहते हैं।",
+          en: "At dusk, a local samiti, a town committee, runs the aarti at the ghat. It is smaller than Haridwar's, and mostly the people of the town attend.",
+          hi: "संध्या के समय एक स्थानीय समिति घाट पर आरती करती है। यह हरिद्वार की आरती से छोटी है, और इसमें प्रायः नगर के अपने लोग ही आते हैं।",
         },
       },
       {
         key: "deep-daan",
         kind: "personal",
-        name: { en: "Deep daan", hi: "दीप दान" },
+        name: { en: "Floating a lamp (deep daan)", hi: "जल पर दीप (दीप दान)" },
         note: {
-          en: "Leaf and cotton, no plastic. Lit, named, and set on the water at the ghat's edge.",
-          hi: "पत्ता और रुई, प्लास्टिक नहीं। जलाकर, नाम लेकर, घाट के किनारे जल पर रखा हुआ।",
+          en: "The lamp is made of leaf and cotton, not plastic. People light it, say a name, and set it on the water at the ghat's edge.",
+          hi: "दीप पत्ते और रुई से बनता है, प्लास्टिक से नहीं। लोग उसे जलाकर, नाम लेकर, घाट के किनारे जल पर रखते हैं।",
         },
       },
     ],
@@ -461,7 +461,7 @@ export const RIVERS: Ghat[] = [
           hi: "भाद्रपद कृष्ण अष्टमी",
         },
         note: {
-          en: "Mathura's own festival; the ghats are worked through the night.",
+          en: "Mathura's own festival. The ghats stay busy all through the night.",
           hi: "मथुरा का अपना पर्व; घाटों पर रात भर आवाजाही रहती है।",
         },
       },
@@ -515,8 +515,8 @@ export const RIVERS: Ghat[] = [
       ],
     },
     caution: {
-      en: "Ram Kund is where Nashik's families come to give their dead to the water. Asthi visarjan goes on there through the day, every day of the year. It is a place with grief standing in it, and this page describes the kund rather than showing it.",
-      hi: "रामकुंड वह स्थान है जहाँ नासिक के परिवार अपने दिवंगतों को जल सौंपने आते हैं। वर्ष के हर दिन, दिन भर, वहाँ अस्थि विसर्जन चलता रहता है। यह वह स्थान है जहाँ शोक खड़ा रहता है, और यह पृष्ठ कुंड को दिखाता नहीं, उसका वर्णन करता है।",
+      en: "Ram Kund is where Nashik's families come to give their dead to the water. Asthi visarjan, the giving of the ashes, goes on there all day, every day of the year. It is a place of grief, so this page describes the kund in words alone.",
+      hi: "रामकुंड वह स्थान है जहाँ नासिक के परिवार अपने दिवंगतों को जल को सौंपने आते हैं। वहाँ वर्ष के हर दिन, दिन भर अस्थि विसर्जन होता रहता है। यह शोक का स्थान है, इसलिए यह पृष्ठ कुंड का केवल शब्दों में वर्णन करता है।",
     },
     reading: {
       en: "The cell this site reads for Nashik sits on the Godavari main stem below Ram Kund. The Godavari is a small river here and a quick one. A wet week can carry it far above what that week usually brings, and an April reading sits near the bottom of its own record. The figure is modelled discharge, ranked against 1997 to 2025 for this same week, which is why a number in the low hundreds can mean spate here and very little on the Ganga.",
@@ -526,19 +526,19 @@ export const RIVERS: Ghat[] = [
       {
         key: "asthi-visarjan",
         kind: "personal",
-        name: { en: "Asthi visarjan", hi: "अस्थि विसर्जन" },
+        name: { en: "Giving the ashes to the water (asthi visarjan)", hi: "अस्थियाँ जल को सौंपना (अस्थि विसर्जन)" },
         note: {
-          en: "What Ram Kund is above all else. The ashes are given to the kund by the family, standing at the water.",
-          hi: "रामकुंड सबसे पहले यही है। अस्थियाँ परिवार स्वयं, जल के सामने खड़े होकर कुंड को सौंपता है।",
+          en: "Above all else, Ram Kund is where families give ashes to the water. The family stands at the kund and gives the ashes to it themselves.",
+          hi: "रामकुंड सबसे पहले अस्थि विसर्जन का स्थान है। परिवार स्वयं जल के सामने खड़ा होकर अस्थियाँ कुंड को सौंपता है।",
         },
       },
       {
         key: "shraddha",
         kind: "personal",
-        name: { en: "Shraddha and tarpan", hi: "श्राद्ध एवं तर्पण" },
+        name: { en: "Rites for the ancestors (shraddha and tarpan)", hi: "पूर्वजों के लिए कर्म (श्राद्ध एवं तर्पण)" },
         note: {
-          en: "The rite this kund is best known for, kept through the year and heavily through Pitru Paksha. Eligibility varies by community and by region, and a family with a purohit follows his ruling.",
-          hi: "यह कुंड सबसे अधिक इसी कर्म के लिए जाना जाता है, जो वर्ष भर और पितृ पक्ष में विशेष रूप से चलता है। अधिकार समुदाय और क्षेत्र के अनुसार भिन्न है, और जिस परिवार के अपने पुरोहित हैं वह उन्हीं का निर्णय मानता है।",
+          en: "This kund is best known for these rites for the ancestors. They go on all year, and most of all in Pitru Paksha, the fortnight of the ancestors. Who may perform them differs by community and by region, and a family with a purohit follows his ruling.",
+          hi: "यह कुंड सबसे अधिक पूर्वजों के इन्हीं कर्मों के लिए जाना जाता है। ये पूरे वर्ष चलते हैं, और पितृ पक्ष में सबसे अधिक। ये कर्म कौन कर सकता है, यह समुदाय और क्षेत्र के अनुसार बदलता है, और जिस परिवार के अपने पुरोहित हैं, वह उन्हीं का निर्णय मानता है।",
         },
       },
       {
@@ -546,8 +546,8 @@ export const RIVERS: Ghat[] = [
         kind: "personal",
         name: { en: "The dip at the kund", hi: "कुंड पर स्नान" },
         note: {
-          en: "Taken at the kund steps, which are cut into stone and hold water even when the river runs low.",
-          hi: "कुंड की सीढ़ियों पर, जो पत्थर में कटी हैं और नदी के घटने पर भी जल रोके रखती हैं।",
+          en: "People bathe from the kund steps. The steps are cut into stone, and they hold water even when the river runs low.",
+          hi: "लोग कुंड की सीढ़ियों से स्नान करते हैं। ये सीढ़ियाँ पत्थर में कटी हैं, और नदी घटने पर भी इनमें जल भरा रहता है।",
         },
       },
       {
@@ -555,17 +555,17 @@ export const RIVERS: Ghat[] = [
         kind: "personal",
         name: { en: "Godavari puja", hi: "गोदावरी पूजा" },
         note: {
-          en: "Offered to the river under its invoked name, Gautami, the name the older texts of this place use.",
-          hi: "नदी को उनके आवाहन-नाम गौतमी से अर्पित, वही नाम जो इस स्थान के प्राचीन ग्रंथ प्रयोग करते हैं।",
+          en: "People worship the river by the name Gautami. It is the name used to call on the river, and the older texts of this place use it too.",
+          hi: "लोग नदी की पूजा गौतमी नाम से करते हैं। आवाहन में यही नाम लिया जाता है, और इस स्थान के प्राचीन ग्रंथ भी यही नाम लेते हैं।",
         },
       },
       {
         key: "simhastha",
         kind: "of-the-place",
-        name: { en: "The Simhastha", hi: "सिंहस्थ" },
+        name: { en: "The Simhastha, this river's Kumbh", hi: "सिंहस्थ, इस नदी का कुंभ" },
         note: {
-          en: "The Kumbh of this river, kept at Nashik and Trimbakeshwar together at the twelve-year turn, and run by the akhadas with the mela and district administrations.",
-          hi: "इस नदी का कुंभ, बारह वर्ष के फेर पर नासिक और त्र्यंबकेश्वर में एक साथ, जिसे अखाड़े मेला तथा ज़िला प्रशासन के साथ मिलकर संचालित करते हैं।",
+          en: "The Simhastha is the Kumbh of the Godavari. It comes every twelve years, at Nashik and Trimbakeshwar together. The akhadas, the orders of sadhus, run it with the mela and district administrations.",
+          hi: "सिंहस्थ गोदावरी का कुंभ है। यह हर बारह वर्ष पर नासिक और त्र्यंबकेश्वर में एक साथ होता है। अखाड़े इसे मेला और ज़िला प्रशासन के साथ मिलकर चलाते हैं।",
         },
       },
     ],
@@ -637,8 +637,8 @@ export const RIVERS: Ghat[] = [
       hi: "अवंतिका में, जहाँ काल गिना जाता है",
     },
     standfirst: {
-      en: "The oldest bathing ghat of the city that keeps Mahakal.",
-      hi: "उस नगरी का सबसे प्राचीन स्नान घाट जो महाकाल को धारण करती है।",
+      en: "The oldest bathing ghat in Ujjain, the city of Mahakal.",
+      hi: "महाकाल की नगरी उज्जैन का सबसे प्राचीन स्नान घाट।",
     },
     sacred: {
       en: [
@@ -664,8 +664,8 @@ export const RIVERS: Ghat[] = [
         kind: "personal",
         name: { en: "The dip at Ram Ghat", hi: "रामघाट पर स्नान" },
         note: {
-          en: "Taken from the long shallow steps, which are usable through most of the year and are the centre of the city's bathing on every parva day.",
-          hi: "लंबी और उथली सीढ़ियों से, जो वर्ष के अधिकांश समय प्रयोग में रहती हैं और हर पर्व पर नगर के स्नान का केंद्र होती हैं।",
+          en: "People bathe from the long, shallow steps, which can be used most of the year. On every parva, every festival day, the city comes to these steps to bathe.",
+          hi: "लोग लंबी, उथली सीढ़ियों से स्नान करते हैं, जो वर्ष के अधिकांश समय काम आती हैं। हर पर्व पर नगर का स्नान इन्हीं सीढ़ियों पर होता है।",
         },
       },
       {
@@ -673,35 +673,35 @@ export const RIVERS: Ghat[] = [
         kind: "personal",
         name: { en: "Shipra puja", hi: "शिप्रा पूजा" },
         note: {
-          en: "Offered to the river at the water's edge, at the same steps where the evening aarti is performed.",
-          hi: "जल के किनारे नदी को अर्पित, उन्हीं सीढ़ियों पर जहाँ संध्या आरती होती है।",
+          en: "People worship the river at the water's edge. They use the same steps where the evening aarti takes place.",
+          hi: "लोग जल के किनारे नदी की पूजा करते हैं, उन्हीं सीढ़ियों पर जहाँ संध्या आरती होती है।",
         },
       },
       {
         key: "aarti",
         kind: "of-the-place",
-        name: { en: "The Shipra aarti", hi: "शिप्रा आरती" },
+        name: { en: "The evening Shipra aarti", hi: "संध्या की शिप्रा आरती" },
         note: {
-          en: "Performed at Ram Ghat in the evening. It belongs to the ghat and to the city.",
-          hi: "संध्या के समय रामघाट पर। वह घाट की और नगर की है।",
+          en: "The aarti takes place at Ram Ghat in the evening. It belongs to the ghat and to the city.",
+          hi: "शाम को रामघाट पर शिप्रा की आरती होती है। यह आरती घाट की भी है और नगर की भी।",
         },
       },
       {
         key: "deep-daan",
         kind: "personal",
-        name: { en: "Deep daan", hi: "दीप दान" },
+        name: { en: "Floating a lamp (deep daan)", hi: "जल पर दीप (दीप दान)" },
         note: {
-          en: "Set on the Shipra from the ghat steps at dusk, most of all on Kartik Purnima.",
-          hi: "संध्या के समय घाट की सीढ़ियों से शिप्रा पर रखा हुआ, और सबसे अधिक कार्तिक पूर्णिमा पर।",
+          en: "At dusk, people set lamps on the Shipra from the ghat steps. Kartik Purnima, the full moon of Kartik, is the biggest night for it.",
+          hi: "संध्या के समय लोग घाट की सीढ़ियों से शिप्रा पर दीप रखते हैं। सबसे अधिक दीप कार्तिक पूर्णिमा पर रखे जाते हैं।",
         },
       },
       {
         key: "simhastha",
         kind: "of-the-place",
-        name: { en: "The Simhastha", hi: "सिंहस्थ" },
+        name: { en: "The Simhastha, Ujjain's Kumbh", hi: "सिंहस्थ, उज्जैन का कुंभ" },
         note: {
-          en: "Ram Ghat is its centre. The bathing order is settled between the akhadas and the administration, and access is controlled for the duration.",
-          hi: "रामघाट इसका केंद्र है। स्नान का क्रम अखाड़ों और प्रशासन के बीच तय होता है, और उन दिनों प्रवेश नियंत्रित रहता है।",
+          en: "Ram Ghat is the centre of the Simhastha. The akhadas and the administration agree on the order of bathing. Entry is controlled for as long as it lasts.",
+          hi: "रामघाट सिंहस्थ का केंद्र है। स्नान का क्रम अखाड़े और प्रशासन मिलकर तय करते हैं। उन दिनों प्रवेश नियंत्रित रहता है।",
         },
       },
     ],
@@ -732,7 +732,7 @@ export const RIVERS: Ghat[] = [
         name: { en: "Somvati Amavasya", hi: "सोमवती अमावस्या" },
         reckoning: { en: "An amavasya falling on a Monday", hi: "सोमवार को पड़ने वाली अमावस्या" },
         note: {
-          en: "Monday belongs to Shiva, and in the city of Mahakal that coincidence is not treated lightly.",
+          en: "Monday is Shiva's day. In Mahakal's city, an amavasya on a Monday is taken very seriously.",
           hi: "सोमवार शिव का दिन है, और महाकाल की नगरी में यह संयोग हल्के में नहीं लिया जाता।",
         },
       },
@@ -789,8 +789,8 @@ export const RIVERS: Ghat[] = [
       ],
     },
     caution: {
-      en: "Talakaveri is a temple tank at a river's source, and the flow is seasonal. A Kaveri snan, in the sense anyone means it, belongs downstream: at the sangama at Bhagamandala, at Paschima Vahini at Srirangapatna, at Talakadu, or on the Srirangam stretch. This page names the source because that is where the river begins.",
-      hi: "तलकावेरी नदी के उद्गम पर बना मंदिर-कुंड है, और प्रवाह ऋतु पर निर्भर है। कावेरी-स्नान, जिस अर्थ में लोग उसे कहते हैं, नीचे का है: भागमंडल के संगम पर, श्रीरंगपट्टण के पश्चिम वाहिनी पर, तलकाडु पर, या श्रीरंगम के प्रवाह-क्षेत्र में। यह पृष्ठ उद्गम का नाम इसलिए लेता है कि नदी यहीं से आरंभ होती है।",
+      en: "Talakaveri is a temple tank at the river's source, and its flow changes with the season. A Kaveri snan, as people usually mean it, takes place downstream: at the sangama at Bhagamandala, at Paschima Vahini at Srirangapatna, at Talakadu, or on the Srirangam stretch. This page names the source because the river begins there.",
+      hi: "तलकावेरी नदी के उद्गम पर बना एक मंदिर-कुंड है, और इसका प्रवाह ऋतु के साथ बदलता है। लोग जिसे कावेरी-स्नान कहते हैं, वह नीचे की ओर होता है: भागमंडल के संगम पर, श्रीरंगपट्टण के पश्चिम वाहिनी पर, तलकाडु में, या श्रीरंगम के प्रवाह-क्षेत्र में। यह पृष्ठ उद्गम का नाम इसलिए लेता है कि नदी यहीं से शुरू होती है।",
     },
     reading: {
       en: "The Kaveri at Talakaveri is a few cubic metres a second. It is a spring in a tank here, and its figure sits three orders of magnitude under the others on this site because that is the size of the place. It is ranked against itself, 1997 to 2025, as every water here is, and on that scale a wet week and a dry one read as clearly as they do on the Ganga.",
@@ -800,10 +800,10 @@ export const RIVERS: Ghat[] = [
       {
         key: "theertha",
         kind: "personal",
-        name: { en: "Taking the theertha at the kundike", hi: "कुंड पर तीर्थ ग्रहण" },
+        name: { en: "Taking water from the spring (theertha)", hi: "स्रोत से तीर्थ ग्रहण" },
         note: {
-          en: "The theertha is taken from the spring by those standing at the tank. This is what the site is for.",
-          hi: "कुंड के सामने खड़े लोग स्रोत से तीर्थ ग्रहण करते हैं। यह स्थान इसी के लिए है।",
+          en: "People stand at the tank and take the theertha, the sacred water, from the spring. This is what the site is for.",
+          hi: "लोग कुंड के सामने खड़े होकर स्रोत से तीर्थ, यानी पवित्र जल, ग्रहण करते हैं। यह स्थान इसी के लिए है।",
         },
       },
       {
@@ -811,8 +811,8 @@ export const RIVERS: Ghat[] = [
         kind: "of-the-place",
         name: { en: "Tula Sankramana at the tank", hi: "कुंड पर तुला संक्रमण" },
         note: {
-          en: "At a moment fixed by the panchang the spring is held to well up in the kundike. The temple keeps the hour, and the crowd gathers for it.",
-          hi: "पंचांग से निश्चित एक क्षण पर माना जाता है कि कुंड में स्रोत ऊपर उठ आता है। मंदिर वह घड़ी रखता है, और उसी के लिए भीड़ जुटती है।",
+          en: "At a moment set by the panchang, the spring is believed to rise up in the kundike, the small tank. The temple keeps the hour, and the crowd gathers for it.",
+          hi: "पंचांग से तय एक क्षण पर माना जाता है कि कुंड में स्रोत ऊपर उठ आता है। मंदिर वह घड़ी बताता है, और उसी के लिए भीड़ जुटती है।",
         },
       },
       {
@@ -820,17 +820,17 @@ export const RIVERS: Ghat[] = [
         kind: "personal",
         name: { en: "Kaveri puja", hi: "कावेरी पूजा" },
         note: {
-          en: "Offered at the source under the river's own names, Lopamudra and Ponni, by those who have climbed to it.",
-          hi: "उद्गम पर उनके अपने नामों से, लोपामुद्रा और पोन्नी, उन लोगों द्वारा जो वहाँ तक चढ़कर आते हैं।",
+          en: "People who climb to the source worship the river there. They call it by its own names, Lopamudra and Ponni.",
+          hi: "जो लोग चढ़कर उद्गम तक आते हैं, वे वहाँ नदी की पूजा करते हैं। वे उन्हें उनके अपने नामों, लोपामुद्रा और पोन्नी, से पुकारते हैं।",
         },
       },
       {
         key: "pitru-karya",
         kind: "personal",
-        name: { en: "Pitru karya, kept downstream", hi: "पितृ-कर्म, जो नीचे होता है" },
+        name: { en: "Rites for the ancestors (pitru karya), kept downstream", hi: "पितृ-कर्म, जो नीचे होता है" },
         note: {
-          en: "The Kaveri's pitru karya belongs downstream, at the sangama at Bhagamandala, Paschima Vahini at Srirangapatna, Talakadu and the Srirangam stretch, and it is kept there in person.",
-          hi: "कावेरी का पितृ-कर्म नीचे होता है: भागमंडल के संगम पर, श्रीरंगपट्टण के पश्चिम वाहिनी पर, तलकाडु पर और श्रीरंगम के प्रवाह-क्षेत्र में, और वहाँ वह प्रत्यक्ष उपस्थित रहकर होता है।",
+          en: "On the Kaveri, rites for the ancestors take place downstream, and people keep them there in person. The places are the sangama at Bhagamandala, where rivers meet, Paschima Vahini at Srirangapatna, Talakadu and the Srirangam stretch.",
+          hi: "कावेरी पर पितृ-कर्म नीचे की ओर होता है, और वहाँ स्वयं उपस्थित रहकर किया जाता है। इसके स्थान हैं: भागमंडल का संगम, श्रीरंगपट्टण का पश्चिम वाहिनी, तलकाडु, और श्रीरंगम का प्रवाह-क्षेत्र।",
         },
       },
     ],

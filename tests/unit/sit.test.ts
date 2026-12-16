@@ -84,7 +84,7 @@ describe("readingProps", () => {
     const r = readingProps(modelled, "ganga-haridwar", SET_UP.place, "en", NOW);
     expect(r.percentile).toBe(86);
     expect(r.band).toBe("full");
-    expect(r.figure).toBe("797 m³/s, 86th percentile since 1997");
+    expect(r.figure).toBe("797 m³/s, higher than on 86% of days this time of year");
     expect(r.water).toBe("Ganga");
     expect(r.city).toBe("Haridwar");
     expect(r.distance).toMatch(/^1[01],\d{3} km from you$/);

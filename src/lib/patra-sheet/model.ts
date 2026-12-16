@@ -1,6 +1,6 @@
 import { PATRA } from "@/content/app/patra";
 import { flowFigure, morningWords, shortDate } from "@/content/app/snan";
-import { flowContent } from "@/content/flow";
+import { flowContent, rankWords } from "@/content/flow";
 import type { GhatId } from "@/content/muhurat";
 import { PRAYER_BY_ID } from "@/content/prayers";
 import { getGhat } from "@/content/rivers";
@@ -9,7 +9,6 @@ import { LIMITS } from "@/lib/limits";
 import type { PatraEntry } from "@/lib/local/patras";
 import type { Profile } from "@/lib/local/profile";
 import type { Lang } from "@/lib/locales";
-import { ordinal } from "@/lib/ordinal";
 import { GAUGE_BY_SLUG } from "@/lib/riverdata";
 import { timeAtPlace } from "@/lib/zone-place";
 
@@ -41,7 +40,7 @@ export type PatraModel = {
   place: { before: string; river: string; rest: string };
   /** The prayer's Devanagari lines, or none. */
   prayer: string[];
-  /** "Running full.", or the seasonal median's words. */
+  /** "High today.", or the seasonal median's words. */
   state: string;
   /** The plain sentence under the state, only for a modelled figure. */
   sentence: string | null;
@@ -98,7 +97,6 @@ export function patraModel(input: { entry: PatraEntry; profile: Profile; lang: L
     .map((n) => n.trim())
     .filter((n) => n.length > 0)
     .slice(0, LIMITS.maxNames);
-  const rank = modelled ? (lang === "hi" ? String(Math.round(reading.percentile)) : ordinal(Math.round(reading.percentile), "en")) : "";
 
   const km = profile.place
     ? greatCircleKm([profile.place.lat, profile.place.lon], GAUGE_BY_SLUG[entry.water].ghat)
@@ -123,7 +121,10 @@ export function patraModel(input: { entry: PatraEntry; profile: Profile; lang: L
       : reading.stale
         ? copy.dated.replace("{flow}", flowFigure(reading.cumecs)).replace("{date}", shortDate(reading.modelledFor, lang))
         : flowFigure(reading.cumecs),
-    figureNote: modelled ? copy.rank.replace("{n}", rank) : copy.median,
+    /* The rank in its narrow form: the plain sentence above the gauge already
+       says "for this time of year", so the note beside it stays as short as
+       the gauge needs. */
+    figureNote: modelled ? rankWords(reading.percentile, lang, "cell") : copy.median,
     percentile: modelled ? reading.percentile : null,
     badge: entry.morningNo >= 2 ? morningWords(entry.morningNo, lang) : null,
     footer: {

@@ -49,7 +49,14 @@ describe("the panchang card's words", () => {
 
   it("carries today's live river figure, plainly, and never the word measured", () => {
     const m = panchangCardModel(base);
-    expect(m.river).toEqual({ name: "Ganga", city: "Haridwar", state: "Running full", figure: "797 m³/s, 86th percentile since 1997", percentile: 86 });
+    expect(m.river).toEqual({
+      name: "Ganga",
+      city: "Haridwar",
+      state: "High today",
+      figure: "797 m³/s",
+      rank: "Higher than on 86% of days at this time of year since 1997",
+      percentile: 86,
+    });
     expect(JSON.stringify(m)).not.toMatch(/measured/i);
     expect(JSON.stringify(panchangCardModel({ ...base, lang: "hi" }))).not.toMatch(/measured|मापा/i);
   });

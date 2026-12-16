@@ -58,8 +58,8 @@ import type { Lang } from "@/lib/locales";
    on its own.
 
    THE BREATH IS THE RIVER. The waves' vertical scale rises for four seconds
-   and falls for six (`breathe`), at the river's own amplitude: a thin river
-   barely stirs, a river in spate swells. The motion is scrubbed by the
+   and falls for six (`breathe`), at the river's own amplitude: a very low river
+   barely stirs, a very high one swells. The motion is scrubbed by the
    sitting's own clock, so the water and the words never drift apart.
 
    THE BELL FOLLOWS THE PARTS, as on the phone (apps/mobile/src/sitting/
@@ -98,7 +98,7 @@ type Reading = {
   /** The morning's percentile and band; null on the week's usual flow. */
   percentile: number | null;
   band: FlowBand | null;
-  /** The exact figure and rank, "797 m³/s, 86th percentile since 1997". */
+  /** The exact figure and rank, "797 m³/s, higher than on 86% of days this time of year". */
   figure: string;
   /** "3,880 km from you", or null without a place. */
   distance: string | null;
@@ -121,7 +121,7 @@ export type SittingTouch = {
   done(): void;
 };
 
-/** How far the river swells on the breath: a thin river barely, one in spate most. */
+/** How far the river swells on the breath: a very low river barely, a very high one most. */
 const SWELL: Record<FlowBand, number> = { slack: 0.1, low: 0.15, usual: 0.2, full: 0.25, spate: 0.3 };
 
 /* The stillness tones as custom properties, so the leave cross and Next can

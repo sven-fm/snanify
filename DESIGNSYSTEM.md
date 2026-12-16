@@ -102,7 +102,7 @@ Tailwind: `bg-paper` `bg-paper2` `bg-paper3` `text-ink` `text-ink2` `text-sindoo
 
 **The gauge** has five fills of its own, teal stepping out of paper (`GAUGE_FILLS`):
 
-| | thin | low | usual | full | in spate |
+| | very low | low | usual | high | very high |
 | --- | --- | --- | --- | --- | --- |
 | Day, `--gauge-1` to `--gauge-5` | `#f2ead9` | `#e8dcc0` | `#c9d7d2` | `#7fa3a6` | `#1d5a6a` |
 | Night | `#1a1814` | `#2a2a22` | `#24393c` | `#3d6b72` | `#5c9aa5` |
@@ -142,7 +142,7 @@ voice. No others on a page.
 | Buttons | Martel Sans 700, 1rem, `line-height 1.3`, sentence case |
 | Small labels | Martel Sans 700, 0.8125rem (0.875rem in Devanagari), `line-height 1.4`, sentence case, never letter-spaced (`.label`) |
 | The band | Martel Sans 800, 0.9375rem, `line-height 1.3`, never under 14px |
-| The gauge's words | The state in Eczar 800 at 1.625rem; the plain sentence 0.875rem; Thin, Usual, In spate 0.6875rem; the figure row 0.75rem, tabular |
+| The gauge's words | The state in Eczar 800 at 1.625rem; the plain sentence 0.875rem; Very low, Usual, Very high 0.6875rem; the figure row 0.75rem, tabular |
 | The Patra's header | "Sankalp Patra" in Eczar 700, sindoor, sentence case |
 
 **Tracked capitals stay retired.** The one display headline a screen has is set in **tight**
@@ -221,7 +221,7 @@ and for the paid flow's return (`docs/payments-archive.md`). The `Label` in
 How the river is running, without numbers. A strip in the five gauge fills, widths
 1 : 2 : 4 : 2 : 1 (the bands' cut points at the 10th, 30th, 70th and 90th percentile). A
 dashed ink line at the middle marks "usual"; a sindoor dot ringed in ink marks today, at the
-morning's percentile. Under it, "Thin", "Usual", "In spate". Above it, the state word and one
+morning's percentile. Under it, "Very low", "Usual", "Very high". Above it, the state word and one
 plain sentence. With `pulse`, a sindoor ring swells from the dot wherever the dot is today's
 current figure (see Motion). A quiet feed draws no dot and claims nothing about today. Used everywhere a
 river figure appears: the welcome's reading, the Snan tab, the snan's reading, the Patra, its
@@ -403,8 +403,8 @@ every part except the stillness, which gets the night river.
 | Part | Screen |
 | --- | --- |
 | Ready | Capitals "Your {River}, this morning.", the ghat and the distance in ink-2, the band "Take three minutes. Keep your sound on.", the river, the press "Begin →". The Begin tap opens the sound. With the sound off, or already open from the Snan tab's press, the snan begins at once |
-| The reading, 15s | The river's name in sindoor capitals, the ghat, the state word, the plain sentence, the gauge with its dot pulsing (`pulse`), so the eye knows where to look, and one small ink-2 row with the exact figure and rank ("797 m³/s · 86th percentile since 1997") |
-| The breath, 45s | The river takes half the screen; its waves' vertical scale rises over 4s and falls over 6s, at the river's own amplitude (a thin river barely stirs, one in spate swells). "Breathe in" / "Breathe out" in capitals, Out in teal, with the seconds of that half under it, 4..1 and 6..1, each number fading away across its second (`count`) |
+| The reading, 15s | The river's name in sindoor capitals, the ghat, the state word, the plain sentence, the gauge with its dot pulsing (`pulse`), so the eye knows where to look, and one small ink-2 row with the exact figure and rank ("797 m³/s, higher than on 86% of days this time of year") |
+| The breath, 45s | The river takes half the screen; its waves' vertical scale rises over 4s and falls over 6s, at the river's own amplitude (a very low river barely stirs, a very high one swells). "Breathe in" / "Breathe out" in capitals, Out in teal, with the seconds of that half under it, 4..1 and 6..1, each number fading away across its second (`count`) |
 | The sankalp, 11s | The household's names small in ink-2, the person's own words in Eczar 700, the hold filling with sindoor |
 | The stillness, 60s | Near black `#0b0a08`, "Be still with the river.", the seconds in dim ink, each cross-fading into the next (`count`), the night river, Next |
 | The mark, 20s | "Snan done." in capitals, one line writing itself, the morning badge stamping in from the second morning, the marigold press "Share now" with the WhatsApp glyph |
@@ -608,7 +608,7 @@ The ninth, `swipe` (the walkthrough on `/snan`), left with that page on 14 Decem
 | `pull` | A stepped entrance: opacity 0 to 1 and a 6px rise in 0.45s, `steps(6, end)`, as a sheet is pulled from the press (`.pull`; its keyframes are `ink-in`, and the `.ink-in` utility is the older name) | A part of the snan, the specimen, the Patra page, the guest's Patra |
 | `settle` | 240ms on `cubic-bezier(0.2, 0.8, 0.3, 1)` for a state change (`.settle`); `settle-panel` opens a `<details>` with a 6px drop | Menus, the language switch, folds, the tab bar's marigold block sliding to the tab in hand |
 | `flow` | Each wave line drifts sideways by one period, linear, at its own pace (`.flow-line`, `--drift` per line, 9s by default); the sun's path dashes shimmer, opacity 0.7 to 1 and a pixel sideways, over 3 to 5s, alternating (`.flow-glint`) | The strip, the full river |
-| `breathe` | The waves' vertical scale over a 10s cycle, 4s up and 6s down on `cubic-bezier(0.45, 0, 0.55, 1)`, from `--breathe-low` to `--breathe-high` (0.9 to 1.1 for a thin river, 0.7 to 1.3 in spate) (`.breathe-waves`), scrubbed by the sitting's clock | The breath only |
+| `breathe` | The waves' vertical scale over a 10s cycle, 4s up and 6s down on `cubic-bezier(0.45, 0, 0.55, 1)`, from `--breathe-low` to `--breathe-high` (0.9 to 1.1 for a very low river, 0.7 to 1.3 for a very high one) (`.breathe-waves`), scrubbed by the sitting's clock | The breath only |
 | `stamp` | The seal lands from opacity 0, scale 1.15 and -14° to its rest in 180ms, `steps(3, end)` (`.stamp`) | The morning badge at the mark |
 | `pulse` | A sindoor ring swells from the gauge's dot to 2.1 times its size and fades from 0.55, over the first 70% of a 1.6s loop on `cubic-bezier(0.2, 0.8, 0.3, 1)` (`.pulse-ring`); the dot itself stays put | Every gauge whose dot is today's current figure (`<Gauge pulse />`): the sitting's reading, the welcome, the Snan tab, `/live`, `/rivers/[river]`. The Patra's gauge stays still. A quiet feed draws no dot, so nothing pulses |
 | `count` | A countdown numeral's opacity, scrubbed by the sitting's clock (`src/lib/countdown.ts`): a breath number fades away across its second, a stillness number cross-fades into the next. No timer of its own. Under reduced motion the plain numbers stand at full ink | The breath, the stillness |
@@ -677,13 +677,25 @@ own voice never makes the claim.
 The bands are cut against the same week of the year, 1997 to 2025 (`src/content/flow.ts`),
 so every plain sentence says "for this time of year", never "of all days".
 
-| Band | State | Plain sentence |
-| --- | --- | --- |
-| slack | Running thin | Much lower than usual for this time of year. |
-| low | Running low | Lower than usual for this time of year. |
-| usual | Running as usual | About as usual for this time of year. |
-| full | Running full | Fuller than usual for this time of year. |
-| spate | In spate | Much fuller than usual for this time of year. |
+| Band | Word | State | Plain sentence |
+| --- | --- | --- | --- |
+| slack | Very low | Very low today | Much lower than usual for this time of year. |
+| low | Low | Low today | Lower than usual for this time of year. |
+| usual | Usual | Usual today | About as usual for this time of year. |
+| full | High | High today | Higher than usual for this time of year. |
+| spate | Very high | Very high today | Much higher than usual for this time of year. |
+
+Hindi says it the way it is said at home: बहुत कम, कम, सामान्य, ज़्यादा, बहुत ज़्यादा, and
+the state "आज पानी ज़्यादा".
+
+**The rank is a plain share of days**, from `rankWords` in `src/content/flow.ts`, the one
+function that writes it. From the 50th percentile up it says "higher than on {p}% of days";
+under it, "lower than on {100 - p}% of days", so the number is always the larger share. Three
+forms: long, leading a line ("Higher than on 95% of days at this time of year since 1997");
+short, after the figure ("384 m³/s, higher than on 95% of days this time of year"); and the
+cell, under a label that already names the window or beside a sentence that does ("Higher
+than on 95% of days", on the Patra and a river's screen). The word "percentile" appears
+only where the FAQ explains the method.
 
 The figure is modelled discharge at a grid cell, and every surface says only that. A v3
 surface never says the water was measured at the ghat or passes the ghat. The exact figure

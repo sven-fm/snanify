@@ -114,7 +114,7 @@ of the site; ads use the day column.
 - Type on marigold is ink `#141210`, day and night. Type on sindoor is white `#ffffff`.
 - **Marigold never sets text on paper** (about 1.5:1). Ink sits on marigold.
 - A photograph at night sits on a plate of the day's `#eae0c9`, printed in `#16130f`.
-- The gauge's five fills, thin to in spate, the night river's colours and the plate are in
+- The gauge's five fills, very low to very high, the night river's colours and the plate are in
   [`tokens.json`](tokens.json).
 - The iOS and Android app reads these same values from `src/lib/palette.ts`, day and night,
   following the phone's own scheme.

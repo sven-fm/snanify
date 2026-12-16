@@ -9,6 +9,21 @@ import { SITE_ORIGIN } from "@/lib/locales";
 import { engrave, strokeOpacity, strokeWidth } from "@/lib/engraving";
 import { typeset, wrap } from "@/lib/typeset";
 import type { PatraView } from "@/lib/patra-view";
+import type { FlowBand } from "@/lib/riverdata";
+
+/* An old sheet is a record, redrawn byte for byte (tests/unit/patra-image.test.ts),
+   so v2 keeps the state words it was drawn with. The words every new surface
+   prints live in src/content/flow.ts. */
+const V2_STATE: Record<"en" | "hi", Record<FlowBand, string>> = {
+  en: { slack: "Running thin", low: "Running low", usual: "Running as usual", full: "Running full", spate: "In spate" },
+  hi: { slack: "पतली धार", low: "कम बहाव", usual: "सामान्य बहाव", full: "भरी धार", spate: "उफान पर" },
+};
+
+function v2State(view: PatraView): string {
+  const band = view.band as FlowBand | null;
+  if (view.figureKind !== "modelled" || !band || !(band in V2_STATE.en)) return view.state;
+  return V2_STATE[view.locale === "hi" ? "hi" : "en"][band];
+}
 
 /* ---------------------------------------------------------------------------
    THE SECOND RENDERER, KEPT FOR THE SHEETS IT ALREADY DREW. A sitting whose
@@ -226,7 +241,7 @@ export async function patraSvgV2(view: PatraView): Promise<string> {
 
   /* --- the register, pinned to the foot ---------------------------------- */
   const rows: [string, string][] = [
-    ["Today", view.state],
+    ["Today", v2State(view)],
     ["Flow", view.flow],
     ...(view.rank ? ([["Ranked", `${ordinal(Number(view.rank))} percentile since 1997`]] as [string, string][]) : []),
     ["Kept", `${view.keptLocal}, ${view.keptIst} IST`],
@@ -346,7 +361,7 @@ export async function patraCardSvgV2(view: PatraView): Promise<string> {
 
   parts.push(
     (
-      await typeset(`${view.state}: ${view.flow}${view.rank ? `, ${ordinal(Number(view.rank))} percentile since 1997` : ""}`, {
+      await typeset(`${v2State(view)}: ${view.flow}${view.rank ? `, ${ordinal(Number(view.rank))} percentile since 1997` : ""}`, {
         size: 26,
         x: m,
         y: y + 62,
@@ -460,7 +475,7 @@ export async function mementoSvgV2(view: PatraView): Promise<string> {
   /* The river's state leads in words and the figures follow as its proof:
      "Running full" on the left, the flow on the right, the rank under it. */
   parts.push((await typeset(view.locale === "hi" ? "आज" : "Today", { size: 22, x: MM, y: figuresTop + 40, fill: INK_2 })).svg);
-  parts.push((await typeset(view.state, { size: 46, x: MM, y: figuresTop + 100, weight: 600, fill: INK })).svg);
+  parts.push((await typeset(v2State(view), { size: 46, x: MM, y: figuresTop + 100, weight: 600, fill: INK })).svg);
   parts.push((await typeset(view.locale === "hi" ? "प्रवाह" : "Flow", { size: 22, x: R, y: figuresTop + 40, fill: INK_2, anchor: "end" })).svg);
   parts.push((await typeset(view.flow, { size: 34, x: R, y: figuresTop + 100, weight: 600, fill: INK, anchor: "end" })).svg);
   if (view.rank) {

@@ -13,7 +13,7 @@ Connect.
 
 The two rules hold on every line: nothing claims a rite happened, nothing promises an
 outcome. Inside them, every claim here is true and checkable in the app: the river's real
-published flow, its rank since 1997, six waters, the muhurat for your own city, the family's
+published flow, how it compares with the same time of year since 1997, six waters, the muhurat for your own city, the family's
 names on the sheet, WhatsApp, free, two languages. The flow is never called "measured".
 
 Counts are characters; `node apps/mobile/store/screens/count.mjs` checks every block against
@@ -140,7 +140,7 @@ Brahma muhurat for your own city, worked out from the sky above it, with a remin
 
 THREE MINUTES WITH THE REAL GANGA
 The same five parts every morning, and only the river changes.
-• The reading: today's flow and its rank against every day since 1997.
+• The reading: today's flow and how it compares with the same time of year since 1997.
 • The breath: the river rises for four seconds and falls for six.
 • The sankalp: your own words, held under your thumb while the ink fills.
 • The stillness: one minute over the night river.
@@ -285,7 +285,7 @@ is a drawn showcase panel: one highlight of the app, in the app's own kit (the g
 press, the seal, the river), set large enough to read at search-result size, under one
 capitals headline on a full-bleed colour of the palette. Every figure on them is real:
 today's feed for the six waters (`screens/feed.json`, 3 December 2026, with the Ganga at
-269 m³/s, in spate, 90th percentile since 1997), the specimen Sankalp Patra from `ads/out/`,
+269 m³/s, very high, higher than on 90% of days this time of year), the specimen Sankalp Patra from `ads/out/`,
 and the app's own words for the reminders and the sitting. 1320 x 2868, the 6.9 inch size;
 App Store Connect scales them for the smaller iPhones. `node apps/mobile/store/screens/compose.mjs`
 writes them to `screens/out/{en,hi}/`. Refresh `feed.json` from `/api/app/v1/rivers` before
@@ -294,7 +294,7 @@ a re-render so the figures stay current.
 | # | Ground | English | Hindi | Panel |
 | --- | --- | --- | --- | --- |
 | 1 | Marigold, the stripes | YOUR GANGA SNAN. FROM HOME. | आपका गंगा स्नान। घर से। | The 200,000+ snans seal, today's Ganga card, Begin your snan, the river |
-| 2 | Teal | THE REAL GANGA, TODAY. | असली गंगा, आज। | The gauge, large: in spate, 269 m³/s, 90th percentile |
+| 2 | Teal | THE REAL GANGA, TODAY. | असली गंगा, आज। | The gauge, large: very high, 269 m³/s, higher than on 90% of days |
 | 3 | Sindoor | SEND THE GANGA HOME. | गंगा को घर भेजिए। | The Sankalp Patra and Share now |
 | 4 | Ink | BREATHE WITH THE RIVER. | नदी के साथ साँस। | 4 in, 6 out, over the river |
 | 5 | Marigold | YOUR SANKALP, IN YOUR WORDS. | आपका संकल्प, आपके शब्दों में। | The sankalp and the hold, half filled |

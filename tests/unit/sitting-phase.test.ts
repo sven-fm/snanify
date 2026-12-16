@@ -122,7 +122,7 @@ function part(phase: SittingState["phase"], into = 0, lang: "en" | "hi" = "en") 
         city: "Haridwar",
         percentile: 86,
         band: "full",
-        figure: "797 m³/s, 86th percentile since 1997",
+        figure: "797 m³/s, higher than on 86% of days this time of year",
         distance: "5,760 km",
       },
       sankalp: "For my mother, every morning this month.",
@@ -174,8 +174,8 @@ describe("the snan's parts (spec 6.4)", () => {
   it("the reading: the gauge and the figure row, without the old table", () => {
     const out = part("reading", 3);
     expect(out).toContain("data-today");
-    expect(out).toContain("797 m³/s, 86th percentile since 1997");
-    expect(out).toContain("Running full");
+    expect(out).toContain("797 m³/s, higher than on 86% of days this time of year");
+    expect(out).toContain("High today");
     /* The dot pulses, so the eye goes to today. */
     expect(out).toContain("data-pulse");
     expect(out).toContain("pulse-ring");

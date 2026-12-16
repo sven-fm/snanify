@@ -47,7 +47,7 @@ export type PatraView = {
   /** The same instant in India Standard Time. */
   keptIst: string;
 
-  /** "Running full": how the river ran, in words. It leads; the figures prove it. */
+  /** "High today": how the river ran, in words. It leads; the figures prove it. */
   state: string;
   flow: string;
   band: string;

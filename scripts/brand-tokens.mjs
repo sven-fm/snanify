@@ -41,7 +41,7 @@ export function brandTokens() {
       onSindoor: { hex: "#ffffff", job: "Type on sindoor, day and night" },
     },
     gauge: {
-      bands: ["thin", "low", "usual", "full", "in spate"],
+      bands: ["very low", "low", "usual", "high", "very high"],
       widths: [1, 2, 4, 2, 1],
       day: [...GAUGE_FILLS.day],
       night: [...GAUGE_FILLS.night],

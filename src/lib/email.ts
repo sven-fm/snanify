@@ -4,9 +4,8 @@ import { SITE_ORIGIN, type Lang } from "@/lib/locales";
 import type { FlowBand } from "@/lib/riverdata";
 import { unsubscribeUrl } from "@/lib/unsubscribe";
 import { GAUGE_FILLS, PALETTE } from "@/lib/palette";
-import { flowContent } from "@/content/flow";
+import { flowContent, rankedFigure } from "@/content/flow";
 import { gaugeModel } from "@/lib/gauge";
-import { ordinal } from "@/lib/ordinal";
 
 const P = PALETTE.day;
 
@@ -183,9 +182,11 @@ export async function sendReminder(input: ReminderInput): Promise<Sent> {
   const figure =
     quiet || input.cumecs === null
       ? ""
-      : flow.proof
-          .replace("{flow}", `${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(input.cumecs)} m³/s`)
-          .replace("{n}", ordinal(Math.round(input.percentile as number), input.lang));
+      : rankedFigure(
+          `${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(input.cumecs)} m³/s`,
+          input.percentile as number,
+          input.lang,
+        );
 
   const text = [
     state,

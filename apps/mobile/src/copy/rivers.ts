@@ -3,7 +3,7 @@
 export {
   RIVERS_COPY,
   rowWord,
-  percentileWords,
+  rankCell,
   flowLabel,
   waterWord,
 } from "@/shared/app";

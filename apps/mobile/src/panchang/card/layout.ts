@@ -280,6 +280,10 @@ function layoutAt(model: PanchangCardModel, measure: Measure, s: number): CardLa
     ops.push({ kind: "gauge", x: M, y: r(gaugeTop), w: r(IN - figure.width - z(32)), h: gaugeH, percentile: model.river.percentile });
     ops.push({ ...figure, y: r(fBase), top: r(fBase - fm.ascent), bottom: r(fBase + fm.descent) });
     y = gaugeTop + gaugeH + reach;
+    /* The rank in words, under the gauge across the full measure. */
+    const rank = block(model.river.rank, { x: M, top: y + z(8), style: plain(z(26), 400, SHEET.ink2), maxWidth: IN, max: 2, role: "figure" });
+    ops.push(...rank.lines);
+    y = rank.bottom;
   }
 
   /* --- the river at the foot, drawn from the day's seed ----------------------------- */

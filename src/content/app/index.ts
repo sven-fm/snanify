@@ -24,7 +24,7 @@ export { WELCOME, PROOF_IS_PLACEHOLDER } from "./welcome";
 export { PATRA } from "./patra";
 export { PATRAS } from "./patras";
 export { SHARE } from "./share";
-export { RIVERS_COPY, rowWord, percentileWords, flowLabel, waterWord } from "./rivers";
+export { RIVERS_COPY, rowWord, rankCell, flowLabel, waterWord } from "./rivers";
 export { MUHURAT } from "./muhurat";
 export { REMINDERS, fill, afterSnanWords } from "./reminders";
 export { SITTING_SOUND } from "./sitting-sound";

@@ -54,7 +54,7 @@ export type LiveCard = {
   /** The morning's percentile, or null when the feed is quiet. */
   percentile: number | null;
   band: FlowBand | null;
-  /** The small proof under the gauge: "797 m³/s, 86th percentile since 1997". */
+  /** The small proof under the gauge: "797 m³/s, higher than on 86% of days this time of year". */
   figure: string;
   /** "Next muhurat 04:24 IST", when the sky has one. */
   muhurat: string | null;

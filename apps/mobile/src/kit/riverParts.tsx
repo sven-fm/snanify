@@ -13,7 +13,7 @@ export const SUN_R = 24;
 
 export const r2 = (n: number) => Number(n.toFixed(2));
 
-/** How far the river swells on the breath, as the site's sitting has it: a thin river barely, one in spate most. */
+/** How far the river swells on the breath, as the site's sitting has it: a very low river barely, a very high one most. */
 export const SWELL: Record<FlowBand, number> = { slack: 0.1, low: 0.15, usual: 0.2, full: 0.25, spate: 0.3 };
 
 export function Sun({ fill }: { fill: string }) {

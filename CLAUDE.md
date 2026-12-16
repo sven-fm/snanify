@@ -103,7 +103,7 @@ enough to be a practice and short enough to keep at 5:40 in bed on morning three
 
 | Part | Length | What happens |
 | --- | --- | --- |
-| The reading | 15s | The river's flow today and its rank against every day since 1997 |
+| The reading | 15s | The river's flow today and its rank against the same week of the year since 1997 |
 | The breath | 45s | The river rises for four seconds and falls for six, at its own amplitude |
 | The sankalp | 11s | Your own words, held under your thumb while the ink fills |
 | The stillness | 60s | The screen goes near black over the night river, with the seconds left in dim ink and a Next |

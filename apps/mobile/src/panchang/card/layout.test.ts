@@ -160,7 +160,7 @@ describe("the panchang card laid out", () => {
     const tag = ops.find((o) => o.kind === "tag")!;
     const occasion = set.find((t) => t.role === "occasion")!;
     expect(tag.kind === "tag" && occasion.top >= tag.y && occasion.bottom <= tag.y + tag.h).toBe(true);
-    expect(set.map((t) => t.text)).toEqual(expect.arrayContaining(["Ganga", "Running full", "797 m³/s, 86th percentile since 1997", "snanify.com"]));
+    expect(set.map((t) => t.text)).toEqual(expect.arrayContaining(["Ganga", "High today", "797 m³/s", "Higher than on 86% of days at this time of year since 1997", "snanify.com"]));
     expect(ops.some((o) => o.kind === "gauge")).toBe(true);
     expect(ops.some((o) => o.kind === "mark")).toBe(true);
   });

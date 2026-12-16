@@ -32,9 +32,10 @@ const PATRA = { en: b64(join(ROOT, "ads/out/patra-45-en.png")), hi: b64(join(ROO
 
 const T = {
   en: {
-    band: { slack: "Thin", low: "Low", usual: "Usual", full: "Full", spate: "In spate" },
-    gaugeEnds: ["Thin", "Usual", "In spate"],
-    since: (p) => `${p}th percentile since 1997`,
+    band: { slack: "Very low", low: "Low", usual: "Usual", full: "High", spate: "Very high" },
+    gaugeEnds: ["Very low", "Usual", "Very high"],
+    // The short form of rankWords in src/content/flow.ts.
+    since: (p) => (p >= 50 ? `higher than on ${p}% of days this time of year` : `lower than on ${100 - p}% of days this time of year`),
     ganga: "Ganga", ghat: "Har Ki Pauri, Haridwar",
     begin: "Begin your snan", today: "TODAY",
     in: "IN", out: "OUT", sec: "seconds",
@@ -47,15 +48,15 @@ const T = {
     rivers: [["ganga-haridwar", "Ganga", "Haridwar"], ["triveni-prayagraj", "Triveni Sangam", "Prayagraj"], ["yamuna-mathura", "Yamuna", "Mathura"], ["godavari-nashik", "Godavari", "Nashik"], ["shipra-ujjain", "Shipra", "Ujjain"], ["kaveri-talakaveri", "Kaveri", "Talakaveri"]],
     still: "Be still with the river.",
     morning: ["7th", "morning"],
-    register: ["Thu 3 Dec, Ganga, in spate", "Wed 2 Dec, Ganga, in spate", "Tue 1 Dec, Ganga, in spate"],
+    register: ["Thu 3 Dec, Ganga, very high", "Wed 2 Dec, Ganga, very high", "Tue 1 Dec, Ganga, very high"],
     seal: ["FREE", "forever"],
     proof: ["200,000+", "snans on", "snanify.com"],
     free: ["No sign-up", "No ads", "English and हिंदी", "Apple or Google backup"],
   },
   hi: {
-    band: { slack: "पतली", low: "कम", usual: "सामान्य", full: "भरी", spate: "उफान पर" },
-    gaugeEnds: ["पतली", "सामान्य", "उफान"],
-    since: (p) => `1997 से प्रतिशतक ${p}`,
+    band: { slack: "बहुत कम", low: "कम", usual: "सामान्य", full: "ज़्यादा", spate: "बहुत ज़्यादा" },
+    gaugeEnds: ["बहुत कम", "सामान्य", "बहुत ज़्यादा"],
+    since: (p) => (p >= 50 ? `साल के इस समय के ${p}% दिनों से ज़्यादा` : `साल के इस समय के ${100 - p}% दिनों से कम`),
     ganga: "गंगा", ghat: "हर की पौड़ी, हरिद्वार",
     begin: "अपना स्नान शुरू कीजिए", today: "आज",
     in: "साँस लें", out: "छोड़ें", sec: "सेकंड",
@@ -68,7 +69,7 @@ const T = {
     rivers: [["ganga-haridwar", "गंगा", "हरिद्वार"], ["triveni-prayagraj", "त्रिवेणी संगम", "प्रयागराज"], ["yamuna-mathura", "यमुना", "मथुरा"], ["godavari-nashik", "गोदावरी", "नासिक"], ["shipra-ujjain", "शिप्रा", "उज्जैन"], ["kaveri-talakaveri", "कावेरी", "तलकावेरी"]],
     still: "नदी के साथ शांत रहिए।",
     morning: ["7वीं", "सुबह"],
-    register: ["गुरु 3 दिस., गंगा, उफान पर", "बुध 2 दिस., गंगा, उफान पर", "मंगल 1 दिस., गंगा, उफान पर"],
+    register: ["गुरु 3 दिस., गंगा, बहुत ज़्यादा", "बुध 2 दिस., गंगा, बहुत ज़्यादा", "मंगल 1 दिस., गंगा, बहुत ज़्यादा"],
     seal: ["मुफ़्त", "हमेशा"],
     proof: ["2 लाख+", "स्नान,", "snanify.com पर"],
     free: ["साइन-अप नहीं", "विज्ञापन नहीं", "हिंदी और English", "Apple या Google बैकअप"],
@@ -135,7 +136,7 @@ function river({ w = 1320, h = 720, sky = "none", water = C.ink, line = C.tealLi
   ${paths}${dashes}<rect y="${hy - 3}" width="${w}" height="6" fill="${horizon}"/></svg>`;
 }
 
-/** The gauge: five bands from thin to spate, the usual mark, today's dot. */
+/** The gauge: five bands from very low to very high, the usual mark, today's dot. */
 function gauge(pct, { width = 1040 } = {}) {
   const bands = ["#f7f0e2", "#e5dcc0", "#c9d8d6", "#7fa3a9", "#1d5a6a"];
   const x = Math.max(4, Math.min(96, pct));

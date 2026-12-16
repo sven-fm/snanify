@@ -1,5 +1,4 @@
 import { HERO_WATER } from "@/lib/hero-water";
-import { ordinal } from "@/lib/ordinal";
 import { Landing, type LiveCard } from "@/components/Landing";
 import { notFound } from "next/navigation";
 import { content, type Lang } from "@/lib/content";
@@ -8,7 +7,7 @@ import { getGhat } from "@/content/rivers";
 import { waterName } from "@/content/names";
 import { getLiveSnapshot, REVALIDATE_SECONDS, type WaterState } from "@/lib/riverdata";
 import { liveContent } from "@/content/live";
-import { flowContent, quietFigure } from "@/content/flow";
+import { quietFigure, rankedFigure } from "@/content/flow";
 import { appRivers } from "@/lib/app-rivers";
 import { specimenView } from "@/lib/specimen";
 
@@ -61,15 +60,12 @@ function buildCard(lang: Lang, water: WaterState): LiveCard {
   const flow = `${NUMBER.format(d.cumecs)} ${liveContent[lang].flow.unit}`;
 
   /* The gauge leads and the figure proves it (src/content/flow.ts): a reader
-     takes in "Running full" at a glance, and the flow and its rank sit in one
+     takes in "High today" at a glance, and the flow and its rank sit in one
      small row under the strip for anyone who wants to check. A quiet feed
      draws no dot and says it stands on the season's usual level. */
-  const words = flowContent[lang];
   const modelled = d.kind === "modelled";
   const figure = modelled
-    ? words.proof
-        .replace("{flow}", flow)
-        .replace("{n}", ordinal(Math.round(d.percentile.value), lang))
+    ? rankedFigure(flow, d.percentile.value, lang)
     : quietFigure(flow, lang);
 
   const next = water.next ?? water.current;

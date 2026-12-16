@@ -277,10 +277,10 @@ const faqEn = {
         },
         {
           id: "percentile",
-          q: "What does the percentile mean?",
+          q: "What does “higher than on 86% of days” mean?",
           a: [
-            "Where today's flow sits among every daily value the model produced for the same three weeks of the year, from 1997 to 2025. That is 609 days of the river's own history.",
-            "It is the fair way to compare rivers. The Kaveri at Talakaveri is a mountain stream and the Sangam at Prayagraj is a wide river, and the percentile says whether either is high or low for the time of year.",
+            "Today's flow is set beside every daily value the model produced for the same three weeks of the year, from 1997 to 2025. That is 609 days of the river's own history. “Higher than on 86% of days” means today's figure is above 86 in every 100 of them. A statistician calls this the 86th percentile.",
+            "It is the fair way to compare rivers. The Kaveri at Talakaveri is a mountain stream and the Sangam at Prayagraj is a wide river, and this share says whether either is high or low for the time of year.",
           ],
         },
         {
@@ -469,10 +469,10 @@ export const faqContent = { en: faqEn, hi: {
         },
         {
           id: "percentile",
-          q: "प्रतिशतक का अर्थ क्या है?",
+          q: "“86% दिनों से ज़्यादा” का मतलब क्या है?",
           a: [
-            "आज का प्रवाह उन सब दैनिक मानों के बीच कहाँ बैठता है जो मॉडल ने वर्ष के इन्हीं तीन सप्ताहों के लिए 1997 से 2025 तक दिए। यानी उस नदी के अपने इतिहास के ६०९ दिन।",
-            "नदियों की तुलना का यही उचित ढंग है। तालकावेरी में कावेरी एक पहाड़ी धारा है और प्रयागराज का संगम एक चौड़ी नदी, और प्रतिशतक बताता है कि इस मौसम के हिसाब से कोई भी ऊँची है या नीची।",
+            "आज के बहाव को उन सब दैनिक आँकड़ों के साथ रखा जाता है जो मॉडल ने साल के इन्हीं तीन सप्ताहों के लिए 1997 से 2025 तक दिए। यानी उस नदी के अपने इतिहास के 609 दिन। “86% दिनों से ज़्यादा” का मतलब है कि आज का आँकड़ा उनमें से हर 100 में 86 दिनों से ऊपर है। आँकड़ों की भाषा में इसे 86वाँ प्रतिशतक कहते हैं।",
+            "नदियों की तुलना का यही उचित ढंग है। तालकावेरी में कावेरी एक पहाड़ी धारा है और प्रयागराज का संगम एक चौड़ी नदी, और यही हिस्सा बताता है कि साल के इस समय के हिसाब से किसी में पानी ज़्यादा है या कम।",
           ],
         },
         {

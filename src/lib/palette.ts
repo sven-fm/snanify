@@ -50,7 +50,7 @@ export const PALETTE: { day: Record<PaletteKey, string>; night: Record<PaletteKe
   },
 };
 
-/** The gauge's five fills, thin to in spate, teal stepping from paper. */
+/** The gauge's five fills, very low to very high, teal stepping from paper. */
 export const GAUGE_FILLS: { day: readonly string[]; night: readonly string[] } = {
   day: ["#f2ead9", "#e8dcc0", "#c9d7d2", "#7fa3a6", "#1d5a6a"],
   night: ["#1a1814", "#2a2a22", "#24393c", "#3d6b72", "#5c9aa5"],

@@ -54,7 +54,7 @@ export type SitReading = {
   /** The morning's percentile and band; null on the week's usual flow. */
   percentile: number | null;
   band: FlowBand | null;
-  /** "797 m³/s, 86th percentile since 1997", or the usual-flow figure. */
+  /** "797 m³/s, higher than on 86% of days this time of year", or the usual-flow figure. */
   figure: string;
   /** "11,402 km from you", or null without a place. */
   distance: string | null;

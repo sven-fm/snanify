@@ -31,7 +31,7 @@ export const SPECIMEN_VIEW: PatraView = {
   keptZone: "New York",
   keptLocal: "06:12 in New York",
   keptIst: "15:42",
-  state: "Running full",
+  state: "High today",
   flow: "732 m³/s",
   band: "full",
   rank: "86",

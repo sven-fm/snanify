@@ -21,11 +21,11 @@ const en = {
     /* One sentence per flow band, so the mail never prints a raw band word.
        It is the subject too, without its full stop. */
     lines: {
-      slack: "The {water} is running thin this morning.",
-      low: "The {water} is running low this morning.",
-      usual: "The {water} is running at its usual level this morning.",
-      full: "The {water} is running full this morning.",
-      spate: "The {water} is in spate this morning.",
+      slack: "The {water} is very low this morning.",
+      low: "The {water} is low this morning.",
+      usual: "The {water} is at its usual level this morning.",
+      full: "The {water} is high this morning.",
+      spate: "The {water} is very high this morning.",
     } satisfies Record<FlowBand, string>,
     /* The quiet feed: nothing about today, so the subject and the line say so. */
     quiet: "The {water}: today's figure is on its way.",
@@ -42,11 +42,11 @@ const en = {
 const hi = {
   reminder: {
     lines: {
-      slack: "{water} आज सुबह बहुत कम बह रही है।",
-      low: "{water} आज सुबह कम बह रही है।",
-      usual: "{water} आज सुबह अपने सामान्य स्तर पर बह रही है।",
-      full: "{water} आज सुबह भरपूर बह रही है।",
-      spate: "{water} आज सुबह उफान पर है।",
+      slack: "आज सुबह {water} में पानी बहुत कम है।",
+      low: "आज सुबह {water} में पानी कम है।",
+      usual: "आज सुबह {water} में पानी अपने सामान्य स्तर पर है।",
+      full: "आज सुबह {water} में पानी ज़्यादा है।",
+      spate: "आज सुबह {water} में पानी बहुत ज़्यादा है।",
     } satisfies Record<FlowBand, string>,
     quiet: "{water}: आज का आँकड़ा आ रहा है।",
     headline: "{water}, आज सुबह।",

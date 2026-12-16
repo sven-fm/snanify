@@ -1,8 +1,7 @@
 import type { Lang } from "@/lib/locales";
 import { Gauge } from "@/components/kit";
 import { fill, liveContent } from "@/content/live";
-import { flowContent, quietFigure } from "@/content/flow";
-import { ordinal } from "@/lib/ordinal";
+import { quietFigure, rankedFigure } from "@/content/flow";
 import { SOURCES, type FlowBand, type WaterState } from "@/lib/riverdata";
 
 /* ---------------------------------------------------------------------------
@@ -43,7 +42,7 @@ export function longDate(date: string, lang: Lang): string {
 export interface ReadingView {
   percentile: number | null;
   band: FlowBand | null;
-  /** "797 m³/s, 86th percentile since 1997". */
+  /** "797 m³/s, higher than on 86% of days this time of year". */
   figure: string;
   /** "Modelled for 18 Oct 2026, Copernicus EMS, GloFAS, CC BY 4.0." */
   source: string;
@@ -52,7 +51,6 @@ export interface ReadingView {
 /** The reading of one water, as the plain strings the gauge row needs. */
 export function readingView(water: WaterState, lang: Lang): ReadingView {
   const t = liveContent[lang];
-  const words = flowContent[lang];
   const d = water.discharge;
   const flow = `${cumecs(d.cumecs, lang)} ${t.flow.unit}`;
   const by = `${SOURCES.discharge.shortName}, ${SOURCES.discharge.licence}.`;
@@ -60,7 +58,7 @@ export function readingView(water: WaterState, lang: Lang): ReadingView {
     return {
       percentile: d.percentile.value,
       band: d.percentile.band,
-      figure: words.proof.replace("{flow}", flow).replace("{n}", ordinal(Math.round(d.percentile.value), lang)),
+      figure: rankedFigure(flow, d.percentile.value, lang),
       source: `${fill(t.flow.modelledFor, { date: longDate(d.modelledFor, lang) })}, ${by}`,
     };
   }

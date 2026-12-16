@@ -75,10 +75,11 @@ describe("patraModel", () => {
   it("prints the figure and its rank only for a modelled reading", () => {
     const m = model({ reading: modelled });
     expect(m.figure).toBe("797 m³/s");
-    expect(m.figureNote).toBe("86th percentile since 1997");
+    expect(m.figureNote).toBe("Higher than on 86% of days");
     expect(m.percentile).toBe(86);
-    expect(m.state).toBe("Running full.");
-    expect(m.sentence).toBe("Fuller than usual for this time of year.");
+    expect(m.state).toBe("High today.");
+    expect(m.sentence).toBe("Higher than usual for this time of year.");
+    expect(model({ reading: modelled }, {}, "hi").figureNote).toBe("86% दिनों से ज़्यादा");
   });
 
   it("dates a figure that was not the morning's own, in either edition", () => {

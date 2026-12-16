@@ -123,10 +123,10 @@ describe("the reminder email", () => {
 
   it("leads with the state and the plain sentence, then the gauge, the figure and the button", async () => {
     const { html } = await renderReminder();
-    const state = html.indexOf("Running full");
-    const plain = html.indexOf("Fuller than usual for this time of year.");
+    const state = html.indexOf("High today");
+    const plain = html.indexOf("Higher than usual for this time of year.");
     const gauge = html.indexOf('data-gauge="river"');
-    const figure = html.indexOf("797 m³/s, 86th percentile since 1997");
+    const figure = html.indexOf("797 m³/s, higher than on 86% of days this time of year");
     const press = html.indexOf("border-right:4px solid #141210;border-bottom:4px solid #141210");
     expect(state).toBeGreaterThan(-1);
     expect([state, plain, gauge, figure, press]).toEqual([state, plain, gauge, figure, press].sort((a, b) => a - b));
@@ -146,8 +146,8 @@ describe("the reminder email", () => {
     expect((html.match(/data-cell="/g) ?? []).length).toBe(5);
     expect(html).not.toContain('data-today="true"');
     expect(html).toContain("Usual for the season");
-    expect(html).not.toContain("percentile since");
-    expect(subject).not.toMatch(/running/i);
+    expect(html).not.toContain("of days this time of year");
+    expect(subject).not.toMatch(/running|high|low/i);
   });
 
   it("has one sindoor button cell with the 4px ink border, sentence case, naming the river", async () => {

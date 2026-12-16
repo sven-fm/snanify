@@ -47,7 +47,7 @@ describe("the kit", () => {
     const out = html(Gauge({ percentile: null, band: null, lang: "en" }));
     expect(out).not.toContain("aria-label");
     expect(out).not.toContain('role="img"');
-    expect(out).not.toContain("Running as usual");
+    expect(out).not.toContain("Usual today");
   });
 
   it("the gauge puts today at its percentile, over five fills", () => {
@@ -55,14 +55,14 @@ describe("the kit", () => {
     expect(out).toContain("data-today");
     expect(out).toContain("left:86.00%");
     for (let i = 1; i <= 5; i++) expect(out).toContain(`var(--gauge-${i})`);
-    for (const w of ["Thin", "Usual", "In spate", "797 m³/s"]) expect(out).toContain(w);
+    for (const w of ["Very low", "Usual", "Very high", "797 m³/s"]) expect(out).toContain(w);
   });
 
   it("the gauge ends the state with each script's own full stop", () => {
-    expect(html(Gauge({ percentile: 86, band: "full", lang: "en" }))).toContain("Running full.");
+    expect(html(Gauge({ percentile: 86, band: "full", lang: "en" }))).toContain("High today.");
     const hi = html(Gauge({ percentile: 86, band: "full", lang: "hi" }));
-    expect(hi).toContain("भरी धार।");
-    expect(hi).not.toContain("भरी धार.");
+    expect(hi).toContain("आज पानी ज़्यादा।");
+    expect(hi).not.toContain("आज पानी ज़्यादा.");
   });
 
   it("the strip carries no marigold", () => {
