@@ -2,7 +2,7 @@
    outside the repo (see checklist.md, step 1). */
 import crypto from "node:crypto";
 import fs from "node:fs";
-const KEY = fs.readFileSync("/Users/sven/dev/AuthKey_AA9W66RNP6.p8", "utf8");
+const KEY = fs.readFileSync("/Users/sven/dev/admin/AuthKey_AA9W66RNP6.p8", "utf8");
 const b64u = (b) => Buffer.from(b).toString("base64url");
 function token() {
   const now = Math.floor(Date.now() / 1000);

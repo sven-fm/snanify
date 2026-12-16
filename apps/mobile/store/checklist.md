@@ -14,7 +14,7 @@ Data safety walk), the privacy answers in `privacy.md`.
       Newconic with the same D-U-N-S number **343316278**, and finish Google's identity and
       organisation verification.
 - [x] **App Store Connect API key.** Admin key `AA9W66RNP6`, issuer
-      `78d0bf88-df50-46e9-9522-a38f849051ce`, file at `/Users/sven/dev/AuthKey_AA9W66RNP6.p8`
+      `78d0bf88-df50-46e9-9522-a38f849051ce`, file at `/Users/sven/dev/admin/AuthKey_AA9W66RNP6.p8`
       (outside the repo; Apple lets you download it once, so keep a copy in the password
       manager). `eas.json` submits iOS builds with it.
 - [ ] **Expo.** Create an Expo account (an organisation named Newconic) for
