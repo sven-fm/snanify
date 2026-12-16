@@ -11,6 +11,13 @@ import { useTokens } from "~/theme/tokens";
    both tabs. On the Snan tab it opens the Muhurat tab, on the Muhurat tab the
    coming days. */
 
+/** From the first clock time on, the window holds together: a wrap moves "11:16 AM to 12:15 PM" down whole. */
+const NBSP = "\u00A0";
+export function keepWindow(line: string): string {
+  const i = line.search(/(सुबह|दोपहर|शाम|रात|\d{1,2}:\d\d)/);
+  return i < 0 ? line : line.slice(0, i) + line.slice(i).replace(/ /g, NBSP);
+}
+
 export function NextCard({ river, occasion, onPress }: { river: string; occasion: NextOccasion; onPress?: () => void }) {
   const k = useTokens();
   const lang = useLang();
@@ -21,7 +28,7 @@ export function NextCard({ river, occasion, onPress }: { river: string; occasion
         <Text style={[styles.key, hi && styles.keyDeva, { color: k.onMarigold }]}>{SNAN[lang].tab.comingUp.replace("{river}", river)}</Text>
         <Text style={[styles.name, hi && styles.nameDeva, { color: k.onMarigold }]}>{occasion.name}</Text>
         <Text style={[styles.when, hi && styles.keyDeva, { color: k.onMarigold }]}>
-          {occasion.day}, {occasion.window}
+          {occasion.day}, {keepWindow(occasion.window)}
         </Text>
       </View>
       {onPress ? <Chevron /> : null}

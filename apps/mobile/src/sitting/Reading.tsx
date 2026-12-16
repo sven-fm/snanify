@@ -12,6 +12,13 @@ import { useTokens } from "~/theme/tokens";
    where to look, and the figure that proves it, small, for anyone who wants to
    check. A usual-flow reading draws no dot and claims nothing about today. */
 
+/** The figure's last four words hold together, so a narrow phone never leaves "year" alone on a line. */
+const NBSP = "\u00A0";
+export function keepTail(line: string): string {
+  const words = line.split(" ");
+  return words.length <= 4 ? line : `${words.slice(0, -4).join(" ")} ${words.slice(-4).join(NBSP)}`;
+}
+
 export function Reading({ river, place, words }: { river: string; place: string; words: ReadingWords }) {
   const k = useTokens();
   const lang = useLang();
@@ -26,7 +33,7 @@ export function Reading({ river, place, words }: { river: string; place: string;
       <View style={styles.gauge}>
         <Gauge percentile={words.percentile} />
       </View>
-      <Text style={[styles.small, lang === "hi" && styles.deva, { color: k.ink2, marginTop: 10 }]}>{words.figure}</Text>
+      <Text style={[styles.small, lang === "hi" && styles.deva, { color: k.ink2, marginTop: 10 }]}>{keepTail(words.figure)}</Text>
     </View>
   );
 }

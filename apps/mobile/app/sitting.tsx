@@ -70,6 +70,11 @@ function Sitting({
   const names = useProfile((s) => s.names);
   const sankalp = useProfile((s) => s.sankalp);
   const { state, entry, next, holdStart, holdEnd, leave } = useSitting({ water, reading });
+  /* The thumb is on the hold. The hold fills while it is down, so the part
+     changes under it; the hold stays mounted, out of sight, until the thumb
+     lifts. Unmounted under a finger it would never hear the lift, and the next
+     touch on the screen (Next in the stillness) would be lost. */
+  const [thumb, setThumb] = useState(false);
   const ghat = getGhat(water)!;
   const river = ghat.river[lang];
   const words = readingWords(reading, { river, city: ghat.city[lang] }, lang, offline);
@@ -112,12 +117,32 @@ function Sitting({
         </View>
 
         <View style={[styles.body, breathing && styles.bodyBreath]}>
+          {phase === "hold" || thumb ? (
+            <View
+              style={phase === "hold" ? undefined : styles.lifting}
+              accessibilityElementsHidden={phase !== "hold"}
+              importantForAccessibility={phase === "hold" ? "auto" : "no-hide-descendants"}
+            >
+              <Pull key="hold">
+                <Hold
+                  names={names}
+                  sankalp={sankalp}
+                  held={held}
+                  onHoldStart={() => {
+                    setThumb(true);
+                    holdStart();
+                  }}
+                  onHoldEnd={() => {
+                    setThumb(false);
+                    holdEnd();
+                  }}
+                />
+              </Pull>
+            </View>
+          ) : null}
           <Pull key={phase === "done" ? "mark" : phase}>
             {phase === "reading" ? <Reading river={river} place={`${ghat.ghat[lang]}, ${ghat.city[lang]}`} words={words} /> : null}
             {breathing ? <Breath into={into} /> : null}
-            {phase === "hold" ? (
-              <Hold names={names} sankalp={sankalp} held={held} onHoldStart={holdStart} onHoldEnd={holdEnd} />
-            ) : null}
             {still ? <Stillness into={into} /> : null}
             {marking ? (
               <Mark
@@ -134,7 +159,8 @@ function Sitting({
         </View>
 
         <View style={styles.nextRow}>
-          {skippable ? <NextLink onPress={next} dark={still} /> : null}
+          {/* Always mounted, shown on the parts Next may leave: see NextLink. */}
+          <NextLink onPress={next} dark={still} shown={skippable} />
           {/* The mark is done: a worded way out, for whoever reads the cross as "cancel". */}
           {phase === "done" ? <QuietLink label={sittingCopy(lang).mark.home} onPress={exit} /> : null}
         </View>
@@ -160,6 +186,8 @@ const styles = StyleSheet.create({
   top: { flexDirection: "row", alignItems: "flex-start", gap: 16 },
   bar: { flex: 1, paddingTop: 16 },
   body: { flex: 1, justifyContent: "center", paddingBottom: 12 },
+  // The hold after its part has ended, kept only until the thumb lifts.
+  lifting: { position: "absolute", left: 0, right: 0, top: 0, opacity: 0 },
   bodyBreath: { justifyContent: "flex-end" },
   // Clear of the sun, which stands above the horizon at the river's top.
   nextRow: { minHeight: 44, marginBottom: 56 },

@@ -114,7 +114,12 @@ export function Cross({ onPress, dark }: { onPress: () => void; dark: boolean })
 
 /** Next, quiet, at the foot where the thumb is. It moves on as the thumb lands: the sitting
  *  redraws every second, and a touch that spans a redraw could lose its release. */
-export function NextLink({ onPress, dark }: { onPress: () => void; dark: boolean }) {
+/* Next moves on at press-in, so the part changes under the finger. The link
+   therefore stays mounted through every part and only hides (`shown` false):
+   a control that unmounts with a finger still on it never hears the lift, and
+   React Native then drops the next touch on the screen. That lost touch was the
+   first press of the hold after the breath, and the first Next of the stillness. */
+export function NextLink({ onPress, dark, shown = true }: { onPress: () => void; dark: boolean; shown?: boolean }) {
   const k = useTokens();
   const lang = useLang();
   const label = sittingCopy(lang).next;
@@ -124,18 +129,22 @@ export function NextLink({ onPress, dark }: { onPress: () => void; dark: boolean
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityElementsHidden={!shown}
+      importantForAccessibility={shown ? "auto" : "no-hide-descendants"}
       onPressIn={() => {
+        if (!shown) return;
         landed.current = true;
         onPress();
       }}
       onPress={() => {
-        if (!landed.current) onPress();
+        if (shown && !landed.current) onPress();
         landed.current = false;
       }}
-      hitSlop={8}
+      hitSlop={shown ? 8 : 0}
       style={({ pressed }) => [
         styles.next,
-        pressed && { backgroundColor: dark ? STILLNESS_INK.edge : k.paper2 },
+        !shown && styles.nextHidden,
+        shown && pressed && { backgroundColor: dark ? STILLNESS_INK.edge : k.paper2 },
       ]}
     >
       <Text style={[styles.nextText, { color: dark ? STILLNESS_INK.dim : k.sindoor }]}>{label}</Text>
@@ -171,6 +180,8 @@ const styles = StyleSheet.create({
   segment: { flex: 1, height: 3 },
   cross: { width: 44, height: 44, borderWidth: 1.5, alignItems: "center", justifyContent: "center", flexShrink: 0 },
   next: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8, alignSelf: "flex-end" },
+  // Out of the row's flow and out of sight, yet still there to hear its finger lift.
+  nextHidden: { position: "absolute", right: 0, top: 0, opacity: 0 },
   nextText: { fontFamily: FONTS.textBold, fontSize: 16, lineHeight: 22 },
   name: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20, marginTop: 12 },
   nameDeva: { lineHeight: 24 },
