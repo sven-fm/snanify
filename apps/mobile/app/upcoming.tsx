@@ -1,5 +1,4 @@
 import { router } from "expo-router";
-import { zonePlace } from "@/shared/app";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -8,7 +7,7 @@ import { useLang } from "~/i18n/lang";
 import { Capitals } from "~/kit/Capitals";
 import { useDeferred } from "~/reminders/deferred";
 import { upcomingRows } from "~/reminders/facts";
-import { phoneZone } from "~/sitting/useSitting";
+import { useSkyClock } from "~/store/skyClock";
 import { localDay } from "~/store/day";
 import { useProfile } from "~/store/profile";
 import { FONTS } from "~/theme/fonts";
@@ -26,10 +25,11 @@ export default function UpcomingScreen() {
   const water = useProfile((s) => s.water);
   const place = useProfile((s) => s.place);
   const hi = lang === "hi";
-  const zone = phoneZone();
   const now = new Date();
+  const sky = useSkyClock(now);
+  const zone = sky.zone;
   const key = water && place ? [water, place.lat, place.lon, zone, lang, localDay(now, zone)].join("|") : null;
-  const rows = useDeferred(key, () => (water && place ? upcomingRows({ water, place, timeZone: zone, lang, now, city: zonePlace(zone) }) : []));
+  const rows = useDeferred(key, () => (water && place ? upcomingRows({ water, place, timeZone: zone, lang, now, city: sky.city }) : []));
 
   return (
     <ScrollView

@@ -30,6 +30,23 @@ function listed(d: DatedOccasion, water: GhatId, kind?: ReminderKind): boolean {
   const monthly = kinds.includes("moon") || kinds.includes("ekadashi");
   return (kind ? kinds.includes(kind) : kinds.length > 0) && (d.occasion.tier !== "nitya" || monthly);
 }
+
+/** A named day (Vaikuntha Ekadashi, Mauni Amavasya, Makar Sankranti) is the
+    month's own Ekadashi, Purnima, Amavasya or Sankranti: where both fall
+    together, the list says the named one. A sankranti is one crossing of the
+    sun, kept on the day it happens or the next, so its two rows may sit a day apart. */
+export function namedOverMonthly(days: readonly DatedOccasion[]): DatedOccasion[] {
+  const named = days.filter((d) => d.occasion.cadence !== "monthly" && d.resolved.kind !== "span");
+  const apart = (a: string, b: string) => Math.abs(Date.parse(a) - Date.parse(b)) / 86_400_000;
+  const doubled = (m: DatedOccasion) =>
+    named.some((n) => {
+      if (n.occasion.rule.kind !== m.occasion.rule.kind) return false;
+      if (m.occasion.rule.kind === "tithi") return n.resolved.date === m.resolved.date && n.occasion.rule.tithi === m.occasion.rule.tithi;
+      return m.occasion.rule.kind === "solar-ingress" && apart(n.resolved.date, m.resolved.date) <= 1;
+    });
+  return days.filter((d) => d.occasion.cadence !== "monthly" || !doubled(d));
+}
+
 const IST = "Asia/Kolkata";
 export const UPCOMING_DAYS = 60;
 
@@ -65,8 +82,10 @@ export function upcomingRows(input: FactsInput & { city: string }): UpcomingRow[
   const c = MUHURAT[lang].upcoming;
   const today = localDay(now, timeZone);
   const last = addDays(today, UPCOMING_DAYS);
-  return datedOccasions(input.water, now)
-    .filter((d) => d.resolved.date >= today && d.resolved.date <= last && listed(d, input.water))
+  const days = datedOccasions(input.water, now).filter(
+    (d) => d.resolved.date >= today && d.resolved.date <= last && listed(d, input.water),
+  );
+  return namedOverMonthly(days)
     .sort((a, b) => a.resolved.date.localeCompare(b.resolved.date) || byWeight(a, b))
     .flatMap((d) => {
       const brahma = brahmaOn(place, timeZone, d.resolved.date);

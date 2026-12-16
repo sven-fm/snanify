@@ -15,8 +15,9 @@ import { Toggle } from "~/kit/Toggle";
 import { useDeferred } from "~/reminders/deferred";
 import { muhuratFacts } from "~/reminders/facts";
 import { useNextOccasion } from "~/reminders/next";
-import { askForReminders, refreshReminders, remindersAllowed } from "~/reminders/schedule";
+import { askForReminders, refreshReminders, remindersAllowed, remindersCanAsk } from "~/reminders/schedule";
 import { phoneZone } from "~/sitting/useSitting";
+import { useSkyClock } from "~/store/skyClock";
 import { localDay } from "~/store/day";
 import { useProfile } from "~/store/profile";
 import { useSettings } from "~/store/settings";
@@ -112,19 +113,25 @@ export default function MuhuratScreen() {
   }, [now]);
   const allow = async () => {
     try {
+      // Read before the question: a phone that has stopped asking answers "refused" at once.
+      const asks = await remindersCanAsk();
       const ok = await askForReminders();
       setAllowed(ok);
       if (ok) await refreshReminders();
-      // Refused once already: the phone asks no second time, so its own settings page is the way.
-      else await Linking.openSettings();
+      // The phone asked and the person answered: their answer stands, and the button stays.
+      // Where it asks no second time, its own settings page is the way.
+      else if (!asks) await Linking.openSettings();
     } catch (e: unknown) {
       console.warn("reminders: the phone was not asked", e);
     }
   };
 
+  // The reminders ring on the phone, so this tab's own times stay on the phone's clock;
+  // the card says the sky's hour as the Snan tab does, on the chosen city's.
   const zone = phoneZone();
+  const sky = useSkyClock(now);
   const input = water && place ? { water, place, timeZone: zone, lang, now } : null;
-  const occasion = useNextOccasion(input);
+  const occasion = useNextOccasion(water && place ? { water, place, timeZone: sky.zone, lang, now } : null);
   const key = input ? [input.water, input.place.lat, input.place.lon, zone, lang, localDay(now, zone)].join("|") : null;
   const facts = useDeferred(key, () => (input ? muhuratFacts(input) : null));
 

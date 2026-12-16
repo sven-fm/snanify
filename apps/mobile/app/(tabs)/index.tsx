@@ -28,6 +28,7 @@ import { localDay } from "~/store/day";
 import { useDevice } from "~/store/device";
 import { usePatras } from "~/store/patras";
 import { useProfile } from "~/store/profile";
+import { useSkyClock } from "~/store/skyClock";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
 import { NextCard } from "~/ui/NextCard";
@@ -89,7 +90,9 @@ export default function SnanScreen() {
   const entries = usePatras((s) => s.entries);
   const today = entries.find((e) => e.day === day);
 
-  const occasion = useNextOccasion(water && place ? { water, place, timeZone: phoneZone(), lang, now } : null);
+  // The sky's times are the chosen city's; the day, the week and the Patra stay on the phone's own clock.
+  const sky = useSkyClock(now);
+  const occasion = useNextOccasion(water && place ? { water, place, timeZone: sky.zone, lang, now } : null);
 
   // The fit: the screen's height, the column's own height, and how many blocks have stepped aside.
   const [room, setRoom] = useState(0);
@@ -104,10 +107,10 @@ export default function SnanScreen() {
   // The layout names what is drawn, not how many drops were taken: a drop that
   // hides nothing (no occasion to step aside) changes no height, so no layout
   // event would arrive, and a stale key would throw the river back to its tallest.
-  const laid = `${lang}|${today ? 1 : 0}|${showPanchang ? 1 : 0}|${showWeek ? 1 : 0}|${occasion && showNext ? 1 : 0}`;
+  const laid = `${lang}|${today ? 1 : 0}|${showPanchang ? 1 : 0}|${showWeek ? 1 : 0}|${occasion && showNext ? 1 : 0}|${sky.awayIn ? 1 : 0}`;
   // A new font size starts the fit again, as a new screen height does.
   const { fontScale } = useWindowDimensions();
-  const shape = `${lang}|${today ? 1 : 0}|${occasion ? 1 : 0}|${Math.round(room)}|${fontScale}`;
+  const shape = `${lang}|${today ? 1 : 0}|${occasion ? 1 : 0}|${Math.round(room)}|${fontScale}|${sky.awayIn ? 1 : 0}`;
   useEffect(() => setDrops(0), [shape]);
   // A drop that hides a block not yet drawn (the panchang card still working out
   // its reading) changes no height, and the phone sends no layout. The column is
@@ -175,8 +178,23 @@ export default function SnanScreen() {
           </Arrive>
         )}
 
+        {sky.awayIn ? (
+          <Pressable
+            testID="snan-away"
+            accessibilityRole="button"
+            onPress={() => router.push("/edit/place")}
+            hitSlop={8}
+            style={({ pressed }) => [styles.away, pressed && { opacity: 0.6 }]}
+          >
+            <Text style={[styles.small, hi && styles.deva, { color: k.ink2 }]}>
+              {copy.away.replace("{phone}", sky.awayIn).replace("{city}", sky.city)}{" "}
+              <Text style={[styles.strong, styles.awayPress, { color: k.ink }]}>{copy.awayPress}</Text>
+            </Text>
+          </Pressable>
+        ) : null}
+
         <Arrive index={2}>
-          {showPanchang ? <TodayCard place={place} timeZone={zone} now={now} /> : null}
+          {showPanchang ? <TodayCard place={place} timeZone={sky.zone} now={now} /> : null}
           {showWeek ? <Week chain={mornings} /> : null}
         </Arrive>
 
@@ -250,6 +268,8 @@ const styles = StyleSheet.create({
   state: { fontFamily: FONTS.displayBold, fontSize: 22, lineHeight: 28, marginTop: 14 },
   gauge: { marginTop: 12 },
   links: { marginTop: 4 },
+  away: { marginTop: 8 },
+  awayPress: { textDecorationLine: "underline" },
   today: { flexDirection: "row", alignItems: "center", gap: 14, borderWidth: 1.5, paddingVertical: 6, paddingHorizontal: 10, marginTop: 12 },
   todayText: { flex: 1 },
   morning: { fontFamily: FONTS.displayBold, fontSize: 20, lineHeight: 25 },

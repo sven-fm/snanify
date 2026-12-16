@@ -67,7 +67,14 @@ export async function remindersAllowed(): Promise<boolean> {
   return (await Notifications.getPermissionsAsync()).granted;
 }
 
-/** Ask the phone. Only the after-snan screen calls this. */
+/** Whether the phone will still show its own question. After a refusal it asks no second time. */
+export async function remindersCanAsk(): Promise<boolean> {
+  if (!native()) return false;
+  const now = await Notifications.getPermissionsAsync();
+  return !now.granted && now.canAskAgain;
+}
+
+/** Ask the phone. The after-snan screen and the Muhurat tab call this. */
 export async function askForReminders(): Promise<boolean> {
   if (!native()) return false;
   const granted = (await Notifications.requestPermissionsAsync()).granted;

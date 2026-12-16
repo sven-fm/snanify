@@ -25,6 +25,17 @@ describe("upcomingRows", () => {
     expect(keys.some((k) => k.startsWith("purnima-"))).toBe(true);
   });
 
+  it("says a named day once, in place of the month's own day on that date", () => {
+    const dec = upcomingRows({ ...base, now: new Date("2026-12-16T09:00:00Z"), lang: "en" });
+    const on20 = dec.filter((r) => r.key.endsWith("2026-12-20")).map((r) => r.name);
+    expect(on20).toEqual(["Vaikuntha Ekadashi"]);
+    // Makar Sankranti is that month's sankranti, a day after the crossing.
+    const jan = dec.filter((r) => r.key.includes("sankranti-") && r.key.slice(-10) >= "2027-01-10" && r.key.slice(-10) <= "2027-01-20").map((r) => r.name);
+    expect(jan).toEqual(["Makar Sankranti"]);
+    // The next plain Ekadashi still has its row.
+    expect(dec.some((r) => r.key.startsWith("ekadashi-"))).toBe(true);
+  });
+
   it("gives each row the local and the IST window, comma-free of middle dots", () => {
     for (const r of rows) {
       expect(r.local).toMatch(/^Brahma muhurat in Toronto: \d{1,2}:\d\d [AP]M to \d{1,2}:\d\d [AP]M$/);

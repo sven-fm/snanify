@@ -16,7 +16,7 @@ import { sayTime, useNextOccasion } from "~/reminders/next";
 import { istToday, readingFor } from "~/rivers/feed";
 import { Spark } from "~/rivers/Spark";
 import { useRivers } from "~/rivers/useRivers";
-import { phoneZone } from "~/sitting/useSitting";
+import { useSkyClock } from "~/store/skyClock";
 import { useProfile } from "~/store/profile";
 import { FONTS } from "~/theme/fonts";
 import { useTokens } from "~/theme/tokens";
@@ -87,8 +87,9 @@ export default function RiverScreen() {
   });
   const sunrise = fromFeed ?? computed;
 
+  const sky = useSkyClock(now);
   const occasion = useNextOccasion(
-    water && place ? { water, place, timeZone: phoneZone(), lang, now } : null,
+    water && place ? { water, place, timeZone: sky.zone, lang, now } : null,
   );
 
   if (!ghat || !water || !found) return null;

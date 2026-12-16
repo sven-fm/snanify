@@ -18,6 +18,8 @@ type PanchangCopy = {
   link: string;
   /** Under the headline. */
   intro: string;
+  /** The phone keeps another clock than the chosen city. */
+  introAway: string;
   today: string;
   /** The paksha before the tithi's name: "Shukla Panchami". */
   pakshaShort: Record<Paksha, string>;
@@ -72,6 +74,7 @@ export const PANCHANG = {
     back: "Back",
     link: "Today's panchang",
     intro: "For {city}. All times are your local time.",
+    introAway: "For {city}. All times are on {city}'s clock.",
     today: "Today",
     pakshaShort: { shukla: "Shukla", krishna: "Krishna" },
     paksha: { shukla: "Shukla paksha, the bright half", krishna: "Krishna paksha, the dark half" },
@@ -121,6 +124,7 @@ export const PANCHANG = {
     back: "वापस",
     link: "आज का पंचांग",
     intro: "{city} के लिए। सारे समय आपके यहाँ के हैं।",
+    introAway: "{city} के लिए। सारे समय {city} की घड़ी के हैं।",
     today: "आज",
     pakshaShort: { shukla: "शुक्ल", krishna: "कृष्ण" },
     paksha: { shukla: "शुक्ल पक्ष", krishna: "कृष्ण पक्ष" },

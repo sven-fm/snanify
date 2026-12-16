@@ -21,7 +21,7 @@ import { sayTime } from "~/reminders/next";
 import { istToday, readingFor } from "~/rivers/feed";
 import { useRivers } from "~/rivers/useRivers";
 import { sharePanchang } from "~/share/share";
-import { phoneZone } from "~/sitting/useSitting";
+import { useSkyClock } from "~/store/skyClock";
 import { useDevice } from "~/store/device";
 import { useProfile, type Profile } from "~/store/profile";
 import { FONTS } from "~/theme/fonts";
@@ -93,8 +93,9 @@ export default function PanchangScreen() {
   const hi = lang === "hi";
   const water = useProfile((s) => s.water);
   const place = useProfile((s) => s.place);
-  const zone = phoneZone();
   const [now] = useState(() => new Date());
+  const sky = useSkyClock(now);
+  const zone = sky.zone;
   const week = weekFrom(now, zone);
   const [day, setDay] = useState(week[0]);
 
@@ -137,7 +138,7 @@ export default function PanchangScreen() {
         <QuietLink label={`‹ ${c.back}`} onPress={() => router.back()} />
         <Capitals size={32}>{c.title}</Capitals>
         <Text style={[styles.date, hi && styles.dateDeva, { color: k.ink }]}>{sayLongDay(day, lang)}</Text>
-        <Text style={[styles.intro, hi && styles.deva, { color: k.ink2 }]}>{fill(c.intro, { city: placeLabel(place, lang) })}</Text>
+        <Text style={[styles.intro, hi && styles.deva, { color: k.ink2 }]}>{fill(sky.awayIn ? c.introAway : c.intro, { city: placeLabel(place, lang) })}</Text>
 
         <View style={styles.week}>
           {week.map((d, i) => (

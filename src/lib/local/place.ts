@@ -2,6 +2,7 @@ import { ONBOARDING } from "@/content/app/onboarding";
 import { CITIES, type City } from "@/content/cities";
 import { greatCircleKm } from "@/lib/distance";
 import type { Lang } from "@/lib/locales";
+import { zonePlace } from "@/lib/zone-place";
 import type { Profile } from "./profile";
 
 /* The person's place: the city search, and the place a pick or a GPS fix makes. */
@@ -132,4 +133,48 @@ export function placeLabel(place: NonNullable<Place>, lang: Lang): string {
 export function placeFieldText(place: NonNullable<Place>, lang: Lang): string {
   const city = place.citySlug ? CITIES.find((c) => c.slug === place.citySlug) : undefined;
   return city ? cityLabel(city, lang) : placeLabel(place, lang);
+}
+
+/* --- the clock the sky is said on -------------------------------------------- */
+
+/** The wall clock of a zone at an instant, as one comparable string. */
+function wallAt(at: Date, zone: string): string {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: zone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).format(at);
+  } catch {
+    return "";
+  }
+}
+
+export type SkyClock = {
+  /** The zone every time on the screen is said in. */
+  zone: string;
+  /** The place those times are named for. */
+  city: string;
+  /** The phone keeps another clock than the chosen city: the phone's own place, as the zone names it. */
+  awayIn: string | null;
+};
+
+/**
+ * The clock the sky is said on. The sky is worked out at the chosen place, so
+ * its times are that place's: a phone carried to another clock (Edison chosen,
+ * the phone in Berlin) would otherwise say Edison's sunrise at one in the
+ * afternoon. Where the two clocks read the same, and for a GPS fix far from
+ * any listed city (it has only the phone's zone), the phone's clock stands.
+ */
+export function skyClock(place: Place, phoneZone: string, now: Date, lang: Lang): SkyClock {
+  const city = place?.citySlug ? CITIES.find((c) => c.slug === place.citySlug) : undefined;
+  const own = { zone: phoneZone, city: zonePlace(phoneZone), awayIn: null };
+  if (!place || !city) return own;
+  const there = wallAt(now, city.zone);
+  if (!there || there === wallAt(now, phoneZone)) return own;
+  return { zone: city.zone, city: placeLabel(place, lang), awayIn: zonePlace(phoneZone) };
 }

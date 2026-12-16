@@ -14,6 +14,9 @@ type SnanCopy = {
   tab: {
     /** After noon the headline drops "this morning". */
     afternoon: string;
+    /** The phone keeps another clock than the chosen city. */
+    away: string;
+    awayPress: string;
     begin: string;
     edit: string;
     settings: string;
@@ -71,6 +74,8 @@ export const SNAN = {
   en: {
     tab: {
       afternoon: "Your {river}, today.",
+      away: "Your phone is on {phone} time. These times are {city}'s.",
+      awayPress: "Change city",
       begin: "Begin your snan",
       edit: "Edit your sheet",
       settings: "Settings",
@@ -114,6 +119,8 @@ export const SNAN = {
   hi: {
     tab: {
       afternoon: "{river} के साथ, आज।",
+      away: "आपका फ़ोन {phone} के समय पर है। ये समय {city} के हैं।",
+      awayPress: "शहर बदलिए",
       begin: "अपना स्नान शुरू कीजिए",
       edit: "अपना पत्र बदलिए",
       settings: "सेटिंग्स",

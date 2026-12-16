@@ -105,7 +105,7 @@ export const RIVERS: Ghat[] = [
       hi: "जहाँ गंगा पर्वत छोड़कर मैदान में उतरती हैं",
     },
     standfirst: {
-      en: "The gateway ghat. A drop of the amrit, the nectar of the gods, is said to have fallen in its kund.",
+      en: "The gateway ghat. A drop of the amrit (nectar) is said to have fallen in its kund.",
       hi: "द्वार का घाट। माना जाता है कि इसके कुंड में अमृत की एक बूँद गिरी थी।",
     },
     sacred: {
@@ -268,7 +268,7 @@ export const RIVERS: Ghat[] = [
         kind: "personal",
         name: { en: "Rites for the ancestors (pind daan and tarpan)", hi: "पूर्वजों के लिए कर्म (पिंडदान एवं तर्पण)" },
         note: {
-          en: "At Prayagraj the Prayagwal purohits, the local priest families, conduct these rites with the family there. Their right to do this for pilgrims passes down by descent. Who may perform the rite differs by community and by region.",
+          en: "At Prayagraj the Prayagwal purohits conduct these rites with the family there. They are priest families, and their right to do this for pilgrims passes down by descent. Who may perform the rite differs by community and by region.",
           hi: "प्रयागराज में ये कर्म प्रयागवाल पुरोहित कराते हैं, और परिवार वहाँ उपस्थित रहता है। तीर्थयात्रियों के लिए कर्म कराने का उनका अधिकार वंश-परंपरा से चला आता है। यह कर्म कौन कर सकता है, यह समुदाय और क्षेत्र के अनुसार बदलता है।",
         },
       },
@@ -380,7 +380,7 @@ export const RIVERS: Ghat[] = [
       ],
     },
     caution: {
-      en: "The Yamuna at Mathura is heavily polluted for much of the year. In the dry months, a large share of the water at the ghat is not mountain water. It is let out through gates upstream, or it comes from drains. If you plan to bathe there, know this first, and ask local people on the day.",
+      en: "The Yamuna at Mathura is heavily polluted for much of the year. In the dry months, a large share of the water at the ghat is not mountain water. It is what the gates upstream at Hathnikund, Wazirabad and Okhla release, or it comes from drains. If you plan to bathe there, know this first, and ask local people on the day.",
       hi: "मथुरा में यमुना का जल वर्ष के अधिकांश समय बहुत प्रदूषित रहता है। सूखे महीनों में घाट पर के जल का बड़ा भाग पहाड़ों से नहीं आता: वह ऊपर के द्वारों से छोड़ा गया जल और नालों का जल होता है। यदि आप वहाँ स्नान करने जा रहे हैं, तो यह पहले जान लीजिए, और उस दिन स्थानीय लोगों से पूछ लीजिए।",
     },
     reading: {
@@ -411,7 +411,7 @@ export const RIVERS: Ghat[] = [
         kind: "personal",
         name: { en: "Yamuna puja", hi: "यमुना पूजा" },
         note: {
-          en: "People worship the river as they would care for someone they love. They offer the upachara, the steps of a puja, one by one in order. Braj, the land of Krishna around Mathura, keeps its own words for this puja.",
+          en: "People worship the river as they would care for someone they love. They offer the upachara, the steps of a puja, one by one in order. Braj, the country of Mathura and its towns, keeps its own words for this puja.",
           hi: "लोग नदी की पूजा ऐसे करते हैं जैसे किसी प्रियजन की सेवा। वे पूजा के उपचार एक-एक कर, क्रम से अर्पित करते हैं। ब्रज में इस पूजा के अपने शब्द हैं।",
         },
       },

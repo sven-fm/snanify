@@ -40,6 +40,8 @@ export {
   placeFromCity,
   placeLabel,
   placeFieldText,
+  skyClock,
+  type SkyClock,
   chosenCity,
   backupPlace,
 } from "./place";
