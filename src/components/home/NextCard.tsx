@@ -1,3 +1,4 @@
+import { holdClock } from "@/lib/clock";
 import { SNAN, type Lang, type NextOccasion } from "@/shared/app";
 
 /* The marigold card of the next occasion for the person's river (apps/mobile/
@@ -10,7 +11,7 @@ export function NextCard({ river, occasion, lang }: { river: string; occasion: N
       <p className="text-[0.75rem] font-bold leading-[1.45]">{SNAN[lang].tab.comingUp.replace("{river}", river)}</p>
       <p className="display text-[1.25rem] leading-[1.2]">{occasion.name}</p>
       <p className="text-[0.75rem] leading-[1.45]">
-        {occasion.day}, {occasion.window}
+        {occasion.day}, {holdClock(occasion.window)}
       </p>
     </div>
   );

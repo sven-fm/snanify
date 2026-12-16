@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clockIn, dayPartHi, sayClock, sayClockAt, sayHour, sayWallClock } from "@/lib/clock";
+import { clockIn, dayPartHi, sayClock, holdClock, sayClockAt, sayHour, sayWallClock } from "@/lib/clock";
 
 // Every clock time a person reads: twelve hours, the same on every engine.
 
@@ -84,5 +84,13 @@ describe("sayWallClock and sayHour", () => {
     expect(sayHour(5, "en")).toBe("5 AM");
     expect(sayHour(12, "en")).toBe("12 PM");
     expect(sayHour(17, "hi")).toBe("शाम 5");
+  });
+});
+
+describe("holdClock", () => {
+  it("ties the day part to the time, in both editions", () => {
+    expect(holdClock("Sunrise 7:44 AM, Brahma muhurat 6:12 PM")).toBe("Sunrise 7:44 AM, Brahma muhurat 6:12 PM");
+    expect(holdClock("सूर्योदय सुबह 7:44, ब्रह्म मुहूर्त रात 9:40")).toBe("सूर्योदय सुबह 7:44, ब्रह्म मुहूर्त रात 9:40");
+    expect(holdClock("Shukla Saptami")).toBe("Shukla Saptami");
   });
 });

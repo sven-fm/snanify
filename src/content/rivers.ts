@@ -519,8 +519,8 @@ export const RIVERS: Ghat[] = [
       hi: "रामकुंड वह स्थान है जहाँ नासिक के परिवार अपने दिवंगतों को जल को सौंपने आते हैं। वहाँ वर्ष के हर दिन, दिन भर अस्थि विसर्जन होता रहता है। यह शोक का स्थान है, इसलिए यह पृष्ठ कुंड का केवल शब्दों में वर्णन करता है।",
     },
     reading: {
-      en: "The cell this site reads for Nashik sits on the Godavari main stem below Ram Kund. The Godavari is a small river here and a quick one. A wet week can carry it far above what that week usually brings, and an April reading sits near the bottom of its own record. The figure is modelled discharge, ranked against 1997 to 2025 for this same week, which is why a number in the low hundreds can mean spate here and very little on the Ganga.",
-      hi: "इस साइट पर नासिक के लिए जो खंड पढ़ा जाता है वह रामकुंड के नीचे गोदावरी की मुख्य धारा पर है। यहाँ वे छोटी नदी हैं और तेज़ भी: वर्षा का एक सप्ताह उन्हें उस सप्ताह के सामान्य से कहीं ऊपर ले जा सकता है, और अप्रैल का पाठ उनके अपने अभिलेख के निचले सिरे पर बैठता है। अंक मॉडल किया हुआ प्रवाह है, 1997 से 2025 तक इसी सप्ताह के सापेक्ष क्रमित, और इसीलिए कुछ सौ का अंक यहाँ उफान हो सकता है और गंगा पर कुछ भी नहीं।",
+      en: "The cell this site reads for Nashik sits on the Godavari main stem below Ram Kund. The Godavari is a small river here and a quick one. A wet week can carry it far above what that week usually brings, and an April reading sits near the bottom of its own record. The figure is modelled discharge, ranked against 1997 to 2025 for this same week, which is why a number in the low hundreds can be very high here and very low on the Ganga.",
+      hi: "इस साइट पर नासिक के लिए जो खंड पढ़ा जाता है वह रामकुंड के नीचे गोदावरी की मुख्य धारा पर है। यहाँ वे छोटी नदी हैं और तेज़ भी: वर्षा का एक सप्ताह उन्हें उस सप्ताह के सामान्य से कहीं ऊपर ले जा सकता है, और अप्रैल का पाठ उनके अपने अभिलेख के निचले सिरे पर बैठता है। अंक मॉडल किया हुआ प्रवाह है, 1997 से 2025 तक इसी सप्ताह के सापेक्ष क्रमित, और इसीलिए कुछ सौ का अंक यहाँ बहुत ज़्यादा पानी हो सकता है और गंगा पर बहुत कम।",
     },
     tradition: [
       {

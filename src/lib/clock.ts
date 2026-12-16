@@ -88,3 +88,12 @@ export function sayHour(hour: number, lang: Lang): string {
   const h12 = h % 12 === 0 ? 12 : h % 12;
   return lang === "hi" ? `${dayPartHi(h)} ${h12}` : `${h12} ${h < 12 ? "AM" : "PM"}`;
 }
+
+/**
+ * A said time held whole on a narrow screen: a no-break space ties "AM" and
+ * "PM" to their digits, and the Hindi time of day to its time, so a line
+ * wraps before "11:44 AM" and never between "11:44" and "AM".
+ */
+export function holdClock(text: string): string {
+  return text.replace(/(\d) (AM|PM)\b/g, "$1 $2").replace(/(सुबह|दोपहर|शाम|रात) (\d)/g, "$1 $2");
+}
