@@ -1,6 +1,6 @@
 import { router, useFocusEffect, useIsFocused, type Href } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { AppState, Pressable, StyleSheet, View } from "react-native";
+import { AppState, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { SettingsCog } from "~/ui/SettingsCog";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -105,8 +105,18 @@ export default function SnanScreen() {
   // hides nothing (no occasion to step aside) changes no height, so no layout
   // event would arrive, and a stale key would throw the river back to its tallest.
   const laid = `${lang}|${today ? 1 : 0}|${showPanchang ? 1 : 0}|${showWeek ? 1 : 0}|${occasion && showNext ? 1 : 0}`;
-  const shape = `${lang}|${today ? 1 : 0}|${occasion ? 1 : 0}|${Math.round(room)}`;
+  // A new font size starts the fit again, as a new screen height does.
+  const { fontScale } = useWindowDimensions();
+  const shape = `${lang}|${today ? 1 : 0}|${occasion ? 1 : 0}|${Math.round(room)}|${fontScale}`;
   useEffect(() => setDrops(0), [shape]);
+  // A drop that hides a block not yet drawn (the panchang card still working out
+  // its reading) changes no height, and the phone sends no layout. The column is
+  // then as tall as it was measured, so that height stands for the new layout.
+  useEffect(() => {
+    if (fit.of === laid || fit.tall === 0) return;
+    const wait = setTimeout(() => setFit((f) => (f.of === laid ? f : { ...f, of: laid })), 250);
+    return () => clearTimeout(wait);
+  }, [fit, laid]);
   const fresh = fit.of === laid && fit.tall > 0;
   const left = room > 0 && fresh ? room - fit.tall - PIN : FOOT_MAX;
   useEffect(() => {

@@ -123,6 +123,12 @@ function Root() {
       {Platform.OS === "android" && MODALS.has(path) ? null : (
         <View pointerEvents="none" style={[styles.shade, { height: insets.top, backgroundColor: k.paper }]} />
       )}
+      {/* Android's three-button bar is a pale scrim over the app, and a scrolled page showed
+          through it. Paper under it, as under the clock; the tabs have their own ink bar there,
+          and the sitting and the screen after it own the whole screen. */}
+      {Platform.OS === "android" && !MODALS.has(path) && !TABS.has(path) ? (
+        <View pointerEvents="none" style={[styles.foot, { height: insets.bottom, backgroundColor: k.paper }]} />
+      ) : null}
       {/* The second visit offers the account once, over a tab. */}
       {ready ? <AccountPrompt /> : null}
     </ThemeProvider>
@@ -131,7 +137,10 @@ function Root() {
 
 /** The screens shown as full-screen modals: the sitting, and the screen after it. */
 const MODALS = new Set(["/sitting", "/after-snan"]);
+/** The four tabs, whose ink bar already sits over the bottom inset. */
+const TABS = new Set(["/", "/muhurat", "/rivers", "/patras"]);
 
 const styles = StyleSheet.create({
   shade: { position: "absolute", top: 0, left: 0, right: 0 },
+  foot: { position: "absolute", bottom: 0, left: 0, right: 0 },
 });

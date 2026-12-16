@@ -35,6 +35,20 @@ describe("the Snan tab on a short screen", () => {
     expect(foot()).toBe(76);
   });
 
+  it("goes on dropping when a drop hides a block that was never drawn", async () => {
+    jest.useFakeTimers();
+    try {
+      await render(<SnanScreen />);
+      await layout("snan-screen", 640);
+      // One measure, then no layout at all: nothing the drops hide changes the height.
+      await layout("snan-column", 600);
+      for (let i = 0; i < 3; i++) await act(() => jest.advanceTimersByTime(300));
+      expect(foot()).toBe(76);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it("gives the river the room a tall screen leaves", async () => {
     await render(<SnanScreen />);
     await layout("snan-screen", 1200);

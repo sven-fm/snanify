@@ -1,6 +1,12 @@
 import { Children, createContext, isValidElement, useContext, type ComponentProps } from "react";
 import { Platform, StyleSheet, Text as RNText, type StyleProp, type TextStyle } from "react-native";
+import { holdClock } from "@/shared/app";
 import { FONTS } from "~/theme/fonts";
+
+/** The most the phone's font size scales the app's type. Past 1.3 the tab bar,
+ *  the week's squares and the presses broke at 360 wide, and Devanagari lost
+ *  its tops; at 1.3 every screen stands, in both languages. */
+export const MAX_TYPE = 1.3;
 
 /* The app's Text. On iOS a line whose lineHeight differs from the font's own
    height sits on the bottom of its line box; the web centres it. Eczar and
@@ -50,9 +56,11 @@ export function Text({ style, children, ...rest }: ComponentProps<typeof RNText>
   const nested = useContext(Nested);
   // Only a Text holding another element needs to tell it that it is a span.
   const spans = Children.toArray(children).some(isValidElement);
+  // Every said time stays whole on a narrow line: "11:44 AM", "सुबह 5:21".
+  const held = typeof children === "string" ? holdClock(children) : Array.isArray(children) ? children.map((c) => (typeof c === "string" ? holdClock(c) : c)) : children;
   return (
-    <RNText style={nested ? style : withLeading(style)} {...rest}>
-      {spans ? <Nested.Provider value>{children}</Nested.Provider> : children}
+    <RNText style={nested ? style : withLeading(style)} maxFontSizeMultiplier={MAX_TYPE} {...rest}>
+      {spans ? <Nested.Provider value>{held}</Nested.Provider> : held}
     </RNText>
   );
 }

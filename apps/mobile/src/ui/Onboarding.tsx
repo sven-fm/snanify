@@ -13,7 +13,7 @@ import {
   type TextInputInstance,
   type TextInputProps,
 } from "react-native";
-import { Text } from "~/kit/Text";
+import { MAX_TYPE, Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle } from "react-native-svg";
 import { ONBOARDING } from "~/copy/onboarding";
@@ -173,6 +173,7 @@ export const Field = forwardRef<TextInputInstance, TextInputProps>(function Fiel
   return (
     <TextInput
       ref={ref}
+      maxFontSizeMultiplier={MAX_TYPE}
       placeholderTextColor={k.ink2}
       selectionColor={k.sindoor}
       onFocus={(e) => {

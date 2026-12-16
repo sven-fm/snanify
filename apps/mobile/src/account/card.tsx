@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, TextInput, View } from "react-native";
-import { Text } from "~/kit/Text";
+import { MAX_TYPE, Text } from "~/kit/Text";
 import { PALETTE } from "@/shared/app";
 import type { AccountActions } from "~/account/actions";
 import { ACCOUNT } from "~/copy/account";
@@ -67,6 +67,7 @@ function EmailSteps({ actions }: { actions: AccountActions }) {
   return (
     <View>
       <TextInput
+        maxFontSizeMultiplier={MAX_TYPE}
         accessibilityLabel={copy.address}
         placeholder={copy.address}
         placeholderTextColor={PALETTE.night.ink2}
