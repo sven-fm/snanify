@@ -97,7 +97,14 @@ export default function SnanScreen() {
   // The column's height, with the layout it was measured in: a height from an
   // earlier layout (one more block, the other language) never drops a block.
   const [fit, setFit] = useState({ tall: 0, of: "" });
-  const laid = `${lang}|${today ? 1 : 0}|${occasion ? 1 : 0}|${drops}`;
+  // What steps aside when the screen is short, in this order.
+  const showWeek = drops < (today ? 2 : 1);
+  const showPanchang = drops < (today ? 1 : 2);
+  const showNext = drops < 3;
+  // The layout names what is drawn, not how many drops were taken: a drop that
+  // hides nothing (no occasion to step aside) changes no height, so no layout
+  // event would arrive, and a stale key would throw the river back to its tallest.
+  const laid = `${lang}|${today ? 1 : 0}|${showPanchang ? 1 : 0}|${showWeek ? 1 : 0}|${occasion && showNext ? 1 : 0}`;
   const shape = `${lang}|${today ? 1 : 0}|${occasion ? 1 : 0}|${Math.round(room)}`;
   useEffect(() => setDrops(0), [shape]);
   const fresh = fit.of === laid && fit.tall > 0;
@@ -126,13 +133,8 @@ export default function SnanScreen() {
   const mornings = chain(entries, day);
   const near = today && mornings.next && mornings.next.left <= 3 ? nextCountLine(mornings.next, lang) : null;
 
-  // What steps aside when the screen is short, in this order.
-  const showWeek = drops < (today ? 2 : 1);
-  const showPanchang = drops < (today ? 1 : 2);
-  const showNext = drops < 3;
-
   return (
-    <View style={[styles.screen, { backgroundColor: k.paper }]} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
+    <View testID="snan-screen" style={[styles.screen, { backgroundColor: k.paper }]} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
       <View testID="snan-column" style={[styles.column, { paddingTop: insets.top + 8 }]} onLayout={(e) => setFit({ tall: e.nativeEvent.layout.height, of: laid })}>
         <View style={styles.top}>
           <SettingsCog />
@@ -222,7 +224,7 @@ export default function SnanScreen() {
           )}
         </View>
       </Arrive>
-      <View style={{ height: foot }}>{focused ? <River height={foot} band={words.band ?? undefined} /> : null}</View>
+      <View testID="snan-foot" style={{ height: foot }}>{focused ? <River height={foot} band={words.band ?? undefined} /> : null}</View>
     </View>
   );
 }
