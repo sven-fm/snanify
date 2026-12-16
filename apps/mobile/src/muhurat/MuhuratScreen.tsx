@@ -156,7 +156,13 @@ export default function MuhuratScreen() {
 
         {occasion ? (
           <Arrive index={0}>
-            <NextCard river={ghat.river[lang]} occasion={occasion} onPress={() => router.push("/upcoming")} />
+            <NextCard
+              river={ghat.river[lang]}
+              occasion={occasion}
+              onPress={() => router.push("/upcoming")}
+              // The intro above is on the phone's clock; the card names the city whose clock it keeps.
+              note={sky.awayIn ? fill(PANCHANG[lang].introAway, { city: sky.city }) : undefined}
+            />
           </Arrive>
         ) : null}
 

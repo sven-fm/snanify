@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { SNAN } from "@/content/app";
+import { PANCHANG, SNAN } from "@/content/app";
 import { getGhat } from "@/content/rivers";
 import { nextOccasion, skyClock } from "@/lib/local";
 import { browserZone } from "@/lib/web/home";
@@ -21,16 +21,20 @@ export function NextForMe({ lang }: { lang: Lang }) {
   const water = profile?.water ?? null;
   const place = profile?.place ?? null;
 
-  const occasion = useMemo(() => {
+  const next = useMemo(() => {
     if (!water || !place) return null;
     try {
       const now = new Date();
       const sky = skyClock(place, browserZone(), now, lang);
-      return nextOccasion({ water, place, timeZone: sky.zone, lang, now });
+      const occasion = nextOccasion({ water, place, timeZone: sky.zone, lang, now });
+      // The reminders here are on the browser's clock; the card names the city whose clock it keeps.
+      const note = sky.awayIn ? PANCHANG[lang].introAway.replaceAll("{city}", sky.city) : null;
+      return occasion ? { occasion, note } : null;
     } catch {
       return null;
     }
   }, [water, place, lang]);
+  const occasion = next?.occasion;
 
   const ghat = water ? getGhat(water) : undefined;
   if (!occasion || !ghat) return null;
@@ -45,6 +49,7 @@ export function NextForMe({ lang }: { lang: Lang }) {
         <p className="text-xs leading-[1.45]">
           {occasion.day}, {occasion.window}
         </p>
+        {next?.note ? <p className="text-xs leading-[1.45]">{next.note}</p> : null}
       </div>
     </div>
   );

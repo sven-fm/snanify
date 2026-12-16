@@ -18,7 +18,7 @@ export function keepWindow(line: string): string {
   return i < 0 ? line : line.slice(0, i) + line.slice(i).replace(/ /g, NBSP);
 }
 
-export function NextCard({ river, occasion, onPress }: { river: string; occasion: NextOccasion; onPress?: () => void }) {
+export function NextCard({ river, occasion, onPress, note }: { river: string; occasion: NextOccasion; onPress?: () => void; note?: string }) {
   const k = useTokens();
   const lang = useLang();
   const hi = lang === "hi";
@@ -30,6 +30,7 @@ export function NextCard({ river, occasion, onPress }: { river: string; occasion
         <Text style={[styles.when, hi && styles.keyDeva, { color: k.onMarigold }]}>
           {occasion.day}, {keepWindow(occasion.window)}
         </Text>
+        {note ? <Text style={[styles.when, hi && styles.keyDeva, { color: k.onMarigold }]}>{note}</Text> : null}
       </View>
       {onPress ? <Chevron /> : null}
     </View>
