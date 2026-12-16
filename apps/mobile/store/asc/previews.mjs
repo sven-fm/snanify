@@ -2,6 +2,7 @@
    English video on the four English storefronts, the Hindi one on Hindi. A live version is
    locked, so a preview always rides on a new one. Render the videos first:
      node ads/showcase/render.mjs --apple
+   The What's New is version.mjs's job; run it after this.
    From the repo root: node apps/mobile/store/asc/previews.mjs 1.0.1 */
 import { api, APP } from "./asc.mjs";
 import fs from "node:fs";
@@ -10,10 +11,6 @@ import crypto from "node:crypto";
 const VERSION = process.argv[2];
 if (!VERSION) { console.log("usage: previews.mjs <version>"); process.exit(1); }
 const POSTER = "00:00:18:15"; // the Sankalp Patra pulled from the phone
-const WHATS_NEW = {
-  en: "Thank you for your first mornings with Snanify. This update keeps the snan, the Sankalp Patra and the muhurat running smoothly.",
-  hi: "Snanify के साथ आपकी पहली सुबहों के लिए धन्यवाद। यह अपडेट स्नान, संकल्प पत्र और मुहूर्त को सुचारु रखता है।",
-};
 
 const all = (await api("GET", `/v1/apps/${APP}/appStoreVersions?filter[platform]=IOS`)).data;
 let v = all.find((x) => x.attributes.versionString === VERSION);
@@ -25,7 +22,6 @@ if (!v) {
 const locs = (await api("GET", `/v1/appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data;
 for (const l of locs) {
   const lang = l.attributes.locale === "hi" ? "hi" : "en";
-  await api("PATCH", `/v1/appStoreVersionLocalizations/${l.id}`, { data: { type: "appStoreVersionLocalizations", id: l.id, attributes: { whatsNew: WHATS_NEW[lang] } } });
   const sets = await api("GET", `/v1/appStoreVersionLocalizations/${l.id}/appPreviewSets`);
   let set = sets.data.find((s) => s.attributes.previewType === "IPHONE_67");
   if (set) { const old = await api("GET", `/v1/appPreviewSets/${set.id}/appPreviews`); for (const o of old.data) await api("DELETE", `/v1/appPreviews/${o.id}`); }

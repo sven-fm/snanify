@@ -1,7 +1,7 @@
 /* Renders the app showcase: 1080 x 1920, 30 fps, 25 s, in English and Hindi.
    showcase.html draws the snan (the reading, the breath, the sankalp, the
    stillness, the mark), the Sankalp Patra pulled and stamped, the family chat,
-   and the end card; the tanpura lies under it with a bell on each stamp.
+   and the end card; the tanpura lies under it with a bell on each stamp, over the Ganga's running water.
    Run from the repo root:
      node ads/showcase/render.mjs            both videos
      node ads/showcase/render.mjs --stills   key frames as PNG, for checking
@@ -16,6 +16,7 @@ import { writeTanpura } from "../launch/tanpura.mjs";
 
 const DIR = "ads/showcase";
 const FPS = 30;
+const RIVER = "apps/mobile/assets/sounds/river-ganga.m4a";
 const stills = process.argv.includes("--stills");
 const apple = process.argv.includes("--apple");
 const WIDTH = apple ? 886 : 1080;
@@ -43,7 +44,9 @@ for (const lang of langs) {
     writeTanpura(wav, total, stamps);
     const out = `${DIR}/out/snanify-${apple ? "preview" : "showcase"}-${lang}.mp4`;
     if (existsSync(out)) rmSync(out);
-    const ff = spawn("ffmpeg", ["-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", "-i", wav,
+    const ff = spawn("ffmpeg", ["-loglevel", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", "-i", wav, "-stream_loop", "-1", "-i", RIVER,
+      // The Ganga's own running water from the app lies under the tanpura, faded in and out.
+      "-filter_complex", `[2:a]volume=0.55,afade=t=in:d=1.5,afade=t=out:st=${(total - 2).toFixed(2)}:d=2[r];[1:a][r]amix=inputs=2:duration=first:normalize=0[a]`, "-map", "0:v", "-map", "[a]",
       "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-preset", "slow",
       // Apple asks for H.264 High at level 4.0, 10 to 12 Mbps, and 256 kbps stereo AAC.
       ...(apple ? ["-level", "4.0", "-b:v", "11M", "-maxrate", "12M", "-bufsize", "24M", "-c:a", "aac", "-b:a", "256k", "-ac", "2"] : ["-crf", "17", "-c:a", "aac", "-b:a", "192k"]), "-shortest", "-movflags", "+faststart", out], { stdio: ["pipe", "inherit", "inherit"] });

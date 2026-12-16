@@ -83,7 +83,7 @@ const GHAT = "../../apps/mobile/assets/ghats/ganga-haridwar.webp";
 const LOCKUP = "../../brand/logo/lockup-on-marigold.svg";
 
 /* Today's figures: the feed for 3 December 2026 (apps/mobile/store/screens/feed.json) and the
-   tithi from src/lib/sky.ts at 06:12 in New York. */
+   tithi from src/lib/sky.ts at 6:12 AM in New York. */
 const W = {
   en: {
     hook: ["YOUR *GANGA*", "SNAN.", "FROM HOME."],
@@ -96,16 +96,16 @@ const W = {
       ["SHOW THE *FAMILY*", "YOUR MORNING."],
       ["SANKALP PATRA", "FOR *EVERYONE*."],
     ],
-    ganga: "Ganga", ghat: "Har Ki Pauri, Haridwar", state: "In spate.", rank: "90th percentile since 1997",
+    ganga: "Ganga", ghat: "Har Ki Pauri, Haridwar", state: "Very high.", rank: "higher than on 90% of days this time of year",
     in: "IN", out: "OUT",
     sankalp: "For Maa's health, and for Rohan's first year away from home.",
     hold: "Hold until the ink fills",
     still: "Be still with the river.",
-    register: ["Thu 3 Dec, Ganga, in spate", "Wed 2 Dec, Ganga, in spate", "Tue 1 Dec, Ganga, in spate", "Mon 30 Nov, Ganga, full"],
+    register: ["Thu 3 Dec, Ganga, very high", "Wed 2 Dec, Ganga, very high", "Tue 1 Dec, Ganga, very high", "Mon 30 Nov, Ganga, high"],
     title: "Sankalp Patra", date: "3 December 2026 · Krishna Dashami",
     names: ["Anjali Sharma", "Vikram Sharma", "Kamla Devi"],
     at: `at the <span style="color:${C.sindoor}">Ganga</span>, Har Ki Pauri, Haridwar`,
-    foot: "06:12 in New York · 16:42 IST · 11,650 km away",
+    foot: "6:12 AM in New York · 4:42 PM IST · 11,650 km away",
     morning: ["7th", "morning"],
     group: "Sharma family", members: "Maa, Vikram, Priya, You", initial: "S",
     mine: "My 7th morning with the Ganga 🙏", message: "Message",
@@ -124,16 +124,16 @@ const W = {
       ["अपनी सुबह", "*परिवार* को दिखाइए।"],
       ["संकल्प पत्र,", "*सबके* लिए।"],
     ],
-    ganga: "गंगा", ghat: "हर की पौड़ी, हरिद्वार", state: "उफान पर।", rank: "1997 से 90वाँ प्रतिशतक",
+    ganga: "गंगा", ghat: "हर की पौड़ी, हरिद्वार", state: "बहुत ज़्यादा।", rank: "साल के इस समय के 90% दिनों से ज़्यादा",
     in: "साँस लें", out: "छोड़ें",
     sankalp: "माँ के स्वास्थ्य के लिए, और घर से दूर रोहन के पहले साल के लिए।",
     hold: "स्याही भरने तक दबाए रखिए",
     still: "नदी के साथ शांत रहिए।",
-    register: ["गुरु 3 दिस., गंगा, उफान पर", "बुध 2 दिस., गंगा, उफान पर", "मंगल 1 दिस., गंगा, उफान पर", "सोम 30 नव., गंगा, भरी"],
+    register: ["गुरु 3 दिस., गंगा, बहुत ज़्यादा", "बुध 2 दिस., गंगा, बहुत ज़्यादा", "मंगल 1 दिस., गंगा, बहुत ज़्यादा", "सोम 30 नव., गंगा, ज़्यादा"],
     title: "संकल्प पत्र", date: "3 दिसंबर 2026 · कृष्ण दशमी",
     names: ["अंजलि शर्मा", "विक्रम शर्मा", "कमला देवी"],
     at: `<span style="color:${C.sindoor}">गंगा</span> के तट पर, हर की पौड़ी, हरिद्वार`,
-    foot: "न्यूयॉर्क में 06:12 · 16:42 IST · 11,650 कि.मी. दूर",
+    foot: "न्यूयॉर्क में सुबह 6:12 · शाम 4:42 IST · 11,650 कि.मी. दूर",
     morning: ["7वीं", "सुबह"],
     group: "शर्मा परिवार", members: "माँ, विक्रम, प्रिया, आप", initial: "श",
     mine: "गंगा के साथ मेरी 7वीं सुबह 🙏", message: "संदेश",
@@ -249,7 +249,7 @@ $("sc6").innerHTML = `<div class="chead"><span class="m" style="font-size:44px;l
    <div><div class="m" style="font-size:30px;font-weight:800;line-height:1.2">${esc(W.group)}</div><div class="m" style="font-size:21px;line-height:1.3;opacity:.85">${esc(W.members)}</div></div></div>
   <div class="clist"><div class="cin" id="cin">
    <div class="bub out m" id="bOut"><div id="slot" style="width:340px;height:10px;overflow:hidden;position:relative"></div>
-     <div class="txt" style="margin-top:10px">${esc(W.mine)}</div><div class="tm">6:15 <span style="color:#53bdeb">✓✓</span></div>
+     <div class="txt" style="margin-top:10px">${esc(W.mine)}</div><div class="tm">6:15 AM <span style="color:#53bdeb">✓✓</span></div>
      <div class="react" id="react">❤️🙏 3</div></div>
    <div style="height:22px"></div>
    ${W.replies.map(([who, txt, col], i) => `<div class="bub inb m" id="bIn${i}" style="width:fit-content"><div class="who" style="color:${col}">${esc(who)}</div><div class="txt">${esc(txt)}</div><div class="tm">6:${16 + i * 2}</div></div>`).join("")}

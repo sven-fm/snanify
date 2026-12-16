@@ -1,15 +1,21 @@
-/* Fills the App Store Connect record for Snanify 1.0 from apps/mobile/store/app-store.md:
+/* Fills the App Store Connect record for Snanify from apps/mobile/store/app-store.md:
    the name, subtitle and privacy URL per locale, the categories, the description, keywords
    and promotional text, the copyright and the build, the age rating, the price and the
    territories, and the screenshots from screens/out (flattened to opaque RGB, as Apple asks).
-   From the repo root: node apps/mobile/store/asc/push.mjs [info|version|age|price|shots|dry]
-   The build id and the version id below are for 1.0, build 7: change them for the next one. */
+   From the repo root: node apps/mobile/store/asc/push.mjs [info|version|age|price|shots|dry] <version>
+   The version and shots steps work on the version named, with its newest valid build. */
 import { api, APP } from "./asc.mjs";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
-const VERSION = "c29e5ef6-7f60-496e-9ae7-81803aad153e", INFO = "6ff64aa3-f3ce-402e-8d3a-d2778706443f", BUILD = "c98af610-ddef-4300-91e0-afa8742e3d1c";
+// The version string as the second argument (it must exist: version.mjs makes it), and its newest valid build.
+const INFO = "6ff64aa3-f3ce-402e-8d3a-d2778706443f";
+const VERSION_STRING = process.argv[3];
+if (!VERSION_STRING && !["dry", "info", "age", "price"].includes(process.argv[2])) { console.log("usage: push.mjs <step> <version>"); process.exit(1); }
+const VERSION = VERSION_STRING && (await api("GET", `/v1/apps/${APP}/appStoreVersions?filter[platform]=IOS&filter[versionString]=${VERSION_STRING}`)).data[0]?.id;
+const BUILD = VERSION_STRING && (await api("GET", `/v1/builds?filter[app]=${APP}&filter[preReleaseVersion.version]=${VERSION_STRING}&filter[processingState]=VALID&sort=-uploadedDate&limit=1`)).data[0]?.id;
+if (VERSION_STRING && !VERSION) { console.log("no version", VERSION_STRING, "yet: run version.mjs first"); process.exit(1); }
 const md = fs.readFileSync(new URL("../app-store.md", import.meta.url), "utf8");
 const en = md.slice(md.indexOf("## English"), md.indexOf("## Hindi")), hi = md.slice(md.indexOf("## Hindi"), md.indexOf("## Screenshots"));
 const block = (sec, head, n = 0) => { let i = sec.indexOf(head); if (i < 0) throw new Error("no " + head); for (let k = 0; k <= n; k++) { i = sec.indexOf("```\n", i) + 4; if (k < n) i = sec.indexOf("\n```", i) + 4; } return sec.slice(i, sec.indexOf("\n```", i)); };
@@ -48,8 +54,8 @@ if (step === "all" || step === "version") {
     try { await send(mk(v.keywords)); log("version", loc, "keywords long"); }
     catch (e) { if (!v.keywordsSafe) throw e; log("long keywords refused:", e.message.slice(0, 300)); await send(mk(v.keywordsSafe)); log("version", loc, "keywords safe"); }
   }
-  await api("PATCH", `/v1/appStoreVersions/${VERSION}`, { data: { type: "appStoreVersions", id: VERSION, attributes: { copyright: "2026 Newconic" }, relationships: { build: { data: { type: "builds", id: BUILD } } } } });
-  log("copyright and build 7");
+  await api("PATCH", `/v1/appStoreVersions/${VERSION}`, { data: { type: "appStoreVersions", id: VERSION, attributes: { copyright: "2026 Newconic" }, ...(BUILD ? { relationships: { build: { data: { type: "builds", id: BUILD } } } } : {}) } });
+  log("copyright and build", BUILD ?? "none yet");
 }
 
 if (step === "all" || step === "age") {

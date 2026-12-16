@@ -211,13 +211,13 @@ const ART = {
         <div style="font:800 58px/1.25 'Martel Sans';margin-top:18px">${esc(t.notifTitle)}</div>
         <div style="font:700 46px/1.4 'Martel Sans';margin-top:10px">${esc(t.notifBody)}</div></div></div>`, { pad: 48 })}
       <div style="height:90px"></div>
-      ${card(t.remind.map(([a, b], i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:30px 0;${i ? `border-top:4px solid ${C.ink}` : ""}">
+      ${card(t.remind.map(([a, b], i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:30px 0;">
         <div><div style="font:800 60px/1.2 Eczar;font-synthesis:none">${esc(a)}</div><div style="font:700 40px/1.4 'Martel Sans';color:#57513f;margin-top:6px">${esc(b)}</div></div>
         <div style="width:150px;height:84px;border:6px solid ${C.ink};background:${C.sindoor};position:relative;flex:none"><div style="position:absolute;right:8px;top:8px;width:56px;height:56px;background:${C.paper};border:5px solid ${C.ink}"></div></div></div>`).join(""), { pad: 52 })}</div>`,
   rivers: (t) => `<div class="art centre" style="position:absolute;left:96px;right:96px;bottom:150px">${card(t.rivers.map(([slug, name, place], i) => {
       const g = water[slug];
       const deep = g.band === "spate" || g.band === "full";
-      return `<div style="display:flex;gap:34px;align-items:center;padding:24px 0;${i ? `border-top:4px solid ${C.ink}` : ""}">
+      return `<div style="display:flex;gap:34px;align-items:center;padding:24px 0;">
         <img src="${GHAT(slug)}" style="width:180px;height:180px;object-fit:cover;border:5px solid ${C.ink};filter:grayscale(1) contrast(1.2);flex:none">
         <div style="flex:1"><div style="font:800 66px/1.15 Eczar;color:${C.sindoor};font-synthesis:none">${esc(name)}</div><div style="font:700 40px/1.4 'Martel Sans';color:#57513f">${esc(place)}</div></div>
         <div style="font:800 44px/1.2 'Martel Sans';background:${deep ? C.teal : C.paper2};color:${deep ? C.paper : C.ink};border:5px solid ${C.ink};padding:18px 24px;flex:none">${esc(t.band[g.band])}</div></div>`;
@@ -230,14 +230,14 @@ const ART = {
       ${seal(560, { bg: C.sindoor, edge: C.ink, stitch: C.marigold, rotate: -12, style: "display:block;margin:0 auto" }, [
         [t.morning[0], "Eczar", 330, C.marigold], [t.morning[1], "Eczar", 170, C.marigold]])}
       <div style="height:90px"></div>
-      ${card(t.register.map((l, i) => `<div style="display:flex;gap:30px;align-items:center;padding:28px 0;${i ? `border-top:4px solid ${C.ink}` : ""}">
+      ${card(t.register.map((l, i) => `<div style="display:flex;gap:30px;align-items:center;padding:28px 0;">
         <div style="width:110px;height:138px;border:5px solid ${C.ink};background:${C.paper2};flex:none"></div>
         <div style="font:800 54px/1.25 Eczar;font-synthesis:none">${esc(l)}</div></div>`).join(""), { pad: 48 })}</div>`,
   free: (t) => `<div class="art centre" style="position:absolute;left:96px;right:96px;bottom:200px">
       ${seal(600, { bg: C.marigold, edge: C.ink, stitch: C.ink, rotate: -8, style: "display:block;margin:0 auto" }, [
         [t.seal[0], "Eczar", 300, C.ink], [t.seal[1], "Eczar", 150, C.sindoor]])}
       <div style="height:100px"></div>
-      ${card(t.free.map((l, i) => `<div style="display:flex;gap:34px;align-items:center;padding:30px 0;${i ? `border-top:4px solid ${C.ink}` : ""}">
+      ${card(t.free.map((l, i) => `<div style="display:flex;gap:34px;align-items:center;padding:30px 0;">
         <svg width="70" height="70" style="flex:none"><circle cx="35" cy="35" r="30" fill="${C.sindoor}"/><path d="M20 36 L31 47 L51 24" stroke="${C.paper}" stroke-width="9" fill="none"/></svg>
         <div style="font:800 64px/1.2 Eczar;font-synthesis:none">${esc(l)}</div></div>`).join(""), { pad: 52 })}</div>`,
 };

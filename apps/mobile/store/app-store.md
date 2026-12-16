@@ -136,7 +136,7 @@ YOUR MORNINGS, SEEN AT HOME
 Your mother in Lucknow sees this morning's Ganga. Your brother in Toronto sees your 40th morning. Every Patra carries a link, so anyone in the family can sit their own snan tomorrow, free.
 
 THE MUHURAT, TO THE MINUTE
-Brahma muhurat for your own city, worked out from the sky above it, with a reminder the moment it begins. Ekadashi, Purnima, Amavasya, Sankranti and the great festivals, with the tithi of every day. Computed for each ghat and checked against Drik Panchang. Open it every morning, for the snan or only for the day's timings.
+Brahma muhurat for your own city, worked out from the sky above it, with a reminder the moment it begins. Ekadashi, Purnima, Amavasya, Sankranti and the great festivals, with the tithi of every day. Computed for each ghat and checked against Drik Panchang. Today's panchang sits on your first screen: tithi, nakshatra, sunrise, the moon, and the next seven days. Send it to the family in one press.
 
 THREE MINUTES WITH THE REAL GANGA
 The same five parts every morning, and only the river changes.
@@ -145,13 +145,14 @@ The same five parts every morning, and only the river changes.
 • The sankalp: your own words, held under your thumb while the ink fills.
 • The stillness: one minute over the night river.
 • The mark: the morning writes itself into your register, and the Patra is ready to send.
-The flow is the Ganga's published figure for the day, from the Copernicus GloFAS model at the ghat's grid cell.
+A temple bell opens the snan, and each river plays its own running water under it. Your thumb feels every second of the sankalp.
+The flow is the Ganga's published figure for the day, from the Copernicus GloFAS model at the ghat's grid cell, in plain words: very low to very high.
 
 SIX SACRED WATERS
 The Ganga at Har Ki Pauri, Haridwar. The Triveni Sangam at Prayagraj. The Yamuna at Vishram Ghat, Mathura. The Godavari at Ram Kund, Nashik. The Shipra at Ram Ghat, Ujjain. The Kaveri at Talakaveri. Each with today's flow, its sunrise, its next occasion and its traditions.
 
 FREE, FOR THE WHOLE FAMILY
-Snanify is free. No sign-up, no ads. Your first snan starts minutes after you open the app. Your names, your sankalp and your photograph stay on your phone. Sign in with Apple or Google when you want your mornings on a new phone.
+Snanify is free. No sign-up, no ads. Your first snan starts minutes after you open the app. Your names, your sankalp and your photograph stay on your phone. Sign in with Apple, Google or your email when you want your mornings on a new phone. Day or night, as you like it.
 
 In English and Hindi.
 ```
@@ -160,6 +161,22 @@ In English and Hindi.
 
 ```
 Snanify is here. Your Ganga snan, from home: three minutes with the river, your sankalp, and a Sankalp Patra for the family.
+```
+
+### What's New, version 1.1.2
+
+```
+Your first screen fits on one page: the river, today's panchang and one press to begin your snan.
+
+Clear words on every screen, so you always know what comes next.
+
+The river in plain words, from very low to very high, and how it compares with this time of year.
+
+Every time on the 12-hour clock: 5:21 AM.
+
+Edit your sheet, and today's Patra follows. The share carries its message to WhatsApp.
+
+Sign in with Apple, Google or your email to keep your mornings on a new phone.
 ```
 
 ### What's New, version 1.1.0
@@ -232,24 +249,41 @@ long line:
 लखनऊ में माँ आज सुबह की गंगा देखती हैं। टोरंटो में भाई आपकी 40वीं सुबह देखता है। हर पत्र के साथ एक लिंक जाता है, ताकि परिवार में कोई भी कल अपना स्नान खुद करे, मुफ़्त।
 
 मुहूर्त, मिनट तक
-ब्रह्म मुहूर्त आपके अपने शहर के आकाश से, और उसके शुरू होते ही रिमाइंडर। एकादशी, पूर्णिमा, अमावस्या, संक्रांति और बड़े पर्व, हर दिन की तिथि के साथ। हर घाट के लिए गणना, दृक पंचांग से मिलाकर। हर सुबह खोलिए, स्नान के लिए या बस दिन के समय देखने के लिए।
+ब्रह्म मुहूर्त आपके अपने शहर के आकाश से, और उसके शुरू होते ही रिमाइंडर। एकादशी, पूर्णिमा, अमावस्या, संक्रांति और बड़े पर्व, हर दिन की तिथि के साथ। हर घाट के लिए गणना, दृक पंचांग से मिलाकर। आज का पंचांग पहली स्क्रीन पर: तिथि, नक्षत्र, सूर्योदय, चंद्रमा, और अगले सात दिन। एक बार दबाकर परिवार को भेजिए।
 
 असली गंगा के साथ तीन मिनट
 हर सुबह वही पाँच हिस्से, बदलती है तो बस नदी।
-• पाठ: आज का प्रवाह, और 1997 से हर दिन के मुकाबले उसका स्थान।
+• पाठ: आज का प्रवाह, और 1997 से साल के इसी समय से उसकी तुलना।
 • श्वास: नदी चार सेकंड उठती है और छह सेकंड उतरती है।
 • संकल्प: आपके अपने शब्द, अंगूठे के नीचे थामे हुए, जब तक स्याही भरती है।
 • मौन: रात की नदी पर एक मिनट।
 • चिह्न: सुबह आपके रजिस्टर में अपने आप लिख जाती है, और पत्र भेजने को तैयार है।
-प्रवाह गंगा का उस दिन का प्रकाशित आँकड़ा है, Copernicus GloFAS मॉडल से, घाट के ग्रिड सेल पर।
+मंदिर की घंटी से स्नान शुरू होता है, और हर नदी का अपना बहता जल साथ बजता है। संकल्प का हर सेकंड आपका अंगूठा महसूस करता है।
+प्रवाह गंगा का उस दिन का प्रकाशित आँकड़ा है, Copernicus GloFAS मॉडल से, घाट के ग्रिड सेल पर, सीधे शब्दों में: बहुत कम से बहुत ज़्यादा तक।
 
 छह पवित्र जल
 हर की पौड़ी, हरिद्वार पर गंगा। प्रयागराज में त्रिवेणी संगम। विश्राम घाट, मथुरा पर यमुना। रामकुंड, नासिक पर गोदावरी। रामघाट, उज्जैन पर शिप्रा। तलकावेरी पर कावेरी। हर जल का आज का प्रवाह, सूर्योदय, अगला पर्व और उसकी परंपराएँ।
 
 मुफ़्त, पूरे परिवार के लिए
-Snanify मुफ़्त है: न साइन-अप, न विज्ञापन। ऐप खोलने के कुछ ही मिनट बाद आपका पहला स्नान शुरू होता है। आपके नाम, आपका संकल्प और आपकी तस्वीर आपके फ़ोन में रहते हैं। नए फ़ोन पर अपनी सुबहें चाहिए, तो Apple या Google से साइन इन कीजिए।
+Snanify मुफ़्त है: न साइन-अप, न विज्ञापन। ऐप खोलने के कुछ ही मिनट बाद आपका पहला स्नान शुरू होता है। आपके नाम, आपका संकल्प और आपकी तस्वीर आपके फ़ोन में रहते हैं। नए फ़ोन पर अपनी सुबहें चाहिए, तो Apple, Google या ईमेल से साइन इन कीजिए। दिन या रात, जैसा आपको पसंद।
 
 हिंदी और अंग्रेज़ी में।
+```
+
+### What's New, version 1.1.2
+
+```
+पहली स्क्रीन अब एक नज़र में: नदी, आज का पंचांग, और स्नान शुरू करने का एक बटन।
+
+हर स्क्रीन पर सीधे शब्द, ताकि आगे क्या करना है, हमेशा पता रहे।
+
+नदी सीधे शब्दों में, बहुत कम से बहुत ज़्यादा तक, और साल के इस समय से उसकी तुलना।
+
+हर समय 12 घंटे की घड़ी में: सुबह 5:21।
+
+पत्र में बदलाव कीजिए, आज का संकल्प पत्र भी बदल जाता है। साझा करने पर संदेश WhatsApp तक साथ जाता है।
+
+नए फ़ोन पर अपनी सुबहें रखने के लिए Apple, Google या ईमेल से साइन इन कीजिए।
 ```
 
 ### What's New, version 1.1.0
