@@ -97,6 +97,21 @@ language `DESIGNSYSTEM.md`. Done items drop to the log at the foot, one line eac
    carries the publishable key once Native API is on in Clerk. Until the stores carry the app, `/a` lands on the site, and the
    note after a first mark ("The free Snanify app adds...") points at an app a reader cannot
    get yet; hold it, or accept it for the weeks until launch.
+11. **The twelve-hour clock and the plain river words, checked in a browser. P2.** Verified
+   on 16 December 2026 (fold, hydration, 390 and 360 layouts, the Patra foot, the long reads'
+   times against the engine). Fixed: a time split from its "AM" on the Snan tab's panchang
+   card at 360 wide (now held whole by `holdClock` in `src/lib/clock.ts`), and "spate" left
+   in the Godavari's reading note. Yours to decide, left as written:
+   - The daily reminder line reads "Each morning at 6:45 PM" when an evening hour is picked
+     (`src/content/app/muhurat.ts`, `daily.fixed`); the Hindi says "रोज़ शाम 6:45 पर".
+   - "Six rivers" (the app's Rivers tab, `/live`'s headline, the "All six rivers" links) sits
+     beside "the six waters" in about twenty web lines and "छह जल" in the Hindi
+     (`/rivers`, `/panchang`, the Muhurat index, the river pages' back link). One name or both?
+   - Makar Sankranti 2027, Hindi: "15 जनवरी की सुबह 3:27 IST" for 2028 (the clock helper's
+     word for 3:27 is "रात"), and Vaikuntha Ekadashi, Hindi: "सुबह 5:15 बजे" (the site's form
+     elsewhere is "सुबह 5:15").
+   - At 360 x 640, set up, the week row's third line ("today.") sits under the pinned
+     Begin press until the page scrolls.
 
 ## Figures in use
 
