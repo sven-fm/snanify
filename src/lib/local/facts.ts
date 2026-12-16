@@ -14,7 +14,7 @@ import { brahmaOn, byWeight, kindsOf, sayTime, type Place, type ReminderKind } f
 export type FactsInput = { water: GhatId; place: Place; timeZone: string; lang: Lang; now: Date };
 
 export type Facts = {
-  /** Today's Brahma muhurat start on the person's clock, "05:12", or null where the sun does not rise. */
+  /** Today's Brahma muhurat start on the person's clock, "5:12 AM", or null where the sun does not rise. */
   brahmaToday: string | null;
   riverNames: string[];
   festivalNames: string[];

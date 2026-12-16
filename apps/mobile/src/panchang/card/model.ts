@@ -70,10 +70,14 @@ export function weekdayOf(day: string, lang: Lang): string {
   return new Intl.DateTimeFormat(LOCALE[lang], { timeZone: "UTC", weekday: "long" }).format(noon(day));
 }
 
-/** "Sunday, 13 December 2026". */
+/** "Sunday, 13 December 2026", "सोमवार, 14 दिसंबर 2026". Built from its parts: the
+   punctuation between them is ICU's to change (Node 26's Hindi puts a comma before
+   the year), and the card prints the same text on every engine. */
 export function fullDate(day: string, lang: Lang): string {
-  const date = new Intl.DateTimeFormat(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(noon(day));
-  return `${weekdayOf(day, lang)}, ${date}`;
+  const month = new Intl.DateTimeFormat(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
+    .formatToParts(noon(day))
+    .find((x) => x.type === "month")!.value;
+  return `${weekdayOf(day, lang)}, ${Number(day.slice(8, 10))} ${month} ${Number(day.slice(0, 4))}`;
 }
 
 /** The card's name: "Today's panchang", or "Monday's panchang" for another day. */

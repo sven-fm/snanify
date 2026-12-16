@@ -67,7 +67,7 @@ export const KUMBH_SCHEDULE: readonly ScheduleEntry[] = [
       hi: "रामकुंड एवं पंचवटी, नासिक; त्र्यंबकेश्वर",
     },
     note: {
-      en: "The flag is raised and the mela period formally opens. Secondary guides report a muhurat of 12:02 in the afternoon, Indian Standard Time. We have not seen that time in a government document and we do not treat it as settled.",
+      en: "The flag is raised and the mela period formally opens. Secondary guides report a muhurat of 12:02 PM, Indian Standard Time. We have not seen that time in a government document and we do not treat it as settled.",
       hi: "ध्वज चढ़ता है और मेला-काल औपचारिक रूप से आरंभ होता है। सहायक मार्गदर्शिकाओं में दोपहर १२:०२ (भारतीय मानक समय) का मुहूर्त बताया गया है। यह समय हमने किसी शासकीय दस्तावेज़ में नहीं देखा, इसलिए हम इसे निश्चित नहीं मानते।",
     },
   },
@@ -444,7 +444,7 @@ export const kumbhContent = {
       unverified: [
         "The Government of Maharashtra's own notification of the schedule. Every date on this page comes from press reports of it and from published guides.",
         "The tithi given for each bathing day, which is as the guides publish it.",
-        "The dhwajarohan muhurat of 12:02 in the afternoon, which appears in secondary guides only.",
+        "The dhwajarohan muhurat of 12:02 PM, which appears in secondary guides only.",
         "The closing date. Most sources give 24 July 2028 and at least one summary gives 2027. We print 2028, marked provisional.",
         "The 1696 date for the present stonework at Ram Kund and its repair under the Peshwas. Widely repeated, and not checked by us against a record.",
         "The projection of fifteen to twenty crore attendance. It is an estimate made before the event, and this page does not rely on it.",

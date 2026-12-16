@@ -58,6 +58,14 @@ language.
 
 Never fabricate a river figure or a panchang timing.
 
+**Every clock time is on the twelve-hour clock**, the same on every phone and browser
+whatever the device's own 12/24 setting, so the site, the app and the shared Patra agree:
+"5:21 AM", "12:05 PM", "5:07 AM to 6:02 AM"; in Hindi the time of day first, "सुबह 5:21",
+"दोपहर 12:05", "शाम 5:21", "रात 9:40". One helper says them all, `src/lib/clock.ts`,
+built from numbers rather than Intl's day-period words, which differ between Node, Hermes
+and the browsers. Machine formats (ISO strings, the `.ics` `DTSTART`, day keys) stay as
+they are, and so do the paid site's frozen sheets (`src/lib/patra-view.ts`).
+
 **Usage figures and rankings sell, so use them loudly**, from our own numbers: visitors,
 completed sittings, Patras shared, installs, as the analytics or the database count them.
 Round to a clean figure ("2.5 crore" for 2.47 crore) and call each figure by what was

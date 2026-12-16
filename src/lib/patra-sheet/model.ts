@@ -4,6 +4,7 @@ import { flowContent, rankWords } from "@/content/flow";
 import type { GhatId } from "@/content/muhurat";
 import { PRAYER_BY_ID } from "@/content/prayers";
 import { getGhat } from "@/content/rivers";
+import { sayClockAt } from "@/lib/clock";
 import { greatCircleKm } from "@/lib/distance";
 import { LIMITS } from "@/lib/limits";
 import type { PatraEntry } from "@/lib/local/patras";
@@ -70,8 +71,9 @@ function dateIn(at: Date, timeZone: string, lang: Lang): string {
   }).format(at);
 }
 
-function timeIn(at: Date, timeZone: string): string {
-  return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone }).format(at);
+/** "6:12 AM", "सुबह 6:12": the one clock of src/lib/clock.ts, so the sheet and the screens agree. */
+function timeIn(at: Date, timeZone: string, lang: Lang): string {
+  return sayClockAt(at, timeZone, lang);
 }
 
 /** FNV-1a, 32 bits, as eight hex digits: the same facts always draw the same river. */
@@ -128,8 +130,8 @@ export function patraModel(input: { entry: PatraEntry; profile: Profile; lang: L
     percentile: modelled ? reading.percentile : null,
     badge: entry.morningNo >= 2 ? morningWords(entry.morningNo, lang) : null,
     footer: {
-      local: timeAtPlace(timeIn(at, entry.timeZone), entry.timeZone, lang),
-      ist: `${timeIn(at, "Asia/Kolkata")} ${copy.ist}`,
+      local: timeAtPlace(timeIn(at, entry.timeZone, lang), entry.timeZone, lang),
+      ist: `${timeIn(at, "Asia/Kolkata", lang)} ${copy.ist}`,
       km: km === null ? null : copy.distance.replace("{km}", NUMBER.format(Math.round(km))),
       site: "snanify.com",
     },

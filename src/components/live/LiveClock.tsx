@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { sayClockAt } from "@/lib/clock";
 
 /* ---------------------------------------------------------------------------
    The clock at the ghat, live, and the same moment in six cities.
@@ -12,7 +13,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
    windows are today's at Har Ki Pauri, computed on the server once a day and
    handed down; the one open now is marked, otherwise the next.
 
-   Formatting is Intl only. src/content/muhurat.ts has a dual-clock formatter,
+   The times are src/lib/clock.ts, the dates Intl. src/content/muhurat.ts has a dual-clock formatter,
    but it drags the whole muhurat dataset into the browser bundle, which is
    the hydration trap noted on the setup form. Nothing here imports content.
 
@@ -47,14 +48,9 @@ function locale(lang: string): string {
   return lang === "hi" ? "hi-IN" : "en-IN";
 }
 
+/** "5:12 AM", "सुबह 5:12": the one clock of src/lib/clock.ts, built from numbers, so the server and the browser print the same letters. */
 function timeIn(at: Date, zone: string, lang: string, seconds = false): string {
-  return new Intl.DateTimeFormat(locale(lang), {
-    timeZone: zone,
-    hour: "numeric",
-    minute: "2-digit",
-    second: seconds ? "2-digit" : undefined,
-    hour12: true,
-  }).format(at);
+  return sayClockAt(at, zone, lang === "hi" ? "hi" : "en", seconds);
 }
 
 function dayIn(at: Date, zone: string, lang: string): string {

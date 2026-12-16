@@ -5,6 +5,7 @@ import { SNAN } from "@/content/app";
 import { ACCOUNT_COPY } from "@/content/web/account";
 import type { Profile } from "@/lib/local";
 import { localePath, type Lang } from "@/lib/locales";
+import { sayClock } from "@/lib/clock";
 import { LinkButton, SubmitButton } from "@/components/ui";
 import { H3, QUIET, W700 } from "@/components/site/Reference";
 import { UseSavedSheet } from "@/components/account/UseSavedSheet";
@@ -156,7 +157,7 @@ export function AccountView({
           >
             {Array.from({ length: 24 }, (_, hour) => (
               <option key={hour} value={hour}>
-                {String(hour).padStart(2, "0")}:00
+                {sayClock({ hour, minute: 0 }, lang)}
               </option>
             ))}
           </select>

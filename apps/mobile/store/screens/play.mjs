@@ -262,11 +262,11 @@ const ART = {
           <div style="font:700 44px/1.4 'Martel Sans';color:#57513f;margin-top:12px">${esc(t.pDate)}</div></div>
         ${moon(sky.moon.lit / 100, sky.moon.phase.startsWith("waning"), 170)}</div>
       <div style="font:800 116px/1.3 Eczar;margin-top:48px;font-synthesis:none">${esc(`${t.pPaksha[sky.tithi.paksha]} ${sky.tithi.name[lang]}`)}</div>
-      <div style="font:700 46px/1.3 'Martel Sans';margin:14px 0 40px">${esc(t.pUntil(sky.tithi.until))}</div>
+      <div style="font:700 46px/1.3 'Martel Sans';margin:14px 0 40px">${esc(t.pUntil(sky.tithi.until[lang]))}</div>
       ${r(t.pRows.nakshatra, `${sky.nakshatra.name[lang]}, ${t.pPada(sky.nakshatra.pada)}`)}
-      ${r(t.pRows.sunrise, sky.sunrise)}
-      ${r(t.pRows.sunset, sky.sunset)}
-      ${r(t.pRows.brahma, t.pWindow(sky.brahma[0], sky.brahma[1]))}
+      ${r(t.pRows.sunrise, sky.sunrise[lang])}
+      ${r(t.pRows.sunset, sky.sunset[lang])}
+      ${r(t.pRows.brahma, t.pWindow(sky.brahma[0][lang], sky.brahma[1][lang]))}
       ${r(t.pRows.moon, `${t.pPhase[sky.moon.phase]}, ${t.pLit(sky.moon.lit)}`)}
       ${press(t.pSend, { bg: C.marigold, fg: C.ink, icon: WA })}`, { pad: 56 })}</div>`;
   },

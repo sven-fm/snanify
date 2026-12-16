@@ -131,7 +131,7 @@ describe("a river's screen", () => {
     expect(screen.getByText("This time of year, since 1997")).toBeTruthy();
     expect(screen.getByText("19 Oct")).toBeTruthy();
     expect(screen.getByText("29 Oct")).toBeTruthy();
-    expect(screen.getByText("06:31 IST")).toBeTruthy();
+    expect(screen.getByText("6:31 AM IST")).toBeTruthy();
     expect(screen.getByText("Flow today")).toBeTruthy();
     expect(screen.getByText("497 m³/s")).toBeTruthy();
     expect(screen.getByText("Lower than on 56% of days")).toBeTruthy();
@@ -177,7 +177,7 @@ describe("a river's screen", () => {
     useRiversCache.setState({ feed: f, live: f });
     await render(<RiverScreen />);
     await flush();
-    expect(screen.getByText(/^\d\d:\d\d IST$/)).toBeTruthy();
+    expect(screen.getByText(/^\d{1,2}:\d\d [AP]M IST$/)).toBeTruthy();
   });
 
   it("names a water's caution before the press, under the site's label", async () => {

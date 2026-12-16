@@ -11,6 +11,7 @@ import { H2, QUIET, RefClose, RefHead, TABLE_GROUND, W700 } from "@/components/s
 import { PlaceRow } from "@/components/pages/Panchang";
 import { ctaHref } from "@/lib/nav";
 import { greatCircleKm } from "@/lib/distance";
+import { sayClockAt } from "@/lib/clock";
 import { isIndexableCity } from "@/lib/indexable";
 
 /* ---------------------------------------------------------------------------
@@ -38,9 +39,10 @@ const DEVA = "०१२३४५६७८९";
 const deva = (s: string, lang: Lang) =>
   lang === "hi" ? [...s].map((ch) => (ch >= "0" && ch <= "9" ? DEVA[Number(ch)] : ch)).join("") : s;
 
+/** "5:12 AM", or "सुबह ५:१२" in this page's Devanagari numerals (src/lib/clock.ts).
+    A no-break space holds the time whole when a narrow cell wraps. */
 function clock(at: Date, zone: string, lang: Lang): string {
-  const s = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
-  return deva(s, lang);
+  return deva(sayClockAt(at, zone, lang), lang).replace(/ /g, "\u00a0");
 }
 
 function dayOf(at: Date, zone: string, lang: Lang): string {
@@ -48,7 +50,7 @@ function dayOf(at: Date, zone: string, lang: Lang): string {
   return deva(s, lang);
 }
 
-/** "Wed 16 Sep, 05:12" only when the instant's date differs from `on` in that zone. */
+/** "Wed 16 Sep, 5:12 AM" only when the instant's date differs from `on` in that zone. */
 function withDate(at: Date, on: Date, zone: string, lang: Lang): string {
   const civil = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
   const time = clock(at, zone, lang);

@@ -29,7 +29,7 @@ export function zonePlace(tz: string): string {
   return last.replace(/_/g, " ");
 }
 
-/** "06:12 in Toronto", or "Toronto में 06:12" in the Hindi edition. */
+/** "6:12 AM in Toronto", or "Toronto में सुबह 6:12" in the Hindi edition. */
 export function timeAtPlace(time: string, tz: string, lang: Lang): string {
   const place = zonePlace(tz);
   return lang === "hi" ? `${place} में ${time}` : `${time} in ${place}`;

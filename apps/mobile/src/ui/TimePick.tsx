@@ -2,6 +2,7 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import { useState } from "react";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
+import { sayClock as shared, sayHour, type Lang } from "@/shared/app";
 import { MUHURAT } from "~/copy/muhurat";
 import { useLang } from "~/i18n/lang";
 import { FONTS } from "~/theme/fonts";
@@ -10,12 +11,22 @@ import { QuietLink } from "~/ui/Onboarding";
 
 /* The time for the daily reminder. The phone's own spinner on iOS and its
    dialog on Android; a browser has none, so it gets an hour and a minute you
-   step with two square buttons. */
+   step with two square buttons. Every one of them is the twelve-hour clock of
+   src/lib/clock.ts, whatever the phone's own 12/24 setting: Android's dialog
+   is told so (`is24Hour={false}`), and the iOS spinner is given a locale
+   whose clock always has AM and PM. */
 
 export type Clock = { hour: number; minute: number };
 
 const pad = (n: number) => String(n).padStart(2, "0");
-export const sayClock = ({ hour, minute }: Clock) => `${pad(hour)}:${pad(minute)}`;
+/** "5:30 AM", "सुबह 5:30": the shared clock. */
+export const sayClock = (c: Clock, lang: Lang) => shared(c, lang);
+
+/* The iOS wheel takes its clock from its locale, and the phone's 24-hour
+   switch overrides every locale but en_US_POSIX, so the wheel is given that
+   one in both editions: an hour, a minute and AM or PM, always. The line
+   above the wheel says the time in the edition's own words. */
+const WHEEL_LOCALE = "en_US_POSIX";
 
 function Step({ label, hint, onPress }: { label: string; hint: string; onPress: () => void }) {
   const k = useTokens();
@@ -31,7 +42,7 @@ function Step({ label, hint, onPress }: { label: string; hint: string; onPress: 
   );
 }
 
-function Field({ name, value, onStep }: { name: string; value: number; onStep: (by: -1 | 1) => void }) {
+function Field({ name, value, onStep }: { name: string; value: string; onStep: (by: -1 | 1) => void }) {
   const k = useTokens();
   const lang = useLang();
   const c = MUHURAT[lang].daily;
@@ -40,7 +51,7 @@ function Field({ name, value, onStep }: { name: string; value: number; onStep: (
       <Text style={[styles.fieldName, { color: k.ink2 }]}>{name}</Text>
       <View style={styles.stepper}>
         <Step label="−" hint={`${name}, ${c.earlier}`} onPress={() => onStep(-1)} />
-        <Text style={[styles.value, { color: k.ink }]}>{pad(value)}</Text>
+        <Text style={[styles.value, { color: k.ink }]}>{value}</Text>
         <Step label="+" hint={`${name}, ${c.later}`} onPress={() => onStep(1)} />
       </View>
     </View>
@@ -56,8 +67,8 @@ export function TimePick({ value, onChange, onClose }: { value: Clock; onChange:
   if (Platform.OS === "web") {
     return (
       <View style={styles.web}>
-        <Field name={c.hours} value={value.hour} onStep={(by) => onChange({ ...value, hour: (value.hour + by + 24) % 24 })} />
-        <Field name={c.minutes} value={value.minute} onStep={(by) => onChange({ ...value, minute: (value.minute + by * 5 + 60) % 60 })} />
+        <Field name={c.hours} value={sayHour(value.hour, lang)} onStep={(by) => onChange({ ...value, hour: (value.hour + by + 24) % 24 })} />
+        <Field name={c.minutes} value={pad(value.minute)} onStep={(by) => onChange({ ...value, minute: (value.minute + by * 5 + 60) % 60 })} />
         <QuietLink label={c.done} onPress={onClose} />
       </View>
     );
@@ -68,7 +79,8 @@ export function TimePick({ value, onChange, onClose }: { value: Clock; onChange:
       <DateTimePicker
         mode="time"
         display={Platform.OS === "ios" ? "spinner" : "default"}
-        is24Hour
+        is24Hour={false}
+        locale={WHEEL_LOCALE}
         value={new Date(2000, 0, 1, draft.hour, draft.minute)}
         onChange={(event, at) => {
           // Android's dialog closes itself, on a pick or a dismissal.
@@ -86,10 +98,10 @@ export function TimePick({ value, onChange, onClose }: { value: Clock; onChange:
 
 const styles = StyleSheet.create({
   web: { gap: 6, paddingVertical: 6 },
-  field: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", maxWidth: 260 },
+  field: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", maxWidth: 300 },
   fieldName: { fontFamily: FONTS.text, fontSize: 13 },
   stepper: { flexDirection: "row", alignItems: "center", gap: 10 },
   step: { width: 44, height: 44, borderWidth: 2, alignItems: "center", justifyContent: "center" },
   stepMark: { fontFamily: FONTS.textHeavy, fontSize: 20, lineHeight: 24 },
-  value: { fontFamily: FONTS.displayBold, fontSize: 22, minWidth: 34, textAlign: "center" },
+  value: { fontFamily: FONTS.displayBold, fontSize: 22, minWidth: 90, textAlign: "center" },
 });

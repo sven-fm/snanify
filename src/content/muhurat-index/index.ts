@@ -63,7 +63,7 @@ export function occasionTitle(lang: Lang, o: Occasion, resolvedYear?: string): s
    own dates.
 
    Written in five lengths, fullest first, because a computed day ("Friday,
-   15 January 2027, the sun crosses at 21:15 IST the evening before") and a
+   15 January 2027, the sun crosses at 9:15 PM IST the evening before") and a
    second name can double the opening clause. `fitDescription` takes the first
    that lands in 120 to 155 characters.
    --------------------------------------------------------------------------- */

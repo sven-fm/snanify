@@ -7,6 +7,7 @@ import { QUIET_ROW } from "@/components/site/Reference";
 import { MUHURAT, fill } from "@/content/app";
 import { TABS_WEB } from "@/content/web/tabs";
 import { muhuratFacts, planReminders, setupComplete, type ReminderSettings } from "@/lib/local";
+import { sayClock, sayHour } from "@/lib/clock";
 import type { Lang } from "@/lib/locales";
 import { calendarFile, downloadCalendar } from "@/lib/web/calendar";
 import { startHref } from "@/lib/web/start-path";
@@ -27,11 +28,13 @@ function zone(): string {
 }
 
 const two = (n: number) => String(n).padStart(2, "0");
+const HOURS = Array.from({ length: 24 }, (_, h) => h);
+const MINUTES = Array.from({ length: 12 }, (_, i) => i * 5);
 
-/** "05:30", as the app's TimePick says it. */
-function sayClock(t: { hour: number; minute: number }): string {
-  return `${two(t.hour)}:${two(t.minute)}`;
-}
+/* The time is picked as an hour ("5 AM", "सुबह 5") and a minute, never with
+   <input type="time">: that one follows the browser's own 12/24 setting, and
+   the site says every time on the twelve-hour clock of src/lib/clock.ts. */
+const SELECT = "min-h-[44px] border-2 border-ink bg-paper px-3 font-bold text-ink active:bg-paper2";
 
 const LINK =
   "inline-flex min-h-[44px] items-center px-1 -ml-1 text-[0.8125rem] font-bold text-sindoor underline underline-offset-4 active:bg-paper2";
@@ -105,8 +108,9 @@ export function Reminders({ lang }: { lang: Lang }) {
     setReminders(patch);
   };
   const fixed = r.dailyAt === "brahma" ? null : r.dailyAt;
+  const shown = fixed ?? { hour: 5, minute: 30 };
   const daily = fixed
-    ? fill(copy.daily.fixed, { time: sayClock(fixed) })
+    ? fill(copy.daily.fixed, { time: sayClock(fixed, lang) })
     : facts?.brahmaToday
       ? fill(copy.daily.brahma, { time: facts.brahmaToday })
       : copy.daily.brahmaNoTime;
@@ -146,17 +150,31 @@ export function Reminders({ lang }: { lang: Lang }) {
             </div>
           ) : null}
           {r.daily && picking ? (
-            <div className="mt-1 flex items-center gap-3">
-              <input
-                type="time"
-                aria-label={web.time}
-                value={sayClock(fixed ?? { hour: 5, minute: 30 })}
-                onChange={(e) => {
-                  const [h, m] = e.target.value.split(":").map(Number);
-                  if (Number.isInteger(h) && Number.isInteger(m)) change({ dailyAt: { hour: h, minute: m } });
-                }}
-                className="min-h-[44px] border-2 border-ink bg-paper px-3 font-bold text-ink active:bg-paper2"
-              />
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <select
+                aria-label={`${web.time}, ${copy.daily.hours}`}
+                value={shown.hour}
+                onChange={(e) => change({ dailyAt: { hour: Number(e.target.value), minute: shown.minute } })}
+                className={SELECT}
+              >
+                {HOURS.map((h) => (
+                  <option key={h} value={h}>
+                    {sayHour(h, lang)}
+                  </option>
+                ))}
+              </select>
+              <select
+                aria-label={`${web.time}, ${copy.daily.minutes}`}
+                value={shown.minute}
+                onChange={(e) => change({ dailyAt: { hour: shown.hour, minute: Number(e.target.value) } })}
+                className={SELECT}
+              >
+                {(MINUTES.includes(shown.minute) ? MINUTES : [...MINUTES, shown.minute].sort((x, y) => x - y)).map((m) => (
+                  <option key={m} value={m}>
+                    :{two(m)}
+                  </option>
+                ))}
+              </select>
               <button type="button" className={LINK} onClick={() => setPicking(false)}>
                 {copy.daily.done}
               </button>

@@ -15,7 +15,7 @@ type Copy = (typeof patraPageContent)["en"];
 
 /** The owner's reminder, for the "next morning" block. */
 export type OwnerNext = {
-  /** "05:00", or null when the reminders are off. */
+  /** "5:00 AM", or null when the reminders are off. */
   reminderHour: string | null;
   tz: string;
 };

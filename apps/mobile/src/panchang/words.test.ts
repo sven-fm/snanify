@@ -16,20 +16,20 @@ describe("the panchang's words", () => {
   });
 
   it("dates a tithi end that falls on the next day", () => {
-    // Panchami ends at 08:46 on the 14th in Toronto.
-    expect(tithiUntil(p, ZONE, "en")).toBe("until Mon, 14 Dec, 08:46");
-    expect(tithiUntil(p, ZONE, "hi")).toMatch(/^.+, 08:46 तक$/);
-    expect(clockOn(p.sunrise!, p.day, ZONE, "en")).toBe("07:42");
+    // Panchami ends at 8:46 AM on the 14th in Toronto.
+    expect(tithiUntil(p, ZONE, "en")).toBe("until Mon, 14 Dec, 8:46 AM");
+    expect(tithiUntil(p, ZONE, "hi")).toMatch(/^.+, सुबह 8:46 तक$/);
+    expect(clockOn(p.sunrise!, p.day, ZONE, "en")).toBe("7:42 AM");
   });
 
   it("says sunrise and the start of Brahma muhurat on the card", () => {
-    expect(sunWords(p, ZONE, "en")).toBe("Sunrise 07:42, Brahma muhurat 05:42");
-    expect(sunWords(p, ZONE, "hi")).toBe("सूर्योदय 07:42, ब्रह्म मुहूर्त 05:42");
+    expect(sunWords(p, ZONE, "en")).toBe("Sunrise 7:42 AM, Brahma muhurat 5:42 AM");
+    expect(sunWords(p, ZONE, "hi")).toBe("सूर्योदय सुबह 7:42, ब्रह्म मुहूर्त सुबह 5:42");
   });
 
   it("gives a settled nakshatra its name, pada and end", () => {
     expect(nakshatraShort(p, "en")).toBe("Shravana");
-    expect(nakshatraWords(p, ZONE, "en")).toEqual({ value: "Shravana, pada 2", sub: "until 22:42" });
+    expect(nakshatraWords(p, ZONE, "en")).toEqual({ value: "Shravana, pada 2", sub: "until 10:42 PM" });
     expect(nakshatraWords(p, ZONE, "hi").value).toBe("श्रवण, चरण 2");
   });
 

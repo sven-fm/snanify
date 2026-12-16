@@ -7,6 +7,7 @@ import { currentUser } from "@/lib/auth";
 import { isId } from "@/lib/ids";
 import { patraView, printableRecord } from "@/lib/patra-view";
 import { localePath, SITE_ORIGIN, type Lang } from "@/lib/locales";
+import { sayClock } from "@/lib/clock";
 import { headers } from "next/headers";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -118,7 +119,7 @@ export default async function Page({
   const next =
     isOwner && viewer
       ? {
-          reminderHour: viewer.reminderOn ? `${String(viewer.reminderHour).padStart(2, "0")}:00` : null,
+          reminderHour: viewer.reminderOn ? sayClock({ hour: viewer.reminderHour, minute: 0 }, lang) : null,
           tz: viewer.tz,
         }
       : null;

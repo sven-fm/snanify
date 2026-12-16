@@ -7,15 +7,15 @@
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CITIES, cityDay, moonEvents, readNakshatra, readPhase } from "../../../../src/shared/app";
+import { CITIES, cityDay, moonEvents, readNakshatra, readPhase, sayClockAt } from "../../../../src/shared/app";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DAY = "2026-12-03";
 const city = CITIES.find((c) => c.slug === "london");
 if (!city) throw new Error("london is missing from CITIES");
 
-const clock = (d: Date | null) =>
-  d ? new Intl.DateTimeFormat("en-GB", { timeZone: city.zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d) : null;
+// Each time in both editions, as the app says it: "5:39 AM", "सुबह 5:39".
+const clock = (d: Date | null) => (d ? { en: sayClockAt(d, city.zone, "en"), hi: sayClockAt(d, city.zone, "hi") } : null);
 const localDay = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: city.zone }).format(d);
 
 const sun = cityDay(city, new Date(`${DAY}T12:00:00Z`));

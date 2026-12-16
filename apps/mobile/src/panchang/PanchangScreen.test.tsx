@@ -100,7 +100,7 @@ describe("the Snan tab's panchang card", () => {
     await render(<TodayCard place={TORONTO} timeZone="America/Toronto" now={new Date()} />);
     await flush();
     const card = screen.getByRole("button");
-    expect(card.props.accessibilityLabel).toMatch(/^Today's panchang: (Shukla|Krishna) \w+, .+, Sunrise \d\d:\d\d, Brahma muhurat \d\d:\d\d$/);
+    expect(card.props.accessibilityLabel).toMatch(/^Today's panchang: (Shukla|Krishna) \w+, .+, Sunrise \d{1,2}:\d\d [AP]M, Brahma muhurat \d{1,2}:\d\d [AP]M$/);
     await fireEvent.press(card);
     expect(router.push).toHaveBeenCalledWith("/panchang");
   });

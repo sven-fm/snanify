@@ -3,6 +3,7 @@ import { OCCASIONS, type MasaName, type Occasion } from "@/content/muhurat";
 import { GAUGES, type WaterSlug } from "@/lib/riverdata";
 import { ayanamsaDeg, tithiAt, DEFAULT_AYANAMSA, type AyanamsaId } from "@/lib/sky";
 import type { Lang } from "@/lib/locales";
+import { sayClockAt } from "@/lib/clock";
 
 /* ---------------------------------------------------------------------------
    The calendar day each occasion falls on, computed.
@@ -409,16 +410,12 @@ function fmtShort(day: string, lang: "en" | "hi"): string {
   }).format(new Date(`${day}T12:00:00+05:30`));
 }
 
+/** "9:00 PM", or "रात 9:00", in India Standard Time (src/lib/clock.ts). */
 function fmtTime(iso: string, lang: "en" | "hi"): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], {
-    timeZone: "Asia/Kolkata",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(new Date(iso));
+  return sayClockAt(new Date(iso), "Asia/Kolkata", lang);
 }
 
-/** "Tuesday 24 November 2026", "27 October to 24 November 2026", "14 January 2027, 21:00 IST". */
+/** "Tuesday 24 November 2026", "27 October to 24 November 2026", "14 January 2027, 9:00 PM IST". */
 export function sayResolved(r: ResolvedDate, lang: "en" | "hi"): string {
   if (r.kind === "span" && r.to) {
     const joiner = lang === "hi" ? " से " : " to ";
@@ -428,7 +425,7 @@ export function sayResolved(r: ResolvedDate, lang: "en" | "hi"): string {
     const time = `${fmtTime(r.instant, lang)} IST`;
     if (istDay(new Date(r.instant)) === r.date) return `${fmt(r.date, lang, true)}, ${time}`;
     return lang === "hi"
-      ? `${fmt(r.date, lang, true)}, संक्रमण पिछली शाम ${time}`
+      ? `${fmt(r.date, lang, true)}, संक्रमण पिछले दिन ${time}`
       : `${fmt(r.date, lang, true)}, the sun crosses at ${time} the evening before`;
   }
   return fmt(r.date, lang, true);

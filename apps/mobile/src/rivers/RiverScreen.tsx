@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Image, ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { cityDay, GAUGE_BY_SLUG, PALETTE, getGhat, greatCircleKm, type City, type GhatId } from "@/shared/app";
+import { cityDay, GAUGE_BY_SLUG, PALETTE, getGhat, greatCircleKm, sayWallClock, type City, type GhatId, type Lang } from "@/shared/app";
 import { flowLabel, rankCell, RIVERS_COPY } from "~/copy/rivers";
 import { distanceLine, flowFigure, readingWords } from "~/copy/snan";
 import { useLang } from "~/i18n/lang";
@@ -33,9 +33,9 @@ import { QuietLink } from "~/ui/Onboarding";
 
 const IST = "Asia/Kolkata";
 
-/** "06:31 IST" from the feed's IST wall clock "2026-10-29T06:31", when it is today's. */
-function feedSunrise(sunrise: string | null, today: string): string | null {
-  return sunrise && sunrise.slice(0, 10) === today ? `${sunrise.slice(11, 16)} IST` : null;
+/** "6:31 AM IST" from the feed's IST wall clock "2026-10-29T06:31", when it is today's. */
+function feedSunrise(sunrise: string | null, today: string, lang: Lang): string | null {
+  return sunrise && sunrise.slice(0, 10) === today ? `${sayWallClock(sunrise, lang)} IST` : null;
 }
 
 /** A fact to read before choosing this water, set off by a sindoor rule at its edge, as on the site. */
@@ -78,7 +78,7 @@ export default function RiverScreen() {
 
   const today = istToday(now);
   const found = water ? readingFor(feed, cached, water, today) : null;
-  const fromFeed = water ? feedSunrise((feed ?? cached)?.waters.find((w) => w.slug === water)?.sunrise ?? null, today) : null;
+  const fromFeed = water ? feedSunrise((feed ?? cached)?.waters.find((w) => w.slug === water)?.sunrise ?? null, today, lang) : null;
   // The feed's sunrise is today's only while the feed is; else the sky at the ghat, worked out after the frame.
   const computed = useDeferred(water && !fromFeed ? `sun|${water}|${today}` : null, () => {
     const at = GAUGE_BY_SLUG[water!].ghat;

@@ -312,7 +312,11 @@ Jest resolve `@/` to the website's `src/`, and the app may import only what
 `src/shared/app.ts` re-exports: pure TypeScript, held there by
 `tests/unit/app-boundary.test.ts`. That now includes `src/lib/local`, `src/lib/patra-sheet`
 and `src/content/app`; the app's own files for them are re-exports, so the app's jest suite
-proves the website's copy. The app's colours come from `src/lib/palette.ts` the same way
+proves the website's copy. Every clock time a person reads, on the site, in the app and on
+the Patra, comes from `src/lib/clock.ts` (`sayClock`, `sayClockAt`, `sayWallClock`,
+`sayHour`): the hour and minute from Intl as numbers (`hourCycle: "h23"`), the twelve-hour
+words built by hand, so Node, the browsers and Hermes print the same letters and a page
+hydrates to its server HTML. The app's colours come from `src/lib/palette.ts` the same way
 (`apps/mobile/src/theme/tokens.ts`); its fonts are Eczar and Martel Sans from
 `@expo-google-fonts` (`apps/mobile/src/theme/fonts.ts`). Everything a person makes (the
 profile, the Patras, their images, the reminders) lives on the phone in AsyncStorage and the

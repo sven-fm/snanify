@@ -72,7 +72,7 @@ describe("the Snan tab", () => {
 
   it("says what the week's squares are before a run begins", async () => {
     await render(<SnanScreen />);
-    expect(screen.getByText("Each snan fills a square. Do your first today.")).toBeTruthy();
+    expect(screen.getByText("Each snan fills a square. Do yours today.")).toBeTruthy();
   });
 
   it("after one morning, says so and what today brings", async () => {

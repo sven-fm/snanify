@@ -4,6 +4,8 @@ import { asInstant } from "@/content/muhurat";
 import { getGhat } from "@/content/rivers";
 import { riverSlice, seedDay, seedFigure, skySlice } from "@/lib/patra-record";
 import { patraView, type PatraView } from "@/lib/patra-view";
+import { sayClockAt } from "@/lib/clock";
+import { timeAtPlace } from "@/lib/zone-place";
 import { getLiveSnapshot, istDate, type WaterState } from "@/lib/riverdata";
 import { seedFor } from "@/lib/seed";
 import { readSky } from "@/lib/sky";
@@ -38,7 +40,7 @@ export async function specimenView(
   const water = snapshot.waters.find((w) => w.slug === WATER) ?? snapshot.waters[0];
   const ghat = getGhat(water.slug);
 
-  /* 06:12 in New York on the day the model published for: 10:12 UTC under
+  /* 6:12 AM in New York on the day the model published for: 10:12 UTC under
      daylight time, 11:12 under standard time. */
   const kept = new Date(at);
   kept.setUTCHours(10, 12, 0, 0);
@@ -87,5 +89,15 @@ export async function specimenView(
     distanceKm: Math.round(greatCircleKm([40.7128, -74.006], water.gauge.ghat) / 10) * 10,
   };
 
-  return { ...patraView(sitting, lang), specimen: true };
+  /* The specimen is drawn today, on the twelve-hour clock every new sheet
+     carries (src/lib/clock.ts); patraView keeps the paid site's own sheets
+     exactly as they were printed. */
+  const keptTime = sayClockAt(kept, SPECIMEN_TZ, lang);
+  return {
+    ...patraView(sitting, lang),
+    keptTime,
+    keptLocal: timeAtPlace(keptTime, SPECIMEN_TZ, lang),
+    keptIst: sayClockAt(kept, "Asia/Kolkata", lang),
+    specimen: true,
+  };
 }

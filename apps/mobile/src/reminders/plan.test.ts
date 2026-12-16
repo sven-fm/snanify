@@ -26,6 +26,12 @@ function clock(at: Date): string {
   return new Intl.DateTimeFormat("en-GB", { timeZone: ZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
 }
 
+/** The same time as a person reads it: "5:07 AM" (src/lib/clock.ts). */
+function said(at: Date): string {
+  const [h, m] = clock(at).split(":").map(Number);
+  return `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+
 describe("planReminders", () => {
   const all = plan(ALL_ON);
 
@@ -111,7 +117,7 @@ describe("nextOccasion", () => {
     expect(next!.name).toBe("Naraka Chaturdashi");
     expect(next!.day).toBe("Sun, 8 Nov");
     const b = brahmaOn(TORONTO, ZONE, "2026-11-08")!;
-    expect(next!.window).toBe(`Brahma muhurat ${clock(b.start)} to ${clock(b.end)}`);
+    expect(next!.window).toBe(`Brahma muhurat ${said(b.start)} to ${said(b.end)}`);
   });
 });
 
@@ -179,12 +185,12 @@ describe("the evening before a day the person keeps", () => {
   it("names tomorrow and its Brahma muhurat", () => {
     const r = evenings(at(EARLY)).find((x) => x.id === "evening-ekadashi-2026-11-05")!;
     expect(r.title).toBe("Tomorrow: Ekadashi");
-    expect(r.body).toBe(`Brahma muhurat begins at ${clock(brahmaOn(TORONTO, ZONE, "2026-11-05")!.start)}. Your Ganga snan, three minutes from home.`);
+    expect(r.body).toBe(`Brahma muhurat begins at ${said(brahmaOn(TORONTO, ZONE, "2026-11-05")!.start)}. Your Ganga snan, three minutes from home.`);
     const span = evenings(at(EARLY)).find((x) => x.id === "evening-river-2026-10-27")!;
     expect(span.title).toBe("Kartik Snan begins tomorrow");
     const hi = evenings(at(EARLY, ALL_ON, { lang: "hi" })).find((x) => x.id === "evening-ekadashi-2026-11-05")!;
     expect(hi.title).toBe("कल एकादशी");
-    expect(hi.body).toMatch(/^कल ब्रह्म मुहूर्त \d\d:\d\d पर। आपका गंगा स्नान, घर से तीन मिनट।$/);
+    expect(hi.body).toMatch(/^कल ब्रह्म मुहूर्त (सुबह|रात) \d{1,2}:\d\d पर। आपका गंगा स्नान, घर से तीन मिनट।$/);
   });
 
   it("follows the switches: only the kinds switched on, and nothing with them all off", () => {

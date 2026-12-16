@@ -19,6 +19,7 @@
  * ------------------------------------------------------------------------- */
 
 import type { Lang } from "@/lib/locales";
+import { sayClock } from "@/lib/clock";
 import raw from "./data/muhurat.json";
 
 /* --- primitives ---------------------------------------------------------- */
@@ -417,7 +418,7 @@ export interface FormattedTime {
   readonly weekday: string;
   /** "15 Sep" / "15 सित" */
   readonly date: string;
-  /** "4:24 am" / "प्रातः 4:24" */
+  /** "4:24 AM" / "सुबह 4:24" */
   readonly time: string;
 }
 
@@ -443,15 +444,6 @@ const SHIFT_NOTE: Record<Lang, Record<"back" | "same" | "forward", string>> = {
     forward: "आपके यहाँ यह अगला दिन होगा।",
   },
 };
-
-/** Prahar words, because Hindi speakers do not read "16:24" naturally. */
-function prahar(hour24: number, lang: Lang): string {
-  if (lang === "en") return hour24 < 12 ? "am" : "pm";
-  if (hour24 >= 4 && hour24 < 12) return "प्रातः";
-  if (hour24 >= 12 && hour24 < 16) return "दोपहर";
-  if (hour24 >= 16 && hour24 < 20) return "सायं";
-  return "रात्रि";
-}
 
 function partsIn(instant: Instant, zone: IanaZone) {
   const fmt = new Intl.DateTimeFormat("en-CA", {
@@ -485,10 +477,8 @@ function formatIn(instant: Instant, zone: IanaZone, zoneLabel: string, lang: Lan
     month: "short",
   }).format(d);
 
-  const h12 = hour % 12 === 0 ? 12 : hour % 12;
-  const mm = String(minute).padStart(2, "0");
-  const word = prahar(hour, lang);
-  const time = lang === "hi" ? `${word} ${h12}:${mm}` : `${h12}:${mm} ${word}`;
+  /* "4:24 PM", "शाम 4:24": the one clock of src/lib/clock.ts. */
+  const time = sayClock({ hour, minute }, lang);
 
   return { zone, zoneLabel, weekday, date, time };
 }

@@ -84,7 +84,7 @@ export const MUHURAT = {
       title: "हर सुबह",
       brahma: "ब्रह्म मुहूर्त पर, आज {time}",
       brahmaNoTime: "ब्रह्म मुहूर्त पर",
-      fixed: "हर सुबह {time} पर",
+      fixed: "रोज़ {time} पर",
       pick: "दूसरा समय चुनिए",
       change: "समय बदलिए",
       useBrahma: "ब्रह्म मुहूर्त रखिए",

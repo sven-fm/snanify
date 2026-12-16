@@ -43,6 +43,7 @@ export { nthMorning } from "@/lib/mornings";
 export { waveRows, sunPath, horizonSun } from "@/lib/river-geometry";
 export { closingRiver, closingRiverShapes, type ClosingRiverShapes } from "@/lib/engraving";
 export { zonePlace, timeAtPlace } from "@/lib/zone-place";
+export { sayClock, sayClockAt, sayWallClock, sayHour, clockIn, dayPartHi, type Clock } from "@/lib/clock";
 export type { FlowBand, LiveSnapshot, Discharge, SeasonalNormal } from "@/lib/riverdata";
 export { seasonalNormal, istDate, GAUGE_BY_SLUG } from "@/lib/riverdata";
 export { setupContent } from "@/content/setup";

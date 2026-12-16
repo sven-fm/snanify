@@ -16,7 +16,7 @@ const normal: PatraEntry["reading"] = { kind: "normal", cumecs: 717, forDate: "2
 const ENTRY: PatraEntry = {
   day: "2026-10-15",
   water: "ganga-haridwar",
-  // 06:12 in New York is 15:42 in India.
+  // 6:12 AM in New York is 3:42 PM in India.
   madeAt: "2026-10-15T10:12:00.000Z",
   timeZone: "America/New_York",
   morningNo: 1,
@@ -102,10 +102,11 @@ describe("patraModel", () => {
 
   it("prints India's wall clock of the moment the morning was made", () => {
     const m = model();
-    expect(m.footer.ist).toBe("15:42 IST");
-    expect(m.footer.local).toBe("06:12 in New York");
+    expect(m.footer.ist).toBe("3:42 PM IST");
+    expect(m.footer.local).toBe("6:12 AM in New York");
     expect(m.footer.site).toBe("snanify.com");
-    expect(model({}, {}, "hi").footer.local).toBe("New York में 06:12");
+    expect(model({}, {}, "hi").footer.local).toBe("New York में सुबह 6:12");
+    expect(model({}, {}, "hi").footer.ist).toBe("दोपहर 3:42 IST");
   });
 
   it("dates the sheet in the zone it was made in, with the tithi in the edition", () => {

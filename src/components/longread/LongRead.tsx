@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/locales";
+import { sayClockAt } from "@/lib/clock";
 import type { Occasion } from "@/content/muhurat";
 import type { ResolvedDate } from "@/lib/occasions";
 import { sayDay } from "@/lib/occasions";
@@ -48,8 +49,9 @@ function Refs({ ids, n }: { ids: readonly string[]; n: Map<string, number> }) {
   );
 }
 
-function clock(at: Date, zone: string): string {
-  return new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
+/** "5:12 AM", "सुबह 5:12" (src/lib/clock.ts), held whole by a no-break space when a cell wraps. */
+function clock(at: Date, zone: string, lang: Lang): string {
+  return sayClockAt(at, zone, lang).replace(/ /g, "\u00a0");
 }
 
 function weekdayDay(at: Date, zone: string, lang: Lang): string {
@@ -79,12 +81,12 @@ function Mornings({ lang, rows }: { lang: Lang; rows: readonly Morning[] }) {
               <div>
                 <dt className="text-ink2">{t.brahma}</dt>
                 <dd className="font-bold text-ink tabular-nums">
-                  {t.range.replace("{a}", clock(m.brahmaStart, m.zone)).replace("{b}", clock(m.brahmaEnd, m.zone))}
+                  {t.range.replace("{a}", clock(m.brahmaStart, m.zone, lang)).replace("{b}", clock(m.brahmaEnd, m.zone, lang))}
                 </dd>
               </div>
               <div>
                 <dt className="text-ink2">{t.sunrise}</dt>
-                <dd className="text-ink tabular-nums">{clock(m.sunrise, m.zone)}</dd>
+                <dd className="text-ink tabular-nums">{clock(m.sunrise, m.zone, lang)}</dd>
               </div>
               {m.tithi && (
                 <div>
@@ -96,7 +98,7 @@ function Mornings({ lang, rows }: { lang: Lang; rows: readonly Morning[] }) {
                 <div>
                   <dt className="text-ink2">{t.crossing}</dt>
                   <dd className="text-ink tabular-nums">
-                    {weekdayDay(m.crossing, m.zone, lang)}, {clock(m.crossing, m.zone)}
+                    {weekdayDay(m.crossing, m.zone, lang)}, {clock(m.crossing, m.zone, lang)}
                   </dd>
                 </div>
               )}

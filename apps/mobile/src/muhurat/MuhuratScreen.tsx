@@ -133,7 +133,7 @@ export default function MuhuratScreen() {
 
   const fixed = reminders.dailyAt === "brahma" ? null : reminders.dailyAt;
   const daily = fixed
-    ? fill(copy.daily.fixed, { time: sayClock(fixed) })
+    ? fill(copy.daily.fixed, { time: sayClock(fixed, lang) })
     : facts?.brahmaToday
       ? fill(copy.daily.brahma, { time: facts.brahmaToday })
       : copy.daily.brahmaNoTime;

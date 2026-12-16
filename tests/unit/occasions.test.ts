@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { OCCASIONS, occasionBySlug } from "@/content/muhurat";
-import { horizonFrom, resolveOccasion, vikramSamvat } from "@/lib/occasions";
+import { horizonFrom, resolveOccasion, sayResolved, sayResolvedShort, vikramSamvat } from "@/lib/occasions";
 import { inWindow } from "@/lib/festival-window";
 
 /* ---------------------------------------------------------------------------
@@ -75,6 +75,13 @@ describe("the dated occasions", () => {
        January 2027 and the day is kept on the 15th. */
     expect(ms.date).toBe("2027-01-15");
     expect(ms.instant).toMatch(/^2027-01-14T15:4[2-6]/);
+  });
+
+  it("says the crossing on the twelve-hour clock, in both editions", () => {
+    const [ms] = resolveOccasion(occasionBySlug("makar-sankranti-2027")!, FROM, TO);
+    expect(sayResolved(ms, "en")).toMatch(/^Friday,? 15 January 2027, the sun crosses at 9:1[2-6] PM IST the evening before$/);
+    expect(sayResolved(ms, "hi")).toMatch(/, संक्रमण पिछले दिन रात 9:1[2-6] IST$/);
+    expect(sayResolvedShort(ms, "en")).toMatch(/, 9:1[2-6] PM$/);
   });
 
   it("keeps Kaveri Sankramana on the day of the crossing, 17 October 2026, whatever the hour", () => {

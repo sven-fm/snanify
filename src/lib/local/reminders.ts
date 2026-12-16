@@ -3,6 +3,7 @@ import type { City } from "@/content/cities";
 import type { GhatId, Occasion } from "@/content/muhurat";
 import { getGhat } from "@/content/rivers";
 import { cityDay } from "@/lib/city-day";
+import { sayClockAt } from "@/lib/clock";
 import type { Lang } from "@/lib/locales";
 import { readTithi } from "@/lib/sky";
 import { datedOccasions, type DatedOccasion } from "./dates";
@@ -63,11 +64,9 @@ const DEFAULT_DAYS = 30;
 /** The evening-before reminder, on the person's own clock. */
 export const EVENING = { hour: 19, minute: 30 };
 
-const LOCALE: Record<Lang, string> = { en: "en-IN", hi: "hi-IN" };
-
-/** "05:41" on the person's clock. */
+/** "5:41 AM", or "सुबह 5:41", on the person's clock (src/lib/clock.ts). */
 export function sayTime(at: Date, zone: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], { timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
+  return sayClockAt(at, zone, lang);
 }
 
 /* --- the person's clock -------------------------------------------------- */

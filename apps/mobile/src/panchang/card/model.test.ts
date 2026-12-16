@@ -22,7 +22,7 @@ describe("the panchang card's words", () => {
     expect(m.date).toBe("Sunday, 13 December 2026");
     expect(m.city).toBe("Toronto");
     expect(m.tithi).toBe("Shukla Panchami");
-    expect(m.tithiSub).toBe("Shukla paksha, the bright half, until Mon, 14 Dec, 08:46");
+    expect(m.tithiSub).toBe("Shukla paksha, the bright half, until Mon, 14 Dec, 8:46 AM");
     expect(m.site).toBe("snanify.com");
   });
 
@@ -37,7 +37,7 @@ describe("the panchang card's words", () => {
     const m = panchangCardModel(base);
     expect(m.rows.map((r) => r.key)).toEqual(["nakshatra", "sunrise", "sunset", "brahma", "moonrise"]);
     expect(m.rows[0].value).toBe("Shravana, pada " + base.p.nakshatra.pada);
-    expect(m.rows[3].value).toMatch(/^\d\d:\d\d to \d\d:\d\d$/);
+    expect(m.rows[3].value).toMatch(/^\d{1,2}:\d\d [AP]M to \d{1,2}:\d\d [AP]M$/);
     const first = panchangCardModel({ ...base, p: day("2026-12-01"), today: false });
     expect(first.rows.map((r) => r.key)).toEqual(["nakshatra", "sunrise", "sunset", "brahma"]);
   });

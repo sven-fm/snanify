@@ -42,7 +42,7 @@ const en = {
   /** The owner's "what comes next". */
   next: {
     heading: "Your next morning",
-    /** {hour} is "05:00", {tz} the IANA zone. */
+    /** {hour} is "5:00 AM" or "सुबह 5:00" (src/lib/clock.ts), {tz} the IANA zone. */
     reminder: "Your morning email comes at {hour}, {tz} time.",
     sit: "Sit again tomorrow",
     account: "Your sheets and your account",
@@ -74,7 +74,7 @@ const hi = {
 
   next: {
     heading: "आपकी अगली सुबह",
-    reminder: "आपका सुबह का ईमेल {hour} बजे आता है, {tz} के समय से।",
+    reminder: "आपका रोज़ का ईमेल {hour} पर आता है, {tz} के समय से।",
     sit: "कल फिर बैठिए",
     account: "आपके पत्र और आपका खाता",
   },

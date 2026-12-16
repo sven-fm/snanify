@@ -18,8 +18,10 @@ import { useTokens } from "~/theme/tokens";
    whole block opens the Panchang screen. It is kept tight so the Begin press
    stays above the fold at 390 x 844: 70pt tall in English (a 23pt line and two
    16pt lines), 59pt in Hindi, where the two small readings share one line
-   (Martel Sans sets the Devanagari line in about 190pt of the 255 the text
-   column has; the English pair runs to about 265). The reading is worked out
+   (Martel Sans sets the Devanagari line, "सुबह 7:42" and all, in about 250pt
+   of the 255 the text column has; the English "Sunrise 7:42 AM, Brahma
+   muhurat 5:58 AM" runs to about 290 and is set at up to 15% smaller, never
+   cut). The reading is worked out
    after the frame, so the tab draws at once and the card arrives. */
 
 export function TodayCard({ place, timeZone, now }: { place: Place; timeZone: string; now: Date }) {

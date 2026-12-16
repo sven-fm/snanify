@@ -11,7 +11,7 @@ import { sayTime } from "./reminders";
 
 const LOCALE: Record<Lang, string> = { en: "en-IN", hi: "hi-IN" };
 
-/** "08:46", or "Mon, 14 Dec, 08:46" when the instant falls on another day than `day`. */
+/** "8:46 AM", or "Mon, 14 Dec, 8:46 AM" when the instant falls on another day than `day`. */
 export function clockOn(at: Date, day: string, zone: string, lang: Lang): string {
   const time = sayTime(at, zone, lang);
   const on = localDay(at, zone);
@@ -23,7 +23,7 @@ export function tithiWords(p: DayPanchang, lang: Lang): string {
   return `${PANCHANG[lang].pakshaShort[p.tithi.paksha]} ${p.tithi.name[lang]}`;
 }
 
-/** The tithi's end, "until 08:46", or null where the library gives none. */
+/** The tithi's end, "until 8:46 AM", or null where the library gives none. */
 export function tithiUntil(p: DayPanchang, zone: string, lang: Lang): string | null {
   return p.tithi.endsAt ? fill(PANCHANG[lang].until, { time: clockOn(p.tithi.endsAt, p.day, zone, lang) }) : null;
 }

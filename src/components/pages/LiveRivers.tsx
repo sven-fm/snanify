@@ -41,7 +41,7 @@ export function LiveRivers({ lang, snapshot }: { lang: Lang; snapshot: LiveSnaps
 
   /* Our own clock, labelled as ours. It is not a reading time and the copy
      beside it does not pretend it is. */
-  const assembledAt = clock(istWallClock(new Date(snapshot.generatedAt)));
+  const assembledAt = clock(istWallClock(new Date(snapshot.generatedAt)), lang);
 
   return (
     <>

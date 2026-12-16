@@ -34,7 +34,7 @@ describe("calendarFile", () => {
   it("ends every line in CRLF and folds at 75 octets, in both editions", () => {
     const long = reminder(0, {
       title: "कल कार्तिक पूर्णिमा, गंगा स्नान का बड़ा पर्व, ब्रह्म मुहूर्त में अपना स्नान कीजिए",
-      body: "कल ब्रह्म मुहूर्त 05:12 पर। आपका गंगा स्नान, घर से तीन मिनट। ".repeat(3),
+      body: "कल ब्रह्म मुहूर्त सुबह 5:12 पर। आपका गंगा स्नान, घर से तीन मिनट। ".repeat(3),
     });
     for (const lang of ["en", "hi"] as const) {
       const text = calendarFile([long, reminder(1)], lang, NOW);

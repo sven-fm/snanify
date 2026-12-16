@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/locales";
+import { sayWallClock } from "@/lib/clock";
 import { windowName } from "@/content/names";
 import { WINDOW_BY_ID } from "@/content/muhurat";
 import { fill, liveContent } from "@/content/live";
@@ -48,9 +49,9 @@ function whole(value: number, lang: Lang): string {
   return new Intl.NumberFormat(locale(lang), { maximumFractionDigits: 0 }).format(value);
 }
 
-/** "05:42" out of an IST wall clock or an IST instant. Never converted. */
-export function clock(value: string): string {
-  return value.slice(11, 16);
+/** "5:42 AM" out of an IST wall clock or an IST instant. Never converted. */
+export function clock(value: string, lang: Lang): string {
+  return sayWallClock(value, lang);
 }
 
 /** Coordinates as a printed almanac sets them, to the precision we hold. */
@@ -181,17 +182,17 @@ function SkyPanel({ sky, lang }: { sky: Sky; lang: Lang }) {
       <div className="mt-3 grid grid-cols-2">
         <div className="border-r border-rule py-4 pr-4">
           <p className="label text-ink2">{t.sky.sunrise}</p>
-          <p className="display tabular mt-1.5 text-[1.7rem] leading-none">{clock(sky.sunrise)}</p>
+          <p className="display tabular mt-1.5 text-[1.7rem] leading-none">{clock(sky.sunrise, lang)}</p>
         </div>
         <div className="py-4 pl-4">
           <p className="label text-ink2">{t.sky.sunset}</p>
-          <p className="display tabular mt-1.5 text-[1.7rem] leading-none">{clock(sky.sunset)}</p>
+          <p className="display tabular mt-1.5 text-[1.7rem] leading-none">{clock(sky.sunset, lang)}</p>
         </div>
       </div>
 
       <p className="mt-3 text-[0.9rem] leading-snug text-ink2">
         {sky.kind === "observed"
-          ? `${fill(t.sky.readAt, { time: clock(sky.readAt) })} ${sky.isDay ? t.sky.day : t.sky.night}`
+          ? `${fill(t.sky.readAt, { time: clock(sky.readAt, lang) })} ${sky.isDay ? t.sky.day : t.sky.night}`
           : t.sky.computed}
       </p>
     </div>
@@ -204,8 +205,8 @@ function windowLine(slot: WindowSlot, lang: Lang): string {
   const t = liveContent[lang];
   const w = WINDOW_BY_ID[slot.id];
   const name = w ? windowName(slot.id, w.name, lang) : slot.id;
-  const when = `${clock(slot.startsAt)} IST`;
-  if (slot.open) return `${name}, ${fill(t.windows.until, { time: clock(slot.endsAt) })}`;
+  const when = `${clock(slot.startsAt, lang)} IST`;
+  if (slot.open) return `${name}, ${fill(t.windows.until, { time: clock(slot.endsAt, lang) })}`;
   return `${name}, ${when}${slot.onNextDay ? ` ${t.windows.tomorrow}` : ""}`;
 }
 

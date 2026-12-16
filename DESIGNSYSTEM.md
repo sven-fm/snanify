@@ -655,6 +655,12 @@ and simple, with reverence kept**.
    exclamation mark per screen, on the welcome only. The prayer is printed as written.
 5. **Three volumes, one voice.** The ads shout; the welcome speaks up; the tabs, the snan,
    the Patra and the emails speak softly. The sitting sells nothing.
+6. **Every clock time on the twelve-hour clock.** "5:21 AM", "12:05 PM", "5:07 AM to 6:02
+   AM": no leading zero, a plain space, capital AM and PM. Hindi puts the time of day first:
+   "सुबह 5:21", "दोपहर 12:05", "शाम 5:21", "रात 9:40". The same on every phone and
+   browser, whatever the device's own 12/24 setting, so the site, the app and the shared
+   Patra agree. One helper says them all (`src/lib/clock.ts`); a Hindi line never adds its
+   own "सुबह" beside a time.
 
 | Bold and true | Off limits, however bold |
 | --- | --- |

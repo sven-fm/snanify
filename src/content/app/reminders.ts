@@ -4,8 +4,9 @@ import type { Lang } from "@/lib/locales";
    window line, and the screen after the first snan. `{river}` is the person's
    water, `{occasion}` the occasion's own name, `{tithi}` the day's tithi with
    its paksha, `{time}` a time on the person's clock, `{from}` and `{to}` the
-   two ends of a window. Every notification line fits a lock screen. A reminder
-   names the hour and the day; it promises nothing and reports nothing done. */
+   two ends of a window. A time arrives whole from src/lib/clock.ts, "5:41 AM"
+   or "सुबह 5:41", so a Hindi line never adds its own सुबह beside it. Every
+   notification line fits a lock screen. A reminder names the hour and the day; it promises nothing and reports nothing done. */
 
 type RemindersCopy = {
   /** The Android notification channel, as the phone's settings list it. */
@@ -29,7 +30,7 @@ type RemindersCopy = {
     /** Tomorrow's Brahma muhurat on the person's clock. */
     eveningBody: string;
   };
-  /** The next-occasion card's window, "Brahma muhurat 05:41 to 06:27". */
+  /** The next-occasion card's window, "Brahma muhurat 5:41 AM to 6:27 AM". */
   window: string;
   afterSnan: {
     title: string;
@@ -108,10 +109,10 @@ export const REMINDERS = {
     },
     window: "ब्रह्म मुहूर्त {from} से {to}",
     afterSnan: {
-      title: "कल सुबह {time} पर।",
+      title: "कल {time} पर।",
       line: "हर सुबह ब्रह्म मुहूर्त पर एक रिमाइंडर, आपके यहाँ {time} पर।",
-      lineFixed: "हर सुबह {time} पर एक रिमाइंडर।",
-      daily: "हर सुबह, {time}",
+      lineFixed: "रोज़ {time} पर एक रिमाइंडर।",
+      daily: "रोज़ {time}",
       dailyNoTime: "हर सुबह",
       titleNoTime: "हर सुबह।",
       lineNoTime: "हर सुबह ब्रह्म मुहूर्त पर एक रिमाइंडर।",
@@ -120,7 +121,7 @@ export const REMINDERS = {
       remind: "मुझे याद दिलाइए",
       notNow: "अभी नहीं",
       before: {
-        title: "हर सुबह {time} पर।",
+        title: "रोज़ {time} पर।",
         titleNoTime: "हर सुबह।",
         next: "इसके बाद आपका पहला स्नान शुरू होगा।",
         remind: "याद दिलाइए, फिर शुरू कीजिए",

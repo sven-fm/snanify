@@ -56,7 +56,7 @@ export type LiveCard = {
   band: FlowBand | null;
   /** The small proof under the gauge: "797 m³/s, higher than on 86% of days this time of year". */
   figure: string;
-  /** "Next muhurat 04:24 IST", when the sky has one. */
+  /** "Next muhurat 4:24 AM IST", when the sky has one. */
   muhurat: string | null;
 };
 

@@ -6,6 +6,7 @@ import { PatraOwner } from "@/components/patra/PatraOwner";
 import { patraPageContent } from "@/content/patra-page";
 import type { PatraRecord } from "@/content/patra";
 import { localePath, type Lang } from "@/lib/locales";
+import { sayClock } from "@/lib/clock";
 import { specimenView } from "@/lib/specimen";
 import { PRAYER_BY_ID } from "@/content/prayers";
 import { LIMITS } from "@/lib/limits";
@@ -129,7 +130,7 @@ export default async function Page({
         isPublic
         printable={printable}
         auto={false}
-        next={{ reminderHour: "05:00", tz: "America/New_York" }}
+        next={{ reminderHour: sayClock({ hour: 5, minute: 0 }, lang), tz: "America/New_York" }}
       />
       <Footer lang={lang} />
     </>

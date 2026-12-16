@@ -3,6 +3,7 @@ import { Landing, type LiveCard } from "@/components/Landing";
 import { notFound } from "next/navigation";
 import { content, type Lang } from "@/lib/content";
 import { parseLang } from "@/lib/locales";
+import { sayWallClock } from "@/lib/clock";
 import { getGhat } from "@/content/rivers";
 import { waterName } from "@/content/names";
 import { getLiveSnapshot, REVALIDATE_SECONDS, type WaterState } from "@/lib/riverdata";
@@ -42,9 +43,9 @@ if (revalidate !== REVALIDATE_SECONDS) {
 
 const NUMBER = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 
-/** "04:24", a muhurat window's opening, in India Standard Time. */
-function windowOpens(at: string): string {
-  return at.slice(11, 16);
+/** "4:24 AM", a muhurat window's opening, in India Standard Time. */
+function windowOpens(at: string, lang: Lang): string {
+  return sayWallClock(at, lang);
 }
 
 function buildCard(lang: Lang, water: WaterState): LiveCard {
@@ -76,7 +77,7 @@ function buildCard(lang: Lang, water: WaterState): LiveCard {
     percentile: modelled ? d.percentile.value : null,
     band: modelled ? d.percentile.band : null,
     figure,
-    muhurat: next ? `${t.muhurat} ${windowOpens(next.startsAt)} IST` : null,
+    muhurat: next ? `${t.muhurat} ${windowOpens(next.startsAt, lang)} IST` : null,
   };
 }
 

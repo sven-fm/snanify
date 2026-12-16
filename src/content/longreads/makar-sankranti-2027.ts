@@ -1,7 +1,7 @@
 import type { LongRead } from "./types";
 
 /* ---------------------------------------------------------------------------
-   Makar Sankranti 2027, Friday 15 January, the sun crossing at 21:15 IST on
+   Makar Sankranti 2027, Friday 15 January, the sun crossing at 9:15 PM IST on
    the 14th. Written from docs/research/occasions/makar-sankranti-2027.md and
    nothing else; the date and the crossing from src/lib/occasions.ts and
    docs/panchang-check.md, the Haridwar list's 14 January named beside them
@@ -19,7 +19,7 @@ export const makarSankranti2027: LongRead = {
   en: {
     title: "Makar Sankranti 2027: 14 or 15 January? Snan Time",
     description:
-      "The sun enters Makara at 21:15 IST on 14 January 2027, after sunset, so the snan is Friday 15 January. Why some lists say the 14th.",
+      "The sun enters Makara at 9:15 PM IST on 14 January 2027, after sunset, so the snan is Friday 15 January. Why some lists say the 14th.",
     dek: "Makar Sankranti is a bathing day set by the sun, and in 2027 it comes with a question: the 14th or the 15th? The answer is the morning of Friday 15 January. Here is why, with the story, the six waters and the hour in your own city.",
     sections: [
       {
@@ -29,12 +29,12 @@ export const makarSankranti2027: LongRead = {
         body: [
           {
             kind: "p",
-            text: "Makar Sankranti 2027 is kept on Friday 15 January. The sun enters sidereal Makara at 21:15 IST on Thursday 14 January.",
+            text: "Makar Sankranti 2027 is kept on Friday 15 January. The sun enters sidereal Makara at 9:15 PM IST on Thursday 14 January.",
             sources: ["engine", "panchangCheck"],
           },
           {
             kind: "p",
-            text: "That crossing comes after sunset. By the rule the almanacs follow, the punya kaal and the bath move to the next sunrise, so the morning of the 15th is the day. Drik Panchang prints the same: 15 January, with the crossing at 21:14 IST.",
+            text: "That crossing comes after sunset. By the rule the almanacs follow, the punya kaal and the bath move to the next sunrise, so the morning of the 15th is the day. Drik Panchang prints the same: 15 January, with the crossing at 9:14 PM IST.",
             sources: ["panchangCheck", "drik2027"],
           },
           {
@@ -49,7 +49,7 @@ export const makarSankranti2027: LongRead = {
           },
           {
             kind: "p",
-            text: "In 2028 the crossing comes at 03:27 IST on 15 January, before sunrise, and both reckonings meet on the 15th.",
+            text: "In 2028 the crossing comes at 3:27 AM IST on 15 January, before sunrise, and both reckonings meet on the 15th.",
             sources: ["panchangCheck"],
           },
         ],
@@ -66,7 +66,7 @@ export const makarSankranti2027: LongRead = {
           { kind: "data", slot: "windows" },
           {
             kind: "p",
-            text: "Abroad the crossing falls on the 14th: in the morning across North America (10:45 am in New York, 7:45 am in San Francisco), in the late afternoon in London (3:45 pm) and in the evening in Berlin (4:45 pm, after sunset). The table shows it on your own clock, beside the morning of the 15th that India keeps.",
+            text: "Abroad the crossing falls on the 14th: in the morning across North America (10:45 AM in New York, 7:45 AM in San Francisco), in the late afternoon in London (3:45 PM) and in the evening in Berlin (4:45 PM, after sunset). The table shows it on your own clock, beside the morning of the 15th that India keeps.",
             sources: ["engine"],
           },
         ],
@@ -249,7 +249,7 @@ export const makarSankranti2027: LongRead = {
   hi: {
     title: "मकर संक्रांति 2027 कब है: 14 या 15 जनवरी, स्नान का समय",
     description:
-      "सूर्य 14 जनवरी 2027 की रात 21:15 IST पर मकर में आएगा, सूर्यास्त के बाद, इसलिए स्नान शुक्रवार 15 जनवरी की सुबह। कई सूचियाँ 14 क्यों लिखती हैं, जानें।",
+      "सूर्य 14 जनवरी 2027 की रात 9:15 IST पर मकर में आएगा, सूर्यास्त के बाद, इसलिए स्नान शुक्रवार 15 जनवरी की सुबह। कई सूचियाँ 14 क्यों लिखती हैं, जानें।",
     dek: "मकर संक्रांति वह स्नान-पर्व है जिसकी तारीख़ सूर्य तय करता है, और 2027 में सबसे पहला सवाल यही है: 14 या 15? उत्तर है शुक्रवार, 15 जनवरी की सुबह। क्यों, यह नीचे है, साथ में कथा, छह घाट और आपके शहर का स्नान मुहूर्त।",
     sections: [
       {
@@ -259,12 +259,12 @@ export const makarSankranti2027: LongRead = {
         body: [
           {
             kind: "p",
-            text: "मकर संक्रांति 2027 शुक्रवार, 15 जनवरी को है। सूर्य गुरुवार, 14 जनवरी की रात 21:15 IST पर निरयण मकर राशि में प्रवेश करेगा।",
+            text: "मकर संक्रांति 2027 शुक्रवार, 15 जनवरी को है। सूर्य गुरुवार, 14 जनवरी की रात 9:15 IST पर निरयण मकर राशि में प्रवेश करेगा।",
             sources: ["engine", "panchangCheck"],
           },
           {
             kind: "p",
-            text: "यह संक्रमण सूर्यास्त के बाद होता है। पंचांगों का नियम है कि ऐसे में पुण्य काल और स्नान अगले सूर्योदय पर चले जाते हैं, इसलिए पर्व का दिन 15 तारीख़ की सुबह है। द्रिक पंचांग भी यही देता है: 15 जनवरी, संक्रमण 21:14 IST पर।",
+            text: "यह संक्रमण सूर्यास्त के बाद होता है। पंचांगों का नियम है कि ऐसे में पुण्य काल और स्नान अगले सूर्योदय पर चले जाते हैं, इसलिए पर्व का दिन 15 तारीख़ की सुबह है। द्रिक पंचांग भी यही देता है: 15 जनवरी, संक्रमण रात 9:14 IST पर।",
             sources: ["panchangCheck", "drik2027"],
           },
           {
@@ -279,7 +279,7 @@ export const makarSankranti2027: LongRead = {
           },
           {
             kind: "p",
-            text: "2028 में संक्रमण 15 जनवरी की सुबह 03:27 IST पर, सूर्योदय से पहले होगा, और उस वर्ष दोनों गणनाएँ 15 पर ही मिलेंगी।",
+            text: "2028 में संक्रमण 15 जनवरी की सुबह 3:27 IST पर, सूर्योदय से पहले होगा, और उस वर्ष दोनों गणनाएँ 15 पर ही मिलेंगी।",
             sources: ["panchangCheck"],
           },
         ],
@@ -296,7 +296,7 @@ export const makarSankranti2027: LongRead = {
           { kind: "data", slot: "windows" },
           {
             kind: "p",
-            text: "विदेश में संक्रमण 14 तारीख़ को पड़ता है: पूरे उत्तर अमेरिका में सुबह (न्यूयॉर्क में सुबह 10:45, सैन फ़्रांसिस्को में सुबह 7:45), लंदन में दोपहर बाद (3:45 बजे) और बर्लिन में शाम को (4:45 बजे, सूर्यास्त के बाद)। तालिका उसे आपकी अपनी घड़ी में दिखाती है, उस 15 तारीख़ की सुबह के साथ जिसे भारत रखता है।",
+            text: "विदेश में संक्रमण 14 तारीख़ को पड़ता है: पूरे उत्तर अमेरिका में सुबह (न्यूयॉर्क में सुबह 10:45, सैन फ़्रांसिस्को में सुबह 7:45), लंदन में दोपहर बाद (दोपहर 3:45) और बर्लिन में शाम को (शाम 4:45, सूर्यास्त के बाद)। तालिका उसे आपकी अपनी घड़ी में दिखाती है, उस 15 तारीख़ की सुबह के साथ जिसे भारत रखता है।",
             sources: ["engine"],
           },
         ],

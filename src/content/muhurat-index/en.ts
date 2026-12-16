@@ -70,7 +70,7 @@ export const en = {
       },
       {
         t: "Sunrise to sunrise",
-        d: "The Hindu day turns at sunrise. A window at 4:24 in the morning belongs to the panchang day that opened at the previous dawn.",
+        d: "The Hindu day turns at sunrise. A window at 4:24 AM belongs to the panchang day that opened at the previous dawn.",
       },
     ],
   },

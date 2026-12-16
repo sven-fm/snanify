@@ -124,7 +124,7 @@ export const vaikunthaEkadashi2026: LongRead = {
           },
           {
             kind: "p",
-            text: "By the same report, the Paramapada Vasal opens at 5:15 am on Sunday 20 December. Ra Pathu begins that morning, and Nammalvar Moksham closes the festival on 30 December.",
+            text: "By the same report, the Paramapada Vasal opens at 5:15 AM on Sunday 20 December. Ra Pathu begins that morning, and Nammalvar Moksham closes the festival on 30 December.",
             sources: ["liveChennai"],
           },
           {

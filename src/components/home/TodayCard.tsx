@@ -63,7 +63,9 @@ export function TodayCard({ lang, place, timeZone, now }: { lang: Lang; place: P
               {tithi}
             </span>
             {small.map((line) => (
-              <span key={line} className="block truncate text-[0.75rem] leading-[1.4] text-ink2">
+              /* The small lines wrap rather than cut: a twelve-hour time ("5:58 AM")
+                 is longer than the old 24-hour one, and the reading must stay whole. */
+              <span key={line} className="block text-[0.75rem] leading-[1.4] text-ink2">
                 {line}
               </span>
             ))}
