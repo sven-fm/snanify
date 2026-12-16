@@ -3,37 +3,34 @@
 import { useMemo } from "react";
 import { SNAN } from "@/content/app";
 import { getGhat } from "@/content/rivers";
-import { nextOccasion } from "@/lib/local";
+import { nextOccasion, skyClock } from "@/lib/local";
+import { browserZone } from "@/lib/web/home";
 import type { Lang } from "@/lib/locales";
 import { useProfile } from "@/lib/web/stores";
 
 /* The marigold card of the next day the person's river keeps, with their own
    Brahma muhurat that morning (apps/mobile/src/ui/NextCard.tsx). The date and
-   the window are the occasion resolver's, computed at the person's place on
-   the browser's clock. Nothing on the server or in the hydrating render. */
-
-function browserZone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  } catch {
-    return "UTC";
-  }
-}
+   the window are the occasion resolver's, computed at the person's place and
+   said on its clock, as the Snan tab says them (skyClock): the city's where
+   the browser keeps another, else the browser's. The reminders below stay on
+   the browser's clock, because they ring there. Nothing on the server or in
+   the hydrating render. */
 
 export function NextForMe({ lang }: { lang: Lang }) {
   const profile = useProfile();
   const water = profile?.water ?? null;
-  const lat = profile?.place?.lat;
-  const lon = profile?.place?.lon;
+  const place = profile?.place ?? null;
 
   const occasion = useMemo(() => {
-    if (!water || lat === undefined || lon === undefined) return null;
+    if (!water || !place) return null;
     try {
-      return nextOccasion({ water, place: { lat, lon }, timeZone: browserZone(), lang, now: new Date() });
+      const now = new Date();
+      const sky = skyClock(place, browserZone(), now, lang);
+      return nextOccasion({ water, place, timeZone: sky.zone, lang, now });
     } catch {
       return null;
     }
-  }, [water, lat, lon, lang]);
+  }, [water, place, lang]);
 
   const ghat = water ? getGhat(water) : undefined;
   if (!occasion || !ghat) return null;

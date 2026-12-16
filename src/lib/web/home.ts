@@ -1,4 +1,4 @@
-import type { PatraEntry } from "@/shared/app";
+import { SNAN, type Lang, type PatraEntry, type SkyClock } from "@/shared/app";
 
 /* The Snan tab's pure parts, tested in node (tests/unit/home.test.ts). */
 
@@ -19,4 +19,14 @@ export function browserZone(): string {
   } catch {
     return "UTC";
   }
+}
+
+/**
+ * The line under the gauge when the browser keeps another clock than the
+ * person's city (the app's Snan tab, `away`): "Your phone is on Berlin time.
+ * These times are Edison's." Null where the two clocks agree.
+ */
+export function awayLine(sky: SkyClock, lang: Lang): string | null {
+  if (!sky.awayIn) return null;
+  return SNAN[lang].tab.away.replace("{phone}", sky.awayIn).replace("{city}", sky.city);
 }

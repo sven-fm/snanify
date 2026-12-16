@@ -15,16 +15,16 @@ import {
   monthLabel,
   type MuhuratWindow,
   type Occasion,
-  OCCASIONS,
 } from "@/content/muhurat";
 import { muhuratIndexContent } from "@/content/muhurat-index";
 import { LiveClock } from "@/components/live/LiveClock";
 import { getLiveSnapshot } from "@/lib/riverdata";
-import { horizonFrom, resolveOccasion, sayDay, sayResolvedShort, type ResolvedDate } from "@/lib/occasions";
+import { sayDay, sayResolvedShort, type ResolvedDate } from "@/lib/occasions";
 import { occasionName, windowName } from "@/content/names";
 import { MUHURAT as MUHURAT_TAB } from "@/content/app";
 import { When } from "@/components/web/When";
 import { NextForMe } from "@/components/tabs/NextForMe";
+import { almanac } from "@/lib/almanac";
 import { Reminders } from "@/components/tabs/Reminders";
 
 /* --- numerals -------------------------------------------------------------
@@ -223,33 +223,6 @@ function OccasionRow({
       </Link>
     </li>
   );
-}
-
-/**
- * The register, month by month, from today: each occasion under every month
- * it has a date in, recurring ones included, the empty months kept because
- * an almanac shows the quiet weeks too.
- */
-function almanac(now: Date) {
-  const { from, to } = horizonFrom(now);
-  const resolved = OCCASIONS.map((o) => ({ o, dates: resolveOccasion(o, from, to) }));
-  const out: { month: string; rows: { o: Occasion; dates: ResolvedDate[] }[] }[] = [];
-  let [y, m] = from.split("-").map(Number);
-  const [ty, tm] = to.split("-").map(Number);
-  while (y < ty || (y === ty && m <= tm)) {
-    const key = `${y}-${String(m).padStart(2, "0")}`;
-    const rows = resolved
-      .map(({ o, dates }) => ({ o, dates: dates.filter((d) => d.date.startsWith(key) || (d.to ?? "").startsWith(key)) }))
-      .filter((r) => r.dates.length > 0)
-      .sort((a, b) => a.dates[0].date.localeCompare(b.dates[0].date));
-    out.push({ month: key, rows });
-    m += 1;
-    if (m > 12) {
-      m = 1;
-      y += 1;
-    }
-  }
-  return { from, out };
 }
 
 /* --- page -----------------------------------------------------------------

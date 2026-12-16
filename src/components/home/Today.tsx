@@ -20,6 +20,7 @@ import {
   readingFor,
   readingWords,
   setupComplete,
+  skyClock,
   type Lang,
   type NextOccasion,
 } from "@/shared/app";
@@ -28,7 +29,7 @@ import { localePath } from "@/lib/locales";
 import { Gauge } from "@/components/kit";
 import { CTA, buttonClass } from "@/components/ui";
 import { HOME } from "@/content/web/home";
-import { browserZone, pinnedPress } from "@/lib/web/home";
+import { awayLine, browserZone, pinnedPress } from "@/lib/web/home";
 import { preloadSound, preloadSoundWhenIdle, unlockSoundSoon } from "@/lib/web/sound-lazy";
 import { startHref } from "@/lib/web/start-path";
 import { usePatras, useProfile } from "@/lib/web/stores";
@@ -100,19 +101,23 @@ export function Today({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
   const water = ready ? profile.water : null;
   const place = ready ? profile.place : null;
   const day = at ? localDay(at, zone) : null;
+  /* The sky's times are the chosen city's (the app's useSkyClock); the day,
+     the week and the Patra stay on the browser's own clock. */
+  const sky = place && at ? skyClock(place, zone, at, lang) : null;
+  const skyZone = sky?.zone ?? zone;
 
   /* The sound waits for the idle moment, or the finger on Begin. */
   useEffect(() => preloadSoundWhenIdle(), []);
 
   /* The next occasion is a few weeks of sky: worked out after the frame. */
   const [occasion, setOccasion] = useState<{ key: string; value: NextOccasion | null } | null>(null);
-  const occasionKey = water && place && day ? `${water}|${place.lat}|${place.lon}|${zone}|${lang}|${day}` : null;
+  const occasionKey = water && place && day ? `${water}|${place.lat}|${place.lon}|${skyZone}|${lang}|${day}` : null;
   useEffect(() => {
     if (!occasionKey || !water || !place) return;
     let live = true;
     const id = window.setTimeout(() => {
       try {
-        const value = nextOccasion({ water, place, timeZone: zone, lang, now: new Date() });
+        const value = nextOccasion({ water, place, timeZone: skyZone, lang, now: new Date() });
         if (live) setOccasion({ key: occasionKey, value });
       } catch (e) {
         console.warn("next occasion: the card could not be read", e);
@@ -146,6 +151,7 @@ export function Today({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
   const done = PATRAS[lang];
   const next = occasion && occasion.key === occasionKey ? occasion.value : null;
   const sitHref = localePath(lang, "/sit");
+  const away = sky ? awayLine(sky, lang) : null;
 
   return (
     <div className="mx-auto flex min-h-[100svh] max-w-md flex-col">
@@ -176,7 +182,17 @@ export function Today({ lang, rivers }: { lang: Lang; rivers: AppRivers }) {
           pulse={words.band !== null}
         />
 
-        <TodayCard lang={lang} place={place} timeZone={zone} now={at} />
+        {away ? (
+          <Link
+            href={startHref(lang, { mode: "edit" })}
+            data-today-away
+            className={`mt-2 block py-1.5 active:opacity-60 ${SMALL}`}
+          >
+            {away} <span className="whitespace-nowrap font-bold text-ink underline underline-offset-2">{t.awayPress}</span>
+          </Link>
+        ) : null}
+
+        <TodayCard lang={lang} place={place} timeZone={skyZone} now={at} />
         <Week chain={mornings} lang={lang} />
 
         {today ? (
