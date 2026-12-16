@@ -271,7 +271,9 @@
           "enableBackgroundRecording": false
         }
       ],
-      "./plugins/withNavigationBarFollowsScheme"
+      "./plugins/withNavigationBarFollowsScheme",
+      "./plugins/withFontScaleInPlace",
+      "./plugins/withTextWidthByAdvance"
     ],
     "experiments": {
       "typedRoutes": true

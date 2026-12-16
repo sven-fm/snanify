@@ -1,6 +1,7 @@
-import { Children, createContext, isValidElement, useContext, type ComponentProps } from "react";
-import { Platform, StyleSheet, Text as RNText, type StyleProp, type TextStyle } from "react-native";
+import { Children, createContext, isValidElement, useContext, type ComponentProps, type ReactNode } from "react";
+import { Platform, StyleSheet, Text as RNText, useWindowDimensions, type StyleProp, type TextStyle } from "react-native";
 import { holdClock } from "@/shared/app";
+import { androidType, hasDevanagari } from "~/kit/androidType";
 import { FONTS } from "~/theme/fonts";
 
 /** The most the phone's font size scales the app's type. Past 1.3 the tab bar,
@@ -52,15 +53,35 @@ export function withLeading<S extends StyleProp<TextStyle>>(style: S): S | [S, T
   return style;
 }
 
+/** Whether any string in the children, spans included, holds Devanagari. */
+function devanagariIn(children: ReactNode): boolean {
+  return Children.toArray(children).some((c) =>
+    typeof c === "string" ? hasDevanagari(c) : isValidElement<{ children?: ReactNode }>(c) ? devanagariIn(c.props.children) : false,
+  );
+}
+
 export function Text({ style, children, ...rest }: ComponentProps<typeof RNText>) {
   const nested = useContext(Nested);
+  const { fontScale } = useWindowDimensions();
   // Only a Text holding another element needs to tell it that it is a span.
   const spans = Children.toArray(children).some(isValidElement);
   // Every said time stays whole on a narrow line: "11:44 AM", "सुबह 5:21".
   const held = typeof children === "string" ? holdClock(children) : Array.isArray(children) ? children.map((c) => (typeof c === "string" ? holdClock(c) : c)) : children;
+  const inner = spans ? <Nested.Provider value>{held}</Nested.Provider> : held;
+  if (Platform.OS === "android") {
+    // Android scales a line's height past the font's cap and clips Devanagari marks at the
+    // line box: the type is sized in androidType, with the phone's own scaling off.
+    const flat: TextStyle = StyleSheet.flatten(style) ?? {};
+    const own = androidType(flat, fontScale || 1, MAX_TYPE, Number(Platform.Version) || 0, !nested && devanagariIn(children));
+    return (
+      <RNText style={[style, own]} allowFontScaling={false} {...rest}>
+        {inner}
+      </RNText>
+    );
+  }
   return (
     <RNText style={nested ? style : withLeading(style)} maxFontSizeMultiplier={MAX_TYPE} {...rest}>
-      {spans ? <Nested.Provider value>{held}</Nested.Provider> : held}
+      {inner}
     </RNText>
   );
 }

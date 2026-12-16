@@ -197,7 +197,9 @@ const styles = StyleSheet.create({
   intro: { fontFamily: FONTS.text, fontSize: 14, lineHeight: 20 },
   deva: { lineHeight: 24 },
   week: { flexDirection: "row", justifyContent: "space-between", marginTop: 6 },
-  step: { width: 44, height: 44, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
+  // A square at the phone's own size; past it the day and the date need more than its 41
+  // inside, so it grows taller rather than set the day on its top wall.
+  step: { width: 44, minHeight: 44, paddingVertical: 2, borderWidth: 1.5, alignItems: "center", justifyContent: "center" },
   stepDay: { fontFamily: FONTS.text, fontSize: 10, lineHeight: 13 },
   stepDayDeva: { lineHeight: 15 },
   stepDate: { fontFamily: FONTS.textBold, fontSize: 15, lineHeight: 19 },
