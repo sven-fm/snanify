@@ -172,9 +172,9 @@ export type SkyClock = {
  */
 export function skyClock(place: Place, phoneZone: string, now: Date, lang: Lang): SkyClock {
   const city = place?.citySlug ? CITIES.find((c) => c.slug === place.citySlug) : undefined;
-  const own = { zone: phoneZone, city: zonePlace(phoneZone), awayIn: null };
+  const own = { zone: phoneZone, city: zonePlace(phoneZone, lang), awayIn: null };
   if (!place || !city) return own;
   const there = wallAt(now, city.zone);
   if (!there || there === wallAt(now, phoneZone)) return own;
-  return { zone: city.zone, city: placeLabel(place, lang), awayIn: zonePlace(phoneZone) };
+  return { zone: city.zone, city: placeLabel(place, lang), awayIn: zonePlace(phoneZone, lang) };
 }

@@ -6,7 +6,7 @@ import { Toggle } from "@/components/shell/Toggle";
 import { QUIET_ROW } from "@/components/site/Reference";
 import { MUHURAT, fill } from "@/content/app";
 import { TABS_WEB } from "@/content/web/tabs";
-import { muhuratFacts, planReminders, setupComplete, type ReminderSettings } from "@/lib/local";
+import { brahmaLine, muhuratFacts, planReminders, setupComplete, type ReminderSettings } from "@/lib/local";
 import { sayClock, sayHour } from "@/lib/clock";
 import type { Lang } from "@/lib/locales";
 import { calendarFile, downloadCalendar } from "@/lib/web/calendar";
@@ -111,9 +111,7 @@ export function Reminders({ lang }: { lang: Lang }) {
   const shown = fixed ?? { hour: 5, minute: 30 };
   const daily = fixed
     ? fill(copy.daily.fixed, { time: sayClock(fixed, lang) })
-    : facts?.brahmaToday
-      ? fill(copy.daily.brahma, { time: facts.brahmaToday })
-      : copy.daily.brahmaNoTime;
+    : brahmaLine(facts ?? null, new Date(), lang);
   const names = (list: string[] | undefined, fallback: string) => (list && list.length > 0 ? list.join(", ") : fallback);
   const anyOn = r.daily || r.riverDays || r.moon || r.ekadashi || r.festivals;
 

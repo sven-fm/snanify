@@ -16,6 +16,10 @@ export type FactsInput = { water: GhatId; place: Place; timeZone: string; lang: 
 export type Facts = {
   /** Today's Brahma muhurat start on the person's clock, "5:12 AM", or null where the sun does not rise. */
   brahmaToday: string | null;
+  /** When today's begins, in ms: once it has, the tab says tomorrow's. */
+  brahmaTodayAt: number | null;
+  /** Tomorrow's start, said the same way. */
+  brahmaTomorrow: string | null;
   riverNames: string[];
   festivalNames: string[];
   /** "Sat 31 Oct", or null. */
@@ -64,10 +68,14 @@ function firstNames(input: FactsInput, kind: ReminderKind): string[] {
 
 export function muhuratFacts(input: FactsInput): Facts {
   const { place, timeZone, lang, now } = input;
-  const brahma = brahmaOn(place, timeZone, localDay(now, timeZone));
+  const today = localDay(now, timeZone);
+  const brahma = brahmaOn(place, timeZone, today);
+  const tomorrow = brahmaOn(place, timeZone, addDays(today, 1));
   const ekadashi = ofKind(input, "ekadashi")[0];
   return {
     brahmaToday: brahma ? sayTime(brahma.start, timeZone, lang) : null,
+    brahmaTodayAt: brahma ? brahma.start.getTime() : null,
+    brahmaTomorrow: tomorrow ? sayTime(tomorrow.start, timeZone, lang) : null,
     riverNames: firstNames(input, "river"),
     festivalNames: firstNames(input, "festival"),
     nextEkadashi: ekadashi ? sayDay(ekadashi.resolved.date, lang) : null,
@@ -101,4 +109,15 @@ export function upcomingRows(input: FactsInput & { city: string }): UpcomingRow[
         },
       ];
     });
+}
+
+/** The line under "Every morning" for a reminder at Brahma muhurat: today's hour until it has
+    begun, then tomorrow's, since that is the next one to ring. */
+export function brahmaLine(facts: Pick<Facts, "brahmaToday" | "brahmaTodayAt" | "brahmaTomorrow"> | null, now: Date, lang: Lang): string {
+  const c = MUHURAT[lang].daily;
+  if (!facts) return c.brahmaNoTime;
+  const ahead = facts.brahmaTodayAt !== null && facts.brahmaTodayAt > now.getTime();
+  if (facts.brahmaToday && ahead) return fill(c.brahma, { time: facts.brahmaToday });
+  if (facts.brahmaTomorrow) return fill(c.brahmaTomorrow, { time: facts.brahmaTomorrow });
+  return facts.brahmaToday ? fill(c.brahma, { time: facts.brahmaToday }) : c.brahmaNoTime;
 }

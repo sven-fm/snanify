@@ -227,7 +227,20 @@
           ]
         }
       ],
-      "@react-native-community/datetimepicker",
+      [
+        "@react-native-community/datetimepicker",
+        {
+          "android": {
+            "timePicker": {
+              "background": { "light": "#f2ead9", "dark": "#1a1814" },
+              "headerBackground": { "light": "#141210", "dark": "#24211a" },
+              "numbersBackgroundColor": { "light": "#eae0c9", "dark": "#24211a" },
+              "numbersSelectorColor": { "light": "#c8251d", "dark": "#e04a40" },
+              "numbersTextColor": { "light": "#141210", "dark": "#ece3cf" }
+            }
+          }
+        }
+      ],
       [
         "expo-secure-store",
         {

@@ -99,6 +99,6 @@ describe("the Muhurat tab", () => {
     await render(<Screen />);
     await flush();
     expect(screen.getByRole("switch", { name: "हर सुबह" })).toBeTruthy();
-    expect(screen.getByText(`जो रिमाइंडर चाहिए, उन्हें चालू कीजिए। समय ${zonePlace(phoneZone())} के हैं।`)).toBeTruthy();
+    expect(screen.getByText(`जो रिमाइंडर चाहिए, उन्हें चालू कीजिए। समय ${zonePlace(phoneZone(), "hi")} के हैं।`)).toBeTruthy();
   });
 });

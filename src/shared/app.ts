@@ -135,6 +135,7 @@ export {
   type NextOccasion,
   type NextOccasionInput,
   muhuratFacts,
+  brahmaLine,
   upcomingRows,
   UPCOMING_DAYS,
   type Facts,

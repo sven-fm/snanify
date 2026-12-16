@@ -13,7 +13,8 @@ import { QuietLink } from "~/ui/Onboarding";
    dialog on Android; a browser has none, so it gets an hour and a minute you
    step with two square buttons. Every one of them is the twelve-hour clock of
    src/lib/clock.ts, whatever the phone's own 12/24 setting: Android's dialog
-   is told so (`is24Hour={false}`), and the iOS spinner is given a locale
+   is told so (`is24Hour={false}`) and wears the app's paper, ink and sindoor
+   (the plugin's `timePicker` colours in app.json), and the iOS spinner is given a locale
    whose clock always has AM and PM. */
 
 export type Clock = { hour: number; minute: number };
@@ -60,6 +61,7 @@ function Field({ name, value, onStep }: { name: string; value: string; onStep: (
 
 export function TimePick({ value, onChange, onClose }: { value: Clock; onChange: (next: Clock) => void; onClose: () => void }) {
   const lang = useLang();
+  const k = useTokens();
   const c = MUHURAT[lang].daily;
   // iOS: the wheel turns a draft; the settings, and so the reminders, change once, on Done.
   const [draft, setDraft] = useState(value);
@@ -81,6 +83,9 @@ export function TimePick({ value, onChange, onClose }: { value: Clock; onChange:
         display={Platform.OS === "ios" ? "spinner" : "default"}
         is24Hour={false}
         locale={WHEEL_LOCALE}
+        // Android's dialog: its face is coloured in app.json, its two words here, in ink.
+        positiveButton={{ textColor: k.ink }}
+        negativeButton={{ textColor: k.ink }}
         value={new Date(2000, 0, 1, draft.hour, draft.minute)}
         onChange={(event, at) => {
           // Android's dialog closes itself, on a pick or a dismissal.

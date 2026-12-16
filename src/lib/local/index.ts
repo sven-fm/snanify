@@ -75,6 +75,7 @@ export {
 export { sayDay, nextOccasion, type NextOccasion, type NextOccasionInput } from "./next";
 export {
   muhuratFacts,
+  brahmaLine,
   upcomingRows,
   UPCOMING_DAYS,
   type Facts,

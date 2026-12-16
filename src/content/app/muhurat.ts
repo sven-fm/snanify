@@ -14,6 +14,7 @@ type MuhuratCopy = {
     title: string;
     /** The daily reminder at Brahma muhurat, with today's time. */
     brahma: string;
+    brahmaTomorrow: string;
     brahmaNoTime: string;
     /** The daily reminder at a time the person picked. */
     fixed: string;
@@ -51,6 +52,7 @@ export const MUHURAT = {
     daily: {
       title: "Every morning",
       brahma: "At Brahma muhurat, {time} today",
+      brahmaTomorrow: "At Brahma muhurat, {time} tomorrow",
       brahmaNoTime: "At Brahma muhurat",
       fixed: "Each morning at {time}",
       pick: "Pick another time",
@@ -83,6 +85,7 @@ export const MUHURAT = {
     daily: {
       title: "हर सुबह",
       brahma: "ब्रह्म मुहूर्त पर, आज {time}",
+      brahmaTomorrow: "ब्रह्म मुहूर्त पर, कल {time}",
       brahmaNoTime: "ब्रह्म मुहूर्त पर",
       fixed: "रोज़ {time} पर",
       pick: "दूसरा समय चुनिए",

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AppState, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "~/kit/Text";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getGhat, zonePlace } from "@/shared/app";
+import { brahmaLine, getGhat, zonePlace } from "@/shared/app";
 import { fill } from "~/copy/reminders";
 import { MUHURAT } from "~/copy/muhurat";
 import { PANCHANG } from "~/copy/panchang";
@@ -141,16 +141,14 @@ export default function MuhuratScreen() {
   const fixed = reminders.dailyAt === "brahma" ? null : reminders.dailyAt;
   const daily = fixed
     ? fill(copy.daily.fixed, { time: sayClock(fixed, lang) })
-    : facts?.brahmaToday
-      ? fill(copy.daily.brahma, { time: facts.brahmaToday })
-      : copy.daily.brahmaNoTime;
+    : brahmaLine(facts, now, lang);
   const names = (list: string[] | undefined, fallback: string) => (list && list.length > 0 ? list.join(", ") : fallback);
 
   return (
     <View style={[styles.screen, { backgroundColor: k.paper }]}>
       <ScrollView contentContainerStyle={[styles.column, { paddingTop: insets.top + 24, paddingBottom: 24 }]}>
         <Capitals size={36}>{t(TABS, lang).muhurat}</Capitals>
-        <Text style={[styles.intro, hi && styles.subDeva, { color: k.ink2 }]}>{fill(copy.intro, { city: zonePlace(zone) })}</Text>
+        <Text style={[styles.intro, hi && styles.subDeva, { color: k.ink2 }]}>{fill(copy.intro, { city: zonePlace(zone, lang) })}</Text>
         <Link label={PANCHANG[lang].link} onPress={() => router.push("/panchang")} />
         <Link label={copy.upcoming.link} onPress={() => router.push("/upcoming")} />
 
