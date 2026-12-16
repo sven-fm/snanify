@@ -38,12 +38,26 @@ export function leadingShift(fontFamily: unknown, fontSize: unknown, lineHeight:
 
 /** The static style with the iOS half-leading added; elsewhere the style as given.
  *  For a Text that is not the app's own, such as Reanimated's Animated.Text. */
-export function withLeading<S extends StyleProp<TextStyle>>(style: S): S | [S, TextStyle] {
+export function withLeading<S extends StyleProp<TextStyle>>(style: S, marks = false): S | [S, TextStyle] {
   if (Platform.OS !== "ios") return style;
   const flat: TextStyle = StyleSheet.flatten(style as StyleProp<TextStyle>) ?? {};
   const shift = leadingShift(flat.fontFamily, flat.fontSize, flat.lineHeight);
   // The side's own value, falling back through the shorthands it inherits from.
   const side = (...keys: unknown[]) => Number(keys.find((v) => typeof v === "number")) || 0;
+  if (shift > 0 && marks) {
+    // iOS draws the line on the foot of its box, so the font's height above a tight line
+    // runs out of the view and is cut: empty for Latin, but Devanagari keeps its marks there
+    // (the anusvara of गंगा, the matras of सेटिंग्स). The view takes that height in, the line
+    // stays where the half-leading puts it, and the margins give the space back.
+    return [
+      style,
+      {
+        paddingTop: side(flat.paddingTop, flat.paddingVertical, flat.padding) + 2 * shift,
+        marginTop: side(flat.marginTop, flat.marginVertical, flat.margin) - shift,
+        marginBottom: side(flat.marginBottom, flat.marginVertical, flat.margin) - shift,
+      },
+    ];
+  }
   if (shift > 0) {
     return [style, { paddingTop: side(flat.paddingTop, flat.paddingVertical, flat.padding) + shift, marginBottom: side(flat.marginBottom, flat.marginVertical, flat.margin) - shift }];
   }
@@ -80,7 +94,7 @@ export function Text({ style, children, ...rest }: ComponentProps<typeof RNText>
     );
   }
   return (
-    <RNText style={nested ? style : withLeading(style)} maxFontSizeMultiplier={MAX_TYPE} {...rest}>
+    <RNText style={nested ? style : withLeading(style, devanagariIn(children))} maxFontSizeMultiplier={MAX_TYPE} {...rest}>
       {inner}
     </RNText>
   );

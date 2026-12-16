@@ -32,6 +32,15 @@ describe("Text", () => {
     expect(flat.marginBottom).toBeCloseTo(6 - shift);
   });
 
+  it("gives a tight Devanagari line its marks' room inside the view, at the same place and height", async () => {
+    await render(<Text style={{ fontFamily: FONTS.display, fontSize: 30, lineHeight: 30 * 1.22, marginBottom: 4 }}>गंगा</Text>);
+    const flat = StyleSheet.flatten(screen.getByText("गंगा").props.style);
+    const shift = leadingShift(FONTS.display, 30, 30 * 1.22);
+    expect(flat.paddingTop).toBeCloseTo(2 * shift);
+    expect(flat.marginTop).toBeCloseTo(-shift);
+    expect(flat.marginBottom).toBeCloseTo(4 - shift);
+  });
+
   it("leaves a span inside another Text alone", async () => {
     await render(
       <Text style={{ fontFamily: FONTS.display, fontSize: 34, lineHeight: 32 }}>

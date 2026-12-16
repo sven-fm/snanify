@@ -188,7 +188,7 @@ export default function SnanScreen() {
           >
             <Text style={[styles.small, hi && styles.deva, { color: k.ink2 }]}>
               {copy.away.replace("{phone}", sky.awayIn).replace("{city}", sky.city)}{" "}
-              <Text style={[styles.strong, styles.awayPress, { color: k.ink }]}>{copy.awayPress}</Text>
+              <Text style={[styles.strong, styles.awayPress, { color: k.ink }]}>{copy.awayPress.replace(/ /g, "\u00A0")}</Text>
             </Text>
           </Pressable>
         ) : null}

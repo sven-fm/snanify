@@ -163,6 +163,18 @@ In English and Hindi.
 Snanify is here. Your Ganga snan, from home: three minutes with the river, your sankalp, and a Sankalp Patra for the family.
 ```
 
+### What's New, version 1.1.3
+
+```
+Away from your city? Every time stays on your city's clock. The Snan tab says so, with one press to change city.
+
+The next 60 days name each festival once: Vaikuntha Ekadashi, Makar Sankranti.
+
+Hindi headings keep every mark, at every text size.
+
+Larger text holds on every screen, on the smallest phone.
+```
+
 ### What's New, version 1.1.2
 
 ```
@@ -268,6 +280,18 @@ long line:
 Snanify मुफ़्त है: न साइन-अप, न विज्ञापन। ऐप खोलने के कुछ ही मिनट बाद आपका पहला स्नान शुरू होता है। आपके नाम, आपका संकल्प और आपकी तस्वीर आपके फ़ोन में रहते हैं। नए फ़ोन पर अपनी सुबहें चाहिए, तो Apple, Google या ईमेल से साइन इन कीजिए। दिन या रात, जैसा आपको पसंद।
 
 हिंदी और अंग्रेज़ी में।
+```
+
+### What's New, version 1.1.3
+
+```
+अपने शहर से दूर हैं? हर समय आपके शहर की घड़ी पर रहता है। स्नान टैब यह बताता है, और एक बटन से शहर बदल जाता है।
+
+अगले 60 दिनों में हर पर्व एक बार: वैकुंठ एकादशी, मकर संक्रांति।
+
+हिंदी शीर्षक हर मात्रा के साथ पूरे दिखते हैं, हर अक्षर-आकार पर।
+
+बड़े अक्षर हर स्क्रीन पर ठीक बैठते हैं, सबसे छोटे फ़ोन पर भी।
 ```
 
 ### What's New, version 1.1.2
