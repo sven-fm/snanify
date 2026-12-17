@@ -616,4 +616,677 @@ Keep the dawn with the river. After the usha arghya, sit 3 minutes with the Gang
 
 Sit with the Ganga this morning, and again at tomorrow's dawn:`,
   },
+  {
+    date: "2026-11-16", day: "Mon", lang: "en", style: "calendar", motion: false,
+    theme: "Date: Chhath, the usha arghya at dawn (Kartik day 21)",
+    cta: "front", path: "/",
+    card: {
+      style: "calendar", scene: "dawn", kick: "Monday 16 November",
+      title: "Usha arghya", sub: "Chhath, at the rising sun",
+      rows: [["Sunrise, Har Ki Pauri", "06:42 IST"], ["Sunrise, New York", "06:44"], ["Sunrise, London", "07:20"]],
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Keep the dawn of Chhath. This morning, on Saptami, families stand in the water and offer the usha arghya to the rising sun, and the 4 days close.
+
+Sunrise today: 06:44 in New York, 07:13 in Toronto, 07:20 in London. At Har Ki Pauri the sun rose at 06:42 IST.
+
+After the arghya, sit 3 minutes with the Ganga. Put the family's names on the Sankalp Patra and send it home before breakfast.
+
+Day 21 of Kartik. Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-11-17", day: "Tue", lang: "en", style: "plain", motion: false,
+    theme: "Date: 1 week to Kartik Purnima, 8 Kartik mornings left (Kartik day 22)",
+    cta: "soft", path: "/muhurat/kartik-purnima-2026",
+    card: {
+      style: "plain", when: "Kartik, day 22",
+      head: "8 mornings.|*1 full moon.*", sub: "Kartik Purnima, Tuesday 24 November.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Count the mornings: 8 are left in Kartik. The month closes 1 week from today, on Kartik Purnima, Tuesday 24 November.
+
+That morning is the last Kartik snan, one of the largest bathing days of the north Indian year. That evening is Dev Deepawali, and the ghats are set with lamps from the water's edge to the top step.
+
+Start today, and 8 mornings take you to the full moon.
+
+Day 22 of Kartik. Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-11-18", day: "Wed", lang: "en", style: "plain", motion: false,
+    theme: "Ghat: the Shipra at Ram Ghat, Ujjain, the city that reads the sun; Kartik Purnima lamps in 6 days (Kartik day 23)",
+    cta: "soft", path: "/rivers/shipra-ujjain",
+    card: {
+      style: "plain", when: "Kartik, day 23",
+      head: "The city|that reads|the *sun*.", sub: "The Shipra at Ram Ghat, Ujjain.",
+      cta: "Sit at Ram Ghat",
+    },
+    text: `
+Read the sun at Ujjain. The first meridian of classical Indian astronomy was reckoned through the city, and the observatory built here in the eighteenth century still stands. It is still used to read the sun.
+
+Ram Ghat is the oldest of Ujjain's bathing ghats on the Shipra. The Shipra aarti is performed at its steps each evening. On Kartik Purnima, 6 days from today, lamps are set on the river from those steps at dusk.
+
+The Shipra is a small river, fed by the monsoon. It runs in tens of cubic metres a second, and the site ranks it against this same week of every year since 1997.
+
+Day 23 of Kartik. Sit at Ram Ghat this morning:`,
+  },
+  {
+    date: "2026-11-19", day: "Thu", lang: "en", style: "plain", motion: false,
+    theme: "Practice: the stillness, 1 minute of every snan; 6 Kartik mornings left (Kartik day 24)",
+    cta: "soft", path: "/snan",
+    card: {
+      style: "plain", when: "Kartik, day 24",
+      head: "1 minute|with the *Ganga*.", sub: "The stillness: 60 seconds of every snan.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Put the phone down for 1 minute. 60 seconds of every snan belong to the stillness.
+
+The screen goes near black over the night river, with the seconds left in dim ink. It lights again on its own when the minute is over. On a hurried morning, Next leaves it early.
+
+6 Kartik mornings are left, to Kartik Purnima on Tuesday 24 November.
+
+Day 24 of Kartik. Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-11-20", day: "Fri", lang: "en", style: "plain", motion: false,
+    theme: "Patra: 5 Kartik mornings left, 5 sheets to the full moon (Kartik day 25)",
+    cta: "front", path: "/",
+    card: {
+      style: "plain", when: "Kartik, day 25",
+      head: "5 mornings.|*5 Patras.*", sub: "To Kartik Purnima, Tuesday 24 November.",
+      cta: "Make yours",
+    },
+    text: `
+Send the family 5 Kartik mornings. 5 are left, from this morning to Kartik Purnima on Tuesday 24 November.
+
+Every morning you sit, the press pulls a Sankalp Patra: the family's names, one per line, the river, that morning's flow, the tithi, and the hour in your city and in IST. From the second morning, the sheet carries its count.
+
+Sit today, and your 5th sheet lands on the full moon.
+
+Day 25 of Kartik. Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-11-21", day: "Sat", lang: "hi", style: "plain", motion: false,
+    theme: "Hindi: Har Ki Pauri, Brahmakund at dawn; 4 Kartik mornings left, Dev Deepawali on the full moon (Kartik day 26)",
+    cta: "soft", path: "/hi/rivers/ganga-haridwar",
+    card: {
+      style: "plain", when: "हर की पौड़ी, हरिद्वार",
+      head: "४ सुबहें।|*गंगा* के साथ।", sub: "कार्तिक पूर्णिमा तक। कार्तिक का २६वाँ दिन।",
+      cta: "गंगा के साथ बैठिए",
+    },
+    text: `
+गिनिए: कार्तिक की ४ सुबहें बाकी हैं, आज से कार्तिक पूर्णिमा, मंगलवार २४ नवंबर तक।
+
+हरिद्वार में गंगा पर्वत छोड़कर मैदान में उतरती हैं। हर की पौड़ी का ब्रह्मकुंड वह कुंड है जहाँ अमृत की एक बूँद गिरी मानी जाती है, और प्रातः की पहली किरण के साथ उसकी सीढ़ियों से स्नान होता है।
+
+कार्तिक पूर्णिमा की संध्या घाटों पर देव दीपावली है: सीढ़ियाँ एक छोर से दूसरे छोर तक दीपों से जगमगाती हैं।
+
+हर सुबह ३ मिनट गंगा के साथ बैठिए: आज का प्रवाह, नदी के साथ एक श्वास, और आपका अपना संकल्प। फिर परिवार को संकल्प पत्र भेजिए।
+
+कार्तिक का २६वाँ दिन। आज सुबह गंगा के साथ बैठिए:`,
+  },
+  {
+    date: "2026-11-22", day: "Sun", lang: "en", style: "plain", motion: false,
+    theme: "Practice: the reading, the first 15 seconds of every snan; 3 Kartik mornings left (Kartik day 27)",
+    cta: "soft", path: "/snan",
+    card: {
+      style: "plain", when: "Kartik, day 27",
+      head: "Read the|*Ganga*|first.", sub: "The reading: 15 seconds of every snan.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Read the river first. The first 15 seconds of every snan belong to the reading.
+
+The screen shows the river's flow today, in cubic metres a second, and where that figure ranks against this same week of every year since 1997. The gauge sits beside the figure, so the rank reads at a glance.
+
+Then the breath, your sankalp, a minute of stillness, and the mark.
+
+3 Kartik mornings are left, to Kartik Purnima on Tuesday 24 November.
+
+Day 27 of Kartik. Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-11-23", day: "Mon", lang: "en", style: "plain", motion: false,
+    theme: "Date: Kartik Purnima tomorrow, Dev Deepawali; 2 Kartik mornings left (Kartik day 28)",
+    cta: "soft", path: "/muhurat/kartik-purnima-2026",
+    card: {
+      style: "plain", when: "Kartik, day 28",
+      head: "Tomorrow,|the *full moon*.", sub: "Kartik Purnima, Tuesday 24 November.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Get ready for the full moon. Tomorrow, Tuesday 24 November, is Kartik Purnima, and Kartik closes with it.
+
+It is one of the 2 or 3 largest bathing days of the north Indian year. That evening is Dev Deepawali: the ghats are set with lamps from the water's edge upward, and at Har Ki Pauri the water carries them downstream.
+
+2 Kartik mornings are left, today and tomorrow. Sit this morning and again tomorrow, and your second Sankalp Patra lands on the full moon.
+
+Day 28 of Kartik. Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-11-24", day: "Tue", lang: "en", style: "calendar", motion: false,
+    theme: "Date: Kartik Purnima, the last Kartik snan, Dev Deepawali tonight (Kartik day 29)",
+    cta: "soft", path: "/muhurat/kartik-purnima-2026",
+    card: {
+      style: "calendar", scene: "moon", kick: "Tuesday 24 November",
+      title: "Kartik Purnima", sub: "Dev Deepawali tonight",
+      line: "The last Kartik morning. Sit with the Ganga at dawn.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Sit the last Kartik morning. Today is Kartik Purnima, the full moon that closes Kartika and the month of Kartik snan with it.
+
+It is one of the 2 or 3 largest bathing days of the north Indian year. When the full moon falls with Krittika nakshatra, tradition holds the day to be stronger.
+
+Tonight is Dev Deepawali. At Har Ki Pauri the whole flight of steps is set with lamps, and the water carries them downstream. Vishram Ghat in Mathura keeps it as the last of the Kartik lamp evenings.
+
+Day 29 of Kartik. Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-11-25", day: "Wed", lang: "en", style: "plain", motion: false,
+    theme: "Ghat: the Kaveri at Talakaveri, the spring on Brahmagiri and its rising at Bhagamandala",
+    cta: "soft", path: "/rivers/kaveri-talakaveri",
+    card: {
+      style: "plain", when: "Talakaveri, Kodagu",
+      head: "Where the|*Kaveri*|begins.", sub: "A spring in a temple tank on Brahmagiri.",
+      cta: "Sit with the Kaveri",
+    },
+    text: `
+Begin where the Kaveri begins. At Talakaveri, on the Brahmagiri hill in Kodagu, the river rises as a spring in a small temple tank.
+
+From the tank the water goes underground almost at once. It rises again a short way below, at Bhagamandala, where it meets the Kannike and the Sujyoti. Bhagamandala keeps that meeting as a triveni sangama of its own.
+
+From there the Kaveri runs east across the Deccan to the Bay of Bengal, past Srirangapatna, Talakadu and Srirangam. At the spring its flow is about a thousandth of the other 5 waters', so the site ranks it against its own record since 1997.
+
+Kartik has closed in the north. The Kaveri's own day is Tula Sankramana, and every morning in between is open for a snan.
+
+Sit with the Kaveri this morning:`,
+  },
+  {
+    date: "2026-11-26", day: "Thu", lang: "en", style: "plain", motion: false,
+    theme: "Ghat: the Godavari at Ram Kund, Panchavati, the kund steps cut in stone",
+    cta: "soft", path: "/rivers/godavari-nashik",
+    card: {
+      style: "plain", when: "Ram Kund, Nashik",
+      head: "The kund at|*Panchavati*.", sub: "The Godavari at Ram Kund, Nashik.",
+      cta: "Sit with the Godavari",
+    },
+    text: `
+Visit the kund at Panchavati. Ram Kund lies in the quarter of Nashik tied to Rama's years in exile, and tradition holds that Rama and Sita bathed here.
+
+The kund steps are cut into stone. They hold water even when the river runs low.
+
+The Godavari rises at Brahmagiri, above Trimbakeshwar, a short way upstream. From there it runs east across the whole peninsula to the Bay of Bengal, the longest river of southern India. At Ram Kund it is still a young river, a few tens of kilometres old.
+
+Sit with the Godavari this morning:`,
+  },
+  {
+    date: "2026-11-27", day: "Fri", lang: "en", style: "matchbox", motion: false,
+    theme: "Price: eleven mornings for eleven, after Kartik",
+    cta: "front", path: "/",
+    card: {
+      style: "matchbox", when: "Every morning",
+      name: "Eleven mornings", tagline: "$11, £11 or €11",
+      head: "*11* mornings|for 11.", seal: { a: "11", b: "for 11" },
+      cta: "Start now",
+    },
+    text: `
+Start your 11 mornings today. ${PRICE}
+
+Each morning is 3 minutes with a sacred river as it runs that day: the reading, the breath, your sankalp, a minute of stillness, and the mark.
+
+Every morning you sit, the press pulls a Sankalp Patra with the family's names on it, ready to send home.
+
+Start this morning:`,
+  },
+  {
+    date: "2026-11-28", day: "Sat", lang: "hi", style: "plain", motion: false,
+    theme: "Hindi: the Triveni Sangam at Prayagraj, the line between two rivers, the Magh Mela sands",
+    cta: "soft", path: "/hi/rivers/triveni-prayagraj",
+    card: {
+      style: "plain", when: "त्रिवेणी संगम, प्रयागराज",
+      head: "दो नदियाँ।|*एक* रेखा।", sub: "गंगा और यमुना, प्रयागराज में।",
+      cta: "संगम के साथ बैठिए",
+    },
+    text: `
+प्रयागराज में वह रेखा देखिए। गंगा उत्तर से आती हैं और यमुना पश्चिम से, और कुछ दूर तक दोनों साथ-साथ बहती हैं: यमुना गहरी और धीमी, गंगा हल्की और तेज़। परंपरा मानती है कि सरस्वती यहीं अदृश्य रूप में मिलती हैं।
+
+प्रयाग का अर्थ है यज्ञ का स्थान। नगर को तीर्थराज कहा जाता है।
+
+शीत ऋतु में नदियाँ पीछे हटती हैं, और दोनों धाराओं के बीच रेत का विस्तार छूट जाता है। माघ मास में उसी रेती पर माघ मेला बसता है।
+
+हर सुबह ३ मिनट नदी के साथ बैठिए: आज का प्रवाह, नदी के साथ एक श्वास, और आपका अपना संकल्प।
+
+आज सुबह संगम के साथ बैठिए:`,
+  },
+  {
+    date: "2026-11-29", day: "Sun", lang: "en", style: "plain", motion: false,
+    theme: "Practice: the mark, the last 20 seconds of every snan",
+    cta: "soft", path: "/snan",
+    card: {
+      style: "plain", when: "The last 20 seconds",
+      head: "Send it to|the *family*.", sub: "The mark: 20 seconds of every snan.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Close the morning with the mark. The last 20 seconds of every snan belong to it.
+
+One line writes itself into your register. Your Sankalp Patra is drawn from it: the family's names, one per line, the river and that morning's flow.
+
+Then one press sends the sheet home. Each morning you keep joins the list on your account page.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-11-30", day: "Mon", lang: "en", style: "plain", motion: false,
+    theme: "Ghat: the Yamuna at Vishram Ghat, Mathura, first and last on the parikrama of the ghats",
+    cta: "soft", path: "/rivers/yamuna-mathura",
+    card: {
+      style: "plain", when: "Vishram Ghat, Mathura",
+      head: "First ghat.|*Last* ghat.", sub: "The Yamuna at Vishram Ghat, Mathura.",
+      cta: "Sit with the Yamuna",
+    },
+    text: `
+Rest at Vishram Ghat. Vishram means rest, and the tradition of Braj holds that Krishna rested here after killing Kansa.
+
+It is the central ghat of Mathura. The riverfront runs to some 25 ghats, and the parikrama takes them in order, with Vishram first and last.
+
+In Braj the Yamuna is Krishna's own river, the water he played in and the gopis carried. People address it with the affection due to someone loved.
+
+Sit with the Yamuna this morning:`,
+  },
+  {
+    date: "2026-12-01", day: "Tue", lang: "en", style: "plain", motion: false,
+    theme: "Ghat: Haridwar read two ways, the gate of Vishnu and the gate of Shiva",
+    cta: "soft", path: "/rivers/ganga-haridwar",
+    card: {
+      style: "plain", when: "Har Ki Pauri, Haridwar",
+      head: "Two names.|*One* gate.", sub: "The Ganga at Haridwar.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Read Haridwar two ways. Hari-dwar is the gate of Vishnu. Har-dwar is the gate of Shiva.
+
+Both names are kept, because the town is the doorway to Badrinath in one direction and Kedarnath in the other.
+
+Here the Ganga comes out of the hills onto the plain, a long way down from Gaumukh. Har Ki Pauri, its ghat, means the steps of Hari.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-02", day: "Wed", lang: "en", style: "plain", motion: false,
+    theme: "Practice: the sankalp hold, 11 seconds of every snan",
+    cta: "soft", path: "/snan",
+    card: {
+      style: "plain", when: "11 seconds",
+      head: "Hold it|under your|*thumb*.", sub: "The sankalp: 11 seconds of every snan.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Hold your sankalp under your thumb. 11 seconds of every snan belong to it.
+
+Your own words come onto the screen, the ones you wrote when you set up. The water goes still.
+
+Ink fills the line over 11 seconds. Lift early and it drains, and you hold again. Then the screen goes black for a minute while the river keeps running.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-03", day: "Thu", lang: "en", style: "plain", motion: false,
+    theme: "Calendar: Ekadashi tomorrow, Fri 4 Dec in every diaspora city; Vaikuntha Ekadashi Sun 20 Dec, 17 days on",
+    cta: "soft", path: "/muhurat/ekadashi",
+    card: {
+      style: "plain", when: "Friday 4 December",
+      head: "Ekadashi|*tomorrow*.", sub: "Vaikuntha Ekadashi follows on 20 December.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Keep Ekadashi tomorrow, Friday 4 December. By your own sunrise it falls on the same date in New York, Toronto, London, Dubai and India.
+
+Ekadashi is the eleventh tithi of each fortnight. It is first of all a fast kept at home, and a morning snan is a customary part of the day.
+
+The next one is among the great days of the year: Vaikuntha Ekadashi, Sunday 20 December, 17 days from today. The south keeps it as the day the northern door of Vishnu's temples opens. The north keeps it as Mokshada Ekadashi, and as Gita Jayanti.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-04", day: "Fri", lang: "en", style: "plain", motion: false,
+    theme: "Date: Ekadashi today, Fri 4 Dec in every diaspora city, with the family on this morning's Patra; Vaikuntha Ekadashi Sun 20 Dec, 16 days on",
+    cta: "soft", path: "/muhurat/ekadashi",
+    card: {
+      style: "plain", when: "Friday 4 December",
+      head: "Ekadashi|*today*.", sub: "The eleventh tithi, twice a month.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Keep Ekadashi today, Friday 4 December. By your own sunrise it falls on this date in New York, Toronto, London, Dubai and India.
+
+Ekadashi is the eleventh tithi, and it comes twice a lunar month. It is first of all a fast kept at home, and a morning snan is a customary part of the day.
+
+Put the family on this morning's Sankalp Patra: their names, one per line, the river, today's flow and the tithi.
+
+Vaikuntha Ekadashi follows on Sunday 20 December, 16 days from today.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-05", day: "Sat", lang: "hi", style: "plain", motion: false,
+    theme: "Hindi: the Godavari at Ram Kund, Nashik, by its older name Gautami; the longest river of the south",
+    cta: "soft", path: "/hi/rivers/godavari-nashik",
+    card: {
+      style: "plain", when: "रामकुंड, नासिक",
+      head: "एक और नाम:|*गौतमी*।", sub: "गोदावरी, रामकुंड, नासिक।",
+      cta: "गोदावरी के साथ बैठिए",
+    },
+    text: `
+गोदावरी को उनके पुराने नाम से जानिए: गौतमी। कथा है कि ऋषि गौतम ने शिव की कृपा से नदी को ब्रह्मगिरि से नीचे उतारा। आवाहन में आज भी गौतमी नाम ही लिया जाता है।
+
+रामकुंड नासिक के पंचवटी में है, वह भाग जो राम के वनवास-काल से जुड़ा है। परंपरा है कि राम और सीता ने इसी कुंड पर स्नान किया था।
+
+ब्रह्मगिरि से गोदावरी पूरे प्रायद्वीप को पार करके पूर्व में बंगाल की खाड़ी तक जाती हैं। दक्षिण भारत की सबसे लंबी नदी यही हैं।
+
+हर सुबह ३ मिनट नदी के साथ बैठिए: आज का प्रवाह, नदी के साथ एक श्वास, और आपका अपना संकल्प।
+
+आज सुबह गोदावरी के साथ बैठिए:`,
+  },
+  {
+    date: "2026-12-06", day: "Sun", lang: "en", style: "plain", motion: false,
+    theme: "Practice: the stillness, 60 seconds near black over the night river",
+    cta: "soft", path: "/snan",
+    card: {
+      style: "plain", when: "60 seconds",
+      head: "Sit|*still*.", sub: "The stillness: 60 seconds of every snan.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Sit still for 60 seconds. That is the fourth part of every snan.
+
+The screen goes near black over the night river. The seconds left sit in dim ink at the foot, with a Next for the morning you need it.
+
+Then the mark: 1 line writes itself into your register, and the Sankalp Patra is ready to send home.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-07", day: "Mon", lang: "en", style: "plain", motion: false,
+    theme: "Calendar: Amavasya tomorrow, Tue 8 Dec by the sunrise at Har Ki Pauri",
+    cta: "soft", path: "/muhurat/amavasya",
+    card: {
+      style: "plain", when: "Tuesday 8 December",
+      head: "Amavasya|*tomorrow*.", sub: "The dark moon, when the departed are remembered.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Mark tomorrow: Amavasya, Tuesday 8 December, by the sunrise at Har Ki Pauri.
+
+Amavasya is the thirtieth tithi. The moon is dark and the waning fortnight ends.
+
+Tradition gives the departed a fixed day each month, so remembrance is kept rather than left to chance. It is the traditional day for tarpana, water offered to the departed of one's line, and for a snan at a river.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-08", day: "Tue", lang: "en", style: "plain", motion: false,
+    theme: "Date: Amavasya today, remembrance in your own sankalp",
+    cta: "soft", path: "/muhurat/amavasya",
+    card: {
+      style: "plain", when: "Tuesday 8 December",
+      head: "Amavasya|*today*.", sub: "The thirtieth tithi. The moon is dark.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Remember your own today. It is Amavasya, the dark moon, the day each month set aside for the departed.
+
+Hold them in your sankalp this morning. It is in your own words, and Edit on your account opens it before you sit. You hold it under your thumb for 11 seconds while the ink fills.
+
+The next Amavasya falls on Thursday 7 January.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-09", day: "Wed", lang: "en", style: "matchbox", motion: false,
+    theme: "Price: 11 mornings from Thu 10 Dec end on Vaikuntha Ekadashi, Sun 20 Dec",
+    cta: "front", path: "/",
+    card: {
+      style: "matchbox", when: "10 to 20 December",
+      name: "Eleven mornings", tagline: "$11, £11 or €11",
+      head: "*11* mornings|to Vaikuntha.", seal: { a: "11", b: "for 11" },
+      cta: "Start now",
+    },
+    text: `
+Count 11 mornings from tomorrow, Thursday 10 December. The 11th is Vaikuntha Ekadashi, Sunday 20 December.
+
+${PRICE} Set up today and the first morning is ready when you wake.
+
+Every morning gives the family a Sankalp Patra with their names on it, and the 11th carries the Ekadashi tithi.
+
+Start this morning:`,
+  },
+  {
+    date: "2026-12-10", day: "Thu", lang: "en", style: "plain", motion: false,
+    theme: "Ghat: the Kaveri, Talakaveri to Srirangam, the Vaikuntha Ekadashi of the south, 10 days on",
+    cta: "soft", path: "/rivers/kaveri-talakaveri",
+    card: {
+      style: "plain", when: "Talakaveri, Kodagu",
+      head: "From the spring|to *Srirangam*.", sub: "The Kaveri. Vaikuntha Ekadashi in 10 days.",
+      cta: "Sit with the Kaveri",
+    },
+    text: `
+Follow the Kaveri from its first spring. It rises in a temple tank on Brahmagiri, in Kodagu, goes underground almost at once and comes up again at Bhagamandala.
+
+From there it runs east across the Deccan, past Srirangapatna, Shivanasamudra and Talakadu, to Srirangam.
+
+Srirangam is the Vaikuntha Ekadashi of the south, and it stands on the Kaveri. That day falls on Sunday 20 December, 10 days from today.
+
+Sit with the Kaveri this morning:`,
+  },
+  {
+    date: "2026-12-11", day: "Fri", lang: "en", style: "plain", motion: false,
+    theme: "Patra: the morning badge, from the second morning on; Vaikuntha Ekadashi 9 days on",
+    cta: "soft", path: "/",
+    card: {
+      style: "plain", when: "Sankalp Patra",
+      head: "Count your|*mornings*.", sub: "From the second morning, the sheet carries its number.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Count your mornings on the sheet. From the second morning on, your Sankalp Patra carries a badge: 2nd morning, 7th morning, 11th morning.
+
+Beside it: the family's names, one per line, the river, today's flow and its rank, the tithi, and the time in your zone and in IST.
+
+Vaikuntha Ekadashi is 9 days away, on Sunday 20 December.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-12", day: "Sat", lang: "hi", style: "plain", motion: false,
+    theme: "Hindi: Vaikuntha Ekadashi, Mokshada Ekadashi and Gita Jayanti, Sun 20 Dec, 8 days on",
+    cta: "soft", path: "/hi/muhurat/vaikuntha-ekadashi-2026",
+    card: {
+      style: "plain", when: "रविवार २० दिसंबर",
+      head: "वैकुंठ|*एकादशी*।", sub: "मोक्षदा एकादशी। गीता जयंती।",
+      cta: "गंगा के साथ बैठिए",
+    },
+    text: `
+तैयारी कीजिए: वैकुंठ एकादशी रविवार, २० दिसंबर को है, आज से ८ दिन बाद।
+
+यह मार्गशीर्ष शुक्ल पक्ष की एकादशी है। पूरे दक्षिण में यह वह दिन है जब विष्णु मंदिरों का उत्तर द्वार खोला जाता है। उत्तर में इसे मोक्षदा एकादशी कहते हैं।
+
+माना जाता है कि इसी दिन गीता कही गई, इसलिए यह गीता जयंती भी है। उपवास से पहले का स्नान रखा जाता है, और हरिद्वार और प्रयागराज की सुबह भरी होती है।
+
+हर सुबह ३ मिनट नदी के साथ बैठिए: आज का प्रवाह, नदी के साथ एक श्वास, और आपका अपना संकल्प।
+
+आज सुबह गंगा के साथ बैठिए:`,
+  },
+  {
+    date: "2026-12-13", day: "Sun", lang: "en", style: "plain", motion: false,
+    theme: "Practice: the breath, 4 seconds up and 6 down, today's flow sets the size; Vaikuntha Ekadashi 7 days on",
+    cta: "soft", path: "/snan",
+    card: {
+      style: "plain", when: "45 seconds",
+      head: "Breathe with|the *river*.", sub: "It rises for 4 seconds and falls for 6.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Breathe with the river this morning. The breath is 45 seconds of every snan.
+
+The water on your screen rises for 4 seconds and falls for 6. Breathe in as it rises. Breathe out as it falls.
+
+Today's flow sets how far it travels. A river in flood breathes bigger.
+
+Vaikuntha Ekadashi is 7 days away, on Sunday 20 December.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-14", day: "Mon", lang: "en", style: "plain", motion: false,
+    theme: "River: the Shipra at Ram Ghat, Ujjain, the river of the Simhastha; Vaikuntha Ekadashi 6 days on",
+    cta: "soft", path: "/rivers/shipra-ujjain",
+    card: {
+      style: "plain", when: "Ram Ghat, Ujjain",
+      head: "The river|of the|*Simhastha*.", sub: "The Shipra. The Kumbh returns when Jupiter enters Simha.",
+      cta: "Sit at Ram Ghat",
+    },
+    text: `
+Know the Shipra by its Kumbh. Tradition places Ujjain among the 4 sites where a drop of the amrit fell. The Kumbh returns here when Jupiter enters Simha, and the city calls it Simhastha.
+
+Ram Ghat is the oldest of Ujjain's bathing ghats on the Shipra, and the Simhastha is centred on it.
+
+The Shipra is a small river, a couple of hundred kilometres from its rise in the hills to its meeting with the Chambal. The monsoon feeds it.
+
+Vaikuntha Ekadashi is 6 days away, on Sunday 20 December.
+
+Sit at Ram Ghat this morning:`,
+  },
+  {
+    date: "2026-12-15", day: "Tue", lang: "en", style: "plain", motion: false,
+    theme: "River: the Triveni Sangam at Prayagraj, the line between the Ganga and the Yamuna, the winter sands; Vaikuntha Ekadashi 5 days on",
+    cta: "soft", path: "/rivers/triveni-prayagraj",
+    card: {
+      style: "plain", when: "The Sangam, Prayagraj",
+      head: "Two rivers.|*One* line.", sub: "The Ganga and the Yamuna, side by side.",
+      cta: "Sit with the Sangam",
+    },
+    text: `
+See the line at Prayagraj. The Ganga arrives from the north and the Yamuna from the west, and for a stretch the 2 run side by side before they mix: the Yamuna darker and slower, the Ganga paler and quicker.
+
+Tradition holds that the Sarasvati joins them here unseen. The 3 give the place its name: Triveni, 3 braids.
+
+In winter the rivers fall back and leave a plain of sand between the 2 channels. The Magh Mela is built on that sand each year through Magha.
+
+Vaikuntha Ekadashi is 5 days away, on Sunday 20 December.
+
+Sit with the Sangam this morning:`,
+  },
+  {
+    date: "2026-12-16", day: "Wed", lang: "en", style: "plain", motion: false,
+    theme: "Date: Sankranti, the sun entered Dhanu at 10:30 IST, Wed 16 Dec; Vaikuntha Ekadashi 4 days on",
+    cta: "soft", path: "/muhurat/sankranti",
+    card: {
+      style: "plain", when: "Wednesday 16 December",
+      head: "The sun|enters|*Dhanu*.", sub: "Sankranti, 10:30 IST. 12 of them make the solar year.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Mark the sankranti. Today, Wednesday 16 December, the sun crossed into Dhanu at 10:30 IST: midnight in New York and Toronto, 05:00 in London, 09:00 in Dubai.
+
+A sankranti is the instant the sun crosses from one sidereal rashi into the next. 12 of them make the solar year. Each is a joint in the year, and a snan and a gift are customary at it.
+
+The next one is Makar Sankranti in January, when the sun turns north.
+
+Vaikuntha Ekadashi is 4 days away, on Sunday 20 December.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-17", day: "Thu", lang: "en", style: "plain", motion: false,
+    theme: "Calendar: Vaikuntha Ekadashi, Sun 20 Dec, 3 days on, Mokshada Ekadashi and Gita Jayanti, kept at 3 waters",
+    cta: "soft", path: "/muhurat/vaikuntha-ekadashi-2026",
+    card: {
+      style: "plain", when: "Sunday 20 December",
+      head: "Vaikuntha|*Ekadashi*|in 3 days.", sub: "Mokshada Ekadashi. Gita Jayanti. Kept at 3 waters.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Mark Sunday 20 December: Vaikuntha Ekadashi, 3 days from today, by the sunrise at Har Ki Pauri.
+
+It is the 11th of the bright fortnight of Margashirsha. Across the south it is the day the northern door of Vishnu's temples is opened. The north calls it Mokshada Ekadashi, and it is Gita Jayanti too: the day the Gita is held to have been spoken.
+
+The snan before the fast is kept. 3 of the 6 waters keep the day: the Ganga at Har Ki Pauri, the Sangam at Prayagraj, and the Kaveri, the river of Srirangam.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-18", day: "Fri", lang: "en", style: "plain", motion: false,
+    theme: "Patra: the 2 clocks and the distance, your zone and IST on one sheet; Vaikuntha Ekadashi 2 days on",
+    cta: "soft", path: "/",
+    card: {
+      style: "plain", when: "Sankalp Patra",
+      head: "Two clocks.|*One* sheet.", sub: "Your time and IST, with the distance to the water.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Read 2 clocks on your sheet. Every Sankalp Patra carries the time of your snan twice: in your own zone and in IST.
+
+Beside them stands the distance from your place to the water, in kilometres. The family at home reads the hour on their own clock.
+
+The sheet also carries the family's names, one per line, the river, today's flow and its rank, and the tithi.
+
+Vaikuntha Ekadashi is 2 days away, on Sunday 20 December.
+
+Sit with the Ganga this morning:`,
+  },
+  {
+    date: "2026-12-19", day: "Sat", lang: "hi", style: "plain", motion: false,
+    theme: "Hindi: Vaikuntha Ekadashi tomorrow, Sun 20 Dec, the Brahma muhurat at Har Ki Pauri and in 4 cities",
+    cta: "soft", path: "/hi/muhurat/vaikuntha-ekadashi-2026",
+    card: {
+      style: "plain", when: "कल, रविवार २० दिसंबर",
+      head: "कल|वैकुंठ|*एकादशी*।", sub: "ब्रह्म मुहूर्त, हर की पौड़ी: ०५:१७ से ०६:१३।",
+      cta: "गंगा के साथ बैठिए",
+    },
+    text: `
+कल, रविवार २० दिसंबर, वैकुंठ एकादशी है: मार्गशीर्ष शुक्ल पक्ष की एकादशी।
+
+उत्तर भारत इसे मोक्षदा एकादशी और गीता जयंती के रूप में रखता है। दक्षिण के विष्णु मंदिर इसी भोर अपना उत्तर द्वार खोलते हैं।
+
+स्नान ब्रह्म मुहूर्त में रखा जाता है, सूर्योदय से पहले। कल का ब्रह्म मुहूर्त, हर जगह की अपनी घड़ी से:
+हर की पौड़ी, हरिद्वार: ०५:१७ से ०६:१३
+न्यूयॉर्क: ०५:१८ से ०६:१७
+टोरंटो: ०५:४६ से ०६:४७
+लंदन: ०५:५३ से ०६:५८
+दुबई: ०५:११ से ०६:०५
+
+पहले स्नान, फिर व्रत। पारण अगली सुबह, द्वादशी को होता है।
+
+आज सुबह गंगा के साथ बैठिए:`,
+  },
+  {
+    date: "2026-12-20", day: "Sun", lang: "en", style: "calendar", motion: false,
+    theme: "Date: Vaikuntha Ekadashi today, Sun 20 Dec, Mokshada Ekadashi and Gita Jayanti, the Brahma muhurat at Har Ki Pauri and in 4 cities",
+    cta: "soft", path: "/muhurat/vaikuntha-ekadashi-2026",
+    card: {
+      style: "calendar", scene: "dawn", kick: "Sunday 20 December",
+      title: "Vaikuntha Ekadashi", sub: "Mokshada Ekadashi. Gita Jayanti.",
+      rows: [["Brahma muhurat, Har Ki Pauri", "05:17 IST"], ["Brahma muhurat, New York", "05:18"], ["Brahma muhurat, London", "05:53"]],
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Keep Vaikuntha Ekadashi today, Sunday 20 December. One morning carries 3 names: Vaikuntha Ekadashi in the south, Mokshada Ekadashi and Gita Jayanti in the north.
+
+At Srirangam, on its island in the Kaveri, the temple opens the Paramapada Vasal, Vishnu's northern door, at dawn.
+
+The bath is kept in Brahma muhurat, before sunrise. This morning's window, on each place's own clock:
+Har Ki Pauri, Haridwar: 05:17 to 06:13
+New York: 05:18 to 06:17
+Toronto: 05:46 to 06:47
+London: 05:53 to 06:58
+Dubai: 05:11 to 06:05
+
+The bath comes first and the fast follows. The fast is broken tomorrow morning, on dvadashi.
+
+Sit with the Ganga this morning:`,
+  },
 ];
