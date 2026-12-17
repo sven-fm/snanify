@@ -13,7 +13,7 @@ Latin in Hindi. The graphics are in `store/play/`; `checklist.md` has the order 
 | Field | Limit | en-US | hi-IN |
 | --- | --- | --- | --- |
 | App name | 30 | 30 | 29 |
-| Short description | 80 | 79 | 69 |
+| Short description | 80 | 76 | 66 |
 | Full description | 4000 | 3184 | 2837 |
 | Release notes, 1.1.0 | 500 | 499 | 484 |
 
@@ -45,16 +45,16 @@ Snanify: Ganga Snan & Panchang
 Snanify: गंगा स्नान और पंचांग
 ```
 
-### Short description, en-US, 79
+### Short description, en-US, 76
 
 ```
-Your Ganga snan, from home. Today's panchang for your city. Free, in 3 minutes.
+Your Ganga snan, from home. Today's panchang for your city. 3 minutes a day.
 ```
 
-### Short description, hi-IN, 69
+### Short description, hi-IN, 66
 
 ```
-आपका गंगा स्नान, घर से। आपके शहर का आज का पंचांग। मुफ़्त, 3 मिनट में।
+आपका गंगा स्नान, घर से। आपके शहर का आज का पंचांग। रोज़ 3 मिनट में।
 ```
 
 ### Full description, en-US, 3184
