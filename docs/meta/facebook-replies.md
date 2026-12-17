@@ -50,3 +50,4 @@ group in "Groups that bar Pages or promotion" and leave it alone from then on).
 
 | Date | Comments | Notes |
 | --- | --- | --- |
+| 2026-12-17 | 0 | browser not connected: Claude in Chrome listed no browsers (Browser 1 absent) on three tries a minute apart. Facts gathered for next time: Vaikuntha (Mokshada) Ekadashi Sun 20 Dec, Brahma muhurat New York 5:18 AM to 6:17 AM, London 5:53 AM to 6:58 AM, Houston 5:22 AM to 6:17 AM, Srirangam Paramapada Vasal opens 5:15 AM; Ganga at Haridwar higher than usual for the week. |
