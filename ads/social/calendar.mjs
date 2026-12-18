@@ -1289,4 +1289,22 @@ The bath comes first and the fast follows. The fast is broken tomorrow morning, 
 
 Sit with the Ganga this morning:`,
   },
+  {
+    date: "2026-12-21", day: "Mon", lang: "en", style: "plain", motion: false,
+    theme: "Date: Vaikunta Dvadashi, Mon 21 Dec, the morning after; the fast broken, the Chakrasnanam at Tirumala",
+    cta: "soft", path: "/muhurat/vaikuntha-ekadashi-2026",
+    card: {
+      style: "plain", when: "Monday 21 December",
+      head: "The morning|*after*.", sub: "Vaikunta Dvadashi. The fast is broken today.",
+      cta: "Sit with the Kaveri",
+    },
+    text: `
+Break the fast this morning. Today, Monday 21 December, is dvadashi, the morning after Vaikuntha Ekadashi.
+
+At Tirumala this morning has its own bath. TTD bathes the Sudarshana Chakra in the Swami Pushkarini tank, the rite called Chakrasnanam, and names the day Swami Pushkarini Teertha Mukkoti.
+
+Devotees bathe in the Pushkarini the same morning. The Chakrasnanam comes a few times a year, and Vaikunta Dvadashi is one of them.
+
+Sit with the Kaveri this morning:`,
+  },
 ];
