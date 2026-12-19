@@ -1307,4 +1307,22 @@ Devotees bathe in the Pushkarini the same morning. The Chakrasnanam comes a few 
 
 Sit with the Kaveri this morning:`,
   },
+  {
+    date: "2026-12-22", day: "Tue", lang: "en", style: "plain", motion: false,
+    theme: "Calendar: Purnima tomorrow, Wed 23 Dec by the sunrise at Har Ki Pauri, kept at all 6 waters",
+    cta: "soft", path: "/muhurat/purnima",
+    card: {
+      style: "plain", when: "Wednesday 23 December",
+      head: "Purnima|*tomorrow*.", sub: "The full moon, once every lunar month.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Mark tomorrow: Purnima, Wednesday 23 December, by the sunrise at Har Ki Pauri.
+
+Purnima is the 15th tithi of the waxing fortnight, the night the moon stands full. It closes the bright half of the month. At the northern ghats it closes the lunar month too.
+
+Tradition keeps the day with a snan, a gift and a simple vow. It is kept at all 6 waters, so choose the river you grew up near.
+
+Sit with the Ganga this morning:`,
+  },
 ];
