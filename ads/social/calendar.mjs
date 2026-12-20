@@ -1325,4 +1325,22 @@ Tradition keeps the day with a snan, a gift and a simple vow. It is kept at all 
 
 Sit with the Ganga this morning:`,
   },
+  {
+    date: "2026-12-23", day: "Wed", lang: "en", style: "plain", motion: false,
+    theme: "Date: Purnima today, Wed 23 Dec, the quiet Purnimas that make a practice regular; the next on Fri 22 Jan",
+    cta: "soft", path: "/muhurat/purnima",
+    card: {
+      style: "plain", when: "Wednesday 23 December",
+      head: "Purnima|*today*.", sub: "The fifteenth tithi. The moon is full.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Keep Purnima today, Wednesday 23 December, by the sunrise at Har Ki Pauri. It is the 15th tithi of the waxing fortnight, the night the moon stands full.
+
+Every lunar month has one. Kartika, Magha and Vaishakha Purnima carry their own names and their own crowds. The others pass quietly, and they are the ones that make a practice regular.
+
+Purnima belongs to every river alike, so choose the one you grew up near. The next Purnima falls on Friday 22 January.
+
+Sit with the Ganga this morning:`,
+  },
 ];
