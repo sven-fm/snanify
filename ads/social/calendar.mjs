@@ -1343,4 +1343,30 @@ Purnima belongs to every river alike, so choose the one you grew up near. The ne
 
 Sit with the Ganga this morning:`,
   },
+  {
+    date: "2026-12-24", day: "Thu", lang: "en", style: "plain", motion: false,
+    theme: "Calendar: Makar Sankranti, Fri 15 Jan 2027, 22 days on; the crossing at 9:15 PM IST on the 14th, the Brahma muhurat at 2 waters and in 4 cities",
+    cta: "soft", path: "/muhurat/makar-sankranti-2027",
+    card: {
+      style: "plain", when: "Friday 15 January",
+      head: "Makar|*Sankranti*|in 22 days.", sub: "The sun turns north. Kept at all 6 waters.",
+      cta: "Sit with the Sangam",
+    },
+    text: `
+Mark Friday 15 January: Makar Sankranti, 22 days from today. The sun turns north.
+
+The sun enters Makara at 9:15 PM IST on Thursday 14 January. That crossing comes after sunset, so the bath moves to the next sunrise: the morning of the 15th.
+
+The bath is kept in Brahma muhurat. The window that morning, on each place's own clock:
+Sangam, Prayagraj: 5:03 AM to 5:56 AM
+Har Ki Pauri, Haridwar: 5:25 AM to 6:19 AM
+New York: 5:22 AM to 6:20 AM
+Toronto: 5:50 AM to 6:49 AM
+London: 5:54 AM to 6:57 AM
+Dubai: 5:20 AM to 6:13 AM
+
+The day is kept at all 6 waters. Magh Mela opens on the Sangam sands the same morning.
+
+Sit with the Sangam this morning:`,
+  },
 ];
