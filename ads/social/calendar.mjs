@@ -1369,4 +1369,24 @@ The day is kept at all 6 waters. Magh Mela opens on the Sangam sands the same mo
 
 Sit with the Sangam this morning:`,
   },
+  {
+    date: "2026-12-25", day: "Fri", lang: "en", style: "plain", motion: false,
+    theme: "Patra: free every morning, the snan and the sheet, with one chosen prayer; Makar Sankranti 21 days on",
+    cta: "soft", path: "/",
+    card: {
+      style: "plain", when: "Sankalp Patra",
+      head: "Free,|*every*|morning.", sub: "The snan and the sheet. Free for good.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Send this morning home, free. Every snan ends with a Sankalp Patra: the family's names, one per line, the river as it ran, the tithi and the hour.
+
+The snan is free, every morning, and so is the sheet. Free for good.
+
+Choose one prayer for your sheet, and it stands on the Patra beside the names. The sheet opens ready for the family group.
+
+Makar Sankranti is 21 days away, on Friday 15 January.
+
+Sit with the Ganga this morning:`,
+  },
 ];
