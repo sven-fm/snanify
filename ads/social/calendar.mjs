@@ -1409,4 +1409,24 @@ Sit with the Ganga this morning:`,
 
 आज सुबह यमुना के साथ बैठिए:`,
   },
+  {
+    date: "2026-12-27", day: "Sun", lang: "en", style: "plain", motion: false,
+    theme: "Practice: the reading, the first 15 seconds, today's flow against this week of the year since 1997; Makar Sankranti 19 days on",
+    cta: "soft", path: "/",
+    card: {
+      style: "plain", when: "The reading",
+      head: "15 seconds|with the|*Godavari*.", sub: "Its flow today, beside this week since 1997.",
+      cta: "Sit with the Godavari",
+    },
+    text: `
+Give your first 15 seconds to the river. Every snan opens with the reading: the flow, as it runs today.
+
+The figure comes with a rank. Today's flow stands beside the same week of the year, every year since 1997, so you see at a glance if the river is running high, low or near its usual.
+
+Then the breath, your sankalp, a minute of stillness, and the mark. 3 minutes, start to finish.
+
+Makar Sankranti is 19 days away, on Friday 15 January.
+
+Sit with the Godavari this morning:`,
+  },
 ];
