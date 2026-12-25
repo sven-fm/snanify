@@ -1429,4 +1429,22 @@ Makar Sankranti is 19 days away, on Friday 15 January.
 
 Sit with the Godavari this morning:`,
   },
+  {
+    date: "2026-12-28", day: "Mon", lang: "en", style: "plain", motion: false,
+    theme: "River: the Ganga at Har Ki Pauri, where it leaves the hills, Brahmakund and the amrit; Makar Sankranti opens the Haridwar Kumbh 2027, 18 days on",
+    cta: "soft", path: "/rivers/ganga-haridwar",
+    card: {
+      style: "plain", when: "Har Ki Pauri, Haridwar",
+      head: "Where the|*Ganga* meets|the plain.", sub: "The Haridwar Kumbh opens in 18 days.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Meet the Ganga where it leaves the hills. At Haridwar the river comes out onto the plain, a long way down from Gaumukh.
+
+Har Ki Pauri means the steps of Hari. Set into the ghat is Brahmakund, where tradition holds a drop of the amrit fell after the churning of the ocean. That tradition gives Haridwar one of the 4 Kumbh Melas.
+
+The Haridwar Kumbh 2027 opens on Makar Sankranti, the first of its 10 bathing days. That is Friday 15 January, 18 days from today.
+
+Sit with the Ganga this morning:`,
+  },
 ];
