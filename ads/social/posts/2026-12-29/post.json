@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-29",
+  "day": "Tue",
+  "lang": "en",
+  "style": "plain",
+  "motion": false,
+  "theme": "Panchang: Brahma muhurat tomorrow, Wed 30 Dec, in Houston, Chicago, San Jose, Leicester and Singapore; Makar Sankranti 17 days on",
+  "cta": "soft",
+  "path": "/panchang",
+  "card": {
+    "style": "plain",
+    "when": "Wednesday 30 December",
+    "head": "Brahma muhurat.|*Tomorrow.*",
+    "sub": "The hour before dawn, in 5 cities.",
+    "rows": [
+      [
+        "Houston",
+        "5:26 to 6:21 AM"
+      ],
+      [
+        "Chicago",
+        "5:19 to 6:18 AM"
+      ],
+      [
+        "San Jose",
+        "5:26 to 6:23 AM"
+      ],
+      [
+        "Leicester",
+        "6:05 to 7:10 AM"
+      ],
+      [
+        "Singapore",
+        "5:30 to 6:17 AM"
+      ]
+    ],
+    "cta": "Sit with the Ganga"
+  },
+  "text": "\nSet your alarm for tomorrow's Brahma muhurat: the hour before dawn, kept by tradition for prayer, study and the morning snan.\n\nWednesday 30 December, on each city's own clock:\nHouston: 5:26 AM to 6:21 AM\nChicago: 5:19 AM to 6:18 AM\nSan Jose: 5:26 AM to 6:23 AM\nLeicester: 6:05 AM to 7:10 AM\nSingapore: 5:30 AM to 6:17 AM\n\nThe window follows your own sunrise, so every city keeps its own. The snan takes 3 minutes of it.\n\nMakar Sankranti is 17 days away, on Friday 15 January.\n\nSit with the Ganga this morning:"
+}

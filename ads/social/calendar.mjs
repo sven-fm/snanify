@@ -1447,4 +1447,30 @@ The Haridwar Kumbh 2027 opens on Makar Sankranti, the first of its 10 bathing da
 
 Sit with the Ganga this morning:`,
   },
+  {
+    date: "2026-12-29", day: "Tue", lang: "en", style: "plain", motion: false,
+    theme: "Panchang: Brahma muhurat tomorrow, Wed 30 Dec, in Houston, Chicago, San Jose, Leicester and Singapore; Makar Sankranti 17 days on",
+    cta: "soft", path: "/panchang",
+    card: {
+      style: "plain", when: "Wednesday 30 December",
+      head: "Brahma muhurat.|*Tomorrow.*", sub: "The hour before dawn, in 5 cities.",
+      rows: [["Houston", "5:26 to 6:21 AM"], ["Chicago", "5:19 to 6:18 AM"], ["San Jose", "5:26 to 6:23 AM"], ["Leicester", "6:05 to 7:10 AM"], ["Singapore", "5:30 to 6:17 AM"]],
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Set your alarm for tomorrow's Brahma muhurat: the hour before dawn, kept by tradition for prayer, study and the morning snan.
+
+Wednesday 30 December, on each city's own clock:
+Houston: 5:26 AM to 6:21 AM
+Chicago: 5:19 AM to 6:18 AM
+San Jose: 5:26 AM to 6:23 AM
+Leicester: 6:05 AM to 7:10 AM
+Singapore: 5:30 AM to 6:17 AM
+
+The window follows your own sunrise, so every city keeps its own. The snan takes 3 minutes of it.
+
+Makar Sankranti is 17 days away, on Friday 15 January.
+
+Sit with the Ganga this morning:`,
+  },
 ];
