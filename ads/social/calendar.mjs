@@ -1493,4 +1493,31 @@ When the river returns, the city comes down.
 
 Sit with the Sangam this morning:`,
   },
+  {
+    date: "2026-12-31", day: "Thu", lang: "en", style: "plain", motion: false,
+    theme: "Calendar: the snan days of January 2027, Ekadashi on Sun 3 Jan to Magh Snan from Sat 23 Jan; Makar Sankranti 15 days on",
+    cta: "soft", path: "/muhurat",
+    card: {
+      style: "plain", when: "January 2027",
+      head: "January,|by the|*river*.", sub: "The snan days that open the year.",
+      rows: [["Ekadashi", "Sun 3 Jan"], ["Amavasya", "Thu 7 Jan"], ["Makar Sankranti", "Fri 15 Jan"], ["Ekadashi", "Tue 19 Jan"], ["Paush Purnima", "Fri 22 Jan"]],
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Write January's snan days on the family calendar. 2027 opens with 5 of them, by the sunrise at Har Ki Pauri.
+
+Ekadashi: Sunday 3 January
+Amavasya: Thursday 7 January
+Makar Sankranti: Friday 15 January
+Ekadashi: Tuesday 19 January
+Paush Purnima: Friday 22 January
+
+Makar Sankranti, 15 days from today, is the great one: the sun turns north, and the day is kept at all 6 waters.
+
+Magh Snan follows on Saturday 23 January, a month on the sands at Prayagraj.
+
+Start today, on the last morning of 2026. The snan takes 3 minutes.
+
+Sit with the Ganga this morning:`,
+  },
 ];
