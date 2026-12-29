@@ -1520,4 +1520,24 @@ Start today, on the last morning of 2026. The snan takes 3 minutes.
 
 Sit with the Ganga this morning:`,
   },
+  {
+    date: "2027-01-01", day: "Fri", lang: "en", style: "plain", motion: false,
+    theme: "Patra: the first sheet of 2027, a sankalp for the year; Ekadashi on Sun 3 Jan, Makar Sankranti 14 days on",
+    cta: "front", path: "/",
+    card: {
+      style: "plain", when: "Friday 1 January 2027",
+      head: "The first|*Patra*|of 2027.", sub: "The family's names, on the year's first sheet.",
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Send home the first Sankalp Patra of 2027. It carries today's date, the family's names, one per line, the river as it runs this morning, the tithi and the hour.
+
+Make a sankalp for the year first: one intention, in your own words. Then sit for 3 minutes, and the sheet opens ready for the family group.
+
+The year's first Ekadashi is Sunday 3 January, by the sunrise at Har Ki Pauri. Makar Sankranti is 14 days away, on Friday 15 January.
+
+The snan and the sheet are free, every morning.
+
+Sit with the Ganga this morning:`,
+  },
 ];
