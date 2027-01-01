@@ -1592,4 +1592,24 @@ The next Ekadashi is Tuesday 19 January. Makar Sankranti comes first, 12 days fr
 
 Sit with the Ganga this morning:`,
   },
+  {
+    date: "2027-01-04", day: "Mon", lang: "en", style: "plain", motion: false,
+    theme: "River: the Godavari and its Kumbh, the Simhastha at Nashik and Trimbakeshwar, open since 31 Oct 2026, the first Amrit Snan on Mon 2 Aug 2027; Amavasya 3 days on",
+    cta: "soft", path: "/kumbh",
+    card: {
+      style: "plain", when: "Nashik, 2027",
+      head: "The|*Godavari*|has its Kumbh.", sub: "The Simhastha, at Nashik and Trimbakeshwar.",
+      cta: "Sit with the Godavari",
+    },
+    text: `
+Follow the Godavari through its Kumbh year. The Simhastha is kept at Nashik and Trimbakeshwar when Jupiter stands in Simha, about once in 12 years.
+
+The published calendar opened the mela on 31 October 2026 with the raising of the flag. Its first Amrit Snan is set for Monday 2 August 2027, a Somvati Amavasya. The dates are provisional.
+
+The mela has 2 bathing places: Ram Kund in Nashik and the Kushavarta kund at Trimbakeshwar, about 45 kilometres apart.
+
+This month's Amavasya is 3 days away, on Thursday 7 January, by the sunrise at Har Ki Pauri.
+
+Sit with the Godavari this morning:`,
+  },
 ];
