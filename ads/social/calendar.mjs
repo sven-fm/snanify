@@ -1612,4 +1612,32 @@ This month's Amavasya is 3 days away, on Thursday 7 January, by the sunrise at H
 
 Sit with the Godavari this morning:`,
   },
+  {
+    date: "2027-01-05", day: "Tue", lang: "en", style: "plain", motion: false,
+    theme: "Panchang: Amavasya on Thu 7 Jan by each city's own sunrise, with the Brahma muhurat in Edison, Toronto, Vancouver, Birmingham and Abu Dhabi; Makar Sankranti 10 days on",
+    cta: "soft", path: "/muhurat/amavasya",
+    card: {
+      style: "plain", when: "Thursday 7 January",
+      head: "Amavasya,|in *2 days*.", sub: "Brahma muhurat that morning, in 5 cities.",
+      rows: [["Edison", "5:24 to 6:22 AM"], ["Toronto", "5:51 to 6:51 AM"], ["Vancouver", "7:01 to 8:04 AM"], ["Birmingham", "6:07 to 7:12 AM"], ["Abu Dhabi", "5:21 to 6:14 AM"]],
+      cta: "Sit with the Ganga",
+    },
+    text: `
+Set your alarm for Amavasya: Thursday 7 January, 2 days from today.
+
+Amavasya is the 30th tithi, when the moon is dark and the waning fortnight ends. Tradition keeps it for remembering the departed of the family, with a snan and a gift at a river.
+
+Brahma muhurat that Thursday, on each city's own clock:
+Edison: 5:24 AM to 6:22 AM
+Toronto: 5:51 AM to 6:51 AM
+Vancouver: 7:01 AM to 8:04 AM
+Birmingham: 6:07 AM to 7:12 AM
+Abu Dhabi: 5:21 AM to 6:14 AM
+
+All 5 cities keep the same date, each by its own sunrise. So does Har Ki Pauri.
+
+The snan takes 3 minutes. Makar Sankranti follows, 10 days from today, on Friday 15 January.
+
+Sit with the Ganga this morning:`,
+  },
 ];
